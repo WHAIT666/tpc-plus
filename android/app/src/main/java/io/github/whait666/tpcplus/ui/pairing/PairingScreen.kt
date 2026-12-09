@@ -61,7 +61,7 @@ fun PairingScreen(
         ) {
             // The four friends wait to meet her.
             Row {
-                Species.entries.forEach { FriendArt(it, Mood.HAPPY, size = 96.dp) }
+                Species.entries.forEach { FriendArt(it, Mood.HAPPY, size = 84.dp) }
             }
             Text(
                 text = stringResource(R.string.pairing_title),
