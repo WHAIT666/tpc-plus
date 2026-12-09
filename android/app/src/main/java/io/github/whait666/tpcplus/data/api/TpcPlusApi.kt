@@ -3,6 +3,7 @@ package io.github.whait666.tpcplus.data.api
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Path
 
 /** The endpoints of api/openapi.yaml the app uses so far. */
 interface TpcPlusApi {
@@ -11,4 +12,10 @@ interface TpcPlusApi {
 
     @GET("v1/skills")
     suspend fun skills(): List<Skill>
+
+    @POST("v1/sessions")
+    suspend fun createSession(@Body request: CreateSessionRequest): Session
+
+    @POST("v1/sessions/{session_id}/answers")
+    suspend fun submitAnswer(@Path("session_id") sessionId: String, @Body request: AnswerRequest): AnswerResult
 }

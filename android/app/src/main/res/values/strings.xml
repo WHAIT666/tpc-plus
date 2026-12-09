@@ -12,5 +12,21 @@
     <string name="pairing_submit">Ligar</string>
 
     <string name="home_choose_topic">Temas para praticar</string>
-    <string name="home_coming_soon">Em breve vais poder fazer sessões de 5 exercícios aqui.</string>
+    <string name="home_level">Nível %1$d · %2$s</string>
+
+    <string name="session_exit">✕ Sair</string>
+    <string name="session_back">Voltar aos temas</string>
+    <string name="session_exercise_of">Exercício %1$d de %2$d</string>
+    <string name="session_submit">OK</string>
+    <string name="session_delete">Apagar</string>
+    <string name="session_next">Seguinte</string>
+    <string name="session_see_result">Ver resultado</string>
+
+    <string name="summary_perfect">Perfeito!</string>
+    <string name="summary_good">Muito bem!</string>
+    <string name="summary_keep_going">Boa! Cada exercício ajuda.</string>
+    <string name="summary_score">%1$d de %2$d certas</string>
+    <string name="summary_almost">Mais %1$d quase: só faltava simplificar.</string>
+    <string name="summary_again">Mais uma</string>
+    <string name="summary_back_to_topics">Voltar aos temas</string>
 </resources>

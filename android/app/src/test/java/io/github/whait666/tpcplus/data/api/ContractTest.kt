@@ -47,6 +47,27 @@ class ContractTest {
     }
 
     @Test
+    fun sessionsAndAnswers() {
+        assertMatches("CreateSessionRequest", CreateSessionRequest.serializer())
+        assertMatches("Session", Session.serializer())
+        assertMatches("Exercise", Exercise.serializer())
+        assertMatches("AnswerRequest", AnswerRequest.serializer())
+        assertMatches("AnswerResult", AnswerResult.serializer())
+    }
+
+    /** Every enum value the contract allows is one the app knows, and no more. */
+    @Test
+    @Suppress("UNCHECKED_CAST")
+    fun enums() {
+        fun names(serializer: KSerializer<*>): Set<String> =
+            (0 until serializer.descriptor.elementsCount).map { serializer.descriptor.getElementName(it) }.toSet()
+
+        assertEquals("AnswerKind", (schemas.getValue("AnswerKind")["enum"] as List<String>).toSet(), names(AnswerKind.serializer()))
+        val outcome = (schemas.getValue("AnswerResult")["properties"] as Map<String, Map<String, Any>>).getValue("outcome")
+        assertEquals("AnswerResult.outcome", (outcome["enum"] as List<String>).toSet(), names(Outcome.serializer()))
+    }
+
+    @Test
     @Suppress("UNCHECKED_CAST")
     fun errorShape() {
         assertMatches("Error", ApiError.serializer())

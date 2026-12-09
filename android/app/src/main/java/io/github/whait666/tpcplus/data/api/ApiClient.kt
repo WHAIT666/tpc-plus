@@ -19,6 +19,11 @@ interface DeviceApi {
     suspend fun pair(code: String): ApiResult<String>
 
     suspend fun skills(): ApiResult<List<Skill>>
+
+    suspend fun startSession(skillId: String, level: Int): ApiResult<Session>
+
+    /** Grades one answer; [position] counts from 1. Repeating it returns the first result. */
+    suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult>
 }
 
 /**
@@ -47,11 +52,21 @@ class ApiClient(
 
     override suspend fun skills(): ApiResult<List<Skill>> = call { skills() }
 
+    override suspend fun startSession(skillId: String, level: Int): ApiResult<Session> =
+        call { createSession(CreateSessionRequest(skillId, level)) }
+
+    override suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult> =
+        call { submitAnswer(sessionId, AnswerRequest(position, ref, answer)) }
+
     private suspend fun <T> call(block: suspend TpcPlusApi.() -> T): ApiResult<T> =
         try {
             ApiResult.Success(api.block())
         } catch (e: HttpException) {
-            val kind = if (e.code() == 401) ApiResult.Kind.Unauthorized else ApiResult.Kind.Server
+            val kind = when (e.code()) {
+                401 -> ApiResult.Kind.Unauthorized
+                410 -> ApiResult.Kind.Gone
+                else -> ApiResult.Kind.Server
+            }
             ApiResult.Failure(serverMessage(e) ?: MSG_SERVER, kind)
         } catch (e: IOException) {
             ApiResult.Failure(MSG_OFFLINE, ApiResult.Kind.Offline)

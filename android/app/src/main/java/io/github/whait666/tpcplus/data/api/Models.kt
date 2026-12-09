@@ -25,6 +25,60 @@ data class SkillLevel(
     val description: String,
 )
 
+@Serializable
+data class CreateSessionRequest(
+    @SerialName("skill_id") val skillId: String,
+    val level: Int,
+)
+
+@Serializable
+data class Session(
+    @SerialName("session_id") val sessionId: String,
+    @SerialName("skill_id") val skillId: String,
+    val level: Int,
+    val exercises: List<Exercise>,
+)
+
+/** What the child sees of an exercise: never the answer (ADR-022). */
+@Serializable
+data class Exercise(
+    val ref: String,
+    val prompt: String,
+    val kind: AnswerKind,
+    val options: List<String>? = null,
+)
+
+@Serializable
+enum class AnswerKind {
+    @SerialName("integer") INTEGER,
+    @SerialName("fraction") FRACTION,
+    @SerialName("decimal") DECIMAL,
+    @SerialName("choice") CHOICE,
+}
+
+@Serializable
+data class AnswerRequest(
+    val position: Int,
+    val ref: String,
+    val answer: String,
+)
+
+@Serializable
+data class AnswerResult(
+    val outcome: Outcome,
+    val expected: String? = null,
+    val message: String,
+    val hint: String? = null,
+)
+
+@Serializable
+enum class Outcome {
+    @SerialName("correct") CORRECT,
+    @SerialName("wrong") WRONG,
+    @SerialName("not_simplified") NOT_SIMPLIFIED,
+    @SerialName("invalid_input") INVALID_INPUT,
+}
+
 /** The contract's Error shape: `message` is safe to show to the child. */
 @Serializable
 data class ApiError(val error: ApiErrorBody)

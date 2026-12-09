@@ -19,11 +19,24 @@ android {
         // modern APIs without special cases.
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
 
         // The API server (ADR-021). HTTPS only: Android refuses cleartext.
         buildConfigField("String", "API_BASE_URL", "\"https://tpcplus-andre.duckdns.org/\"")
+    }
+
+    signingConfigs {
+        // A fixed debug key, committed on purpose: every CI debug build then
+        // installs over the last one and keeps the pairing. Debug keys are not
+        // secret (Android's default one is the same on every machine); release
+        // builds get their own secret key (ADR-023).
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
@@ -41,6 +54,11 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    testOptions {
+        // Robolectric runs Compose UI tests on the JVM and needs the resources.
+        unitTests.isIncludeAndroidResources = true
     }
 
     lint {
@@ -63,9 +81,13 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.snakeyaml)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
 }

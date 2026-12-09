@@ -3,6 +3,7 @@ package io.github.whait666.tpcplus.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -14,30 +15,77 @@ import io.github.whait666.tpcplus.ui.home.HomeUiState
 import io.github.whait666.tpcplus.ui.home.HomeViewModel
 import io.github.whait666.tpcplus.ui.pairing.PairingScreen
 import io.github.whait666.tpcplus.ui.pairing.PairingViewModel
+import io.github.whait666.tpcplus.ui.session.Key
+import io.github.whait666.tpcplus.ui.session.Phase
+import io.github.whait666.tpcplus.ui.session.SessionActions
+import io.github.whait666.tpcplus.ui.session.SessionScreen
+import io.github.whait666.tpcplus.ui.session.SessionViewModel
 
 /**
- * The app's root: pairing until the device has a token, then home. If the
- * server stops recognising the token (the device was revoked), the token
- * is dropped and pairing starts again.
+ * The app's root: pairing until the device has a token, then home, and a
+ * session on top of home while she practises. If the server stops
+ * recognising the token (the device was revoked), the token is dropped and
+ * pairing starts again.
  */
 @Composable
 fun TpcPlusApp(container: AppContainer) {
     var paired by rememberSaveable { mutableStateOf(container.tokens.read() != null) }
+    // The open session, if any: skill, level, and a counter so "Mais uma" gets a new one.
+    var sessionSkill by rememberSaveable { mutableStateOf<String?>(null) }
+    var sessionLevel by rememberSaveable { mutableIntStateOf(0) }
+    var sessionCount by rememberSaveable { mutableIntStateOf(0) }
 
-    if (!paired) {
-        val vm = viewModel { PairingViewModel(container.api, container.tokens) }
-        val state by vm.state.collectAsStateWithLifecycle()
-        LaunchedEffect(state.paired) { if (state.paired) paired = true }
-        PairingScreen(state = state, onCodeChange = vm::onCodeChange, onSubmit = vm::submit)
-    } else {
-        val vm = viewModel { HomeViewModel(container.api) }
-        val state by vm.state.collectAsStateWithLifecycle()
-        LaunchedEffect(state) {
-            if (state is HomeUiState.Unpaired) {
-                container.tokens.clear()
-                paired = false
-            }
+    val unpair = {
+        container.tokens.clear()
+        sessionSkill = null
+        paired = false
+    }
+
+    when {
+        !paired -> {
+            val vm = viewModel { PairingViewModel(container.api, container.tokens) }
+            val state by vm.state.collectAsStateWithLifecycle()
+            LaunchedEffect(state.paired) { if (state.paired) paired = true }
+            PairingScreen(state = state, onCodeChange = vm::onCodeChange, onSubmit = vm::submit)
         }
-        HomeScreen(state = state, onRetry = vm::load)
+
+        sessionSkill != null -> {
+            val skill = sessionSkill!!
+            val level = sessionLevel
+            val vm = viewModel(key = "session-$skill-$level-$sessionCount") { SessionViewModel(container.api, skill, level) }
+            val state by vm.state.collectAsStateWithLifecycle()
+            LaunchedEffect(state.phase) { if (state.phase == Phase.UNPAIRED) unpair() }
+            SessionScreen(
+                state = state,
+                actions = object : SessionActions {
+                    override fun onKey(key: Key) = vm.onKey(key)
+                    override fun onSubmit() = vm.submit()
+                    override fun onChoose(option: Int) = vm.choose(option)
+                    override fun onRetry() = vm.retry()
+                    override fun onNext() = vm.next()
+                    override fun onExit() {
+                        sessionSkill = null
+                    }
+                    override fun onAgain() {
+                        sessionCount++
+                    }
+                },
+            )
+        }
+
+        else -> {
+            val vm = viewModel { HomeViewModel(container.api) }
+            val state by vm.state.collectAsStateWithLifecycle()
+            LaunchedEffect(state) { if (state is HomeUiState.Unpaired) unpair() }
+            HomeScreen(
+                state = state,
+                onRetry = vm::load,
+                onStart = { skill, level ->
+                    sessionLevel = level
+                    sessionCount++
+                    sessionSkill = skill
+                },
+            )
+        }
     }
 }
