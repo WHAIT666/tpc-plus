@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.unit.Dp
@@ -96,9 +97,11 @@ private fun DrawScope.drawFriend(species: Species, mood: Mood) {
 
     // The body: one soft bean for head and body together.
     val body = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(Rect(17f, 24f, 83f, 90f), CornerRadius(31f, 33f))) }
-    outlined(body, look.body)
-
-    markings(species, look)
+    // Fill, then the markings clipped to the body, then the outline on top,
+    // so no patch ever spills over the edge.
+    drawPath(body, look.body)
+    clipPath(body) { markings(species, look) }
+    drawPath(body, Outline, style = Stroke(LINE, cap = StrokeCap.Round, join = StrokeJoin.Round))
 
     raised.filterNot { it.behind }.forEach { limb(it.from, it.to, look.limbs) }
 
