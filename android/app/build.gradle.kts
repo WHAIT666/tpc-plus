@@ -78,6 +78,8 @@ android {
     testOptions {
         // Robolectric runs Compose UI tests on the JVM and needs the resources.
         unitTests.isIncludeAndroidResources = true
+        // ScreenshotTest: real rendering on the JVM (Robolectric native graphics).
+        unitTests.all { it.systemProperty("robolectric.pixelCopyRenderMode", "hardware") }
     }
 
     lint {
