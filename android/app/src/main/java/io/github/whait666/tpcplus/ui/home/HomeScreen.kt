@@ -193,7 +193,7 @@ private fun TestCard(test: UpcomingTest, onReview: (String) -> Unit) {
             .testTag("test_${test.id}"),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            EmojiBadge(if (test.daysLeft == 0) "🍀" else "📅", Sunshine.copy(alpha = 0.45f))
+            EmojiBadge(if (test.daysLeft == 0) "🍀" else "📚", Sunshine.copy(alpha = 0.45f))
             Text(countdown, style = MaterialTheme.typography.titleLarge, color = Ink)
         }
         if (test.reviewOffered) {

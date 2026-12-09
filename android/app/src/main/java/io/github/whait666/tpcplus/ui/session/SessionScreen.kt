@@ -61,10 +61,13 @@ import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.ui.theme.Confetti
+import io.github.whait666.tpcplus.ui.theme.Coral
 import io.github.whait666.tpcplus.ui.theme.Grape
 import io.github.whait666.tpcplus.ui.theme.Ink
 import io.github.whait666.tpcplus.ui.theme.Mascot
 import io.github.whait666.tpcplus.ui.theme.Mint
+import io.github.whait666.tpcplus.ui.theme.Sky
+import io.github.whait666.tpcplus.ui.theme.Sunshine
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import io.github.whait666.tpcplus.ui.theme.feedbackColors
 
@@ -314,16 +317,25 @@ private fun KeyButton(label: String, tag: String, color: Color, modifier: Modifi
     }
 }
 
+/** Each option has its own colour, like a quiz game: border in the colour, a light tint inside. */
+private val OptionColors = listOf(
+    Coral to Color(0xFFFFF1EE),
+    Sky to Color(0xFFEEF6FF),
+    Mint to Color(0xFFEAFAF4),
+    Sunshine to Color(0xFFFFF8E3),
+)
+
 @Composable
 private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.widthIn(max = 420.dp)) {
         exercise.options.orEmpty().forEachIndexed { i, text ->
+            val (border, tint) = OptionColors[i % OptionColors.size]
             OutlinedButton(
                 onClick = { onChoose(i) },
                 enabled = !busy,
                 shape = RoundedCornerShape(22.dp),
-                colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Ink),
-                border = BorderStroke(3.dp, MaterialTheme.colorScheme.primaryContainer),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = tint, contentColor = Ink),
+                border = BorderStroke(3.dp, border),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(72.dp)
