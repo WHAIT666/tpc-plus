@@ -1,0 +1,484 @@
+openapi: 3.1.0
+info:
+  title: TPC+ API
+  version: 1.0.0
+  summary: Practice sessions for one child, graded exactly on the server.
+  description: |
+    The contract between the TPC+ backend (Go) and the Android app (Kotlin).
+    It is the single source of truth: Go types and the server interface are
+    generated from it ([ADR-017](../docs/adr/017-openapi-contract.md)).
+
+    Rules that hold for every endpoint:
+
+    - Every request except `GET /healthz` and `POST /v1/pair` needs a device
+      token from pairing ([ADR-021](../docs/adr/021-early-eu-hosting-and-device-pairing.md)).
+    - Bodies are JSON and at most 4 KB.
+    - Errors use one shape, `Error`, whose `message` is safe to show to the
+      child, in European Portuguese.
+    - Answers, keys and misconceptions never leave the server
+      ([ADR-022](../docs/adr/022-stateless-exercise-references.md)).
+servers:
+  - url: /
+    description: Same origin. The deployed base URL is set in the app's build config.
+security:
+  - deviceToken: []
+tags:
+  - name: system
+    description: Liveness and app updates.
+  - name: devices
+    description: Pairing a tablet with the server.
+  - name: practice
+    description: Skills, sessions and answers.
+  - name: calendar
+    description: Upcoming school tests that order practice (ADR-024).
+
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      summary: Liveness check
+      description: For Caddy and the deploy job. Needs no token.
+      tags: [system]
+      security: []
+      responses:
+        "200":
+          description: The server is up.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+
+  /v1/pair:
+    post:
+      operationId: pairDevice
+      summary: Exchange a pairing code for a device token
+      description: |
+        Codes are printed by `cmd/admin pair` on the server, are single-use
+        and expire after 15 minutes. The token is returned once; the server
+        keeps only its hash.
+      tags: [devices]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PairRequest"
+      responses:
+        "200":
+          description: Paired.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PairResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          description: The code is unknown, already used or expired.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /v1/skills:
+    get:
+      operationId: listSkills
+      summary: List the skills she can practise
+      tags: [practice]
+      responses:
+        "200":
+          description: Every skill, with its levels.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Skill"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /v1/sessions:
+    post:
+      operationId: createSession
+      summary: Start a session of 5 exercises
+      description: |
+        The server picks a random seed and generates 5 exercises from seed,
+        seed+1, … at the given level. Exercises carry no answers.
+      tags: [practice]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSessionRequest"
+      responses:
+        "201":
+          description: The session and its exercises.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such skill or level.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /v1/sessions/{session_id}/answers:
+    post:
+      operationId: submitAnswer
+      summary: Grade one answer
+      description: |
+        The server regenerates the exercise from `ref` and grades `answer`.
+
+        - An answer that cannot be read gets `invalid_input` with a hint; it is
+          not an attempt, is not logged, and the child tries again.
+        - The first graded answer for a `(session_id, position)` is final:
+          repeating it returns the same result, so a retried request is never
+          counted twice.
+      tags: [practice]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/SessionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnswerRequest"
+      responses:
+        "200":
+          description: The verdict and the feedback to show.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnswerResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such session for this device.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "410":
+          description: The exercise's generator version no longer exists. Start a new session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /v1/tests/upcoming:
+    get:
+      operationId: listUpcomingTests
+      summary: School tests in the next 7 days
+      description: |
+        Entered by an adult with `cmd/admin tests`. The app shows a countdown
+        and lists each test's topics first ([ADR-024](../docs/adr/024-test-calendar-drives-practice.md)).
+      tags: [calendar]
+      responses:
+        "200":
+          description: Upcoming tests, soonest first. Empty when there are none.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UpcomingTest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /v1/app/latest:
+    get:
+      operationId: getLatestApp
+      summary: The newest app release, for the in-app update
+      description: See [ADR-023](../docs/adr/023-sideloaded-apk-with-in-app-update.md).
+      tags: [system]
+      responses:
+        "200":
+          description: The newest release.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppRelease"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+components:
+  securitySchemes:
+    deviceToken:
+      type: http
+      scheme: bearer
+      description: The per-device token returned by `POST /v1/pair`.
+
+  responses:
+    BadRequest:
+      description: The request body or a parameter is not valid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Missing, unknown or revoked device token.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    TooManyRequests:
+      description: Too many requests from this device; try again shortly.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: ok
+
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [bad_request, unauthorized, not_found, gone, too_many_requests, internal]
+            message:
+              type: string
+              description: Safe to show to the child, in European Portuguese.
+              examples: ["Não foi possível ligar ao servidor. Tenta outra vez daqui a pouco."]
+
+    PairRequest:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code:
+          type: string
+          description: Six characters, without the look-alikes I, O, 0 and 1.
+          pattern: "^[A-HJ-NP-Z2-9]{6}$"
+          examples: ["K7MX3Q"]
+
+    PairResponse:
+      type: object
+      additionalProperties: false
+      required: [device_token]
+      properties:
+        device_token:
+          type: string
+          minLength: 43
+          description: Shown once. Stored by the app with the Android Keystore.
+
+    SkillId:
+      type: string
+      description: A catalogue ID ([ADR-004](../docs/adr/004-fixed-catalogue-of-topics.md)).
+      pattern: "^[a-z]+\\.[a-z_]+$"
+      examples: ["mat.fracoes_equivalentes"]
+
+    Skill:
+      type: object
+      additionalProperties: false
+      required: [id, title, levels]
+      properties:
+        id:
+          $ref: "#/components/schemas/SkillId"
+        title:
+          type: string
+          examples: ["Frações equivalentes"]
+        levels:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/SkillLevel"
+
+    SkillLevel:
+      type: object
+      additionalProperties: false
+      required: [level, description]
+      properties:
+        level:
+          type: integer
+          minimum: 1
+        description:
+          type: string
+          examples: ["Completar: 2/3 = ?/12"]
+
+    CreateSessionRequest:
+      type: object
+      additionalProperties: false
+      required: [skill_id, level]
+      properties:
+        skill_id:
+          $ref: "#/components/schemas/SkillId"
+        level:
+          type: integer
+          minimum: 1
+
+    SessionId:
+      type: string
+      pattern: "^s_[a-z0-9]{16,32}$"
+      examples: ["s_91c2e4f0a7b35d18"]
+
+    ExerciseRef:
+      type: string
+      description: "`skill@version:level:seed`; the server regenerates the exercise from it."
+      pattern: "^[a-z]+\\.[a-z_]+@[0-9]+:[0-9]+:[0-9]+$"
+      examples: ["mat.fracoes_equivalentes@1:3:812"]
+
+    AnswerKind:
+      type: string
+      enum: [integer, fraction, decimal, choice]
+
+    Exercise:
+      type: object
+      description: What the child sees. Never contains the answer.
+      additionalProperties: false
+      required: [ref, prompt, kind]
+      properties:
+        ref:
+          $ref: "#/components/schemas/ExerciseRef"
+        prompt:
+          type: string
+          examples: ["Qual destas frações é equivalente a 3/5?"]
+        kind:
+          $ref: "#/components/schemas/AnswerKind"
+        options:
+          type: array
+          description: For `choice` only, in display order. The child answers with the option's number, from 1.
+          minItems: 2
+          items:
+            type: string
+          examples: [["6/10", "5/7", "6/5", "5/3"]]
+
+    Session:
+      type: object
+      additionalProperties: false
+      required: [session_id, skill_id, level, exercises]
+      properties:
+        session_id:
+          $ref: "#/components/schemas/SessionId"
+        skill_id:
+          $ref: "#/components/schemas/SkillId"
+        level:
+          type: integer
+          minimum: 1
+        exercises:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/Exercise"
+
+    AnswerRequest:
+      type: object
+      additionalProperties: false
+      required: [position, ref, answer]
+      properties:
+        position:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: The exercise's place in the session, from 1.
+        ref:
+          $ref: "#/components/schemas/ExerciseRef"
+        answer:
+          type: string
+          maxLength: 256
+          description: |
+            Exactly what the child entered, e.g. `3/4` or `0,75`. For a choice
+            exercise, the number shown next to the option, from 1 (`"2"`).
+            Input rules: [ADR-019](../docs/adr/019-strict-answer-input.md).
+          examples: ["6/8"]
+
+    AnswerResult:
+      type: object
+      additionalProperties: false
+      required: [outcome, message]
+      properties:
+        outcome:
+          type: string
+          enum: [correct, wrong, not_simplified, invalid_input]
+        expected:
+          type: string
+          description: The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it.
+          examples: ["3/4"]
+        message:
+          type: string
+          description: The feedback to show, in European Portuguese.
+          examples: ["Quase! Está certo, mas falta simplificar. A fração irredutível é 3/4."]
+        hint:
+          type: string
+          description: Explains the misconception behind a wrong option, when there is one.
+          examples: ["Trocaste o numerador com o denominador."]
+
+    UpcomingTest:
+      type: object
+      additionalProperties: false
+      required: [subject, subject_title, date, days_left, topics, review_offered]
+      properties:
+        subject:
+          type: string
+          examples: ["mat"]
+        subject_title:
+          type: string
+          examples: ["Matemática"]
+        date:
+          type: string
+          format: date
+        days_left:
+          type: integer
+          minimum: 0
+          maximum: 7
+        topics:
+          type: array
+          description: Skills the test covers, listed first on the home screen. May be empty.
+          items:
+            $ref: "#/components/schemas/SkillId"
+        review_offered:
+          type: boolean
+          description: True in the last 3 days before the test.
+
+    AppRelease:
+      type: object
+      additionalProperties: false
+      required: [version_code, version_name, apk_url, sha256]
+      properties:
+        version_code:
+          type: integer
+          minimum: 1
+        version_name:
+          type: string
+          examples: ["0.2.0"]
+        apk_url:
+          type: string
+          format: uri
+        sha256:
+          type: string
+          pattern: "^[a-f0-9]{64}$"

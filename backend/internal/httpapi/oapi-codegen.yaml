@@ -1,0 +1,8 @@
+# Generates request/response types and a strict net/http server interface
+# from api/openapi.yaml (ADR-017). Run `go generate ./...` in backend/.
+package: httpapi
+output: api.gen.go
+generate:
+  std-http-server: true
+  strict-server: true
+  models: true
