@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	mathrand "math/rand/v2"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
@@ -380,10 +381,21 @@ func (s *Server) ListUpcomingTests(context.Context, ListUpcomingTestsRequestObje
 		out = append(out, UpcomingTest{
 			Id: u.ID, Subject: u.Subject, SubjectTitle: u.SubjectTitle,
 			Date: openapi_types.Date{Time: date}, DaysLeft: u.DaysLeft,
-			Topics: topics, ReviewOffered: u.ReviewOffered,
+			Topics: topics, ReviewOffered: u.ReviewOffered && s.hasPractice(u.Subject),
 		})
 	}
 	return out, nil
+}
+
+// hasPractice reports whether a subject has exercises yet: a test for one
+// without (HGP until M5) is still shown as a reminder, but offers no review.
+func (s *Server) hasPractice(subject string) bool {
+	for _, id := range s.reg.SkillIDs() {
+		if strings.HasPrefix(id, subject+".") {
+			return true
+		}
+	}
+	return false
 }
 
 // StartTestReview builds a session that mixes the test's topics and levels:

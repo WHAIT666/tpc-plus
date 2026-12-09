@@ -63,6 +63,25 @@ func TestUpcomingTests(t *testing.T) {
 	}
 }
 
+// HGP has no exercises until M5: its tests are shown, without a review.
+func TestNoReviewForASubjectWithoutPractice(t *testing.T) {
+	f, store := calendarFixture(t)
+	hgp, err := store.Add("hgp", "2026-12-05", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	_, raw := f.do(http.MethodGet, "/v1/tests/upcoming", nil)
+	var got []UpcomingTest
+	decode(t, raw, &got)
+	if len(got) != 1 || got[0].Id != hgp.ID || got[0].ReviewOffered || got[0].SubjectTitle != "História e Geografia de Portugal" {
+		t.Errorf("upcoming = %+v, want the HGP test without a review", got)
+	}
+
+	status, raw := f.do(http.MethodPost, "/v1/tests/"+hgp.ID+"/review", nil)
+	assertError(t, status, raw, http.StatusNotFound, ErrorErrorCodeNotFound)
+}
+
 func TestReviewMixesTopicsAndLevels(t *testing.T) {
 	f, store := calendarFixture(t)
 	test := addTest(t, store, "2026-12-05", exact.SkillEquivalentFractions, exact.SkillFractionOfQuantity)
