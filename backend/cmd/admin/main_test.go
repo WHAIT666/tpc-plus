@@ -1,0 +1,109 @@
+package main
+
+import (
+	"bytes"
+	"errors"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
+)
+
+func admin(t *testing.T, dataDir string, args ...string) (string, error) {
+	t.Helper()
+	var out, errOut bytes.Buffer
+	now := func() time.Time { return time.Date(2026, 12, 9, 18, 0, 0, 0, time.UTC) }
+	err := run(args, &out, &errOut, func(k string) string {
+		if k == "TPCPLUS_DATA_DIR" {
+			return dataDir
+		}
+		return ""
+	}, now)
+	return out.String(), err
+}
+
+func TestPairDevicesRevoke(t *testing.T) {
+	dir := t.TempDir()
+
+	out, err := admin(t, dir, "pair", "-name", "tablet")
+	if err != nil {
+		t.Fatal(err)
+	}
+	code := regexp.MustCompile(`[A-HJ-NP-Z2-9]{6}`).FindString(out)
+	if code == "" || !strings.Contains(out, `"tablet"`) {
+		t.Fatalf("pair printed %q", out)
+	}
+
+	// The API pairs with the printed code.
+	store, err := devices.Open(filepath.Join(dir, "devices.json"), func() time.Time {
+		return time.Date(2026, 12, 9, 18, 1, 0, 0, time.UTC)
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, _, err := store.Pair(code)
+	if err != nil {
+		t.Fatalf("API could not pair with the admin code: %v", err)
+	}
+
+	out, err = admin(t, dir, "devices")
+	if err != nil || !strings.Contains(out, d.ID) || !strings.Contains(out, "active") {
+		t.Errorf("devices = %q, %v", out, err)
+	}
+
+	if out, err = admin(t, dir, "revoke", d.ID); err != nil || !strings.Contains(out, d.ID) {
+		t.Errorf("revoke = %q, %v", out, err)
+	}
+	out, _ = admin(t, dir, "devices")
+	if !strings.Contains(out, "revoked") {
+		t.Errorf("devices after revoke = %q", out)
+	}
+}
+
+func TestReport(t *testing.T) {
+	dir := t.TempDir()
+	log := `{"type":"session","t":"2026-12-03T17:00:00Z","device":"d_tab","session":"s1"}
+{"type":"attempt","session":"s1","position":1,"outcome":"correct"}
+{"type":"attempt","session":"s1","position":2,"outcome":"correct"}
+{"type":"attempt","session":"s1","position":3,"outcome":"wrong"}
+{"type":"attempt","session":"s1","position":4,"outcome":"correct"}
+{"type":"attempt","session":"s1","position":5,"outcome":"correct"}
+{"type":"session","t":"2026-12-05T17:00:00Z","device":"d_tab","session":"s2"}
+{"type":"attempt","session":"s2","position":1,"outcome":"wrong"}
+broken line
+`
+	if err := os.WriteFile(filepath.Join(dir, "attempts.jsonl"), []byte(log), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	out, err := admin(t, dir, "report")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		"d_tab   2026-12-03  1        1          4/5",
+		"d_tab   2026-12-05  1        0          0/1",
+		"d_tab: completed sessions on 1 different day(s)",
+		"warning: 1 unreadable line(s)",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("report missing %q:\n%s", want, out)
+		}
+	}
+}
+
+func TestUsageErrors(t *testing.T) {
+	dir := t.TempDir()
+	for _, args := range [][]string{nil, {"nope"}, {"revoke"}, {"pair", "extra"}, {"report", "-tz"}} {
+		if _, err := admin(t, dir, args...); !errors.Is(err, errUsage) {
+			t.Errorf("admin %v: %v, want usage error", args, err)
+		}
+	}
+	if _, err := admin(t, dir, "revoke", "d_nope"); !errors.Is(err, devices.ErrUnknownDevice) {
+		t.Errorf("revoke unknown: %v", err)
+	}
+}

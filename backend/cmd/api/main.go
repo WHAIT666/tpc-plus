@@ -4,7 +4,9 @@
 // laptop and in the container:
 //
 //	TPCPLUS_ADDR      listen address (default ":8080")
-//	TPCPLUS_DATA_DIR  directory for attempts.jsonl (default "data")
+//	TPCPLUS_DATA_DIR  directory for attempts.jsonl and devices.json (default "data")
+//
+// Devices are paired with `admin pair`, run against the same data directory.
 package main
 
 import (
@@ -20,6 +22,7 @@ import (
 	"time"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
+	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/httpapi"
 )
@@ -57,6 +60,11 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 		logger.Warn("attempt log has unreadable lines", "skipped", n)
 	}
 
+	devs, err := devices.Open(filepath.Join(dataDir, "devices.json"), nil)
+	if err != nil {
+		return err
+	}
+
 	reg, err := exact.Default()
 	if err != nil {
 		return err
@@ -64,7 +72,7 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           httpapi.NewServer(reg, log, httpapi.WithLogger(logger)).Handler(),
+		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger)).Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
