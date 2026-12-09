@@ -1,0 +1,147 @@
+name: image and deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
+
+permissions:
+  contents: read
+
+# Never cancel a deploy halfway; queue the next one instead.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: build and smoke-test the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: tag
+        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: build
+        uses: docker/build-push-action@v7
+        with:
+          context: backend
+          load: true
+          tags: tpcplus-api:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: smoke test
+        run: |
+          docker run -d --name api -p 8080:8080 --read-only --cap-drop ALL tpcplus-api:test
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/healthz && break; sleep 1; done
+          echo
+          curl -fsS http://127.0.0.1:8080/healthz | grep -q '"ok"'
+          # Protected routes refuse requests from unpaired devices.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/v1/skills)" = 401
+          # The admin tool works inside the image, against the same data.
+          docker exec api /admin pair -name ci | grep -Eq '[A-HJ-NP-Z2-9]{6}'
+          docker exec api /admin devices
+          # Docker's own health check (it runs `/api healthcheck`).
+          for i in $(seq 1 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' api)" = healthy ] && break
+            sleep 2
+          done
+          docker inspect -f '{{.State.Health.Status}}' api | grep -qx healthy
+
+      - name: show logs on failure
+        if: failure()
+        run: docker logs api || true
+
+      - name: log in to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@v7
+        with:
+          context: backend
+          push: true
+          tags: |
+            ghcr.io/whait666/tpc-plus-api:${{ steps.tag.outputs.tag }}
+            ghcr.io/whait666/tpc-plus-api:latest
+          cache-from: type=gha
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+
+  deploy:
+    name: deploy to the VPS
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      TPCPLUS_DOMAIN: ${{ secrets.TPCPLUS_DOMAIN }}
+      TAG: ${{ needs.image.outputs.tag }}
+    steps:
+      - name: check configuration
+        id: cfg
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$TPCPLUS_DOMAIN" ]; then
+            echo "::notice::VPS secrets are not set yet (deploy/README.md); the image is published, the deploy is skipped."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.cfg.outputs.configured == 'true'
+
+      - name: deploy over SSH
+        if: steps.cfg.outputs.configured == 'true'
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh_opts="-i $HOME/.ssh/id_deploy -o StrictHostKeyChecking=yes"
+
+          scp $ssh_opts deploy/compose.yml deploy/Caddyfile "$VPS_USER@$VPS_HOST:tpcplus/"
+          ssh $ssh_opts "$VPS_USER@$VPS_HOST" "set -e; cd tpcplus
+            if grep -q '^TPCPLUS_TAG=' .env; then sed -i 's/^TPCPLUS_TAG=.*/TPCPLUS_TAG=$TAG/' .env; else echo 'TPCPLUS_TAG=$TAG' >> .env; fi
+            docker compose pull api
+            docker compose up -d --remove-orphans
+            docker image prune -f"
+
+      - name: health check
+        if: steps.cfg.outputs.configured == 'true'
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS "https://$TPCPLUS_DOMAIN/healthz" && exit 0
+            sleep 2
+          done
+          echo "::error::https://$TPCPLUS_DOMAIN/healthz did not answer after the deploy"
+          exit 1
