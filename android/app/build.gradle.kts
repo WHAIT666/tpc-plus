@@ -19,8 +19,10 @@ android {
         // modern APIs without special cases.
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.4.0"
+        // The release workflow passes the version from the git tag
+        // (vX.Y.Z -> code X*10000 + Y*100 + Z); local builds use these.
+        versionCode = (findProperty("tpcplus.versionCode") as String?)?.toInt() ?: 4
+        versionName = (findProperty("tpcplus.versionName") as String?) ?: "0.4.0"
 
         // The API server (ADR-021). HTTPS only: Android refuses cleartext.
         buildConfigField("String", "API_BASE_URL", "\"https://tpcplus-andre.duckdns.org/\"")
@@ -37,11 +39,28 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // The release key lives only in CI secrets and the author's offline
+        // copy (ADR-023); without it, release builds are unsigned.
+        val releaseKeystore = System.getenv("TPCPLUS_RELEASE_KEYSTORE")
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("TPCPLUS_RELEASE_PASSWORD")
+                keyAlias = "tpcplus-release"
+                keyPassword = System.getenv("TPCPLUS_RELEASE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            buildConfigField("boolean", "UPDATES_ENABLED", "false")
+        }
         release {
-            isMinifyEnabled = true
+            // Not shrunk yet: one less thing to break on her tablet in M2.
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
+            buildConfigField("boolean", "UPDATES_ENABLED", "true")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }

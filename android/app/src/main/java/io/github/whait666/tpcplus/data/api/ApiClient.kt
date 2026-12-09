@@ -29,6 +29,9 @@ interface DeviceApi {
 
     /** Grades one answer; [position] counts from 1. Repeating it returns the first result. */
     suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult>
+
+    /** The newest app release, or null while none has been published. */
+    suspend fun latestApp(): ApiResult<AppRelease?>
 }
 
 /**
@@ -66,6 +69,15 @@ class ApiClient(
 
     override suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult> =
         call { submitAnswer(sessionId, AnswerRequest(position, ref, answer)) }
+
+    override suspend fun latestApp(): ApiResult<AppRelease?> = call {
+        val response = latestApp()
+        when {
+            response.isSuccessful -> response.body()
+            response.code() == 404 -> null
+            else -> throw HttpException(response)
+        }
+    }
 
     private suspend fun <T> call(block: suspend TpcPlusApi.() -> T): ApiResult<T> =
         try {
@@ -110,6 +122,12 @@ class ApiClient(
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .callTimeout(20, TimeUnit.SECONDS)
+            .build()
+
+        /** For the app update: an APK is megabytes, not a few hundred bytes. */
+        fun downloadHttpClient(): OkHttpClient = defaultHttpClient().newBuilder()
+            .readTimeout(30, TimeUnit.SECONDS)
+            .callTimeout(5, TimeUnit.MINUTES)
             .build()
     }
 }

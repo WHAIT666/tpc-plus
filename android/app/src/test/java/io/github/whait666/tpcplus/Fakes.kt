@@ -3,6 +3,7 @@ package io.github.whait666.tpcplus
 import io.github.whait666.tpcplus.data.ApiResult
 import io.github.whait666.tpcplus.data.TokenStore
 import io.github.whait666.tpcplus.data.api.AnswerResult
+import io.github.whait666.tpcplus.data.api.AppRelease
 import io.github.whait666.tpcplus.data.api.DeviceApi
 import io.github.whait666.tpcplus.data.api.Session
 import io.github.whait666.tpcplus.data.api.Skill
@@ -28,6 +29,7 @@ class FakeApi(
     var skillsResult: ApiResult<List<Skill>> = ApiResult.Success(emptyList()),
     var sessionResult: ApiResult<Session>? = null,
     var testsResult: ApiResult<List<UpcomingTest>> = ApiResult.Success(emptyList()),
+    var latestResult: ApiResult<AppRelease?> = ApiResult.Success(null),
     /** Decides each answer's result; by default every answer is correct. */
     var grade: (SentAnswer) -> ApiResult<AnswerResult> = {
         ApiResult.Success(AnswerResult(io.github.whait666.tpcplus.data.api.Outcome.CORRECT, "x", "Certo!"))
@@ -59,4 +61,6 @@ class FakeApi(
         answers += sent
         return grade(sent)
     }
+
+    override suspend fun latestApp(): ApiResult<AppRelease?> = latestResult
 }

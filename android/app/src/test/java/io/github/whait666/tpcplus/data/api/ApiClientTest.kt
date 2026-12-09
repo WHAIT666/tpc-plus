@@ -84,4 +84,23 @@ class ApiClientTest {
         val offline = ApiClient(url, tokens)
         assertEquals(ApiResult.Failure(ApiClient.MSG_OFFLINE, ApiResult.Kind.Offline), offline.skills())
     }
+
+    @Test
+    fun latestAppReadsTheRelease() = runTest {
+        respond(200, """{"version_code":600,"version_name":"0.6.0","apk_url":"https://example.org/a.apk","sha256":"ab"}""")
+        assertEquals(ApiResult.Success(AppRelease(600, "0.6.0", "https://example.org/a.apk", "ab")), client.latestApp())
+        assertEquals("/v1/app/latest", server.takeRequest().url.encodedPath)
+    }
+
+    @Test
+    fun noReleaseYetIsNotAnError() = runTest {
+        respond(404, """{"error":{"code":"not_found","message":"Ainda não há versão."}}""")
+        assertEquals(ApiResult.Success(null), client.latestApp())
+    }
+
+    @Test
+    fun otherLatestAppErrorsAreFailures() = runTest {
+        respond(500, "")
+        assertEquals(ApiResult.Failure(ApiClient.MSG_SERVER, ApiResult.Kind.Server), client.latestApp())
+    }
 }

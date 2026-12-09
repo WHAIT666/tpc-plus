@@ -5,11 +5,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.whait666.tpcplus.AppContainer
+import io.github.whait666.tpcplus.BuildConfig
+import io.github.whait666.tpcplus.ui.update.UpdateState
+import io.github.whait666.tpcplus.ui.update.UpdateViewModel
 import io.github.whait666.tpcplus.ui.home.HomeScreen
 import io.github.whait666.tpcplus.ui.home.HomeUiState
 import io.github.whait666.tpcplus.ui.home.HomeViewModel
@@ -36,6 +40,18 @@ fun TpcPlusApp(container: AppContainer) {
     var sessionReview by rememberSaveable { mutableStateOf<String?>(null) }
     var sessionLevel by rememberSaveable { mutableIntStateOf(0) }
     var sessionCount by rememberSaveable { mutableIntStateOf(0) }
+
+    // Release builds look for a newer version once paired (ADR-023); debug
+    // builds come from CI artifacts and never update themselves.
+    val updates = if (BuildConfig.UPDATES_ENABLED) {
+        viewModel {
+            UpdateViewModel(container.api, BuildConfig.VERSION_CODE, container.apkSource, container.apkInstaller)
+        }
+    } else {
+        null
+    }
+    val update by updates?.state?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(UpdateState.None) }
+    LaunchedEffect(paired) { if (paired) updates?.check() }
 
     val unpair = {
         container.tokens.clear()
@@ -100,6 +116,8 @@ fun TpcPlusApp(container: AppContainer) {
                     sessionSkill = null
                     sessionReview = testId
                 },
+                update = update,
+                onUpdate = { updates?.update() },
             )
         }
     }
