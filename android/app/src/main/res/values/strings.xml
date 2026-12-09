@@ -11,6 +11,7 @@
     <string name="pairing_code_label">Código</string>
     <string name="pairing_submit">Ligar</string>
 
+    <string name="home_subtitle">Vamos praticar um bocadinho?</string>
     <string name="home_choose_topic">Temas para praticar</string>
 
     <string name="test_in_days">Teste de %1$s daqui a %2$d dias</string>

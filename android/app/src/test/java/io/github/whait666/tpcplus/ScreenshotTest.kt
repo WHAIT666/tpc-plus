@@ -46,15 +46,18 @@ class ScreenshotTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private fun shoot(name: String, content: @Composable () -> Unit) {
+    /** [atMillis] freezes the animations there, e.g. mid-confetti. */
+    private fun shoot(name: String, atMillis: Long = 4_000, content: @Composable () -> Unit) {
+        compose.mainClock.autoAdvance = false
         compose.setContent { TpcPlusTheme { content() } }
-        compose.mainClock.advanceTimeBy(3_000) // let entry animations settle
+        compose.mainClock.advanceTimeBy(atMillis)
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         val dir = File("build/screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     @Test
+    @Config(qualifiers = "w411dp-h1500dp-xxhdpi")
     fun home() = shoot("home") {
         HomeScreen(
             state = HomeViewModel.ready(DemoSkills, listOf(DemoTest)),
@@ -66,7 +69,7 @@ class ScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w411dp-h891dp-xxhdpi-night")
+    @Config(qualifiers = "w411dp-h891dp-night-xxhdpi")
     fun homeWithTheSystemInDarkMode() = shoot("home-night") {
         HomeScreen(state = HomeViewModel.ready(DemoSkills, listOf(DemoTest)), onRetry = {}, onStart = { _, _ -> }, hour = 9)
     }
@@ -101,7 +104,7 @@ class ScreenshotTest {
     }
 
     @Test
-    fun correct() = shoot("feedback-correct") {
+    fun correct() = shoot("feedback-correct", atMillis = 700) {
         SessionScreen(
             state = SessionUiState(
                 phase = Phase.EXERCISE,
@@ -131,7 +134,7 @@ class ScreenshotTest {
     }
 
     @Test
-    fun summary() = shoot("summary") {
+    fun summary() = shoot("summary", atMillis = 1_200) {
         SessionScreen(
             state = SessionUiState(
                 phase = Phase.SUMMARY,
@@ -140,12 +143,6 @@ class ScreenshotTest {
             ),
             actions = NoActions,
         )
-    }
-
-    /** Emoji are part of the design; this shows whether they render here. */
-    @Test
-    fun emoji() = shoot("emoji") {
-        androidx.compose.material3.Text("🦉 🍕 🧮 🍫 ⭐ 🎉 📅 💪", style = androidx.compose.material3.MaterialTheme.typography.displaySmall)
     }
 
     @Test

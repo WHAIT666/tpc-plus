@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Compose draws everything; this only sets the window before the first frame. -->
-    <style name="Theme.TpcPlus" parent="android:Theme.Material.Light.NoActionBar" />
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Compose draws everything; this only sets the window before the first frame.
+         Always light, like the app: the cream matches the Compose background. -->
+    <style name="Theme.TpcPlus" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
 </resources>
