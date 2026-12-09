@@ -11,8 +11,28 @@
     <string name="pairing_code_label">Código</string>
     <string name="pairing_submit">Ligar</string>
 
+    <string name="home_subtitle">Vamos praticar um bocadinho?</string>
     <string name="home_choose_topic">Temas para praticar</string>
-    <string name="home_level">Nível %1$d · %2$s</string>
+    <string name="home_change_friend">Trocar de amigo</string>
+    <string name="home_offline">Estou sem rede… Vê se o Wi-Fi está ligado.</string>
+
+    <string name="friend_title">Escolhe um amigo</string>
+    <string name="friend_subtitle">Vai estudar contigo e torcer por ti.</string>
+    <string name="friend_fox">Raposa</string>
+    <string name="friend_panda">Panda</string>
+    <string name="friend_axolotl">Axolote</string>
+    <string name="friend_penguin">Pinguim</string>
+    <string name="friend_fox_about">Curiosa e rápida. Adora descobrir o truque de cada problema.</string>
+    <string name="friend_panda_about">Calmo e paciente. Acha que errar faz parte de aprender.</string>
+    <string name="friend_axolotl_about">Sempre a sorrir. Fica feliz da vida com cada resposta certa.</string>
+    <string name="friend_penguin_about">Arrumadinho e corajoso. Não desiste de uma conta difícil.</string>
+    <string name="friend_next">Continuar</string>
+    <string name="friend_keep">Deixar como está</string>
+    <string name="friend_name_title">Como se vai chamar?</string>
+    <string name="friend_name_label">Nome</string>
+    <string name="friend_name_ideas">Ou escolhe um destes:</string>
+    <string name="friend_done">Pronto!</string>
+    <string name="friend_back">Escolher outro</string>
 
     <string name="test_in_days">Teste de %1$s daqui a %2$d dias</string>
     <string name="test_tomorrow">Teste de %1$s amanhã</string>
