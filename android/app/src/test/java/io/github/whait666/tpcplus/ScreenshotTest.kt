@@ -5,9 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performClick
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.AppRelease
@@ -16,7 +14,9 @@ import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.data.api.Skill
 import io.github.whait666.tpcplus.data.api.SkillLevel
 import io.github.whait666.tpcplus.data.api.UpcomingTest
+import io.github.whait666.tpcplus.data.Friend
 import io.github.whait666.tpcplus.ui.friend.ChooseFriendScreen
+import io.github.whait666.tpcplus.ui.friend.Species
 import io.github.whait666.tpcplus.ui.home.HomeScreen
 import io.github.whait666.tpcplus.ui.home.HomeViewModel
 import io.github.whait666.tpcplus.ui.pairing.PairingScreen
@@ -151,22 +151,13 @@ class ScreenshotTest {
     }
 
     @Test
-    fun chooseFriend() = shoot("choose-friend", act = { compose.onNodeWithTag("friend_axolotl").performClick() }) {
-        ChooseFriendScreen(onDone = {})
+    fun chooseFriend() = shoot("choose-friend") {
+        ChooseFriendScreen(onDone = {}, current = Friend(Species.AXOLOTL, ""))
     }
 
     @Test
-    fun nameFriend() = shoot(
-        "name-friend",
-        act = {
-            compose.onNodeWithTag("friend_penguin").performClick()
-            compose.mainClock.advanceTimeBy(500)
-            compose.onNodeWithTag("friend_next").performClick()
-            compose.mainClock.advanceTimeBy(500)
-            compose.onNodeWithTag("name_Pingo").performClick()
-        },
-    ) {
-        ChooseFriendScreen(onDone = {})
+    fun nameFriend() = shoot("name-friend") {
+        ChooseFriendScreen(onDone = {}, current = Friend(Species.PENGUIN, "Pingo"), startNaming = true)
     }
 
     @Test

@@ -127,10 +127,10 @@ fun ChunkyButton(
                     if (gloss && enabled) {
                         // A soft shine across the top half.
                         drawRoundRect(
-                            Color.White.copy(alpha = 0.28f),
-                            topLeft = Offset(size.width * 0.06f, size.height * 0.10f),
-                            size = Size(size.width * 0.88f, size.height * 0.30f),
-                            cornerRadius = CornerRadius(size.height * 0.15f),
+                            Color.White.copy(alpha = 0.22f),
+                            topLeft = Offset(size.width * 0.07f, size.height * 0.08f),
+                            size = Size(size.width * 0.86f, size.height * 0.18f),
+                            cornerRadius = CornerRadius(size.height * 0.09f),
                         )
                     }
                 }

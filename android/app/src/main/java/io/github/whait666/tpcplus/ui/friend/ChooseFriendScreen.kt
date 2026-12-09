@@ -57,12 +57,18 @@ import io.github.whait666.tpcplus.ui.theme.Sunshine
 
 /**
  * "Escolhe um amigo": she picks who studies with her, then names it.
- * [current] preselects the friend she already has when she comes back to change it.
+ * [current] preselects the friend she already has when she comes back to
+ * change it; [startNaming] opens on the name step (screenshots).
  */
 @Composable
-fun ChooseFriendScreen(onDone: (Friend) -> Unit, current: Friend? = null, onBack: (() -> Unit)? = null) {
+fun ChooseFriendScreen(
+    onDone: (Friend) -> Unit,
+    current: Friend? = null,
+    onBack: (() -> Unit)? = null,
+    startNaming: Boolean = false,
+) {
     var species by rememberSaveable { mutableStateOf(current?.species) }
-    var naming by rememberSaveable { mutableStateOf(false) }
+    var naming by rememberSaveable { mutableStateOf(startNaming && current != null) }
     var name by rememberSaveable { mutableStateOf(current?.name.orEmpty()) }
 
     GradientScreen {
