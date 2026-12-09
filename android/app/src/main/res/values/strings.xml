@@ -4,5 +4,13 @@
     <string name="greeting_morning">Bom dia!</string>
     <string name="greeting_afternoon">Boa tarde!</string>
     <string name="greeting_evening">Boa noite!</string>
-    <string name="welcome_ready">O TPC+ já está no teu tablet. Em breve vais poder praticar aqui.</string>
+    <string name="retry">Tentar outra vez</string>
+
+    <string name="pairing_title">Ligar este tablet ao TPC+</string>
+    <string name="pairing_instructions">Pede a um adulto o código de 6 letras e números e escreve-o aqui.</string>
+    <string name="pairing_code_label">Código</string>
+    <string name="pairing_submit">Ligar</string>
+
+    <string name="home_choose_topic">Temas para praticar</string>
+    <string name="home_coming_soon">Em breve vais poder fazer sessões de 5 exercícios aqui.</string>
 </resources>
