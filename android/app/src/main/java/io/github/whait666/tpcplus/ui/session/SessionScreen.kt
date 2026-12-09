@@ -34,7 +34,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +49,7 @@ import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
+import io.github.whait666.tpcplus.ui.theme.feedbackColors
 
 /** Everything the session screen can ask for; the ViewModel answers. */
 interface SessionActions {
@@ -153,9 +153,7 @@ private fun ProgressDots(state: SessionUiState) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("progress")) {
         state.outcomes.forEachIndexed { i, outcome ->
             val color = when (outcome) {
-                Outcome.CORRECT -> MaterialTheme.colorScheme.tertiary
-                Outcome.NOT_SIMPLIFIED -> Amber
-                Outcome.WRONG -> MaterialTheme.colorScheme.secondary
+                Outcome.CORRECT, Outcome.NOT_SIMPLIFIED, Outcome.WRONG -> feedbackColors(outcome).accent
                 else -> if (i == state.index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
             }
             Box(
@@ -257,20 +255,17 @@ private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) 
 
 @Composable
 private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, onNext: () -> Unit) {
-    val (container, title) = when (feedback.outcome) {
-        Outcome.CORRECT -> MaterialTheme.colorScheme.tertiaryContainer to R.string.session_correct
-        Outcome.NOT_SIMPLIFIED -> Amber.copy(alpha = 0.3f) to R.string.session_almost
-        else -> MaterialTheme.colorScheme.secondaryContainer to R.string.session_not_yet
-    }
+    // The server's message already says "Certo!", "Quase!" or "Ainda não";
+    // the colour carries the verdict at a glance.
+    val colors = feedbackColors(feedback.outcome)
     Card(
-        colors = CardDefaults.cardColors(containerColor = container),
+        colors = CardDefaults.cardColors(containerColor = colors.container, contentColor = colors.content),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("feedback"),
     ) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text(feedback.message, style = MaterialTheme.typography.titleMedium)
+            Text(feedback.message, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
             feedback.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
         }
     }
@@ -328,7 +323,6 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions) {
     }
 }
 
-private val Amber = Color(0xFFFFB300)
 
 private object PreviewActions : SessionActions {
     override fun onKey(key: Key) = Unit

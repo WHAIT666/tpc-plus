@@ -39,3 +39,4 @@ backend/data/
 # Server settings (domain); the example is committed
 deploy/.env
 !deploy/.env.example
+!android/app/debug.keystore

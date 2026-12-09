@@ -19,11 +19,24 @@ android {
         // modern APIs without special cases.
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
 
         // The API server (ADR-021). HTTPS only: Android refuses cleartext.
         buildConfigField("String", "API_BASE_URL", "\"https://tpcplus-andre.duckdns.org/\"")
+    }
+
+    signingConfigs {
+        // A fixed debug key, committed on purpose: every CI debug build then
+        // installs over the last one and keeps the pairing. Debug keys are not
+        // secret (Android's default one is the same on every machine); release
+        // builds get their own secret key (ADR-023).
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
