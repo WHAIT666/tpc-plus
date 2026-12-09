@@ -35,3 +35,7 @@ Thumbs.db
 
 # API data when run locally (attempt log)
 backend/data/
+
+# Server settings (domain); the example is committed
+deploy/.env
+!deploy/.env.example

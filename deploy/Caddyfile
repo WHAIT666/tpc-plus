@@ -1,0 +1,22 @@
+{$TPCPLUS_DOMAIN} {
+	encode zstd gzip
+
+	# The API refuses bodies over 4 KB; stop larger ones here already.
+	request_body {
+		max_size 8KB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	reverse_proxy api:8080
+
+	log {
+		output stdout
+		format json
+	}
+}

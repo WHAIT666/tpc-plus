@@ -1,0 +1,47 @@
+# The TPC+ server: the API behind Caddy, which gets and renews the HTTPS
+# certificate for the DuckDNS subdomain (ADR-021). Runbook: deploy/README.md.
+#
+# The API is not published on any host port: only Caddy can reach it.
+
+services:
+  api:
+    image: ghcr.io/whait666/tpc-plus-api:${TPCPLUS_TAG:-latest}
+    restart: unless-stopped
+    volumes:
+      - tpcplus-data:/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  caddy:
+    image: caddy:2.11.9
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      TPCPLUS_DOMAIN: ${TPCPLUS_DOMAIN:?set TPCPLUS_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  tpcplus-data:
+  caddy-data:
+  caddy-config:

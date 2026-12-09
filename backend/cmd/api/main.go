@@ -7,6 +7,9 @@
 //	TPCPLUS_DATA_DIR  directory for attempts.jsonl and devices.json (default "data")
 //
 // Devices are paired with `admin pair`, run against the same data directory.
+//
+// `api healthcheck` asks the running server for /healthz and exits 0 or 1;
+// the container image has no shell or curl, so Docker's health check uses it.
 package main
 
 import (
@@ -18,6 +21,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -30,6 +34,14 @@ import (
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stderr, nil))
 	slog.SetDefault(logger)
+
+	if len(os.Args) > 1 && os.Args[1] == "healthcheck" {
+		if err := healthcheck(os.Getenv); err != nil {
+			logger.Error("unhealthy", "err", err)
+			os.Exit(1)
+		}
+		return
+	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	err := run(ctx, os.Getenv, logger)
@@ -100,6 +112,24 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 	}
 	if err := <-errc; !errors.Is(err, http.ErrServerClosed) {
 		return err
+	}
+	return nil
+}
+
+// healthcheck calls GET /healthz on the local server.
+func healthcheck(getenv func(string) string) error {
+	addr := envOr(getenv, "TPCPLUS_ADDR", ":8080")
+	if strings.HasPrefix(addr, ":") {
+		addr = "127.0.0.1" + addr
+	}
+	client := http.Client{Timeout: 2 * time.Second}
+	resp, err := client.Get("http://" + addr + "/healthz")
+	if err != nil {
+		return err
+	}
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("healthz: %s", resp.Status)
 	}
 	return nil
 }

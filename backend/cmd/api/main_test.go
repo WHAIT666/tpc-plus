@@ -44,6 +44,10 @@ func TestRunServesAndShutsDown(t *testing.T) {
 	}
 	_ = resp.Body.Close()
 
+	if err := healthcheck(func(k string) string { return env[k] }); err != nil {
+		t.Errorf("healthcheck while up: %v", err)
+	}
+
 	cancel()
 	select {
 	case err := <-done:
@@ -52,5 +56,9 @@ func TestRunServesAndShutsDown(t *testing.T) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("run did not stop")
+	}
+
+	if err := healthcheck(func(k string) string { return env[k] }); err == nil {
+		t.Error("healthcheck passed with the server down")
 	}
 }
