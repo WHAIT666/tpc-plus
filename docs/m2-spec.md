@@ -18,6 +18,17 @@
 
 ---
 
+## Status (2026-12-09)
+
+| Steps | State |
+|---|---|
+| 1–8 | Merged; the server is live and the app runs on a test phone |
+| 9 · Look and feel | In progress: being redone to be bright and child-friendly |
+| 10 · Release and update | Next, brought forward so updates reach devices without manual downloads |
+| 11–12 | Not started |
+
+Details: [devlog](devlog/2026-12-09-m2-app-server-calendar.md).
+
 ## Decisions for M2
 
 | Decision | Record |
