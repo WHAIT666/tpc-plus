@@ -8,7 +8,13 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import io.github.whait666.tpcplus.R
 import androidx.compose.ui.unit.dp
 import io.github.whait666.tpcplus.data.api.Outcome
 
@@ -82,20 +88,34 @@ fun feedbackColors(outcome: Outcome): FeedbackColors = when (outcome) {
     else -> FeedbackColors(Color(0xFFFFE3DF), Color(0xFF5C1A12), Coral)
 }
 
+/** Nunito (SIL OFL, android/licenses): rounded letters that read as friendly. One variable font, every weight. */
+@OptIn(ExperimentalTextApi::class)
+private fun nunito(weight: Int) =
+    Font(R.font.nunito, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+
+val Nunito = FontFamily(nunito(400), nunito(600), nunito(700), nunito(800), nunito(900))
+
 private val Base = Typography()
+
+private fun TextStyle.nunito(weight: FontWeight) = copy(fontFamily = Nunito, fontWeight = weight)
 
 // Rounder, bolder text reads as friendlier; sizes stay Material's.
 private val Type = Typography(
-    displayLarge = Base.displayLarge.copy(fontWeight = FontWeight.ExtraBold),
-    displayMedium = Base.displayMedium.copy(fontWeight = FontWeight.ExtraBold),
-    displaySmall = Base.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
-    headlineLarge = Base.headlineLarge.copy(fontWeight = FontWeight.Bold),
-    headlineMedium = Base.headlineMedium.copy(fontWeight = FontWeight.Bold),
-    headlineSmall = Base.headlineSmall.copy(fontWeight = FontWeight.Bold),
-    titleLarge = Base.titleLarge.copy(fontWeight = FontWeight.Bold),
-    titleMedium = Base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-    titleSmall = Base.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-    labelLarge = Base.labelLarge.copy(fontWeight = FontWeight.Bold),
+    displayLarge = Base.displayLarge.nunito(FontWeight.Black),
+    displayMedium = Base.displayMedium.nunito(FontWeight.Black),
+    displaySmall = Base.displaySmall.nunito(FontWeight.Black),
+    headlineLarge = Base.headlineLarge.nunito(FontWeight.ExtraBold),
+    headlineMedium = Base.headlineMedium.nunito(FontWeight.ExtraBold),
+    headlineSmall = Base.headlineSmall.nunito(FontWeight.ExtraBold),
+    titleLarge = Base.titleLarge.nunito(FontWeight.ExtraBold),
+    titleMedium = Base.titleMedium.nunito(FontWeight.Bold),
+    titleSmall = Base.titleSmall.nunito(FontWeight.Bold),
+    bodyLarge = Base.bodyLarge.nunito(FontWeight.SemiBold),
+    bodyMedium = Base.bodyMedium.nunito(FontWeight.SemiBold),
+    bodySmall = Base.bodySmall.nunito(FontWeight.SemiBold),
+    labelLarge = Base.labelLarge.nunito(FontWeight.ExtraBold),
+    labelMedium = Base.labelMedium.nunito(FontWeight.Bold),
+    labelSmall = Base.labelSmall.nunito(FontWeight.Bold),
 )
 
 private val Rounded = Shapes(
