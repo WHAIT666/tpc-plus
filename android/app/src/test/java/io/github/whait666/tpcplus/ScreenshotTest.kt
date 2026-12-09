@@ -178,6 +178,6 @@ class ScreenshotTest {
                 listOf(SkillLevel(1, "Frações unitárias: 1/4 de 20"), SkillLevel(2, "Qualquer fração: 3/5 de 40"), SkillLevel(3, "Problemas")),
             ),
         )
-        val DemoTest = UpcomingTest("t_demo0001", "mat", "Matemática", "2027-01-22", 2, listOf("mat.fracoes_somar_subtrair"), true)
+        val DemoTest = UpcomingTest("t_demo0001", "mat", "Matemática", "2030-01-02", 2, listOf("mat.fracoes_somar_subtrair"), true)
     }
 }
