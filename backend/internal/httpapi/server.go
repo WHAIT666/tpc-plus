@@ -13,10 +13,12 @@ import (
 	"time"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
+	"github.com/WHAIT666/tpc-plus/backend/internal/calendar"
 	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
 // SessionLength is how many exercises a session has.
@@ -35,6 +37,8 @@ const (
 	msgExerciseChanged = "Este exercício mudou. Começa uma nova sessão."
 	msgNoRelease       = "Ainda não há uma versão nova da app."
 	msgNotFound        = "Não encontrei isto."
+	msgNoTest          = "Este teste já passou ou não existe."
+	msgNoReview        = "Ainda não há exercícios para os temas deste teste."
 	msgInternal        = "Algo correu mal do nosso lado. Tenta outra vez daqui a pouco."
 )
 
@@ -50,6 +54,8 @@ type Server struct {
 	newID     func() (string, error)
 	release   *AppRelease
 	errLogger *slog.Logger
+	calendar  *calendar.Store
+	loc       *time.Location
 
 	deviceLimit *limiter
 	pairLimit   *limiter
@@ -69,6 +75,12 @@ func WithSeeds(next func() uint64) Option { return func(s *Server) { s.newSeed =
 // WithSessionIDs sets where session IDs come from, for tests.
 func WithSessionIDs(next func() (string, error)) Option {
 	return func(s *Server) { s.newID = next }
+}
+
+// WithCalendar sets the test calendar and the child's time zone, which
+// decides what "today" is (ADR-024).
+func WithCalendar(c *calendar.Store, loc *time.Location) Option {
+	return func(s *Server) { s.calendar, s.loc = c, loc }
 }
 
 // WithRelease sets the app release offered by GET /v1/app/latest.
@@ -92,6 +104,7 @@ func NewServer(reg *exact.Registry, log *attemptlog.Log, devs *devices.Store, op
 		newSeed:   func() uint64 { return mathrand.Uint64N(1_000_000_000) },
 		newID:     newSessionID,
 		errLogger: slog.Default(),
+		loc:       time.UTC,
 	}
 	for _, o := range opts {
 		o(s)
@@ -183,31 +196,51 @@ func (s *Server) CreateSession(ctx context.Context, req CreateSessionRequestObje
 		return CreateSession404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoLevel)), nil
 	}
 
-	id, err := s.newID()
+	plan := make([]planned, SessionLength)
+	for i := range plan {
+		plan[i] = planned{gen: g, level: level}
+	}
+	id, exercises, err := s.startSession(ctx, g.SkillID(), level, plan)
 	if err != nil {
 		return nil, fmt.Errorf("create session: %w", err)
 	}
+	skill := g.SkillID()
+	return CreateSession201JSONResponse{SessionId: id, SkillId: &skill, Level: &level, Exercises: exercises}, nil
+}
+
+// planned is one exercise of a session before it is generated.
+type planned struct {
+	gen   exact.Generator
+	level int
+}
+
+// startSession generates the planned exercises from consecutive seeds and
+// records the session under label and level (0 for a mixed review).
+func (s *Server) startSession(ctx context.Context, label string, level int, plan []planned) (string, []Exercise, error) {
+	id, err := s.newID()
+	if err != nil {
+		return "", nil, err
+	}
 	seed := s.newSeed()
 
-	exercises := make([]Exercise, SessionLength)
-	refs := make([]string, SessionLength)
-	for i := range SessionLength {
-		e, err := g.Generate(seed+uint64(i), level)
+	exercises := make([]Exercise, len(plan))
+	refs := make([]string, len(plan))
+	for i, p := range plan {
+		e, err := p.gen.Generate(seed+uint64(i), p.level)
 		if err != nil {
-			return nil, fmt.Errorf("create session: %w", err)
+			return "", nil, err
 		}
 		exercises[i] = toExercise(e)
 		refs[i] = exercises[i].Ref
 	}
 
 	err = s.log.StartSession(attemptlog.Session{
-		ID: id, Device: DeviceFrom(ctx), Skill: g.SkillID(), Level: level, Refs: refs, Started: s.now(),
+		ID: id, Device: DeviceFrom(ctx), Skill: label, Level: level, Refs: refs, Started: s.now(),
 	})
 	if err != nil {
-		return nil, fmt.Errorf("create session: %w", err)
+		return "", nil, err
 	}
-
-	return CreateSession201JSONResponse{SessionId: id, SkillId: g.SkillID(), Level: level, Exercises: exercises}, nil
+	return id, exercises, nil
 }
 
 // toExercise is what the child sees of an exercise: never the answer, the
@@ -319,10 +352,83 @@ func outcome(o grading.Outcome) string {
 	}
 }
 
-// ListUpcomingTests arrives with the test calendar in M2 step 8; until then
-// there are none.
+// today is the current date in the child's time zone: "3 days before the
+// test" means her days, not the server's.
+func (s *Server) today() time.Time {
+	return s.now().In(s.loc)
+}
+
+// ListUpcomingTests applies the calendar rule (ADR-024) to today.
 func (s *Server) ListUpcomingTests(context.Context, ListUpcomingTestsRequestObject) (ListUpcomingTestsResponseObject, error) {
-	return ListUpcomingTests200JSONResponse{}, nil
+	out := ListUpcomingTests200JSONResponse{}
+	if s.calendar == nil {
+		return out, nil
+	}
+	tests, err := s.calendar.Tests()
+	if err != nil {
+		return nil, fmt.Errorf("upcoming tests: %w", err)
+	}
+	for _, u := range calendar.Rule(tests, s.today()) {
+		date, err := time.Parse(time.DateOnly, u.Date)
+		if err != nil {
+			continue
+		}
+		topics := u.Topics
+		if topics == nil {
+			topics = []string{}
+		}
+		out = append(out, UpcomingTest{
+			Id: u.ID, Subject: u.Subject, SubjectTitle: u.SubjectTitle,
+			Date: openapi_types.Date{Time: date}, DaysLeft: u.DaysLeft,
+			Topics: topics, ReviewOffered: u.ReviewOffered,
+		})
+	}
+	return out, nil
+}
+
+// StartTestReview builds a session that mixes the test's topics and levels:
+// topic i mod n at level i mod 3 + 1, so five exercises touch every topic
+// and every level when there are few topics.
+func (s *Server) StartTestReview(ctx context.Context, req StartTestReviewRequestObject) (StartTestReviewResponseObject, error) {
+	notFound := StartTestReview404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoTest))
+	if s.calendar == nil {
+		return notFound, nil
+	}
+	test, err := s.calendar.Find(req.TestId)
+	if errors.Is(err, calendar.ErrUnknownTest) {
+		return notFound, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("test review: %w", err)
+	}
+	if days, err := calendar.DaysLeft(s.today(), test.Date); err != nil || days < 0 {
+		return notFound, nil
+	}
+
+	var gens []exact.Generator
+	for _, id := range test.Topics {
+		if g, err := s.reg.Generator(id); err == nil {
+			gens = append(gens, g)
+		}
+	}
+	if len(test.Topics) == 0 && test.Subject == "mat" {
+		gens = s.reg.Generators()
+	}
+	if len(gens) == 0 {
+		return StartTestReview404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoReview)), nil
+	}
+
+	plan := make([]planned, SessionLength)
+	for i := range plan {
+		g := gens[i%len(gens)]
+		plan[i] = planned{gen: g, level: min(i%3+1, g.Levels())}
+	}
+	id, exercises, err := s.startSession(ctx, "review:"+test.ID, 0, plan)
+	if err != nil {
+		return nil, fmt.Errorf("test review: %w", err)
+	}
+	testID := test.ID
+	return StartTestReview201JSONResponse{SessionId: id, TestId: &testID, Exercises: exercises}, nil
 }
 
 // GetLatestApp returns the configured release, if any.

@@ -242,7 +242,7 @@ func TestSessionCarriesNoAnswers(t *testing.T) {
 
 			var s Session
 			decode(t, raw, &s)
-			if len(s.Exercises) != SessionLength || s.SkillId != g.SkillID() || s.Level != level {
+			if len(s.Exercises) != SessionLength || s.SkillId == nil || *s.SkillId != g.SkillID() || s.Level == nil || *s.Level != level {
 				t.Fatalf("session = %+v", s)
 			}
 			for _, ex := range s.Exercises {

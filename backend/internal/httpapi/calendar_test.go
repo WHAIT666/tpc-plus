@@ -1,0 +1,126 @@
+package httpapi
+
+import (
+	"net/http"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/WHAIT666/tpc-plus/backend/internal/calendar"
+	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
+)
+
+// The fixture's clock is 2026-12-03 17:42 UTC, which is the same day in
+// Lisbon in December.
+func calendarFixture(t *testing.T) (*fixture, *calendar.Store) {
+	t.Helper()
+	store, err := calendar.Open(filepath.Join(t.TempDir(), "tests.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	lisbon, err := time.LoadLocation("Europe/Lisbon")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return newFixture(t, WithCalendar(store, lisbon)), store
+}
+
+func addTest(t *testing.T, store *calendar.Store, date string, topics ...string) calendar.Test {
+	t.Helper()
+	test, err := store.Add("mat", date, topics)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return test
+}
+
+func TestUpcomingTests(t *testing.T) {
+	f, store := calendarFixture(t)
+	soon := addTest(t, store, "2026-12-05", exact.SkillEquivalentFractions)
+	week := addTest(t, store, "2026-12-10")
+	addTest(t, store, "2026-12-02") // over
+	addTest(t, store, "2026-12-20") // not yet in the window
+
+	status, raw := f.do(http.MethodGet, "/v1/tests/upcoming", nil)
+	if status != http.StatusOK {
+		t.Fatalf("status %d: %s", status, raw)
+	}
+	var got []UpcomingTest
+	decode(t, raw, &got)
+
+	if len(got) != 2 || got[0].Id != soon.ID || got[1].Id != week.ID {
+		t.Fatalf("upcoming = %+v", got)
+	}
+	if got[0].DaysLeft != 2 || !got[0].ReviewOffered || got[0].SubjectTitle != "Matemática" {
+		t.Errorf("2 days before: %+v", got[0])
+	}
+	if got[1].DaysLeft != 7 || got[1].ReviewOffered {
+		t.Errorf("7 days before: %+v", got[1])
+	}
+	if !strings.Contains(string(raw), `"topics":[]`) {
+		t.Errorf("a test without topics must send [] not null: %s", raw)
+	}
+}
+
+func TestReviewMixesTopicsAndLevels(t *testing.T) {
+	f, store := calendarFixture(t)
+	test := addTest(t, store, "2026-12-05", exact.SkillEquivalentFractions, exact.SkillFractionOfQuantity)
+
+	status, raw := f.do(http.MethodPost, "/v1/tests/"+test.ID+"/review", nil)
+	if status != http.StatusCreated {
+		t.Fatalf("status %d: %s", status, raw)
+	}
+	var s Session
+	decode(t, raw, &s)
+	if s.TestId == nil || *s.TestId != test.ID || s.SkillId != nil || len(s.Exercises) != SessionLength {
+		t.Fatalf("review = %+v", s)
+	}
+
+	wantSkills := []string{exact.SkillEquivalentFractions, exact.SkillFractionOfQuantity}
+	for i, ex := range s.Exercises {
+		ref, err := exact.ParseRef(ex.Ref)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if ref.SkillID != wantSkills[i%2] || ref.Level != i%3+1 {
+			t.Errorf("exercise %d is %s level %d", i+1, ref.SkillID, ref.Level)
+		}
+	}
+
+	// Answers go to the usual endpoint and are graded.
+	_, res, _ := f.answer(s.SessionId, 1, s.Exercises[0].Ref, f.right(s.Exercises[0].Ref))
+	if res.Outcome != Correct {
+		t.Errorf("first review answer graded %s", res.Outcome)
+	}
+}
+
+func TestReviewWithoutTopicsUsesEveryMathsSkill(t *testing.T) {
+	f, store := calendarFixture(t)
+	test := addTest(t, store, "2026-12-04")
+
+	status, raw := f.do(http.MethodPost, "/v1/tests/"+test.ID+"/review", nil)
+	if status != http.StatusCreated {
+		t.Fatalf("status %d: %s", status, raw)
+	}
+	var s Session
+	decode(t, raw, &s)
+	seen := map[string]bool{}
+	for _, ex := range s.Exercises {
+		ref, _ := exact.ParseRef(ex.Ref)
+		seen[ref.SkillID] = true
+	}
+	if len(seen) != 3 {
+		t.Errorf("review covered %v, want all 3 skills", seen)
+	}
+}
+
+func TestReviewOfAnUnknownOrPastTest(t *testing.T) {
+	f, store := calendarFixture(t)
+	past := addTest(t, store, "2026-12-02")
+
+	for _, id := range []string{"t_00000000", past.ID} {
+		status, raw := f.do(http.MethodPost, "/v1/tests/"+id+"/review", nil)
+		assertError(t, status, raw, http.StatusNotFound, ErrorErrorCodeNotFound)
+	}
+}

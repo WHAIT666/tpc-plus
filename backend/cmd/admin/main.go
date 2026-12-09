@@ -34,6 +34,9 @@ const usage = `usage: admin <command> [flags]
   devices                     list paired devices
   revoke DEVICE_ID            stop a device from using the API
   report [-tz Europe/Lisbon]  sessions per device and day
+  tests add -subject mat -date YYYY-MM-DD [-topics a,b]
+  tests list                  the test calendar
+  tests remove TEST_ID
 
 The data directory is TPCPLUS_DATA_DIR (default "data").
 `
@@ -123,6 +126,9 @@ func run(args []string, stdout, stderr io.Writer, getenv func(string) string, no
 		}
 		_, err = fmt.Fprintf(stdout, "Revoked %s.\n", fs.Arg(0))
 		return err
+
+	case "tests":
+		return runTests(rest, stdout, stderr, filepath.Join(dataDir, "tests.json"))
 
 	case "report":
 		tz := fs.String("tz", "Europe/Lisbon", "time zone that decides what a day is")
