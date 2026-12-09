@@ -7,7 +7,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.hasScrollAction
 import io.github.whait666.tpcplus.data.Friend
 import io.github.whait666.tpcplus.data.api.UpcomingTest
