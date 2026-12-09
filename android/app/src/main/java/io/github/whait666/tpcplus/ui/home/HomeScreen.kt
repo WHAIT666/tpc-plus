@@ -31,6 +31,8 @@ import io.github.whait666.tpcplus.data.api.SkillLevel
 import io.github.whait666.tpcplus.data.api.UpcomingTest
 import io.github.whait666.tpcplus.dayPartOf
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
+import io.github.whait666.tpcplus.ui.update.UpdateBanner
+import io.github.whait666.tpcplus.ui.update.UpdateState
 import java.time.LocalTime
 
 @Composable
@@ -39,6 +41,8 @@ fun HomeScreen(
     onRetry: () -> Unit,
     onStart: (skillId: String, level: Int) -> Unit,
     onReview: (testId: String) -> Unit = {},
+    update: UpdateState = UpdateState.None,
+    onUpdate: () -> Unit = {},
     hour: Int = LocalTime.now().hour,
 ) {
     val greeting = when (dayPartOf(hour)) {
@@ -60,6 +64,7 @@ fun HomeScreen(
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.primary,
             )
+            UpdateBanner(update, onUpdate)
             when (state) {
                 HomeUiState.Loading, HomeUiState.Unpaired ->
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))

@@ -1,5 +1,6 @@
 package io.github.whait666.tpcplus.data.api
 
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -21,6 +22,10 @@ interface TpcPlusApi {
 
     @POST("v1/tests/{test_id}/review")
     suspend fun startTestReview(@Path("test_id") testId: String): Session
+
+    /** A [Response] because 404 is normal here: no release published yet. */
+    @GET("v1/app/latest")
+    suspend fun latestApp(): Response<AppRelease>
 
     @POST("v1/sessions/{session_id}/answers")
     suspend fun submitAnswer(@Path("session_id") sessionId: String, @Body request: AnswerRequest): AnswerResult
