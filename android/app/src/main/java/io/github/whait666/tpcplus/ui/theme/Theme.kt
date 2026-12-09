@@ -8,11 +8,9 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import io.github.whait666.tpcplus.R
 import androidx.compose.ui.unit.dp
@@ -88,12 +86,18 @@ fun feedbackColors(outcome: Outcome): FeedbackColors = when (outcome) {
     else -> FeedbackColors(Color(0xFFFFE3DF), Color(0xFF5C1A12), Coral)
 }
 
-/** Nunito (SIL OFL, android/licenses): rounded letters that read as friendly. One variable font, every weight. */
-@OptIn(ExperimentalTextApi::class)
-private fun nunito(weight: Int) =
-    Font(R.font.nunito, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
-
-val Nunito = FontFamily(nunito(400), nunito(600), nunito(700), nunito(800), nunito(900))
+/**
+ * Nunito (SIL OFL, android/licenses): rounded letters that read as friendly.
+ * One static file per weight, cut from the variable font: some phones ignore
+ * variation settings and show the variable font's default, its thinnest weight.
+ */
+val Nunito = FontFamily(
+    Font(R.font.nunito_regular, FontWeight.Normal),
+    Font(R.font.nunito_semibold, FontWeight.SemiBold),
+    Font(R.font.nunito_bold, FontWeight.Bold),
+    Font(R.font.nunito_extrabold, FontWeight.ExtraBold),
+    Font(R.font.nunito_black, FontWeight.Black),
+)
 
 private val Base = Typography()
 
