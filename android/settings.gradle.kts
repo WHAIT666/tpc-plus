@@ -2,9 +2,10 @@ pluginManagement {
     repositories {
         google {
             content {
-                includeGroupByRegex("com\.android.*")
-                includeGroupByRegex("com\.google.*")
-                includeGroupByRegex("androidx.*")
+                // Raw strings: the regex needs a literal backslash.
+                includeGroupByRegex("""com\.android.*""")
+                includeGroupByRegex("""com\.google.*""")
+                includeGroupByRegex("""androidx\..*""")
             }
         }
         mavenCentral()
