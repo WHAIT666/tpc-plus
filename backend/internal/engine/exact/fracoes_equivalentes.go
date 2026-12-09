@@ -22,6 +22,15 @@ const SkillEquivalentFractions = "mat.fracoes_equivalentes"
 type equivalentFractions struct{}
 
 func (equivalentFractions) SkillID() string { return SkillEquivalentFractions }
+func (equivalentFractions) Title() string   { return "Frações equivalentes" }
+
+func (equivalentFractions) LevelDescriptions() []string {
+	return []string{
+		"Completar: 2/3 = ?/12",
+		"Simplificar até à fração irredutível",
+		"Escolher a fração equivalente",
+	}
+}
 
 // Version 1 covers levels 1–3. Adding level 3 did not change the output of
 // any existing seed and level, so it did not need a bump.

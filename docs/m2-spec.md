@@ -74,11 +74,14 @@ All endpoints except `/healthz` and `/v1/pair` need `Authorization: Bearer <devi
 
 ## Attempt log
 
-One JSON object per line, append-only, on a Docker volume:
+One JSON object per line, append-only, on a Docker volume. A session line records what was shown; an attempt line records one graded answer:
 
 ```json
-{"t":"2026-12-03T17:42:10Z","device":"d_7f3a","session":"s_91c2","position":2,"ref":"mat.fracoes_equivalentes@1:3:812","answer":"6/10","outcome":"correct","ms":8400}
+{"type":"session","t":"2026-12-03T17:42:00Z","device":"d_7f3a","session":"s_91c2e4f0a7b35d18","skill":"mat.fracoes_equivalentes","level":3,"refs":["mat.fracoes_equivalentes@1:3:812","…"]}
+{"type":"attempt","t":"2026-12-03T17:42:10Z","device":"d_7f3a","session":"s_91c2e4f0a7b35d18","position":2,"ref":"mat.fracoes_equivalentes@1:3:813","answer":"2","outcome":"correct"}
 ```
+
+Input the grader cannot read is not an attempt and is not logged. On start the server reads the log back, so sessions and graded positions survive a restart.
 
 No names and no free text beyond what she typed. `cmd/admin report` prints, per device and day, the sessions started and completed. This is the evidence for the done criterion.
 
@@ -117,7 +120,7 @@ This PC has no Android SDK yet, so Android builds are proven in CI first and in 
 
 | # | Step | Done when |
 |---|---|---|
-| 1 | Android skeleton: Gradle project, one Compose screen, Android CI job (build, lint, unit tests). Install a debug APK on her tablet by cable | CI green; the app opens on her tablet; tablet checklist done |
+| 1 | Android skeleton: Gradle project, one Compose screen, Android CI job (build, lint, unit tests). Install a debug APK on her tablet by cable | CI green; the app opens on a test device installed from a link (done on the author's phone, 2026-12-09); her tablet and its checklist before step 11 |
 | 2 | Contract: `api/openapi.yaml`, Go code generation, CI check that generated code is up to date | The spec lints; CI fails if the code drifts |
 | 3 | Backend API: skills, sessions, answers, shared `internal/feedback`, exercise refs, attempt log with dedupe | Handler tests pass, including "no answers in the payload" and the choice wire format |
 | 4 | Device pairing, auth middleware, body and rate limits, `cmd/admin pair` and `report` | Unpaired requests get 401; a code works once |

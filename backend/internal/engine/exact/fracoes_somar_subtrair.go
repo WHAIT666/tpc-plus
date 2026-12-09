@@ -24,8 +24,17 @@ const minus = "−"
 type addSubtractFractions struct{}
 
 func (addSubtractFractions) SkillID() string { return SkillAddSubtractFractions }
+func (addSubtractFractions) Title() string   { return "Somar e subtrair frações" }
 func (addSubtractFractions) Version() int    { return 1 }
 func (addSubtractFractions) Levels() int     { return 3 }
+
+func (addSubtractFractions) LevelDescriptions() []string {
+	return []string{
+		"Com o mesmo denominador",
+		"Um denominador é múltiplo do outro",
+		"Com denominadores diferentes",
+	}
+}
 
 // multiplePairs are the denominator pairs for level 2: the larger is 2–4
 // times the smaller and at most 12.

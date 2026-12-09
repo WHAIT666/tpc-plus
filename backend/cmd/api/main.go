@@ -1,0 +1,104 @@
+// Command api serves the TPC+ HTTP API (api/openapi.yaml).
+//
+// Configuration comes from the environment, so the same binary runs on a
+// laptop and in the container:
+//
+//	TPCPLUS_ADDR      listen address (default ":8080")
+//	TPCPLUS_DATA_DIR  directory for attempts.jsonl (default "data")
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"syscall"
+	"time"
+
+	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
+	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
+	"github.com/WHAIT666/tpc-plus/backend/internal/httpapi"
+)
+
+func main() {
+	logger := slog.New(slog.NewJSONHandler(os.Stderr, nil))
+	slog.SetDefault(logger)
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	err := run(ctx, os.Getenv, logger)
+	stop()
+	if err != nil {
+		logger.Error("api stopped", "err", err)
+		os.Exit(1)
+	}
+}
+
+func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (err error) {
+	addr := envOr(getenv, "TPCPLUS_ADDR", ":8080")
+	dataDir := envOr(getenv, "TPCPLUS_DATA_DIR", "data")
+
+	if err := os.MkdirAll(dataDir, 0o700); err != nil {
+		return fmt.Errorf("data dir: %w", err)
+	}
+	log, err := attemptlog.Open(filepath.Join(dataDir, "attempts.jsonl"))
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if cerr := log.Close(); cerr != nil && err == nil {
+			err = fmt.Errorf("close attempt log: %w", cerr)
+		}
+	}()
+	if n := log.Skipped(); n > 0 {
+		logger.Warn("attempt log has unreadable lines", "skipped", n)
+	}
+
+	reg, err := exact.Default()
+	if err != nil {
+		return err
+	}
+
+	srv := &http.Server{
+		Addr:              addr,
+		Handler:           httpapi.NewServer(reg, log, httpapi.WithLogger(logger)).Handler(),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      10 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    8 << 10,
+	}
+
+	errc := make(chan error, 1)
+	go func() {
+		logger.Info("api listening", "addr", addr, "data_dir", dataDir)
+		errc <- srv.ListenAndServe()
+	}()
+
+	select {
+	case err := <-errc:
+		return err
+	case <-ctx.Done():
+	}
+
+	logger.Info("shutting down")
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(shutdownCtx); err != nil {
+		return fmt.Errorf("shutdown: %w", err)
+	}
+	if err := <-errc; !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}
+
+func envOr(getenv func(string) string, key, fallback string) string {
+	if v := getenv(key); v != "" {
+		return v
+	}
+	return fallback
+}

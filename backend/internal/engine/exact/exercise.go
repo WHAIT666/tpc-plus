@@ -94,6 +94,13 @@ type Generator interface {
 	// SkillID is the catalogue ID, e.g. "mat.fracoes_equivalentes".
 	SkillID() string
 
+	// Title names the skill for the child, in European Portuguese.
+	Title() string
+
+	// LevelDescriptions describe each level for the child, from level 1;
+	// there is one per level.
+	LevelDescriptions() []string
+
 	// Version is bumped whenever the exercise for some seed and level
 	// changes, so stored attempts can still be reproduced.
 	Version() int

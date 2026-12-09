@@ -1,4 +1,10 @@
-package main
+// Package feedback writes what the child reads after each answer, in
+// European Portuguese. The CLI and the API both use it, so the tablet and
+// the terminal always say the same thing.
+//
+// Everything here is shown to a 10-year-old: short sentences, and always
+// what to do next rather than what went wrong.
+package feedback
 
 import (
 	"errors"
@@ -8,8 +14,15 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
 )
 
-// Everything in this file is shown to a 10-year-old: European Portuguese,
-// short sentences, and always what to do next rather than what went wrong.
+// Feedback is the text for one graded answer.
+type Feedback struct {
+	// Message is always set.
+	Message string
+
+	// Hint explains the misconception behind a wrong option, when there is
+	// one; otherwise it is empty.
+	Hint string
+}
 
 // misconceptionHints explain the mistake behind each distractor.
 var misconceptionHints = map[exact.Misconception]string{
@@ -19,28 +32,38 @@ var misconceptionHints = map[exact.Misconception]string{
 	exact.MisconceptionSwap:    "Trocaste o numerador com o denominador.",
 }
 
-// feedback is the message after a graded answer.
-func feedback(e exact.Exercise, typed string, res grading.Result) string {
+// MisconceptionHint returns the explanation of a misconception, or "" for
+// one without an explanation.
+func MisconceptionHint(m exact.Misconception) string {
+	return misconceptionHints[m]
+}
+
+// For returns the feedback for what the child typed for exercise e, graded
+// as res.
+func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	switch res.Outcome {
 	case grading.OutcomeCorrect:
-		return "Certo!"
+		return Feedback{Message: "Certo!"}
 	case grading.OutcomeNotSimplified:
-		return fmt.Sprintf("Quase! Está certo, mas falta simplificar. A fração irredutível é %s.", res.Expected)
+		return Feedback{Message: fmt.Sprintf("Quase! Está certo, mas falta simplificar. A fração irredutível é %s.", res.Expected)}
+	case grading.OutcomeInvalidInput:
+		// Never reveals the answer: typing nonsense must not be a way to
+		// see it.
+		return Feedback{Message: invalidHint(e, res.Err) + " Tenta outra vez."}
 	}
 
 	if e.Kind != grading.KindChoice {
-		return fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected)
+		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected)}
 	}
-
-	msg := fmt.Sprintf("Ainda não. A resposta certa é a opção %d: %s.", correctOption(e), res.Expected)
-	if hint := chosenMisconceptionHint(e, typed); hint != "" {
-		msg += "\n" + hint
+	return Feedback{
+		Message: fmt.Sprintf("Ainda não. A resposta certa é a opção %d: %s.", CorrectOption(e), res.Expected),
+		Hint:    chosenMisconceptionHint(e, typed),
 	}
-	return msg
 }
 
-// correctOption returns the number shown next to the correct option.
-func correctOption(e exact.Exercise) int {
+// CorrectOption returns the number shown next to the correct option, from 1,
+// or 0 when the exercise has none.
+func CorrectOption(e exact.Exercise) int {
 	for i, o := range e.Options {
 		if o.Correct {
 			return i + 1
