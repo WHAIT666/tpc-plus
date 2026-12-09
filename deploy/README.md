@@ -39,17 +39,17 @@ tablet ──HTTPS──▶ Caddy :443 ──▶ api :8080 ──▶ /data (atte
    curl https://<your-name>.duckdns.org/healthz    # {"status":"ok"}
    ```
 
-8. **Deploys from CI.** In the repository's settings, add these secrets so every merge to `main` deploys itself:
+8. **Deploys from CI.** So every merge to `main` deploys itself, add to the repository (Settings → Secrets and variables → Actions):
 
-   | Secret | Value |
-   |---|---|
-   | `VPS_HOST` | the server's IP or subdomain |
-   | `VPS_USER` | `deploy` |
-   | `VPS_SSH_KEY` | a private key made only for deploys (its public key in `deploy`'s `authorized_keys`) |
-   | `VPS_KNOWN_HOSTS` | the output of `ssh-keyscan <host>`, checked once by hand |
-   | `TPCPLUS_DOMAIN` | the subdomain, for the post-deploy health check |
+   | Name | Kind | Value |
+   |---|---|---|
+   | `VPS_HOST` | variable | the server's IP |
+   | `VPS_USER` | variable | `deploy` |
+   | `TPCPLUS_DOMAIN` | variable | the subdomain, for the post-deploy health check |
+   | `VPS_SSH_KEY` | secret | a private key made only for CI, without a passphrase; its public key goes in `deploy`'s `authorized_keys` prefixed with `no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty` |
+   | `VPS_KNOWN_HOSTS` | secret | the server's lines from your own `known_hosts` after your first login (`ssh-keygen -F <ip>`), so CI trusts the same host key you did |
 
-   Without them the deploy job is skipped and the image is still published.
+   Host, user and domain are variables, not secrets: a secret is masked in every log line, which would hide the word `deploy` everywhere. Without them the deploy job is skipped and the image is still published.
 
 ## Everyday commands
 

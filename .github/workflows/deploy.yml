@@ -98,17 +98,19 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Host, user and domain are not secret (the domain is public DNS), so they
+    # are repository variables: secrets would be masked in every log line.
     env:
-      VPS_HOST: ${{ secrets.VPS_HOST }}
-      VPS_USER: ${{ secrets.VPS_USER }}
-      TPCPLUS_DOMAIN: ${{ secrets.TPCPLUS_DOMAIN }}
+      VPS_HOST: ${{ vars.VPS_HOST }}
+      VPS_USER: ${{ vars.VPS_USER }}
+      TPCPLUS_DOMAIN: ${{ vars.TPCPLUS_DOMAIN }}
       TAG: ${{ needs.image.outputs.tag }}
     steps:
       - name: check configuration
         id: cfg
         run: |
           if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$TPCPLUS_DOMAIN" ]; then
-            echo "::notice::VPS secrets are not set yet (deploy/README.md); the image is published, the deploy is skipped."
+            echo "::notice::VPS settings are not set yet (deploy/README.md); the image is published, the deploy is skipped."
             echo "configured=false" >> "$GITHUB_OUTPUT"
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
