@@ -111,7 +111,7 @@ Skills: `mat.fracoes_equivalentes`, `mat.fracoes_somar_subtrair`, `mat.fracao_de
 |---|---|---|
 | M0 · Discovery | Interviews, school report, consent, topic choice | 🟡 Mostly done |
 | M1 · Exact engine | Maths generators, grader, parser, property tests, fuzzing, CLI | ✅ Done |
-| M2 · Usable app | Kotlin app, manual topic choice, 5-exercise session | 🟡 Planned ([spec](docs/m2-spec.md)) |
+| M2 · Usable app | Kotlin app, manual topic choice, 5-exercise session, test calendar, a friend to study with, in-app update | 🟡 Field test with her ([spec](docs/m2-spec.md)) |
 | M3 · Data and security | Postgres, families, tokens, idempotency, progress | ⚪ |
 | M4 · Scan and classify | ML Kit, OCR gate, classification eval | ⚪ |
 | M5 · HGP (modes B + C) | Grounded generation, verifier, review, budget | ⚪ |
