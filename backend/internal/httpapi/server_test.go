@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
+	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
@@ -26,8 +27,13 @@ type fixture struct {
 	reg     *exact.Registry
 	logPath string
 	log     *attemptlog.Log
+	devices *devices.Store
 	server  *Server
 	http    *httptest.Server
+
+	// A paired device; do sends its token.
+	deviceID string
+	token    string
 }
 
 func newFixture(t *testing.T, opts ...Option) *fixture {
@@ -45,24 +51,43 @@ func newFixtureAt(t *testing.T, logPath string, opts ...Option) *fixture {
 	if err != nil {
 		t.Fatal(err)
 	}
+	devs, err := devices.Open(filepath.Join(filepath.Dir(logPath), "devices.json"), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, _, err := devs.NewCode("test tablet")
+	if err != nil {
+		t.Fatal(err)
+	}
+	device, token, err := devs.Pair(code)
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	n := 0
 	base := []Option{
 		WithClock(func() time.Time { return time.Date(2026, 12, 3, 17, 42, 0, 0, time.UTC) }),
 		WithSeeds(func() uint64 { return 42 }),
 		WithSessionIDs(func() (string, error) { n++; return fmt.Sprintf("s_%016d", n), nil }),
 	}
-	s := NewServer(reg, log, append(base, opts...)...)
+	s := NewServer(reg, log, devs, append(base, opts...)...)
 	h := httptest.NewServer(s.Handler())
 	t.Cleanup(func() {
 		h.Close()
 		_ = log.Close()
 	})
-	return &fixture{t: t, reg: reg, logPath: logPath, log: log, server: s, http: h}
+	return &fixture{t: t, reg: reg, logPath: logPath, log: log, devices: devs, server: s, http: h, deviceID: device.ID, token: token}
 }
 
-// do sends a request with a JSON body (or raw bytes) and returns the status
-// and the raw response body.
+// do sends a request as the fixture's paired device, with a JSON body (or
+// raw bytes), and returns the status and the raw response body.
 func (f *fixture) do(method, path string, body any) (int, []byte) {
+	f.t.Helper()
+	return f.doAs(f.token, method, path, body)
+}
+
+// doAs is do with another token; "" sends none.
+func (f *fixture) doAs(token, method, path string, body any) (int, []byte) {
 	f.t.Helper()
 	var r io.Reader
 	switch b := body.(type) {
@@ -81,6 +106,9 @@ func (f *fixture) do(method, path string, body any) (int, []byte) {
 		f.t.Fatal(err)
 	}
 	req.Header.Set("Content-Type", "application/json")
+	if token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		f.t.Fatal(err)
@@ -354,6 +382,7 @@ func TestFirstGradedAnswerIsFinal(t *testing.T) {
 		t.Fatal(err)
 	}
 	g := newFixtureAt(t, path)
+	g.token, g.deviceID = f.token, f.deviceID // the same tablet, after the restart
 	_, after, _ := g.answer(s.SessionId, 1, ref, "999")
 	if after.Outcome != Correct {
 		t.Errorf("after restart the position was graded %s, want the first answer kept", after.Outcome)
@@ -411,14 +440,16 @@ func TestSessionBelongsToItsDevice(t *testing.T) {
 }
 
 func TestRetiredGeneratorVersionIsGone(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "attempts.jsonl")
+	f := newFixture(t)
 	ref := "mat.fracoes_equivalentes@99:1:42"
-	line := fmt.Sprintf(`{"type":"session","t":"2026-12-03T17:42:00Z","device":"","session":"s_old","skill":"mat.fracoes_equivalentes","level":1,"refs":[%q,"b","c","d","e"]}`+"\n", ref)
-	if err := os.WriteFile(path, []byte(line), 0o600); err != nil {
+	err := f.log.StartSession(attemptlog.Session{
+		ID: "s_old", Device: f.deviceID, Skill: exact.SkillEquivalentFractions, Level: 1,
+		Refs: []string{ref, "b", "c", "d", "e"}, Started: time.Now(),
+	})
+	if err != nil {
 		t.Fatal(err)
 	}
 
-	f := newFixtureAt(t, path)
 	status, _, raw := f.answer("s_old", 1, ref, "1")
 	assertError(t, status, raw, http.StatusGone, ErrorErrorCodeGone)
 }
@@ -452,13 +483,6 @@ func TestLatestApp(t *testing.T) {
 	if status != http.StatusOK || got != release {
 		t.Errorf("GET /v1/app/latest = %d %s", status, raw)
 	}
-}
-
-func TestServerErrorsUseTheErrorShape(t *testing.T) {
-	f := newFixture(t)
-	// Pairing arrives in step 4; until then it is a server error.
-	status, raw := f.do(http.MethodPost, "/v1/pair", PairRequest{Code: "K7MX3Q"})
-	assertError(t, status, raw, http.StatusInternalServerError, ErrorErrorCodeInternal)
 }
 
 func countAttempts(t *testing.T, path string) int {

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
+	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
@@ -37,18 +38,21 @@ const (
 	msgInternal        = "Algo correu mal do nosso lado. Tenta outra vez daqui a pouco."
 )
 
-var errNotImplemented = errors.New("not implemented yet")
-
-// Server implements StrictServerInterface on top of the exact engine and the
-// attempt log.
+// Server implements StrictServerInterface on top of the exact engine, the
+// attempt log and the device store.
 type Server struct {
 	reg       *exact.Registry
 	log       *attemptlog.Log
+	devices   *devices.Store
+	limits    Limits
 	now       func() time.Time
 	newSeed   func() uint64
 	newID     func() (string, error)
 	release   *AppRelease
 	errLogger *slog.Logger
+
+	deviceLimit *limiter
+	pairLimit   *limiter
 }
 
 var _ StrictServerInterface = (*Server)(nil)
@@ -70,15 +74,20 @@ func WithSessionIDs(next func() (string, error)) Option {
 // WithRelease sets the app release offered by GET /v1/app/latest.
 func WithRelease(r AppRelease) Option { return func(s *Server) { s.release = &r } }
 
+// WithLimits sets the request budgets; see DefaultLimits.
+func WithLimits(l Limits) Option { return func(s *Server) { s.limits = l } }
+
 // WithLogger sets the logger for server errors.
 func WithLogger(l *slog.Logger) Option { return func(s *Server) { s.errLogger = l } }
 
-// NewServer returns a Server that serves exercises from reg and records
-// attempts in log.
-func NewServer(reg *exact.Registry, log *attemptlog.Log, opts ...Option) *Server {
+// NewServer returns a Server that serves exercises from reg, records
+// attempts in log and accepts only devices paired in devs.
+func NewServer(reg *exact.Registry, log *attemptlog.Log, devs *devices.Store, opts ...Option) *Server {
 	s := &Server{
 		reg:       reg,
 		log:       log,
+		devices:   devs,
+		limits:    DefaultLimits,
 		now:       time.Now,
 		newSeed:   func() uint64 { return mathrand.Uint64N(1_000_000_000) },
 		newID:     newSessionID,
@@ -87,11 +96,15 @@ func NewServer(reg *exact.Registry, log *attemptlog.Log, opts ...Option) *Server
 	for _, o := range opts {
 		o(s)
 	}
+	s.deviceLimit = newLimiter(s.limits.DeviceRate, s.limits.DeviceBurst, s.now)
+	s.pairLimit = newLimiter(s.limits.PairRate, s.limits.PairBurst, s.now)
 	return s
 }
 
-// Handler returns the HTTP handler for the whole API. Every error, including
-// unknown routes and malformed bodies, uses the contract's Error shape.
+// Handler returns the HTTP handler for the whole API: body limit, device
+// authentication and rate limits first, then the generated routes. Every
+// error, including unknown routes and malformed bodies, uses the contract's
+// Error shape.
 func (s *Server) Handler() http.Handler {
 	strict := NewStrictHandlerWithOptions(s, nil, StrictHTTPServerOptions{
 		RequestErrorHandlerFunc: func(w http.ResponseWriter, _ *http.Request, _ error) {
@@ -107,12 +120,12 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
 		writeError(w, http.StatusNotFound, ErrorErrorCodeNotFound, msgNotFound)
 	})
-	return HandlerWithOptions(strict, StdHTTPServerOptions{
+	return s.guard(HandlerWithOptions(strict, StdHTTPServerOptions{
 		BaseRouter: mux,
 		ErrorHandlerFunc: func(w http.ResponseWriter, _ *http.Request, _ error) {
 			writeError(w, http.StatusBadRequest, ErrorErrorCodeBadRequest, msgBadRequest)
 		},
-	})
+	}))
 }
 
 // GetHealth reports that the server is up.
@@ -120,9 +133,24 @@ func (s *Server) GetHealth(context.Context, GetHealthRequestObject) (GetHealthRe
 	return GetHealth200JSONResponse{Status: Ok}, nil
 }
 
-// PairDevice arrives with device pairing in M2 step 4.
-func (s *Server) PairDevice(context.Context, PairDeviceRequestObject) (PairDeviceResponseObject, error) {
-	return nil, fmt.Errorf("pair device: %w", errNotImplemented)
+// PairDevice exchanges a single-use code for a device token. Attempts share
+// one server-wide budget, so codes cannot be guessed.
+func (s *Server) PairDevice(_ context.Context, req PairDeviceRequestObject) (PairDeviceResponseObject, error) {
+	if ok, _ := s.pairLimit.allow("pair"); !ok {
+		return PairDevice429JSONResponse{TooManyRequestsJSONResponse(errorBody(ErrorErrorCodeTooManyRequests, msgTooManyRequests))}, nil
+	}
+	if req.Body == nil {
+		return PairDevice400JSONResponse{BadRequestJSONResponse(errorBody(ErrorErrorCodeBadRequest, msgBadRequest))}, nil
+	}
+
+	_, token, err := s.devices.Pair(req.Body.Code)
+	if errors.Is(err, devices.ErrInvalidCode) {
+		return PairDevice401JSONResponse(errorBody(ErrorErrorCodeUnauthorized, msgBadCode)), nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("pair device: %w", err)
+	}
+	return PairDevice200JSONResponse{DeviceToken: token}, nil
 }
 
 // ListSkills lists every skill in teaching order.
