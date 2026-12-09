@@ -107,3 +107,36 @@ func TestUsageErrors(t *testing.T) {
 		t.Errorf("revoke unknown: %v", err)
 	}
 }
+
+func TestTestsCommands(t *testing.T) {
+	dir := t.TempDir()
+
+	out, err := admin(t, dir, "tests", "add", "-subject", "mat", "-date", "2026-12-17", "-topics", "mat.fracoes_equivalentes, mat.fracao_de_quantidade")
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := regexp.MustCompile(`t_[a-z0-9]{8}`).FindString(out)
+	if id == "" || !strings.Contains(out, "Matemática on 2026-12-17") {
+		t.Fatalf("tests add printed %q", out)
+	}
+
+	out, err = admin(t, dir, "tests", "list")
+	if err != nil || !strings.Contains(out, id) || !strings.Contains(out, "mat.fracoes_equivalentes,mat.fracao_de_quantidade") {
+		t.Errorf("tests list = %q, %v", out, err)
+	}
+
+	if _, err := admin(t, dir, "tests", "add", "-date", "2026-12-17", "-topics", "mat.nao_existe"); err == nil {
+		t.Error("an unknown topic was accepted")
+	}
+	if _, err := admin(t, dir, "tests", "add"); !errors.Is(err, errUsage) {
+		t.Errorf("add without a date: %v", err)
+	}
+
+	if out, err = admin(t, dir, "tests", "remove", id); err != nil || !strings.Contains(out, id) {
+		t.Errorf("tests remove = %q, %v", out, err)
+	}
+	out, _ = admin(t, dir, "tests", "list")
+	if strings.Contains(out, id) {
+		t.Errorf("removed test still listed: %q", out)
+	}
+}

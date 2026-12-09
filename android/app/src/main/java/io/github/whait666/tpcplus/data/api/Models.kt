@@ -31,12 +31,26 @@ data class CreateSessionRequest(
     val level: Int,
 )
 
+/** A session on one skill and level, or a review for a test ([testId]). */
 @Serializable
 data class Session(
     @SerialName("session_id") val sessionId: String,
-    @SerialName("skill_id") val skillId: String,
-    val level: Int,
+    @SerialName("skill_id") val skillId: String? = null,
+    val level: Int? = null,
+    @SerialName("test_id") val testId: String? = null,
     val exercises: List<Exercise>,
+)
+
+/** A school test in the next 7 days (ADR-024). */
+@Serializable
+data class UpcomingTest(
+    val id: String,
+    val subject: String,
+    @SerialName("subject_title") val subjectTitle: String,
+    val date: String,
+    @SerialName("days_left") val daysLeft: Int,
+    val topics: List<String>,
+    @SerialName("review_offered") val reviewOffered: Boolean,
 )
 
 /** What the child sees of an exercise: never the answer (ADR-022). */

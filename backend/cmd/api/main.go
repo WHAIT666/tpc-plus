@@ -24,8 +24,10 @@ import (
 	"strings"
 	"syscall"
 	"time"
+	_ "time/tzdata" // the container has no zoneinfo; "today" is Lisbon's
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
+	"github.com/WHAIT666/tpc-plus/backend/internal/calendar"
 	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/httpapi"
@@ -72,6 +74,16 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 		logger.Warn("attempt log has unreadable lines", "skipped", n)
 	}
 
+	tests, err := calendar.Open(filepath.Join(dataDir, "tests.json"))
+	if err != nil {
+		return err
+	}
+	// Her days decide when a test is near (ADR-024).
+	lisbon, err := time.LoadLocation("Europe/Lisbon")
+	if err != nil {
+		return err
+	}
+
 	devs, err := devices.Open(filepath.Join(dataDir, "devices.json"), nil)
 	if err != nil {
 		return err
@@ -84,7 +96,7 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger)).Handler(),
+		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger), httpapi.WithCalendar(tests, lisbon)).Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

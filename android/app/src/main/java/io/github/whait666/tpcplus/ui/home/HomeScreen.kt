@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +28,7 @@ import io.github.whait666.tpcplus.DayPart
 import io.github.whait666.tpcplus.R
 import io.github.whait666.tpcplus.data.api.Skill
 import io.github.whait666.tpcplus.data.api.SkillLevel
+import io.github.whait666.tpcplus.data.api.UpcomingTest
 import io.github.whait666.tpcplus.dayPartOf
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import java.time.LocalTime
@@ -36,6 +38,7 @@ fun HomeScreen(
     state: HomeUiState,
     onRetry: () -> Unit,
     onStart: (skillId: String, level: Int) -> Unit,
+    onReview: (testId: String) -> Unit = {},
     hour: Int = LocalTime.now().hour,
 ) {
     val greeting = when (dayPartOf(hour)) {
@@ -72,7 +75,8 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         contentPadding = PaddingValues(bottom = 24.dp),
                     ) {
-                        items(state.skills, key = { it.id }) { skill -> SkillCard(skill, onStart) }
+                        items(state.tests, key = { it.id }) { test -> TestCard(test, onReview) }
+                        items(state.skills, key = { it.id }) { skill -> SkillCard(skill, skill.id in state.forTest, onStart) }
                     }
                 }
             }
@@ -81,10 +85,45 @@ fun HomeScreen(
 }
 
 @Composable
-private fun SkillCard(skill: Skill, onStart: (String, Int) -> Unit) {
+private fun TestCard(test: UpcomingTest, onReview: (String) -> Unit) {
+    val countdown = when (test.daysLeft) {
+        0 -> stringResource(R.string.test_today, test.subjectTitle)
+        1 -> stringResource(R.string.test_tomorrow, test.subjectTitle)
+        else -> stringResource(R.string.test_in_days, test.subjectTitle, test.daysLeft)
+    }
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("test_${test.id}"),
+    ) {
+        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(countdown, style = MaterialTheme.typography.titleLarge)
+            if (test.reviewOffered) {
+                Button(
+                    onClick = { onReview(test.id) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("review_${test.id}"),
+                ) { Text(stringResource(R.string.test_review), style = MaterialTheme.typography.titleMedium) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SkillCard(skill: Skill, forTest: Boolean, onStart: (String, Int) -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(skill.title, style = MaterialTheme.typography.titleLarge)
+            if (forTest) {
+                Text(
+                    stringResource(R.string.for_the_test),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("for_test_${skill.id}"),
+                )
+            }
             skill.levels.forEach { level ->
                 FilledTonalButton(
                     onClick = { onStart(skill.id, level.level) },

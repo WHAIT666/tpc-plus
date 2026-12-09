@@ -204,6 +204,40 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
 
+  /v1/tests/{test_id}/review:
+    post:
+      operationId: startTestReview
+      summary: Start a review session for an upcoming test
+      description: |
+        Five exercises that mix the test's topics and levels (all maths
+        skills when the test lists none), for the last days before it
+        ([ADR-024](../docs/adr/024-test-calendar-drives-practice.md)).
+        Answers go to the usual answers endpoint.
+      tags: [calendar]
+      parameters:
+        - name: test_id
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/TestId"
+      responses:
+        "201":
+          description: The review session and its exercises.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such test, or it is already over.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
   /v1/app/latest:
     get:
       operationId: getLatestApp
@@ -385,8 +419,9 @@ components:
 
     Session:
       type: object
+      description: A practice session on one skill and level, or a review for a test (`test_id`), which mixes skills and levels.
       additionalProperties: false
-      required: [session_id, skill_id, level, exercises]
+      required: [session_id, exercises]
       properties:
         session_id:
           $ref: "#/components/schemas/SessionId"
@@ -395,6 +430,8 @@ components:
         level:
           type: integer
           minimum: 1
+        test_id:
+          $ref: "#/components/schemas/TestId"
         exercises:
           type: array
           minItems: 5
@@ -444,11 +481,18 @@ components:
           description: Explains the misconception behind a wrong option, when there is one.
           examples: ["Trocaste o numerador com o denominador."]
 
+    TestId:
+      type: string
+      pattern: "^t_[a-z0-9]{8}$"
+      examples: ["t_3f9a01bc"]
+
     UpcomingTest:
       type: object
       additionalProperties: false
-      required: [subject, subject_title, date, days_left, topics, review_offered]
+      required: [id, subject, subject_title, date, days_left, topics, review_offered]
       properties:
+        id:
+          $ref: "#/components/schemas/TestId"
         subject:
           type: string
           examples: ["mat"]
@@ -462,6 +506,7 @@ components:
           type: integer
           minimum: 0
           maximum: 7
+          description: Days until the test in the child's time zone (Europe/Lisbon); 0 is the test day.
         topics:
           type: array
           description: Skills the test covers, listed first on the home screen. May be empty.
@@ -469,7 +514,7 @@ components:
             $ref: "#/components/schemas/SkillId"
         review_offered:
           type: boolean
-          description: True in the last 3 days before the test.
+          description: True 3, 2 and 1 days before the test; not on the test day itself.
 
     AppRelease:
       type: object

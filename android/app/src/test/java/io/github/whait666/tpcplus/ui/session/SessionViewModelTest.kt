@@ -51,7 +51,7 @@ class SessionViewModelTest {
     private val fiveFractions = session(*Array(5) { AnswerKind.FRACTION })
 
     private fun TestScope.started(api: FakeApi): SessionViewModel {
-        val vm = SessionViewModel(api, "mat.fracoes_equivalentes", 1)
+        val vm = SessionViewModel(api) { startSession("mat.fracoes_equivalentes", 1) }
         advanceUntilIdle()
         return vm
     }
@@ -222,6 +222,15 @@ class SessionViewModelTest {
         advanceUntilIdle()
         assertEquals(Phase.FAILED, vm.state.value.phase)
         assertEquals("Este exercício mudou. Começa uma nova sessão.", vm.state.value.error)
+    }
+
+    @Test
+    fun aReviewStartsFromTheTest() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions))
+        val vm = SessionViewModel(api) { startReview("t_0000abcd") }
+        advanceUntilIdle()
+        assertEquals(listOf("t_0000abcd"), api.reviews)
+        assertEquals(Phase.EXERCISE, vm.state.value.phase)
     }
 
     @Test

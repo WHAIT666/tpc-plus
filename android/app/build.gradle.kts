@@ -19,8 +19,8 @@ android {
         // modern APIs without special cases.
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
 
         // The API server (ADR-021). HTTPS only: Android refuses cleartext.
         buildConfigField("String", "API_BASE_URL", "\"https://tpcplus-andre.duckdns.org/\"")

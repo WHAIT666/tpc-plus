@@ -53,6 +53,7 @@ class ContractTest {
         assertMatches("Exercise", Exercise.serializer())
         assertMatches("AnswerRequest", AnswerRequest.serializer())
         assertMatches("AnswerResult", AnswerResult.serializer())
+        assertMatches("UpcomingTest", UpcomingTest.serializer())
     }
 
     /** Every enum value the contract allows is one the app knows, and no more. */

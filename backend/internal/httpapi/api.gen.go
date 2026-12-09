@@ -233,10 +233,10 @@ type PairResponse struct {
 	DeviceToken string `json:"device_token"`
 }
 
-// Session defines model for Session.
+// Session A practice session on one skill and level, or a review for a test (`test_id`), which mixes skills and levels.
 type Session struct {
 	Exercises []Exercise `json:"exercises"`
-	Level     int        `json:"level"`
+	Level     *int       `json:"level,omitempty"`
 
 	// SessionId Examples: s_91c2e4f0a7b35d18
 	SessionId SessionId `json:"session_id"`
@@ -244,7 +244,10 @@ type Session struct {
 	// SkillId A catalogue ID ([ADR-004](../docs/adr/004-fixed-catalogue-of-topics.md)).
 	//
 	// Examples: mat.fracoes_equivalentes
-	SkillId SkillId `json:"skill_id"`
+	SkillId *SkillId `json:"skill_id,omitempty"`
+
+	// TestId Examples: t_3f9a01bc
+	TestId *TestId `json:"test_id,omitempty"`
 }
 
 // SessionId Examples: s_91c2e4f0a7b35d18
@@ -274,12 +277,20 @@ type SkillLevel struct {
 	Level       int    `json:"level"`
 }
 
+// TestId Examples: t_3f9a01bc
+type TestId = string
+
 // UpcomingTest defines model for UpcomingTest.
 type UpcomingTest struct {
-	Date     openapi_types.Date `json:"date"`
-	DaysLeft int                `json:"days_left"`
+	Date openapi_types.Date `json:"date"`
 
-	// ReviewOffered True in the last 3 days before the test.
+	// DaysLeft Days until the test in the child's time zone (Europe/Lisbon); 0 is the test day.
+	DaysLeft int `json:"days_left"`
+
+	// Id Examples: t_3f9a01bc
+	Id TestId `json:"id"`
+
+	// ReviewOffered True 3, 2 and 1 days before the test; not on the test day itself.
 	ReviewOffered bool `json:"review_offered"`
 
 	// Subject Examples: mat
@@ -333,6 +344,9 @@ type ServerInterface interface {
 	// ListUpcomingTests School tests in the next 7 days
 	// (GET /v1/tests/upcoming)
 	ListUpcomingTests(w http.ResponseWriter, r *http.Request)
+	// StartTestReview Start a review session for an upcoming test
+	// (POST /v1/tests/{test_id}/review)
+	StartTestReview(w http.ResponseWriter, r *http.Request, testId TestId)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -445,6 +459,32 @@ func (siw *ServerInterfaceWrapper) ListUpcomingTests(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListUpcomingTests(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// StartTestReview operation middleware
+func (siw *ServerInterfaceWrapper) StartTestReview(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "test_id" -------------
+	var testId TestId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "test_id", r.PathValue("test_id"), &testId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "test_id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.StartTestReview(w, r, testId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -580,6 +620,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions", wrapper.CreateSession)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/answers", wrapper.SubmitAnswer)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests/upcoming", wrapper.ListUpcomingTests)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/tests/{test_id}/review", wrapper.StartTestReview)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/app/latest", wrapper.GetLatestApp)
 
 	return m
@@ -966,6 +1007,70 @@ func (response ListUpcomingTests401JSONResponse) VisitListUpcomingTestsResponse(
 	return err
 }
 
+type StartTestReviewRequestObject struct {
+	TestId TestId `json:"test_id"`
+}
+
+type StartTestReviewResponseObject interface {
+	VisitStartTestReviewResponse(w http.ResponseWriter) error
+}
+
+type StartTestReview201JSONResponse Session
+
+func (response StartTestReview201JSONResponse) VisitStartTestReviewResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartTestReview401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response StartTestReview401JSONResponse) VisitStartTestReviewResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartTestReview404JSONResponse Error
+
+func (response StartTestReview404JSONResponse) VisitStartTestReviewResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartTestReview429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response StartTestReview429JSONResponse) VisitStartTestReviewResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 	// GetHealth Liveness check
@@ -989,6 +1094,9 @@ type StrictServerInterface interface {
 	// ListUpcomingTests School tests in the next 7 days
 	// (GET /v1/tests/upcoming)
 	ListUpcomingTests(ctx context.Context, request ListUpcomingTestsRequestObject) (ListUpcomingTestsResponseObject, error)
+	// StartTestReview Start a review session for an upcoming test
+	// (POST /v1/tests/{test_id}/review)
+	StartTestReview(ctx context.Context, request StartTestReviewRequestObject) (StartTestReviewResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -1214,6 +1322,32 @@ func (sh *strictHandler) ListUpcomingTests(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListUpcomingTestsResponseObject); ok {
 		if err := validResponse.VisitListUpcomingTestsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// StartTestReview operation middleware
+func (sh *strictHandler) StartTestReview(w http.ResponseWriter, r *http.Request, testId TestId) {
+	var request StartTestReviewRequestObject
+
+	request.TestId = testId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.StartTestReview(ctx, request.(StartTestReviewRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "StartTestReview")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(StartTestReviewResponseObject); ok {
+		if err := validResponse.VisitStartTestReviewResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
