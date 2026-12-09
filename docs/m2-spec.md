@@ -24,7 +24,7 @@
 |---|---|
 | 1–8 | Merged; the server is live and the app runs on a test phone |
 | 9 · Look and feel | In progress: being redone to be bright and child-friendly |
-| 10 · Release and update | Next, brought forward so updates reach devices without manual downloads |
+| 10 · Release and update | Done: signed releases from tags; the app updated itself from 0.6.0 to 0.6.1 on a test phone ([devlog](devlog/2026-12-09-m2-auto-update.md)) |
 | 11–12 | Not started |
 
 Details: [devlog](devlog/2026-12-09-m2-app-server-calendar.md).
