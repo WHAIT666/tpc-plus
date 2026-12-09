@@ -8,17 +8,26 @@ tablet ──HTTPS──▶ Caddy :443 ──▶ api :8080 ──▶ /data (atte
 
 ## One-time setup
 
-1. **VPS.** Create the smallest shared-CPU server in an EU location (e.g. Hetzner CX22 in Falkenstein, Nuremberg or Helsinki) with Ubuntu 24.04 LTS. Add your SSH public key when creating it.
+1. **VPS.** Create a small x86 server in an EU location with Ubuntu LTS and your SSH public key (a key made only for this server). The TPC+ server is a Hetzner **CPX02** (1 vCPU, 1 GB, 20 GB) in **Helsinki** with **Ubuntu 26.04 LTS** and daily backups: about €8 a month with VAT (December 2026). Germany costs €3.69 more a month; ARM servers cannot run the image, which is built for x86.
 2. **Subdomain.** On [duckdns.org](https://www.duckdns.org), create a subdomain and set its IP to the server's IPv4 address.
-3. **Firewall.** In the provider's firewall (or `ufw`), allow only TCP 22, 80 and 443.
-4. **Docker.** On the server, as root:
+3. **Firewall.** In the provider's firewall, allow only TCP 22, 80 and 443 (and ICMP). The API's port 8080 is never published.
+4. **Docker and a deploy user.** On the server, as root. Docker comes from Ubuntu's own packages, so no third-party script runs as root, and security updates install themselves:
 
    ```bash
-   curl -fsSL https://get.docker.com | sh
+   apt-get update && apt-get -y upgrade
+   apt-get -y install docker.io docker-compose-v2 unattended-upgrades
    adduser --disabled-password --gecos "" deploy
    usermod -aG docker deploy
-   mkdir -p /home/deploy/.ssh && cp ~/.ssh/authorized_keys /home/deploy/.ssh/
-   chown -R deploy:deploy /home/deploy/.ssh
+   install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+   install -m 600 -o deploy -g deploy /root/.ssh/authorized_keys /home/deploy/.ssh/
+   install -d -m 750 -o deploy -g deploy /home/deploy/tpcplus
+   cat > /etc/ssh/sshd_config.d/10-tpcplus.conf <<'CONF'
+   PasswordAuthentication no
+   KbdInteractiveAuthentication no
+   PermitRootLogin prohibit-password
+   CONF
+   sshd -t && systemctl reload ssh
+   reboot    # if /var/run/reboot-required exists
    ```
 
 5. **Files.** As `deploy`, create `~/tpcplus/` with `compose.yml` and `Caddyfile` from this folder, and a `.env` from [`.env.example`](.env.example) with your subdomain.
