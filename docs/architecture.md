@@ -70,6 +70,7 @@ backend/
   internal/feedback/       Portuguese messages for the child, shared by CLI and API (M2)
   internal/devices/        M2 device pairing, replaced by authz in M3
   internal/attemptlog/     M2 append-only JSONL log, replaced by store in M3
+  internal/calendar/       test calendar and the priority rule (M2), feeds progress in M3
   internal/authz/          tokens, refresh, family isolation, roles
   internal/ocrgate/        OCR quality rules
   internal/classify/       subject/topic classification + sufficiency

@@ -1,6 +1,6 @@
 # M2 · Usable app — specification
 
-**Goal:** the child practises fractions on her own tablet: she pairs the app once, picks a topic, does a session of 5 exercises with a maths keypad and gets feedback in Portuguese. Every answer is graded on the server by the M1 engine. No scanning, no AI, no database yet.
+**Goal:** the child practises fractions on her own tablet: she pairs the app once, picks a topic, does a session of 5 exercises with a maths keypad and gets feedback in Portuguese. When a maths test is coming, the app shows it and puts its topics first. Every answer is graded on the server by the M1 engine. No scanning, no AI, no database yet.
 
 **Done when:**
 
@@ -8,6 +8,7 @@
 - [ ] The app installs and **updates without a cable** (tested before January 2027, when the author moves abroad).
 - [ ] The API is served over HTTPS from an EU server; the app only works with a paired device.
 - [ ] The session payload never contains answers, keys or misconceptions (tested).
+- [ ] Her real maths tests for the term are entered, and in the 7 days before each one the home screen shows the countdown and its topics first.
 - [ ] CI is green for backend and Android: build, lint, unit tests, contract drift check.
 - [ ] Docs: README Evidence row, devlog, screen recording (demo data only) in `docs/media/`, ADRs, portfolio notes ([Definition of done](milestones.md#definition-of-done)).
 
@@ -26,6 +27,7 @@
 | Device pairing with a single-use code and a per-device token; attempts in an append-only JSONL log | [ADR-021](adr/021-early-eu-hosting-and-device-pairing.md) |
 | Exercises are referenced by `skill@version:level:seed`; the server regenerates them to grade, so answers never leave the server | [ADR-022](adr/022-stateless-exercise-references.md) |
 | The APK is sideloaded from GitHub Releases and updates itself after the parents allow it once | [ADR-023](adr/023-sideloaded-apk-with-in-app-update.md) |
+| Her test calendar orders practice: a countdown and the test's topics first in the 7 days before it, a review session in the last 3 | [ADR-024](adr/024-test-calendar-drives-practice.md) |
 
 These pull a minimal version of M3 (device access, attempt log) and M6 (deploy) forward, because the done criterion needs the real tablet at home. M3 still replaces them with rotating tokens, Postgres and transactional idempotency; M6 still adds backups, observability and the threat model ([milestones.md](milestones.md)).
 
@@ -35,12 +37,13 @@ These pull a minimal version of M3 (device access, attempt log) and M6 (deploy) 
 api/openapi.yaml                 the contract
 backend/
   cmd/api/                       HTTP server
-  cmd/admin/                     pairing codes and the session report (run on the server)
+  cmd/admin/                     pairing codes, test calendar and the session report (run on the server)
   cmd/practice/                  M1 terminal session (now uses internal/feedback)
   internal/feedback/             all Portuguese messages for the child, shared by CLI and API
   internal/httpapi/              generated types + handlers, auth, limits
   internal/devices/              pairing codes and device tokens (hashed), JSON file store
   internal/attemptlog/           append-only JSONL log, dedupe index, report
+  internal/calendar/             test calendar (JSON file) and the priority rule
   Dockerfile                     static binary on a distroless image
 deploy/
   compose.yml, Caddyfile         API + Caddy on the VPS
@@ -58,6 +61,7 @@ All endpoints except `/healthz` and `/v1/pair` need `Authorization: Bearer <devi
 | `GET /v1/skills` | Skills with Portuguese titles and their levels |
 | `POST /v1/sessions` | `{skill_id, level}` → `{session_id, exercises: [{ref, prompt, kind, options?}]}`, always 5 exercises |
 | `POST /v1/sessions/{session_id}/answers` | `{position, ref, answer}` → `{outcome, expected, message, hint?}`. Repeating the same `(session_id, position)` returns the first result |
+| `GET /v1/tests/upcoming` | `[{subject, date, days_left, topics}]` for tests in the next 7 days, and whether a review session is offered |
 | `GET /v1/app/latest` | `{version_code, version_name, apk_url, sha256}` for the in-app update |
 
 **Wire rules, each with a test at the API boundary:**
@@ -83,7 +87,7 @@ No names and no free text beyond what she typed. `cmd/admin report` prints, per 
 | Screen | What it does |
 |---|---|
 | Pairing | First launch only: enter the 6-character code; the token is stored with the Android Keystore |
-| Home | Three topic cards with friendly Portuguese titles, a level picker 1–3 |
+| Home | A countdown card when a test is 7 days away or less; three topic cards with friendly Portuguese titles, the test's topics first and marked "Para o teste"; a level picker 1–3 |
 | Exercise | One exercise per screen, a progress row of 5 dots, a maths keypad (0–9, `/`, `,`, delete, OK) or 4 big option buttons |
 | Feedback | Correct / almost (not simplified) / not yet, the right answer and the misconception hint |
 | Summary | Score out of 5 and "Mais uma?" |
@@ -120,15 +124,17 @@ This PC has no Android SDK yet, so Android builds are proven in CI first and in 
 | 5 | Deploy: Dockerfile, image to GHCR from CI, VPS with Caddy and the DuckDNS subdomain, deploy job | `https://<name>.duckdns.org/healthz` answers from the tablet's browser |
 | 6 | App: network layer, pairing screen, token storage | The tablet pairs with the real server |
 | 7 | App: home, exercise, keypad, feedback and summary, wired to the API | A full session of 5 on the tablet; ViewModel and UI tests green |
-| 8 | App: look and feel from M0 (theme, touch targets, animation) | Screenshots in demo mode; reviewed with her once |
-| 9 | Release and update: signed APK on GitHub Releases from a tag, in-app update check | An update installs on her tablet **without a cable**, before January |
-| 10 | Field test: first session with the author present (observation notes stay in `private/`), then 3 sessions alone on different days | `cmd/admin report` shows them; parents confirm |
-| 11 | Docs: README evidence, devlog, screen recording, portfolio notes | Definition of done ticked |
+| 8 | Test calendar: `internal/calendar`, `cmd/admin tests add\|list\|remove`, `GET /v1/tests/upcoming`, the countdown card, topic ordering and the review session | Rule tests for every day in the window, including the test day and the day after; her real term calendar entered |
+| 9 | App: look and feel from M0 (theme, touch targets, animation) | Screenshots in demo mode; reviewed with her once |
+| 10 | Release and update: signed APK on GitHub Releases from a tag, in-app update check | An update installs on her tablet **without a cable**, before January |
+| 11 | Field test: first session with the author present (observation notes stay in `private/`), then 3 sessions alone on different days | `cmd/admin report` shows them; parents confirm |
+| 12 | Docs: README evidence, devlog, screen recording, portfolio notes | Definition of done ticked |
 
 ## The author's to-dos
 
 - Install **Android Studio** as a normal user (not Administrator).
 - Create the VPS account (EU region, e.g. Hetzner CX22) with a working payment method, and a **DuckDNS** subdomain; add an SSH key.
+- Get her **test calendar** for the term from the parents (photo or list). The original stays in `private/`; only subject, date and topics go on the server.
 - With the tablet: the tablet checklist from the M0 guide (Android/HyperOS version, Google Play services, developer options, "install unknown apps").
 - Keep the parents' **written** consent on file before step 10.
 
@@ -141,4 +147,4 @@ This PC has no Android SDK yet, so Android builds are proven in CI first and in 
 
 ## Out of scope for M2
 
-Scanning and OCR (M4), AI (M5), Postgres, rotating refresh tokens and transactional idempotency (M3), placement and adaptive levels (M3), parent views, avatars and rewards, offline practice.
+Scanning and OCR (M4), AI (M5), parents editing tests in the app (M3), Postgres, rotating refresh tokens and transactional idempotency (M3), placement and adaptive levels (M3), parent views, avatars and rewards, offline practice.

@@ -27,3 +27,4 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 | [ADR-021](021-early-eu-hosting-and-device-pairing.md) | Early EU hosting and device pairing for M2 | Accepted |
 | [ADR-022](022-stateless-exercise-references.md) | Stateless exercise references | Accepted |
 | [ADR-023](023-sideloaded-apk-with-in-app-update.md) | Sideloaded APK with in-app update | Accepted |
+| [ADR-024](024-test-calendar-drives-practice.md) | The test calendar drives practice priority | Accepted |
