@@ -7,7 +7,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -21,20 +20,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,19 +48,25 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.whait666.tpcplus.R
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.Outcome
+import io.github.whait666.tpcplus.ui.friend.FriendArt
+import io.github.whait666.tpcplus.ui.friend.Mood
+import io.github.whait666.tpcplus.ui.friend.Species
+import io.github.whait666.tpcplus.ui.theme.ChunkyButton
 import io.github.whait666.tpcplus.ui.theme.Confetti
 import io.github.whait666.tpcplus.ui.theme.Coral
+import io.github.whait666.tpcplus.ui.theme.GlassCard
+import io.github.whait666.tpcplus.ui.theme.GradientScreen
 import io.github.whait666.tpcplus.ui.theme.Grape
 import io.github.whait666.tpcplus.ui.theme.Ink
-import io.github.whait666.tpcplus.ui.theme.Mascot
 import io.github.whait666.tpcplus.ui.theme.Mint
 import io.github.whait666.tpcplus.ui.theme.Sky
+import io.github.whait666.tpcplus.ui.theme.SpeechBubble
+import io.github.whait666.tpcplus.ui.theme.StarIcon
 import io.github.whait666.tpcplus.ui.theme.Sunshine
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import io.github.whait666.tpcplus.ui.theme.feedbackColors
@@ -93,38 +93,47 @@ private val DigitKey = Color(0xFFEDE4FF)
 private val SymbolKey = Color(0xFFDDEEFF)
 private val DeleteKey = Color(0xFFFFE3DF)
 
+/** The friend's mood for what is on screen. */
+private fun moodFor(state: SessionUiState): Mood = when (state.feedback?.outcome) {
+    Outcome.CORRECT -> Mood.CHEERING
+    Outcome.WRONG, Outcome.NOT_SIMPLIFIED -> Mood.ENCOURAGING
+    else -> if (state.error != null) Mood.SLEEPY else Mood.THINKING
+}
+
 @Composable
-fun SessionScreen(state: SessionUiState, actions: SessionActions) {
+fun SessionScreen(state: SessionUiState, actions: SessionActions, friend: Species = Species.FOX) {
     BackHandler(onBack = actions::onExit)
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-        Box(Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                when (state.phase) {
-                    Phase.LOADING, Phase.UNPAIRED -> Centered { CircularProgressIndicator() }
-                    Phase.FAILED -> Centered {
-                        Text("📡", fontSize = 56.sp)
-                        Spacer(Modifier.height(12.dp))
-                        Text(state.error.orEmpty(), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                        Spacer(Modifier.height(20.dp))
-                        PillButton(stringResource(R.string.session_back), Grape, onClick = actions::onExit)
-                    }
-                    Phase.EXERCISE -> ExerciseContent(state, actions)
-                    Phase.SUMMARY -> SummaryContent(state, actions)
+    GradientScreen {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeDrawingPadding()
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            when (state.phase) {
+                Phase.LOADING, Phase.UNPAIRED -> Centered {
+                    FriendArt(friend, Mood.THINKING, size = 160.dp)
+                    Spacer(Modifier.height(12.dp))
+                    CircularProgressIndicator(color = Ink)
                 }
+                Phase.FAILED -> Centered {
+                    FriendArt(friend, Mood.SLEEPY, size = 170.dp)
+                    Spacer(Modifier.height(12.dp))
+                    Text(state.error.orEmpty(), style = MaterialTheme.typography.titleMedium, color = Ink, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(20.dp))
+                    PillButton(stringResource(R.string.session_back), Grape, onClick = actions::onExit)
+                }
+                Phase.EXERCISE -> ExerciseContent(state, actions, friend)
+                Phase.SUMMARY -> SummaryContent(state, actions, friend)
             }
-            // A burst of confetti for every right answer, and for a good score.
-            if (state.phase == Phase.EXERCISE && state.feedback?.outcome == Outcome.CORRECT) {
-                Confetti(key = "answer-${state.index}", modifier = Modifier.fillMaxSize())
-            }
-            if (state.phase == Phase.SUMMARY && state.correct * 2 >= state.exercises.size) {
-                Confetti(key = "summary", modifier = Modifier.fillMaxSize(), pieces = 120, durationMillis = 3000)
-            }
+        }
+        // A burst of confetti for every right answer, and for a good score.
+        if (state.phase == Phase.EXERCISE && state.feedback?.outcome == Outcome.CORRECT) {
+            Confetti(key = "answer-${state.index}", modifier = Modifier.fillMaxSize())
+        }
+        if (state.phase == Phase.SUMMARY && state.correct * 2 >= state.exercises.size) {
+            Confetti(key = "summary", modifier = Modifier.fillMaxSize(), pieces = 120, durationMillis = 3000)
         }
     }
 }
@@ -140,19 +149,22 @@ private fun Centered(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionActions) {
+private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionActions, friend: Species) {
     val exercise = state.exercise ?: return
 
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        OutlinedButton(
+        ChunkyButton(
             onClick = actions::onExit,
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Ink),
-            border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+            color = Color.White,
+            contentColor = Ink,
+            depth = 3.dp,
+            gloss = false,
+            contentPadding = 14.dp,
         ) { Text(stringResource(R.string.session_exit), style = MaterialTheme.typography.titleSmall) }
         Spacer(Modifier.weight(1f))
         ProgressDots(state)
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(10.dp))
 
     Column(
         modifier = Modifier
@@ -162,33 +174,19 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ElevatedCard(
-            colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
-            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp),
-            shape = RoundedCornerShape(28.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 22.dp),
-            ) {
+        // The friend asks the question.
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            FriendArt(friend, moodFor(state), size = 104.dp)
+            SpeechBubble(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.session_exercise_of, state.index + 1, state.exercises.size),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(MaterialTheme.colorScheme.primaryContainer)
-                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                    color = Grape,
                 )
                 Text(
                     text = exercise.prompt,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineSmall,
                     color = Ink,
-                    textAlign = TextAlign.Center,
                     modifier = Modifier.testTag("prompt"),
                 )
             }
@@ -214,19 +212,20 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
 private fun Hint(text: String) {
     Text(
         text,
-        color = MaterialTheme.colorScheme.onSecondaryContainer,
+        color = Ink,
         style = MaterialTheme.typography.titleSmall,
         textAlign = TextAlign.Center,
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(Sunshine.copy(alpha = 0.35f))
+            .border(2.dp, Ink, RoundedCornerShape(16.dp))
             .padding(horizontal = 16.dp, vertical = 10.dp),
     )
 }
 
 @Composable
 private fun ProgressDots(state: SessionUiState) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("progress")) {
+    Row(horizontalArrangement = Arrangement.spacedBy(7.dp), modifier = Modifier.testTag("progress")) {
         state.outcomes.forEachIndexed { i, outcome ->
             val graded = outcome?.takeIf { it != Outcome.INVALID_INPUT }
             val target = when {
@@ -239,7 +238,7 @@ private fun ProgressDots(state: SessionUiState) {
                 Modifier
                     .size(if (i == state.index) 22.dp else 18.dp)
                     .background(color, CircleShape)
-                    .border(2.dp, if (graded == null && i != state.index) MaterialTheme.colorScheme.outline else Color.Transparent, CircleShape),
+                    .border(2.dp, Ink, CircleShape),
             )
         }
     }
@@ -247,13 +246,14 @@ private fun ProgressDots(state: SessionUiState) {
 
 @Composable
 private fun AnswerBox(input: String) {
+    val shape = RoundedCornerShape(24.dp)
     Box(
         modifier = Modifier
-            .widthIn(min = 240.dp)
-            .heightIn(min = 80.dp)
-            .clip(RoundedCornerShape(24.dp))
+            .widthIn(min = 248.dp)
+            .heightIn(min = 82.dp)
+            .clip(shape)
             .background(Color.White)
-            .border(3.dp, Grape, RoundedCornerShape(24.dp))
+            .border(3.dp, Ink, shape)
             .padding(horizontal = 28.dp, vertical = 12.dp)
             .testTag("answer"),
         contentAlignment = Alignment.Center,
@@ -282,13 +282,13 @@ private fun Keypad(extra: Key?, canSubmit: Boolean, busy: Boolean, actions: Sess
             KeyButton("⌫", "key_delete", DeleteKey, Modifier.semantics { contentDescription = deleteLabel }) { actions.onKey(Key.Delete) }
         }
         Spacer(Modifier.height(4.dp))
-        Button(
+        ChunkyButton(
             onClick = actions::onSubmit,
             enabled = canSubmit,
-            colors = ButtonDefaults.buttonColors(containerColor = Mint, contentColor = Color.White),
+            color = Mint,
             modifier = Modifier
                 .widthIn(min = 248.dp)
-                .height(68.dp)
+                .height(70.dp)
                 .testTag("submit"),
         ) {
             if (busy) {
@@ -300,15 +300,17 @@ private fun Keypad(extra: Key?, canSubmit: Boolean, busy: Boolean, actions: Sess
     }
 }
 
-private val KeySize = 76.dp
+private val KeySize = 78.dp
 
 @Composable
 private fun KeyButton(label: String, tag: String, color: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Button(
+    ChunkyButton(
         onClick = onClick,
+        color = color,
+        contentColor = Ink,
         shape = RoundedCornerShape(22.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Ink),
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp, pressedElevation = 0.dp),
+        depth = 4.dp,
+        contentPadding = 0.dp,
         modifier = modifier
             .size(KeySize)
             .testTag(tag),
@@ -317,28 +319,22 @@ private fun KeyButton(label: String, tag: String, color: Color, modifier: Modifi
     }
 }
 
-/** Each option has its own colour, like a quiz game: border in the colour, a light tint inside. */
-private val OptionColors = listOf(
-    Coral to Color(0xFFFFF1EE),
-    Sky to Color(0xFFEEF6FF),
-    Mint to Color(0xFFEAFAF4),
-    Sunshine to Color(0xFFFFF8E3),
-)
+/** Each option has its own colour, like a quiz game. */
+private val OptionColors = listOf(Color(0xFFFFE3DF), Color(0xFFDDEEFF), Color(0xFFD6F6EA), Color(0xFFFFF0C7))
 
 @Composable
 private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.widthIn(max = 420.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.widthIn(max = 440.dp)) {
         exercise.options.orEmpty().forEachIndexed { i, text ->
-            val (border, tint) = OptionColors[i % OptionColors.size]
-            OutlinedButton(
+            ChunkyButton(
                 onClick = { onChoose(i) },
                 enabled = !busy,
-                shape = RoundedCornerShape(22.dp),
-                colors = ButtonDefaults.outlinedButtonColors(containerColor = tint, contentColor = Ink),
-                border = BorderStroke(3.dp, border),
+                color = OptionColors[i % OptionColors.size],
+                contentColor = Ink,
+                shape = RoundedCornerShape(24.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(72.dp)
+                    .height(76.dp)
                     .testTag("option_$i"),
             ) {
                 Text(text, style = MaterialTheme.typography.headlineMedium)
@@ -350,39 +346,31 @@ private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) 
 @Composable
 private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, onNext: () -> Unit) {
     // The server's message already says "Certo!", "Quase!" or "Ainda não";
-    // the colour and the picture carry the verdict at a glance.
+    // the colour and the friend's face carry the verdict at a glance.
     val colors = feedbackColors(feedback.outcome)
-    val emoji = when (feedback.outcome) {
-        Outcome.CORRECT -> "🎉"
-        Outcome.NOT_SIMPLIFIED -> "💡"
-        else -> "💪"
-    }
     // The card pops in; a right answer bounces a little more.
     val scale = remember(feedback) { Animatable(0.8f) }
     LaunchedEffect(feedback) {
         val bounce = if (feedback.outcome == Outcome.CORRECT) Spring.DampingRatioHighBouncy else Spring.DampingRatioNoBouncy
         scale.animateTo(1f, spring(dampingRatio = bounce, stiffness = Spring.StiffnessMediumLow))
     }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    val shape = RoundedCornerShape(28.dp)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(6.dp),
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer {
                 scaleX = scale.value
                 scaleY = scale.value
             }
-            .clip(RoundedCornerShape(28.dp))
+            .clip(shape)
             .background(colors.container)
-            .border(3.dp, colors.accent, RoundedCornerShape(28.dp))
+            .border(3.dp, Ink, shape)
             .padding(20.dp)
             .testTag("feedback"),
     ) {
-        Text(emoji, fontSize = 44.sp)
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
-            Text(feedback.message, style = MaterialTheme.typography.headlineSmall, color = colors.content)
-            feedback.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = colors.content) }
-        }
+        Text(feedback.message, style = MaterialTheme.typography.headlineSmall, color = colors.content)
+        feedback.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = colors.content) }
     }
     PillButton(
         label = stringResource(if (isLast) R.string.session_see_result else R.string.session_next),
@@ -394,35 +382,37 @@ private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, onNext: () ->
 
 @Composable
 private fun ErrorPanel(message: String, onRetry: () -> Unit) {
-    Text("📡", fontSize = 44.sp)
-    Text(message, color = Ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Text(message, color = Ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+    }
     PillButton(stringResource(R.string.retry), Grape, modifier = Modifier.testTag("retry"), onClick = onRetry)
 }
 
 @Composable
 private fun PillButton(label: String, color: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Button(
+    ChunkyButton(
         onClick = onClick,
-        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
+        color = color,
         modifier = modifier
-            .widthIn(min = 248.dp)
-            .height(64.dp),
+            .widthIn(min = 260.dp)
+            .height(68.dp),
     ) {
         Text(label, style = MaterialTheme.typography.titleLarge)
     }
 }
 
 @Composable
-private fun SummaryContent(state: SessionUiState, actions: SessionActions) {
+private fun SummaryContent(state: SessionUiState, actions: SessionActions, friend: Species) {
     val total = state.exercises.size
+    val good = state.correct * 2 >= total
     val praise = when {
         state.correct == total -> R.string.summary_perfect
-        state.correct * 2 >= total -> R.string.summary_good
+        good -> R.string.summary_good
         else -> R.string.summary_keep_going
     }
     val stars = when {
         state.correct == total -> 3
-        state.correct * 2 >= total -> 2
+        good -> 2
         else -> 1 // finishing always earns a star
     }
     // The score counts up from 0, a small reward for finishing.
@@ -430,12 +420,10 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions) {
     LaunchedEffect(state.correct) { target = state.correct }
     val shown by animateIntAsState(target, tween(durationMillis = 150 * state.correct.coerceAtLeast(1)), label = "score")
     Centered {
-        Mascot(size = 112.dp, background = MaterialTheme.colorScheme.primaryContainer)
-        Spacer(Modifier.height(16.dp))
         Stars(earned = stars)
-        Spacer(Modifier.height(12.dp))
-        Text(stringResource(praise), style = MaterialTheme.typography.headlineLarge, color = Grape, textAlign = TextAlign.Center)
+        FriendArt(friend, if (good) Mood.CHEERING else Mood.ENCOURAGING, size = 190.dp)
         Spacer(Modifier.height(8.dp))
+        Text(stringResource(praise), style = MaterialTheme.typography.headlineLarge, color = Grape, textAlign = TextAlign.Center)
         Text(
             text = stringResource(R.string.summary_score, shown, total),
             style = MaterialTheme.typography.displaySmall,
@@ -446,16 +434,18 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions) {
             Spacer(Modifier.height(8.dp))
             Hint(stringResource(R.string.summary_almost, state.almost))
         }
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(28.dp))
         PillButton(stringResource(R.string.summary_again), Grape, modifier = Modifier.testTag("again"), onClick = actions::onAgain)
         Spacer(Modifier.height(12.dp))
-        OutlinedButton(
+        ChunkyButton(
             onClick = actions::onExit,
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Ink),
-            border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+            color = Color.White,
+            contentColor = Ink,
+            gloss = false,
+            depth = 4.dp,
             modifier = Modifier
-                .widthIn(min = 248.dp)
-                .height(56.dp),
+                .widthIn(min = 260.dp)
+                .height(60.dp),
         ) {
             Text(stringResource(R.string.summary_back_to_topics), style = MaterialTheme.typography.titleMedium)
         }
@@ -465,7 +455,11 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions) {
 /** Three stars; the earned ones pop in one after another, the rest stay faint. */
 @Composable
 private fun Stars(earned: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("stars")) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.Bottom,
+        modifier = Modifier.testTag("stars"),
+    ) {
         repeat(3) { i ->
             val scale = remember { Animatable(if (i < earned) 0f else 1f) }
             LaunchedEffect(earned) {
@@ -474,13 +468,12 @@ private fun Stars(earned: Int) {
                     scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioHighBouncy, stiffness = Spring.StiffnessLow))
                 }
             }
-            Text(
-                "⭐",
-                fontSize = if (i == 1) 60.sp else 48.sp,
+            StarIcon(
+                size = if (i == 1) 72.dp else 56.dp,
+                earned = i < earned,
                 modifier = Modifier.graphicsLayer {
                     scaleX = scale.value
                     scaleY = scale.value
-                    alpha = if (i < earned) 1f else 0.2f
                 },
             )
         }

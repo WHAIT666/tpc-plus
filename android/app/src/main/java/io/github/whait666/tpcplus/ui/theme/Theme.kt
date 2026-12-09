@@ -66,15 +66,15 @@ private val Colors = lightColorScheme(
 /** The home header's sky: grape into bubblegum. */
 val HeaderBrush = Brush.linearGradient(listOf(Grape, Bubblegum))
 
-/** A topic's look: a colour she recognises it by, its light tint and a picture. */
-data class TopicStyle(val color: Color, val tint: Color, val emoji: String)
+/** A topic's look: a colour she recognises it by, and its light tint. Its picture is [TopicIcon]. */
+data class TopicStyle(val color: Color, val tint: Color)
 
-/** Each topic keeps its own colour and picture everywhere in the app. */
+/** Each topic keeps its own colour everywhere in the app. */
 fun topicStyle(skillId: String): TopicStyle = when (skillId) {
-    "mat.fracoes_equivalentes" -> TopicStyle(Coral, Color(0xFFFFE6E2), "🍕")
-    "mat.fracoes_somar_subtrair" -> TopicStyle(Sky, Color(0xFFDDEEFF), "🧮")
-    "mat.fracao_de_quantidade" -> TopicStyle(Mint, Color(0xFFD6F6EA), "🍫")
-    else -> TopicStyle(Grape, Color(0xFFEDE4FF), "⭐")
+    "mat.fracoes_equivalentes" -> TopicStyle(Coral, Color(0xFFFFE6E2))
+    "mat.fracoes_somar_subtrair" -> TopicStyle(Sky, Color(0xFFDDEEFF))
+    "mat.fracao_de_quantidade" -> TopicStyle(Mint, Color(0xFFD6F6EA))
+    else -> TopicStyle(Grape, Color(0xFFEDE4FF))
 }
 
 fun topicColor(skillId: String): Color = topicStyle(skillId).color

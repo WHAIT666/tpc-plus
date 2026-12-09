@@ -2,23 +2,23 @@ package io.github.whait666.tpcplus.ui.pairing
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,8 +33,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.whait666.tpcplus.R
+import io.github.whait666.tpcplus.ui.friend.FriendArt
+import io.github.whait666.tpcplus.ui.friend.Mood
+import io.github.whait666.tpcplus.ui.friend.Species
+import io.github.whait666.tpcplus.ui.theme.ChunkyButton
+import io.github.whait666.tpcplus.ui.theme.GlassCard
+import io.github.whait666.tpcplus.ui.theme.GradientScreen
+import io.github.whait666.tpcplus.ui.theme.Grape
 import io.github.whait666.tpcplus.ui.theme.Ink
-import io.github.whait666.tpcplus.ui.theme.Mascot
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 
 @Composable
@@ -43,31 +49,31 @@ fun PairingScreen(
     onCodeChange: (String) -> Unit,
     onSubmit: () -> Unit,
 ) {
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
+    GradientScreen {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Mascot(size = 128.dp, background = MaterialTheme.colorScheme.primaryContainer)
+            // The four friends wait to meet her.
+            Row {
+                Species.entries.forEach { FriendArt(it, Mood.HAPPY, size = 96.dp) }
+            }
             Text(
                 text = stringResource(R.string.pairing_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary,
+                color = Ink,
                 textAlign = TextAlign.Center,
             )
-            ElevatedCard(
-                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
-                shape = RoundedCornerShape(28.dp),
-                modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth(),
-            ) {
+            GlassCard(modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth()) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.fillMaxWidth().padding(24.dp),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
                         text = stringResource(R.string.pairing_instructions),
@@ -81,12 +87,9 @@ fun PairingScreen(
                         singleLine = true,
                         enabled = !state.busy,
                         label = { Text(stringResource(R.string.pairing_code_label)) },
-                        textStyle = MaterialTheme.typography.headlineMedium.copy(letterSpacing = 8.sp, textAlign = TextAlign.Center),
+                        textStyle = MaterialTheme.typography.headlineMedium.copy(letterSpacing = 8.sp, textAlign = TextAlign.Center, color = Ink),
                         shape = RoundedCornerShape(20.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = MaterialTheme.colorScheme.primary,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                        ),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Grape, unfocusedBorderColor = Ink.copy(alpha = 0.3f)),
                         keyboardOptions = KeyboardOptions(
                             capitalization = KeyboardCapitalization.Characters,
                             autoCorrectEnabled = false,
@@ -105,10 +108,12 @@ fun PairingScreen(
                             textAlign = TextAlign.Center,
                         )
                     }
-                    Button(
+                    ChunkyButton(
                         onClick = onSubmit,
                         enabled = state.canSubmit,
-                        modifier = Modifier.fillMaxWidth().height(60.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(64.dp),
                     ) {
                         if (state.busy) {
                             CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 3.dp, color = Color.White)
