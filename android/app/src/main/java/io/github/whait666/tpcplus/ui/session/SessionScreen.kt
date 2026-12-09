@@ -152,9 +152,11 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
 private fun ProgressDots(state: SessionUiState) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("progress")) {
         state.outcomes.forEachIndexed { i, outcome ->
-            val color = when (outcome) {
-                Outcome.CORRECT, Outcome.NOT_SIMPLIFIED, Outcome.WRONG -> feedbackColors(outcome).accent
-                else -> if (i == state.index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+            val graded = outcome?.takeIf { it != Outcome.INVALID_INPUT }
+            val color = when {
+                graded != null -> feedbackColors(graded).accent
+                i == state.index -> MaterialTheme.colorScheme.primary
+                else -> MaterialTheme.colorScheme.surfaceVariant
             }
             Box(
                 Modifier
