@@ -32,8 +32,18 @@ The author moves abroad in January 2027 and will no longer be able to reach her 
 - **Two checks on what gets installed.** The SHA-256 from our server stops a truncated or swapped download. Android's own rule (an update must carry the same signing key) stops anything not built by our CI.
 - **Debug builds never update.** CI debug APKs keep their committed key for quick tests. Only release builds talk to `/v1/app/latest`.
 
-## Not verified yet
+## Verified on a real phone (2026-12-09)
 
-- The full path on a real device: install v0.6.0 by hand, publish v0.6.1, then watch the card, the download and Android's prompt.
-- The first release needs one manual switch. Uninstall the debug build (it has a different key), install the release, and pair again.
-- Her tablet gets the release only after the parents' written consent is on file ([M2 spec](../m2-spec.md)).
+1. **The switch from debug.** The debug build was uninstalled, because it has a different key. v0.6.0 was installed by hand from the GitHub Release and paired again with a new code. The old device entry was revoked.
+2. **The first automatic update.** Tagging v0.6.1 ran the whole workflow in about 5 minutes. The server then announced version code 601.
+3. **On the phone:**
+   - The app showed the update card.
+   - It downloaded and verified the APK.
+   - Android asked once to allow installs from TPC+, then confirmed the update.
+   - The app reopened on 0.6.1, still paired.
+
+No cable and no manual download were needed.
+
+## Still to do
+
+- Her tablet gets the release only after the parents' written consent is on file ([M2 spec](../m2-spec.md)). It then needs the same one-time manual install.
