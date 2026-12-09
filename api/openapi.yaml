@@ -184,6 +184,27 @@ paths:
         "429":
           $ref: "#/components/responses/TooManyRequests"
 
+  /v1/tests:
+    get:
+      operationId: listTests
+      summary: Every school test from today on
+      description: |
+        The calendar screen: the whole term, not only the next 7 days. Each
+        test has the same countdown and review rule as in
+        `listUpcomingTests` ([ADR-024](../docs/adr/024-test-calendar-drives-practice.md)).
+      tags: [calendar]
+      responses:
+        "200":
+          description: Tests from today on, soonest first. Empty when there are none.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UpcomingTest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
   /v1/tests/upcoming:
     get:
       operationId: listUpcomingTests

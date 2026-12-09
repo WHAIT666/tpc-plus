@@ -82,9 +82,21 @@ func DaysLeft(today time.Time, date string) (int, error) {
 //	review      no     yes     no             no
 func Rule(tests []Test, today time.Time) []Upcoming {
 	var out []Upcoming
+	for _, u := range Ahead(tests, today) {
+		if u.DaysLeft <= Window {
+			out = append(out, u)
+		}
+	}
+	return out
+}
+
+// Ahead returns every test from today on, soonest first, for the calendar
+// screen. The review rule is the same as in Rule.
+func Ahead(tests []Test, today time.Time) []Upcoming {
+	var out []Upcoming
 	for _, t := range tests {
 		days, err := DaysLeft(today, t.Date)
-		if err != nil || days < 0 || days > Window {
+		if err != nil || days < 0 {
 			continue
 		}
 		out = append(out, Upcoming{

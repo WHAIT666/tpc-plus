@@ -40,6 +40,18 @@
     <string name="test_review">Revisão para o teste</string>
     <string name="for_the_test">Para o teste</string>
 
+    <string name="home_calendar">Calendário de testes</string>
+    <string name="calendar_back">← Voltar</string>
+    <string name="calendar_title">Os teus testes</string>
+    <string name="calendar_none">Ainda não há testes marcados.</string>
+    <plurals name="calendar_count">
+        <item quantity="one">Tens %d teste marcado.</item>
+        <item quantity="other">Tens %d testes marcados.</item>
+    </plurals>
+    <string name="calendar_today">É hoje! Boa sorte!</string>
+    <string name="calendar_tomorrow">É amanhã</string>
+    <string name="calendar_in_days">Daqui a %d dias</string>
+
     <string name="update_available">Há uma versão nova do TPC+!</string>
     <string name="update_button">Atualizar</string>
     <string name="update_downloading">A descarregar a versão nova…</string>

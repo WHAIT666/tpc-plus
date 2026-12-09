@@ -36,3 +36,11 @@ She still chooses what to practise; the rule only orders and suggests.
 ## Consequences
 
 The attempt log can show whether practice rises before tests (evidence of a habit, not proof of better grades). Test dates and subjects are her school data: stored on the server only, never in the repository, with no school name. One more endpoint and one more admin command in M2; the parent role takes over in M3.
+
+## Amendment (2026-12-09): a calendar screen with the whole term
+
+On the day the app reached her tablet, she asked to see **all** her tests, not only the next 7 days.
+
+- `GET /v1/tests` lists every test from today on, with the same countdown and review rule. `calendar.Rule` now filters the same `calendar.Ahead` list down to the 7-day window, so the two lists cannot drift apart.
+- The home screen keeps the 7-day window for its cards and for ordering topics. A "Calendário de testes" button opens the whole term, grouped by month. Each test shows a date tile in its subject's colour, a countdown, and the review in the last 3 days.
+- Nothing new is stored. The dates stay on the server, as before.

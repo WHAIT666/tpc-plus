@@ -93,6 +93,14 @@ class ApiClientTest {
     }
 
     @Test
+    fun allTestsAsksForTheWholeCalendar() = runTest {
+        respond(200, """[{"id":"t_0000abcd","subject":"mat","subject_title":"Matemática","date":"2027-01-22","days_left":44,"topics":[],"review_offered":false}]""")
+        val result = client.allTests()
+        assertEquals(ApiResult.Success(listOf(UpcomingTest("t_0000abcd", "mat", "Matemática", "2027-01-22", 44, emptyList(), false))), result)
+        assertEquals("/v1/tests", server.takeRequest().url.encodedPath)
+    }
+
+    @Test
     fun noReleaseYetIsNotAnError() = runTest {
         respond(404, """{"error":{"code":"not_found","message":"Ainda não há versão."}}""")
         assertEquals(ApiResult.Success(null), client.latestApp())

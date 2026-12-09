@@ -148,6 +148,22 @@ fun GiftIcon(size: Dp, modifier: Modifier = Modifier) {
     }
 }
 
+/** A small calendar: the button to the calendar screen. */
+@Composable
+fun CalendarIcon(size: Dp, modifier: Modifier = Modifier) {
+    Icon100(size, modifier) {
+        drawRoundRect(Color.White, Offset(10f, 16f), Size(80f, 74f), CornerRadius(14f))
+        drawRoundRect(Coral, Offset(10f, 16f), Size(80f, 24f), CornerRadius(14f))
+        drawRect(Coral, Offset(10f, 30f), Size(80f, 10f))
+        for (row in 0..1) for (col in 0..2) {
+            val c = if (row == 1 && col == 2) Sunshine else Color(0xFFE6E0F0)
+            drawRoundRect(c, Offset(20f + col * 22f, 48f + row * 18f), Size(16f, 12f), CornerRadius(3f))
+        }
+        drawRoundRect(Ink, Offset(10f, 16f), Size(80f, 74f), CornerRadius(14f), style = Stroke(ICON_LINE))
+        listOf(32f, 68f).forEach { x -> drawLine(Ink, Offset(x, 8f), Offset(x, 24f), strokeWidth = 6f, cap = StrokeCap.Round) }
+    }
+}
+
 /** A calendar page showing how many days are left. */
 @Composable
 fun CountdownIcon(daysLeft: Int, size: Dp, modifier: Modifier = Modifier) {

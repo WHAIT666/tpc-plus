@@ -341,6 +341,9 @@ type ServerInterface interface {
 	// ListSkills List the skills she can practise
 	// (GET /v1/skills)
 	ListSkills(w http.ResponseWriter, r *http.Request)
+	// ListTests Every school test from today on
+	// (GET /v1/tests)
+	ListTests(w http.ResponseWriter, r *http.Request)
 	// ListUpcomingTests School tests in the next 7 days
 	// (GET /v1/tests/upcoming)
 	ListUpcomingTests(w http.ResponseWriter, r *http.Request)
@@ -445,6 +448,20 @@ func (siw *ServerInterfaceWrapper) ListSkills(w http.ResponseWriter, r *http.Req
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListSkills(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListTests operation middleware
+func (siw *ServerInterfaceWrapper) ListTests(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListTests(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -619,6 +636,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/skills", wrapper.ListSkills)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions", wrapper.CreateSession)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/answers", wrapper.SubmitAnswer)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests", wrapper.ListTests)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests/upcoming", wrapper.ListUpcomingTests)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/tests/{test_id}/review", wrapper.StartTestReview)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/app/latest", wrapper.GetLatestApp)
@@ -972,6 +990,41 @@ func (response ListSkills401JSONResponse) VisitListSkillsResponse(w http.Respons
 	return err
 }
 
+type ListTestsRequestObject struct {
+}
+
+type ListTestsResponseObject interface {
+	VisitListTestsResponse(w http.ResponseWriter) error
+}
+
+type ListTests200JSONResponse []UpcomingTest
+
+func (response ListTests200JSONResponse) VisitListTestsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTests401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response ListTests401JSONResponse) VisitListTestsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListUpcomingTestsRequestObject struct {
 }
 
@@ -1091,6 +1144,9 @@ type StrictServerInterface interface {
 	// ListSkills List the skills she can practise
 	// (GET /v1/skills)
 	ListSkills(ctx context.Context, request ListSkillsRequestObject) (ListSkillsResponseObject, error)
+	// ListTests Every school test from today on
+	// (GET /v1/tests)
+	ListTests(ctx context.Context, request ListTestsRequestObject) (ListTestsResponseObject, error)
 	// ListUpcomingTests School tests in the next 7 days
 	// (GET /v1/tests/upcoming)
 	ListUpcomingTests(ctx context.Context, request ListUpcomingTestsRequestObject) (ListUpcomingTestsResponseObject, error)
@@ -1298,6 +1354,30 @@ func (sh *strictHandler) ListSkills(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListSkillsResponseObject); ok {
 		if err := validResponse.VisitListSkillsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListTests operation middleware
+func (sh *strictHandler) ListTests(w http.ResponseWriter, r *http.Request) {
+	var request ListTestsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListTests(ctx, request.(ListTestsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListTests")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListTestsResponseObject); ok {
+		if err := validResponse.VisitListTestsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

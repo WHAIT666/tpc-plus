@@ -56,6 +56,28 @@ func TestRuleSortsSoonestFirst(t *testing.T) {
 	}
 }
 
+// The calendar screen shows the whole term: every test from today on, with
+// the same review rule as the home screen.
+func TestAheadShowsTheWholeTerm(t *testing.T) {
+	today := time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC)
+	got := Ahead([]Test{
+		{ID: "t_far", Subject: "mat", Date: "2027-05-28"},
+		{ID: "t_over", Subject: "mat", Date: "2026-12-09"},
+		{ID: "t_today", Subject: "hgp", Date: "2026-12-10"},
+		{ID: "t_soon", Subject: "mat", Date: "2026-12-12"},
+		{ID: "t_bad", Subject: "mat", Date: "someday"},
+	}, today)
+	if len(got) != 3 || got[0].ID != "t_today" || got[1].ID != "t_soon" || got[2].ID != "t_far" {
+		t.Fatalf("Ahead = %+v, want today, soon, far", got)
+	}
+	if got[0].ReviewOffered || !got[1].ReviewOffered || got[2].ReviewOffered {
+		t.Errorf("reviews = %v %v %v, want only the test in 2 days", got[0].ReviewOffered, got[1].ReviewOffered, got[2].ReviewOffered)
+	}
+	if got[2].DaysLeft != 169 || got[0].SubjectTitle != "História e Geografia de Portugal" {
+		t.Errorf("far = %+v, today = %+v", got[2], got[0])
+	}
+}
+
 func TestStoreAddFindRemove(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "tests.json")
 	s, err := Open(path)

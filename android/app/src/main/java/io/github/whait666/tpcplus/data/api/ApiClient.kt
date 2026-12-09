@@ -24,6 +24,9 @@ interface DeviceApi {
 
     suspend fun upcomingTests(): ApiResult<List<UpcomingTest>>
 
+    /** Every test from today on, for the calendar screen. */
+    suspend fun allTests(): ApiResult<List<UpcomingTest>>
+
     /** A review session that mixes an upcoming test's topics and levels. */
     suspend fun startReview(testId: String): ApiResult<Session>
 
@@ -64,6 +67,8 @@ class ApiClient(
         call { createSession(CreateSessionRequest(skillId, level)) }
 
     override suspend fun upcomingTests(): ApiResult<List<UpcomingTest>> = call { upcomingTests() }
+
+    override suspend fun allTests(): ApiResult<List<UpcomingTest>> = call { allTests() }
 
     override suspend fun startReview(testId: String): ApiResult<Session> = call { startTestReview(testId) }
 

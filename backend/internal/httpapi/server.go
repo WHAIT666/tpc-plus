@@ -367,15 +367,34 @@ func (s *Server) today() time.Time {
 
 // ListUpcomingTests applies the calendar rule (ADR-024) to today.
 func (s *Server) ListUpcomingTests(context.Context, ListUpcomingTestsRequestObject) (ListUpcomingTestsResponseObject, error) {
-	out := ListUpcomingTests200JSONResponse{}
+	out, err := s.tests(calendar.Rule)
+	if err != nil {
+		return nil, fmt.Errorf("upcoming tests: %w", err)
+	}
+	return ListUpcomingTests200JSONResponse(out), nil
+}
+
+// ListTests is the calendar screen: the whole term from today on.
+func (s *Server) ListTests(context.Context, ListTestsRequestObject) (ListTestsResponseObject, error) {
+	out, err := s.tests(calendar.Ahead)
+	if err != nil {
+		return nil, fmt.Errorf("all tests: %w", err)
+	}
+	return ListTests200JSONResponse(out), nil
+}
+
+// tests reads the calendar and shapes the tests that pick chooses for the
+// app. It is never null: no calendar or no tests is an empty list.
+func (s *Server) tests(pick func([]calendar.Test, time.Time) []calendar.Upcoming) ([]UpcomingTest, error) {
+	out := []UpcomingTest{}
 	if s.calendar == nil {
 		return out, nil
 	}
 	tests, err := s.calendar.Tests()
 	if err != nil {
-		return nil, fmt.Errorf("upcoming tests: %w", err)
+		return nil, err
 	}
-	for _, u := range calendar.Rule(tests, s.today()) {
+	for _, u := range pick(tests, s.today()) {
 		date, err := time.Parse(time.DateOnly, u.Date)
 		if err != nil {
 			continue

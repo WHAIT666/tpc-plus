@@ -63,6 +63,36 @@ func TestUpcomingTests(t *testing.T) {
 	}
 }
 
+// The calendar screen: every test from today on, soonest first, past ones
+// left out, with the same review rule as the home screen.
+func TestAllTests(t *testing.T) {
+	f, store := calendarFixture(t)
+	far := addTest(t, store, "2027-03-12")
+	soon := addTest(t, store, "2026-12-05", exact.SkillEquivalentFractions)
+	addTest(t, store, "2026-12-02") // over
+
+	status, raw := f.do(http.MethodGet, "/v1/tests", nil)
+	if status != http.StatusOK {
+		t.Fatalf("status %d: %s", status, raw)
+	}
+	var got []UpcomingTest
+	decode(t, raw, &got)
+	if len(got) != 2 || got[0].Id != soon.ID || got[1].Id != far.ID {
+		t.Fatalf("tests = %+v, want soon then far", got)
+	}
+	if !got[0].ReviewOffered || got[1].ReviewOffered || got[1].DaysLeft != 99 {
+		t.Errorf("tests = %+v", got)
+	}
+}
+
+func TestAllTestsWithoutACalendarIsEmpty(t *testing.T) {
+	f := newFixture(t)
+	status, raw := f.do(http.MethodGet, "/v1/tests", nil)
+	if status != http.StatusOK || strings.TrimSpace(string(raw)) != "[]" {
+		t.Errorf("GET /v1/tests = %d %s, want 200 []", status, raw)
+	}
+}
+
 // HGP has no exercises until M5: its tests are shown, without a review.
 func TestNoReviewForASubjectWithoutPractice(t *testing.T) {
 	f, store := calendarFixture(t)
