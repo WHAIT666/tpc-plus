@@ -1,0 +1,9 @@
+extends:
+  - recommended
+
+rules:
+  # The repository has no licence chosen yet; add one to info.license when it does.
+  info-license: off
+  info-license-strict: off
+
+# Single exceptions live in .redocly.lint-ignore.yaml, each with its reason.
