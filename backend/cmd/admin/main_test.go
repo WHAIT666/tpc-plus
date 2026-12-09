@@ -140,3 +140,22 @@ func TestTestsCommands(t *testing.T) {
 		t.Errorf("removed test still listed: %q", out)
 	}
 }
+
+func TestReleaseCommands(t *testing.T) {
+	dir := t.TempDir()
+	if out, err := admin(t, dir, "release", "show"); err != nil || !strings.Contains(out, "No release") {
+		t.Fatalf("release show = %q, %v", out, err)
+	}
+	sum := strings.Repeat("b", 64)
+	out, err := admin(t, dir, "release", "set", "-code", "6", "-name", "0.6.0",
+		"-url", "https://github.com/WHAIT666/tpc-plus/releases/download/v0.6.0/tpcplus-0.6.0.apk", "-sha256", sum)
+	if err != nil || !strings.Contains(out, "0.6.0") {
+		t.Fatalf("release set = %q, %v", out, err)
+	}
+	if out, _ = admin(t, dir, "release", "show"); !strings.Contains(out, sum) {
+		t.Errorf("release show = %q", out)
+	}
+	if _, err := admin(t, dir, "release", "set", "-code", "5", "-name", "0.5.0", "-url", "https://x.test/a.apk", "-sha256", sum); err == nil {
+		t.Error("an older release was accepted")
+	}
+}

@@ -31,6 +31,7 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/httpapi"
+	"github.com/WHAIT666/tpc-plus/backend/internal/release"
 )
 
 func main() {
@@ -84,6 +85,11 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 		return err
 	}
 
+	releases, err := release.Open(filepath.Join(dataDir, "release.json"))
+	if err != nil {
+		return err
+	}
+
 	devs, err := devices.Open(filepath.Join(dataDir, "devices.json"), nil)
 	if err != nil {
 		return err
@@ -96,7 +102,7 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger), httpapi.WithCalendar(tests, lisbon)).Handler(),
+		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger), httpapi.WithCalendar(tests, lisbon), httpapi.WithReleases(releases)).Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
