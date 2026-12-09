@@ -29,6 +29,7 @@ class FakeApi(
     var skillsResult: ApiResult<List<Skill>> = ApiResult.Success(emptyList()),
     var sessionResult: ApiResult<Session>? = null,
     var testsResult: ApiResult<List<UpcomingTest>> = ApiResult.Success(emptyList()),
+    var allTestsResult: ApiResult<List<UpcomingTest>> = ApiResult.Success(emptyList()),
     var latestResult: ApiResult<AppRelease?> = ApiResult.Success(null),
     /** Decides each answer's result; by default every answer is correct. */
     var grade: (SentAnswer) -> ApiResult<AnswerResult> = {
@@ -50,6 +51,8 @@ class FakeApi(
         sessionResult ?: error("startSession not expected")
 
     override suspend fun upcomingTests(): ApiResult<List<UpcomingTest>> = testsResult
+
+    override suspend fun allTests(): ApiResult<List<UpcomingTest>> = allTestsResult
 
     override suspend fun startReview(testId: String): ApiResult<Session> {
         reviews += testId

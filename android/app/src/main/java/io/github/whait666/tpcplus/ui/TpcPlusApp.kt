@@ -15,6 +15,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.whait666.tpcplus.AppContainer
 import io.github.whait666.tpcplus.BuildConfig
 import io.github.whait666.tpcplus.data.Friend
+import io.github.whait666.tpcplus.ui.calendar.CalendarScreen
+import io.github.whait666.tpcplus.ui.calendar.CalendarUiState
+import io.github.whait666.tpcplus.ui.calendar.CalendarViewModel
 import io.github.whait666.tpcplus.ui.friend.ChooseFriendScreen
 import io.github.whait666.tpcplus.ui.update.UpdateState
 import io.github.whait666.tpcplus.ui.update.UpdateViewModel
@@ -48,6 +51,7 @@ fun TpcPlusApp(container: AppContainer) {
     // existed meet the chooser once; she can come back to change it.
     var friend by remember { mutableStateOf(container.friends.read()) }
     var choosingFriend by rememberSaveable { mutableStateOf(false) }
+    var calendarOpen by rememberSaveable { mutableStateOf(false) }
 
     // Release builds look for a newer version once paired (ADR-023); debug
     // builds come from CI artifacts and never update themselves.
@@ -89,6 +93,23 @@ fun TpcPlusApp(container: AppContainer) {
                 choosingFriend = false
             },
         )
+
+        calendarOpen && sessionSkill == null && sessionReview == null -> {
+            val vm = viewModel(key = "calendar") { CalendarViewModel(container.api) }
+            val state by vm.state.collectAsStateWithLifecycle()
+            LaunchedEffect(state) { if (state is CalendarUiState.Unpaired) unpair() }
+            CalendarScreen(
+                state = state,
+                friend = current,
+                onBack = { calendarOpen = false },
+                onRetry = vm::load,
+                onReview = { testId ->
+                    sessionCount++
+                    sessionSkill = null
+                    sessionReview = testId
+                },
+            )
+        }
 
         sessionSkill != null || sessionReview != null -> {
             val skill = sessionSkill
@@ -143,6 +164,7 @@ fun TpcPlusApp(container: AppContainer) {
                 onUpdate = { updates?.update() },
                 friend = current,
                 onFriend = { choosingFriend = true },
+                onCalendar = { calendarOpen = true },
             )
         }
     }

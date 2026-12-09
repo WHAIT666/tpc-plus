@@ -43,6 +43,7 @@ import io.github.whait666.tpcplus.dayPartOf
 import io.github.whait666.tpcplus.ui.friend.FriendArt
 import io.github.whait666.tpcplus.ui.friend.Mood
 import io.github.whait666.tpcplus.ui.friend.Species
+import io.github.whait666.tpcplus.ui.theme.CalendarIcon
 import io.github.whait666.tpcplus.ui.theme.ChunkyButton
 import io.github.whait666.tpcplus.ui.theme.Coral
 import io.github.whait666.tpcplus.ui.theme.CountdownIcon
@@ -76,6 +77,7 @@ fun HomeScreen(
     onUpdate: () -> Unit = {},
     friend: Friend = DemoFriend,
     onFriend: () -> Unit = {},
+    onCalendar: (() -> Unit)? = null,
     hour: Int = LocalTime.now().hour,
 ) {
     val part = dayPartOf(hour)
@@ -101,6 +103,7 @@ fun HomeScreen(
 
                 is HomeUiState.Ready -> {
                     items(state.tests, key = { it.id }) { test -> TestCard(test, onReview) }
+                    if (onCalendar != null) item { CalendarButton(onCalendar) }
                     item { SectionTitle() }
                     items(state.skills, key = { it.id }) { skill ->
                         SkillCard(skill, skill.id in state.forTest, onStart)
@@ -144,6 +147,35 @@ private fun Header(part: DayPart, friend: Friend, offline: Boolean, onFriend: ()
                 color = Ink.copy(alpha = 0.8f),
             )
         }
+    }
+}
+
+/** Opens the calendar with every test of the term. */
+@Composable
+private fun CalendarButton(onClick: () -> Unit) {
+    ChunkyButton(
+        onClick = onClick,
+        color = Color.White,
+        contentColor = Ink,
+        depth = 4.dp,
+        gloss = false,
+        contentPadding = 14.dp,
+        shape = RoundedCornerShape(22.dp),
+        modifier = Modifier
+            .widthIn(max = MaxContentWidth)
+            .fillMaxWidth()
+            .testTag("open_calendar"),
+    ) {
+        CalendarIcon(40.dp)
+        Text(
+            stringResource(R.string.home_calendar),
+            style = MaterialTheme.typography.titleMedium,
+            color = Ink,
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 14.dp),
+        )
+        Text("▶", color = Coral, style = MaterialTheme.typography.labelLarge)
     }
 }
 

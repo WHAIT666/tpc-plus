@@ -69,6 +69,7 @@ class ScreenshotTest {
             onRetry = {},
             onStart = { _, _ -> },
             update = UpdateState.Available(AppRelease(700, "0.7.0", "https://example.org/a.apk", "0".repeat(64))),
+            onCalendar = {},
             hour = 17,
         )
     }
@@ -147,6 +148,28 @@ class ScreenshotTest {
                 outcomes = listOf(Outcome.CORRECT, Outcome.CORRECT, Outcome.WRONG, Outcome.CORRECT, Outcome.CORRECT),
             ),
             actions = NoActions,
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1200dp-xxhdpi")
+    fun calendar() = shoot("calendar") {
+        io.github.whait666.tpcplus.ui.calendar.CalendarScreen(
+            state = io.github.whait666.tpcplus.ui.calendar.CalendarUiState.Ready(
+                io.github.whait666.tpcplus.ui.calendar.CalendarViewModel.byMonth(
+                    listOf(
+                        UpcomingTest("t_demo0001", "mat", "Matemática", "2030-01-03", 2, emptyList(), true),
+                        UpcomingTest("t_demo0002", "hgp", "História e Geografia de Portugal", "2030-01-08", 7, emptyList(), false),
+                        UpcomingTest("t_demo0003", "mat", "Matemática", "2030-02-14", 44, emptyList(), false),
+                        UpcomingTest("t_demo0004", "hgp", "História e Geografia de Portugal", "2030-03-20", 78, emptyList(), false),
+                    ),
+                ),
+            ),
+            friend = Friend(Species.PANDA, "Bambu"),
+            onBack = {},
+            onReview = {},
+            onRetry = {},
+            thisYear = 2030,
         )
     }
 

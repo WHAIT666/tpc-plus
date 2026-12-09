@@ -17,6 +17,9 @@ interface TpcPlusApi {
     @POST("v1/sessions")
     suspend fun createSession(@Body request: CreateSessionRequest): Session
 
+    @GET("v1/tests")
+    suspend fun allTests(): List<UpcomingTest>
+
     @GET("v1/tests/upcoming")
     suspend fun upcomingTests(): List<UpcomingTest>
 
