@@ -15,6 +15,7 @@ CI regenerates them on every Android build (artifact `screenshots`).
 | Name the friend | [name-friend.png](name-friend.png) |
 | Home: the friend's greeting, update offer, upcoming test, topics | [home.png](home.png) |
 | Home with the system in dark mode (it stays light) | [home-night.png](home-night.png) |
+| The calendar: every test of the term, by month | [calendar.png](calendar.png) |
 | Exercise with the keypad | [exercise.png](exercise.png) |
 | Multiple choice | [choice.png](choice.png) |
 | Right answer, mid-confetti | [feedback-correct.png](feedback-correct.png) |
