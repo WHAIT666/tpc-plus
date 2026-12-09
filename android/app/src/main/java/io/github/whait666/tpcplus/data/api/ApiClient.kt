@@ -22,6 +22,11 @@ interface DeviceApi {
 
     suspend fun startSession(skillId: String, level: Int): ApiResult<Session>
 
+    suspend fun upcomingTests(): ApiResult<List<UpcomingTest>>
+
+    /** A review session that mixes an upcoming test's topics and levels. */
+    suspend fun startReview(testId: String): ApiResult<Session>
+
     /** Grades one answer; [position] counts from 1. Repeating it returns the first result. */
     suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult>
 }
@@ -54,6 +59,10 @@ class ApiClient(
 
     override suspend fun startSession(skillId: String, level: Int): ApiResult<Session> =
         call { createSession(CreateSessionRequest(skillId, level)) }
+
+    override suspend fun upcomingTests(): ApiResult<List<UpcomingTest>> = call { upcomingTests() }
+
+    override suspend fun startReview(testId: String): ApiResult<Session> = call { startTestReview(testId) }
 
     override suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult> =
         call { submitAnswer(sessionId, AnswerRequest(position, ref, answer)) }

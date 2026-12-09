@@ -16,6 +16,12 @@ interface TpcPlusApi {
     @POST("v1/sessions")
     suspend fun createSession(@Body request: CreateSessionRequest): Session
 
+    @GET("v1/tests/upcoming")
+    suspend fun upcomingTests(): List<UpcomingTest>
+
+    @POST("v1/tests/{test_id}/review")
+    suspend fun startTestReview(@Path("test_id") testId: String): Session
+
     @POST("v1/sessions/{session_id}/answers")
     suspend fun submitAnswer(@Path("session_id") sessionId: String, @Body request: AnswerRequest): AnswerResult
 }

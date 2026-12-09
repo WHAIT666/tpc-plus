@@ -30,14 +30,17 @@ import io.github.whait666.tpcplus.ui.session.SessionViewModel
 @Composable
 fun TpcPlusApp(container: AppContainer) {
     var paired by rememberSaveable { mutableStateOf(container.tokens.read() != null) }
-    // The open session, if any: skill, level, and a counter so "Mais uma" gets a new one.
+    // The open session, if any: a skill and level, or a review for a test
+    // (sessionReview), and a counter so "Mais uma" gets a new one.
     var sessionSkill by rememberSaveable { mutableStateOf<String?>(null) }
+    var sessionReview by rememberSaveable { mutableStateOf<String?>(null) }
     var sessionLevel by rememberSaveable { mutableIntStateOf(0) }
     var sessionCount by rememberSaveable { mutableIntStateOf(0) }
 
     val unpair = {
         container.tokens.clear()
         sessionSkill = null
+        sessionReview = null
         paired = false
     }
 
@@ -49,10 +52,15 @@ fun TpcPlusApp(container: AppContainer) {
             PairingScreen(state = state, onCodeChange = vm::onCodeChange, onSubmit = vm::submit)
         }
 
-        sessionSkill != null -> {
-            val skill = sessionSkill!!
+        sessionSkill != null || sessionReview != null -> {
+            val skill = sessionSkill
+            val review = sessionReview
             val level = sessionLevel
-            val vm = viewModel(key = "session-$skill-$level-$sessionCount") { SessionViewModel(container.api, skill, level) }
+            val vm = viewModel(key = "session-$skill-$review-$level-$sessionCount") {
+                SessionViewModel(container.api) {
+                    if (review != null) startReview(review) else startSession(skill!!, level)
+                }
+            }
             val state by vm.state.collectAsStateWithLifecycle()
             LaunchedEffect(state.phase) { if (state.phase == Phase.UNPAIRED) unpair() }
             SessionScreen(
@@ -65,6 +73,7 @@ fun TpcPlusApp(container: AppContainer) {
                     override fun onNext() = vm.next()
                     override fun onExit() {
                         sessionSkill = null
+                        sessionReview = null
                     }
                     override fun onAgain() {
                         sessionCount++
@@ -83,7 +92,13 @@ fun TpcPlusApp(container: AppContainer) {
                 onStart = { skill, level ->
                     sessionLevel = level
                     sessionCount++
+                    sessionReview = null
                     sessionSkill = skill
+                },
+                onReview = { testId ->
+                    sessionCount++
+                    sessionSkill = null
+                    sessionReview = testId
                 },
             )
         }

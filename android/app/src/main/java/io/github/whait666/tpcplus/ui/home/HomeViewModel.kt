@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import io.github.whait666.tpcplus.data.ApiResult
 import io.github.whait666.tpcplus.data.api.DeviceApi
 import io.github.whait666.tpcplus.data.api.Skill
+import io.github.whait666.tpcplus.data.api.UpcomingTest
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,7 +15,15 @@ import kotlinx.coroutines.launch
 sealed interface HomeUiState {
     data object Loading : HomeUiState
 
-    data class Ready(val skills: List<Skill>) : HomeUiState
+    /**
+     * [skills] are already in display order: the topics of the nearest test
+     * first, marked by [forTest] (ADR-024).
+     */
+    data class Ready(
+        val skills: List<Skill>,
+        val tests: List<UpcomingTest> = emptyList(),
+        val forTest: Set<String> = emptySet(),
+    ) : HomeUiState
 
     data class Error(val message: String) : HomeUiState
 
@@ -21,7 +31,7 @@ sealed interface HomeUiState {
     data object Unpaired : HomeUiState
 }
 
-/** Loads the skills she can practise. Step 7 adds sessions on top. */
+/** Loads the skills and the upcoming tests. The tests are a bonus: if they fail, the skills still show. */
 class HomeViewModel(private val api: DeviceApi) : ViewModel() {
     private val _state = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
@@ -33,11 +43,29 @@ class HomeViewModel(private val api: DeviceApi) : ViewModel() {
     fun load() {
         _state.value = HomeUiState.Loading
         viewModelScope.launch {
-            _state.value = when (val result = api.skills()) {
-                is ApiResult.Success -> HomeUiState.Ready(result.value)
-                is ApiResult.Failure ->
-                    if (result.kind == ApiResult.Kind.Unauthorized) HomeUiState.Unpaired else HomeUiState.Error(result.message)
+            val testsCall = async { api.upcomingTests() }
+            val skills = api.skills()
+            val tests = testsCall.await()
+
+            _state.value = when {
+                skills is ApiResult.Failure && skills.kind == ApiResult.Kind.Unauthorized -> HomeUiState.Unpaired
+                tests is ApiResult.Failure && tests.kind == ApiResult.Kind.Unauthorized -> HomeUiState.Unpaired
+                skills is ApiResult.Failure -> HomeUiState.Error(skills.message)
+                else -> ready(
+                    (skills as ApiResult.Success).value,
+                    (tests as? ApiResult.Success)?.value.orEmpty(),
+                )
             }
+        }
+    }
+
+    companion object {
+        /** Puts the nearest test's topics first, keeping the teaching order otherwise. */
+        fun ready(skills: List<Skill>, tests: List<UpcomingTest>): HomeUiState.Ready {
+            val nearest = tests.minByOrNull { it.daysLeft }
+            val forTest = nearest?.topics.orEmpty().toSet()
+            val (first, rest) = skills.partition { it.id in forTest }
+            return HomeUiState.Ready(first + rest, tests.sortedBy { it.daysLeft }, forTest)
         }
     }
 }

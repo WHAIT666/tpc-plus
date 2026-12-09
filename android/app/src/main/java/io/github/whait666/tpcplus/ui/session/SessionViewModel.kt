@@ -8,6 +8,7 @@ import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.DeviceApi
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.Outcome
+import io.github.whait666.tpcplus.data.api.Session
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -61,11 +62,13 @@ data class SessionUiState(
  * One practice session: starts it on the server, collects each answer from
  * the keypad or the option buttons, shows the server's verdict and ends
  * with a summary. Grading always happens on the server.
+ *
+ * [start] asks the server for the session: one skill and level, or a review
+ * for an upcoming test. Everything after that is the same.
  */
 class SessionViewModel(
     private val api: DeviceApi,
-    private val skillId: String,
-    private val level: Int,
+    private val start: suspend DeviceApi.() -> ApiResult<Session>,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SessionUiState())
     val state: StateFlow<SessionUiState> = _state.asStateFlow()
@@ -74,13 +77,13 @@ class SessionViewModel(
     private var pendingAnswer: String? = null
 
     init {
-        start()
+        begin()
     }
 
-    private fun start() {
+    private fun begin() {
         _state.value = SessionUiState(phase = Phase.LOADING)
         viewModelScope.launch {
-            when (val result = api.startSession(skillId, level)) {
+            when (val result = api.start()) {
                 is ApiResult.Success -> {
                     sessionId = result.value.sessionId
                     val exercises = result.value.exercises
