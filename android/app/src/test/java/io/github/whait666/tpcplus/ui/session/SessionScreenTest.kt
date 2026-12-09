@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
@@ -18,9 +19,15 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
-/** The session screen's controls, rendered on the JVM with Robolectric. */
+/**
+ * The session screen's controls, rendered on the JVM with Robolectric at the
+ * size of her tablet. Clicks scroll to their target first, so the tests also
+ * hold on a small screen where the keypad scrolls.
+ */
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w800dp-h1280dp-xhdpi")
 class SessionScreenTest {
     @get:Rule
     val compose = createComposeRule()
@@ -60,10 +67,10 @@ class SessionScreenTest {
     @Test
     fun fractionKeypadHasASlashButNoComma() {
         val recorder = show(exerciseState(AnswerKind.FRACTION))
-        compose.onNodeWithTag("key_slash").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("key_slash").performScrollTo().assertIsDisplayed().performClick()
         compose.onNodeWithTag("key_comma").assertDoesNotExist()
-        compose.onNodeWithTag("key_7").performClick()
-        compose.onNodeWithTag("key_delete").performClick()
+        compose.onNodeWithTag("key_7").performScrollTo().performClick()
+        compose.onNodeWithTag("key_delete").performScrollTo().performClick()
         assertEquals(listOf("key:Slash", "key:Digit(digit=7)", "key:Delete"), recorder.calls)
     }
 
@@ -79,7 +86,7 @@ class SessionScreenTest {
         val recorder = show(exerciseState(AnswerKind.DECIMAL, input = "0,75"))
         compose.onNodeWithTag("answer").assertIsDisplayed()
         compose.onNodeWithText("0,75").assertIsDisplayed()
-        compose.onNodeWithTag("submit").assertIsEnabled().performClick()
+        compose.onNodeWithTag("submit").performScrollTo().assertIsEnabled().performClick()
         assertEquals(listOf("submit"), recorder.calls)
     }
 
@@ -87,7 +94,7 @@ class SessionScreenTest {
     fun choicesAreButtons() {
         val recorder = show(exerciseState(AnswerKind.CHOICE))
         compose.onNodeWithTag("submit").assertDoesNotExist()
-        compose.onNodeWithTag("option_1").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("option_1").performScrollTo().assertIsDisplayed().performClick()
         assertEquals(listOf("choose:1"), recorder.calls)
     }
 
@@ -103,7 +110,7 @@ class SessionScreenTest {
         compose.onNodeWithText(verdict.message).assertIsDisplayed()
         compose.onNodeWithText(verdict.hint!!).assertIsDisplayed()
         compose.onNodeWithTag("option_0").assertDoesNotExist()
-        compose.onNodeWithTag("next").performClick()
+        compose.onNodeWithTag("next").performScrollTo().performClick()
         assertEquals(listOf("next"), recorder.calls)
     }
 
