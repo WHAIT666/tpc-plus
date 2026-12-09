@@ -61,8 +61,28 @@ Run in `~/tpcplus` on the server.
 | List devices | `docker compose exec api /admin devices` |
 | Revoke a device | `docker compose exec api /admin revoke d_xxxxxxxx` |
 | Practice report (days in Lisbon time) | `docker compose exec api /admin report` |
+| Upcoming school tests | `docker compose exec api /admin tests list` |
+| The release devices update to | `docker compose exec api /admin release show` |
 | Logs | `docker compose logs -f --tail 100` |
 | Roll back | set `TPCPLUS_TAG` in `.env` to an earlier commit's tag, then `docker compose up -d` |
+
+## Releasing the app
+
+Apps installed from a release update themselves ([ADR-023](../docs/adr/023-sideloaded-apk-with-in-app-update.md)).
+
+1. Merge the change to `main` and wait for CI to pass.
+2. Tag and push from `main`: `git tag v0.6.0 && git push origin v0.6.0`. The version code comes from the tag: `vX.Y.Z` becomes `X*10000 + Y*100 + Z`, so every new tag must be higher than the last.
+3. The `app release` workflow then does the rest:
+   - It checks that the tag is on `main`.
+   - It runs the tests.
+   - It builds and signs the APK, and checks that the APK carries the TPC+ release certificate.
+   - It publishes the APK on GitHub Releases.
+   - It runs `/admin release set` on the server.
+4. On the tablet, the home screen shows *Há uma versão nova do TPC+!*. Tap **Atualizar**, then confirm in Android's prompt.
+
+The release key is `private/release-signing/` (never committed) and the CI secrets `ANDROID_RELEASE_KEYSTORE_BASE64` and `ANDROID_RELEASE_PASSWORD`. **Keep an offline copy of the key:** if it is lost, no installed app can be updated again, and every device must uninstall, reinstall and pair again.
+
+To stop an update from spreading, publish a newer tag with the fix. Android does not install an older version code over a newer one.
 
 ## Backups
 
