@@ -1,0 +1,124 @@
+package io.github.whait666.tpcplus.ui.session
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import io.github.whait666.tpcplus.data.api.AnswerKind
+import io.github.whait666.tpcplus.data.api.AnswerResult
+import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.Outcome
+import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+/** The session screen's controls, rendered on the JVM with Robolectric. */
+@RunWith(RobolectricTestRunner::class)
+class SessionScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private class Recorder : SessionActions {
+        val calls = mutableListOf<String>()
+        override fun onKey(key: Key) { calls += "key:$key" }
+        override fun onSubmit() { calls += "submit" }
+        override fun onChoose(option: Int) { calls += "choose:$option" }
+        override fun onRetry() { calls += "retry" }
+        override fun onNext() { calls += "next" }
+        override fun onExit() { calls += "exit" }
+        override fun onAgain() { calls += "again" }
+    }
+
+    private fun exercise(kind: AnswerKind) = Exercise(
+        ref = "r",
+        prompt = "Qual destas frações é equivalente a 3/5?",
+        kind = kind,
+        options = if (kind == AnswerKind.CHOICE) listOf("6/10", "5/7", "6/5", "5/3") else null,
+    )
+
+    private fun show(state: SessionUiState): Recorder {
+        val recorder = Recorder()
+        compose.setContent { TpcPlusTheme { SessionScreen(state, recorder) } }
+        return recorder
+    }
+
+    private fun exerciseState(kind: AnswerKind, input: String = "", feedback: AnswerResult? = null) = SessionUiState(
+        phase = Phase.EXERCISE,
+        exercises = List(5) { exercise(kind) },
+        input = input,
+        feedback = feedback,
+        outcomes = List(5) { null },
+    )
+
+    @Test
+    fun fractionKeypadHasASlashButNoComma() {
+        val recorder = show(exerciseState(AnswerKind.FRACTION))
+        compose.onNodeWithTag("key_slash").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("key_comma").assertDoesNotExist()
+        compose.onNodeWithTag("key_7").performClick()
+        compose.onNodeWithTag("key_delete").performClick()
+        assertEquals(listOf("key:Slash", "key:Digit(digit=7)", "key:Delete"), recorder.calls)
+    }
+
+    @Test
+    fun okNeedsAnAnswer() {
+        show(exerciseState(AnswerKind.INTEGER))
+        compose.onNodeWithTag("submit").assertIsNotEnabled()
+        compose.onNodeWithTag("key_slash").assertDoesNotExist()
+    }
+
+    @Test
+    fun okSendsTheTypedAnswer() {
+        val recorder = show(exerciseState(AnswerKind.DECIMAL, input = "0,75"))
+        compose.onNodeWithTag("answer").assertIsDisplayed()
+        compose.onNodeWithText("0,75").assertIsDisplayed()
+        compose.onNodeWithTag("submit").assertIsEnabled().performClick()
+        assertEquals(listOf("submit"), recorder.calls)
+    }
+
+    @Test
+    fun choicesAreButtons() {
+        val recorder = show(exerciseState(AnswerKind.CHOICE))
+        compose.onNodeWithTag("submit").assertDoesNotExist()
+        compose.onNodeWithTag("option_1").assertIsDisplayed().performClick()
+        assertEquals(listOf("choose:1"), recorder.calls)
+    }
+
+    @Test
+    fun feedbackShowsTheMessageAndTheHint() {
+        val verdict = AnswerResult(
+            outcome = Outcome.WRONG,
+            expected = "6/10",
+            message = "Ainda não. A resposta certa é a opção 1: 6/10.",
+            hint = "Trocaste o numerador com o denominador.",
+        )
+        val recorder = show(exerciseState(AnswerKind.CHOICE, feedback = verdict))
+        compose.onNodeWithText(verdict.message).assertIsDisplayed()
+        compose.onNodeWithText(verdict.hint!!).assertIsDisplayed()
+        compose.onNodeWithTag("option_0").assertDoesNotExist()
+        compose.onNodeWithTag("next").performClick()
+        assertEquals(listOf("next"), recorder.calls)
+    }
+
+    @Test
+    fun summaryShowsTheScore() {
+        val recorder = show(
+            SessionUiState(
+                phase = Phase.SUMMARY,
+                exercises = List(5) { exercise(AnswerKind.INTEGER) },
+                outcomes = listOf(Outcome.CORRECT, Outcome.CORRECT, Outcome.WRONG, Outcome.NOT_SIMPLIFIED, Outcome.CORRECT),
+            ),
+        )
+        compose.onNodeWithTag("score").assertTextEquals("3 de 5 certas")
+        compose.onNodeWithText("Muito bem!").assertIsDisplayed()
+        compose.onNodeWithTag("again").performClick()
+        assertEquals(listOf("again"), recorder.calls)
+    }
+}

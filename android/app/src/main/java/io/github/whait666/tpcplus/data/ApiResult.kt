@@ -13,6 +13,9 @@ sealed interface ApiResult<out T> {
         /** The server refused the device token or the pairing code. */
         Unauthorized,
 
+        /** The exercise's generator version is gone (410): retrying cannot help. */
+        Gone,
+
         /** Any other error the server reported. */
         Server,
     }

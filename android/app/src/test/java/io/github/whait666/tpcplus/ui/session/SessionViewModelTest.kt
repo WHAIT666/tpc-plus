@@ -1,0 +1,234 @@
+package io.github.whait666.tpcplus.ui.session
+
+import io.github.whait666.tpcplus.FakeApi
+import io.github.whait666.tpcplus.SentAnswer
+import io.github.whait666.tpcplus.data.ApiResult
+import io.github.whait666.tpcplus.data.api.AnswerKind
+import io.github.whait666.tpcplus.data.api.AnswerResult
+import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.Outcome
+import io.github.whait666.tpcplus.data.api.Session
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class SessionViewModelTest {
+    private val dispatcher = StandardTestDispatcher()
+
+    @Before
+    fun setUp() = Dispatchers.setMain(dispatcher)
+
+    @After
+    fun tearDown() = Dispatchers.resetMain()
+
+    private fun session(vararg kinds: AnswerKind) = Session(
+        sessionId = "s_1",
+        skillId = "mat.fracoes_equivalentes",
+        level = 1,
+        exercises = kinds.mapIndexed { i, kind ->
+            Exercise(
+                ref = "mat.fracoes_equivalentes@1:1:${100 + i}",
+                prompt = "Exercício $i",
+                kind = kind,
+                options = if (kind == AnswerKind.CHOICE) listOf("a", "b", "c", "d") else null,
+            )
+        },
+    )
+
+    private val fiveFractions = session(*Array(5) { AnswerKind.FRACTION })
+
+    private fun TestScope.started(api: FakeApi): SessionViewModel {
+        val vm = SessionViewModel(api, "mat.fracoes_equivalentes", 1)
+        advanceUntilIdle()
+        return vm
+    }
+
+    private fun SessionViewModel.type(text: String) = text.forEach { c ->
+        onKey(
+            when (c) {
+                '/' -> Key.Slash
+                ',' -> Key.Comma
+                else -> Key.Digit(c)
+            },
+        )
+    }
+
+    @Test
+    fun startsWithTheFirstExercise() = runTest(dispatcher) {
+        val vm = started(FakeApi(sessionResult = ApiResult.Success(fiveFractions)))
+        val s = vm.state.value
+        assertEquals(Phase.EXERCISE, s.phase)
+        assertEquals(0, s.index)
+        assertEquals(5, s.outcomes.size)
+        assertEquals(Key.Slash, s.extraKey)
+    }
+
+    @Test
+    fun theKeypadOnlyTypesWhatTheKindAccepts() = runTest(dispatcher) {
+        val vm = started(FakeApi(sessionResult = ApiResult.Success(session(AnswerKind.INTEGER, AnswerKind.DECIMAL))))
+        vm.type("1/2,3")
+        assertEquals("123", vm.state.value.input) // no / or , for an integer
+        vm.onKey(Key.Delete)
+        assertEquals("12", vm.state.value.input)
+        repeat(20) { vm.onKey(Key.Digit('9')) }
+        assertEquals(SessionViewModel.MAX_INPUT, vm.state.value.input.length)
+    }
+
+    @Test
+    fun aCorrectAnswerShowsFeedbackThenMovesOn() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions))
+        val vm = started(api)
+
+        vm.type("3/4")
+        vm.submit()
+        advanceUntilIdle()
+
+        assertEquals(listOf(SentAnswer("s_1", 1, "mat.fracoes_equivalentes@1:1:100", "3/4")), api.answers)
+        assertEquals(Outcome.CORRECT, vm.state.value.feedback?.outcome)
+        assertEquals(Outcome.CORRECT, vm.state.value.outcomes[0])
+
+        vm.next()
+        assertEquals(1, vm.state.value.index)
+        assertEquals("", vm.state.value.input)
+        assertNull(vm.state.value.feedback)
+    }
+
+    @Test
+    fun invalidInputIsAHintNotAnAttempt() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) {
+            ApiResult.Success(AnswerResult(Outcome.INVALID_INPUT, message = "O denominador não pode ser 0. Tenta outra vez."))
+        }
+        val vm = started(api)
+
+        vm.type("1/0")
+        vm.submit()
+        advanceUntilIdle()
+
+        val s = vm.state.value
+        assertEquals("O denominador não pode ser 0. Tenta outra vez.", s.hint)
+        assertNull(s.feedback)
+        assertEquals("1/0", s.input) // kept, so she can fix it
+        assertNull(s.outcomes[0])
+
+        vm.onKey(Key.Delete)
+        assertNull("typing clears the hint", vm.state.value.hint)
+    }
+
+    @Test
+    fun offlineRetriesTheSameAnswer() = runTest(dispatcher) {
+        var offline = true
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) {
+            if (offline) ApiResult.Failure("Sem ligação.", ApiResult.Kind.Offline)
+            else ApiResult.Success(AnswerResult(Outcome.WRONG, "3/4", "Ainda não."))
+        }
+        val vm = started(api)
+
+        vm.type("1/2")
+        vm.submit()
+        advanceUntilIdle()
+        assertEquals("Sem ligação.", vm.state.value.error)
+        assertFalse(vm.state.value.canSubmit)
+
+        offline = false
+        vm.retry()
+        advanceUntilIdle()
+
+        assertEquals(2, api.answers.size)
+        assertEquals("the retry is the same answer at the same position", api.answers[0], api.answers[1])
+        assertEquals(Outcome.WRONG, vm.state.value.feedback?.outcome)
+        assertNull(vm.state.value.error)
+    }
+
+    @Test
+    fun choicesAreAnsweredWithTheNumberFromOne() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(session(AnswerKind.CHOICE)))
+        val vm = started(api)
+
+        vm.type("12") // the keypad does nothing on a choice
+        assertEquals("", vm.state.value.input)
+
+        vm.choose(1)
+        advanceUntilIdle()
+        assertEquals("2", api.answers.single().answer)
+    }
+
+    @Test
+    fun aDoubleTapSendsOnce() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions))
+        val vm = started(api)
+        vm.type("3/4")
+        vm.submit()
+        vm.submit()
+        advanceUntilIdle()
+        assertEquals(1, api.answers.size)
+    }
+
+    @Test
+    fun theSummaryCountsCorrectAndAlmost() = runTest(dispatcher) {
+        val outcomes = listOf(Outcome.CORRECT, Outcome.WRONG, Outcome.NOT_SIMPLIFIED, Outcome.CORRECT, Outcome.CORRECT)
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) { sent ->
+            ApiResult.Success(AnswerResult(outcomes[sent.position - 1], "3/4", "…"))
+        }
+        val vm = started(api)
+
+        repeat(5) {
+            vm.type("6/8")
+            vm.submit()
+            advanceUntilIdle()
+            assertEquals(it == 4, vm.state.value.isLast)
+            vm.next()
+        }
+
+        val s = vm.state.value
+        assertEquals(Phase.SUMMARY, s.phase)
+        assertEquals(3, s.correct)
+        assertEquals(1, s.almost)
+        assertEquals((1..5).toList(), api.answers.map { it.position })
+    }
+
+    @Test
+    fun aRevokedDeviceEndsTheSession() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) {
+            ApiResult.Failure("x", ApiResult.Kind.Unauthorized)
+        }
+        val vm = started(api)
+        vm.type("1")
+        vm.submit()
+        advanceUntilIdle()
+        assertEquals(Phase.UNPAIRED, vm.state.value.phase)
+    }
+
+    @Test
+    fun aRetiredExerciseCannotBeRetried() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) {
+            ApiResult.Failure("Este exercício mudou. Começa uma nova sessão.", ApiResult.Kind.Gone)
+        }
+        val vm = started(api)
+        vm.type("1")
+        vm.submit()
+        advanceUntilIdle()
+        assertEquals(Phase.FAILED, vm.state.value.phase)
+        assertEquals("Este exercício mudou. Começa uma nova sessão.", vm.state.value.error)
+    }
+
+    @Test
+    fun aSessionThatCannotStartSaysWhy() = runTest(dispatcher) {
+        val vm = started(FakeApi(sessionResult = ApiResult.Failure("Sem ligação.", ApiResult.Kind.Offline)))
+        assertEquals(Phase.FAILED, vm.state.value.phase)
+        assertEquals("Sem ligação.", vm.state.value.error)
+        assertTrue(vm.state.value.exercises.isEmpty())
+    }
+}

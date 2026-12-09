@@ -2,7 +2,9 @@ package io.github.whait666.tpcplus
 
 import io.github.whait666.tpcplus.data.ApiResult
 import io.github.whait666.tpcplus.data.TokenStore
+import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.DeviceApi
+import io.github.whait666.tpcplus.data.api.Session
 import io.github.whait666.tpcplus.data.api.Skill
 
 class FakeTokenStore(var token: String? = null) : TokenStore {
@@ -17,11 +19,20 @@ class FakeTokenStore(var token: String? = null) : TokenStore {
     }
 }
 
+/** One answer the session sent: what a test can assert about the wire. */
+data class SentAnswer(val sessionId: String, val position: Int, val ref: String, val answer: String)
+
 class FakeApi(
     var pairResult: ApiResult<String> = ApiResult.Success("token"),
     var skillsResult: ApiResult<List<Skill>> = ApiResult.Success(emptyList()),
+    var sessionResult: ApiResult<Session>? = null,
+    /** Decides each answer's result; by default every answer is correct. */
+    var grade: (SentAnswer) -> ApiResult<AnswerResult> = {
+        ApiResult.Success(AnswerResult(io.github.whait666.tpcplus.data.api.Outcome.CORRECT, "x", "Certo!"))
+    },
 ) : DeviceApi {
     val pairedCodes = mutableListOf<String>()
+    val answers = mutableListOf<SentAnswer>()
 
     override suspend fun pair(code: String): ApiResult<String> {
         pairedCodes += code
@@ -29,4 +40,13 @@ class FakeApi(
     }
 
     override suspend fun skills(): ApiResult<List<Skill>> = skillsResult
+
+    override suspend fun startSession(skillId: String, level: Int): ApiResult<Session> =
+        sessionResult ?: error("startSession not expected")
+
+    override suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult> {
+        val sent = SentAnswer(sessionId, position, ref, answer)
+        answers += sent
+        return grade(sent)
+    }
 }

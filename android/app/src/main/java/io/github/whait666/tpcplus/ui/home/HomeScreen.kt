@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -17,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,6 +35,7 @@ import java.time.LocalTime
 fun HomeScreen(
     state: HomeUiState,
     onRetry: () -> Unit,
+    onStart: (skillId: String, level: Int) -> Unit,
     hour: Int = LocalTime.now().hour,
 ) {
     val greeting = when (dayPartOf(hour)) {
@@ -69,14 +72,8 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         contentPadding = PaddingValues(bottom = 24.dp),
                     ) {
-                        items(state.skills, key = { it.id }) { skill -> SkillCard(skill) }
+                        items(state.skills, key = { it.id }) { skill -> SkillCard(skill, onStart) }
                     }
-                    Text(
-                        text = stringResource(R.string.home_coming_soon),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
                 }
             }
         }
@@ -84,14 +81,25 @@ fun HomeScreen(
 }
 
 @Composable
-private fun SkillCard(skill: Skill) {
+private fun SkillCard(skill: Skill, onStart: (String, Int) -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(skill.title, style = MaterialTheme.typography.titleLarge)
-            Text(
-                text = skill.levels.joinToString(" · ") { it.description },
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            skill.levels.forEach { level ->
+                FilledTonalButton(
+                    onClick = { onStart(skill.id, level.level) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("start_${skill.id}_${level.level}"),
+                ) {
+                    Text(
+                        text = stringResource(R.string.home_level, level.level, level.description),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
         }
     }
 }
@@ -105,6 +113,7 @@ private fun HomeScreenPreview() {
                 listOf(Skill("mat.fracoes_equivalentes", "Frações equivalentes", listOf(SkillLevel(1, "Completar: 2/3 = ?/12")))),
             ),
             onRetry = {},
+            onStart = { _, _ -> },
             hour = 17,
         )
     }

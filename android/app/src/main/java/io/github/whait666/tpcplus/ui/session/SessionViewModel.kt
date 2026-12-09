@@ -1,0 +1,184 @@
+package io.github.whait666.tpcplus.ui.session
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.whait666.tpcplus.data.ApiResult
+import io.github.whait666.tpcplus.data.api.AnswerKind
+import io.github.whait666.tpcplus.data.api.AnswerResult
+import io.github.whait666.tpcplus.data.api.DeviceApi
+import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.Outcome
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/** A key on the maths keypad. */
+sealed interface Key {
+    data class Digit(val digit: Char) : Key
+
+    data object Slash : Key
+
+    data object Comma : Key
+
+    data object Delete : Key
+}
+
+enum class Phase { LOADING, EXERCISE, SUMMARY, FAILED, UNPAIRED }
+
+data class SessionUiState(
+    val phase: Phase = Phase.LOADING,
+    val exercises: List<Exercise> = emptyList(),
+    val index: Int = 0,
+    val input: String = "",
+    val busy: Boolean = false,
+    /** Why the last input could not be read; she tries again. */
+    val hint: String? = null,
+    /** The verdict on the current exercise, once graded. */
+    val feedback: AnswerResult? = null,
+    /** A network or server problem; [SessionViewModel.retry] resends the same answer. */
+    val error: String? = null,
+    /** Outcome per position, null until graded. */
+    val outcomes: List<Outcome?> = emptyList(),
+) {
+    val exercise: Exercise? get() = exercises.getOrNull(index)
+    val isLast: Boolean get() = index == exercises.lastIndex
+    val canSubmit: Boolean get() = input.isNotEmpty() && !busy && feedback == null && error == null
+    val correct: Int get() = outcomes.count { it == Outcome.CORRECT }
+    val almost: Int get() = outcomes.count { it == Outcome.NOT_SIMPLIFIED }
+
+    /** The extra key the exercise's kind accepts besides digits. */
+    val extraKey: Key?
+        get() = when (exercise?.kind) {
+            AnswerKind.FRACTION -> Key.Slash
+            AnswerKind.DECIMAL -> Key.Comma
+            else -> null
+        }
+}
+
+/**
+ * One practice session: starts it on the server, collects each answer from
+ * the keypad or the option buttons, shows the server's verdict and ends
+ * with a summary. Grading always happens on the server.
+ */
+class SessionViewModel(
+    private val api: DeviceApi,
+    private val skillId: String,
+    private val level: Int,
+) : ViewModel() {
+    private val _state = MutableStateFlow(SessionUiState())
+    val state: StateFlow<SessionUiState> = _state.asStateFlow()
+
+    private var sessionId: String? = null
+    private var pendingAnswer: String? = null
+
+    init {
+        start()
+    }
+
+    private fun start() {
+        _state.value = SessionUiState(phase = Phase.LOADING)
+        viewModelScope.launch {
+            when (val result = api.startSession(skillId, level)) {
+                is ApiResult.Success -> {
+                    sessionId = result.value.sessionId
+                    val exercises = result.value.exercises
+                    _state.value = SessionUiState(
+                        phase = Phase.EXERCISE,
+                        exercises = exercises,
+                        outcomes = List(exercises.size) { null },
+                    )
+                }
+                is ApiResult.Failure -> _state.value = failed(result)
+            }
+        }
+    }
+
+    fun onKey(key: Key) {
+        val s = _state.value
+        if (s.busy || s.feedback != null || s.exercise?.kind == AnswerKind.CHOICE) return
+        val next = when (key) {
+            Key.Delete -> s.input.dropLast(1)
+            is Key.Digit -> if (key.digit.isDigit()) s.input + key.digit else s.input
+            Key.Slash, Key.Comma -> if (key == s.extraKey) s.input + symbol(key) else s.input
+        }
+        if (next.length > MAX_INPUT) return
+        _state.update { it.copy(input = next, hint = null) }
+    }
+
+    fun submit() {
+        if (!_state.value.canSubmit) return
+        send(_state.value.input)
+    }
+
+    /** Chooses an option of a choice exercise; [option] counts from 0. */
+    fun choose(option: Int) {
+        val s = _state.value
+        if (s.busy || s.feedback != null || s.error != null || s.exercise?.kind != AnswerKind.CHOICE) return
+        // The contract: a choice is answered with the number shown, from 1.
+        send((option + 1).toString())
+    }
+
+    /** Resends the answer that failed to reach the server. The server never counts it twice. */
+    fun retry() {
+        val answer = pendingAnswer ?: return
+        if (_state.value.busy) return
+        _state.update { it.copy(error = null) }
+        send(answer)
+    }
+
+    fun next() {
+        val s = _state.value
+        if (s.feedback == null) return
+        _state.update {
+            if (it.isLast) it.copy(phase = Phase.SUMMARY)
+            else it.copy(index = it.index + 1, input = "", hint = null, feedback = null)
+        }
+    }
+
+    private fun send(answer: String) {
+        val id = sessionId ?: return
+        val s = _state.value
+        val exercise = s.exercise ?: return
+        val position = s.index + 1
+        pendingAnswer = answer
+
+        _state.update { it.copy(busy = true, hint = null, error = null) }
+        viewModelScope.launch {
+            val result = api.answer(id, position, exercise.ref, answer)
+            _state.update { current ->
+                when (result) {
+                    is ApiResult.Success -> {
+                        pendingAnswer = null
+                        val verdict = result.value
+                        if (verdict.outcome == Outcome.INVALID_INPUT) {
+                            current.copy(busy = false, hint = verdict.message)
+                        } else {
+                            val outcomes = current.outcomes.toMutableList().also { it[current.index] = verdict.outcome }
+                            current.copy(busy = false, feedback = verdict, outcomes = outcomes)
+                        }
+                    }
+                    is ApiResult.Failure -> when (result.kind) {
+                        ApiResult.Kind.Unauthorized, ApiResult.Kind.Gone -> failed(result)
+                        else -> current.copy(busy = false, error = result.message)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun failed(result: ApiResult.Failure): SessionUiState =
+        if (result.kind == ApiResult.Kind.Unauthorized) {
+            SessionUiState(phase = Phase.UNPAIRED)
+        } else {
+            SessionUiState(phase = Phase.FAILED, error = result.message)
+        }
+
+    private fun symbol(key: Key): Char = if (key == Key.Slash) '/' else ','
+
+    companion object {
+        /** Far below the server's 32, enough for any answer in M2. */
+        const val MAX_INPUT = 12
+    }
+}
