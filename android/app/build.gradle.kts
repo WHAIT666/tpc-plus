@@ -5,7 +5,12 @@ plugins {
 
 android {
     namespace = "io.github.whait666.tpcplus"
-    compileSdk = 37
+    // Compose 1.13 needs the 37.1+ SDK; 37.2 is the latest stable.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.whait666.tpcplus"
