@@ -1,6 +1,12 @@
 package io.github.whait666.tpcplus.ui.session
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +38,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -153,11 +165,12 @@ private fun ProgressDots(state: SessionUiState) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("progress")) {
         state.outcomes.forEachIndexed { i, outcome ->
             val graded = outcome?.takeIf { it != Outcome.INVALID_INPUT }
-            val color = when {
+            val target = when {
                 graded != null -> feedbackColors(graded).accent
                 i == state.index -> MaterialTheme.colorScheme.primary
                 else -> MaterialTheme.colorScheme.surfaceVariant
             }
+            val color by animateColorAsState(target, tween(400), label = "dot")
             Box(
                 Modifier
                     .size(16.dp)
@@ -260,10 +273,20 @@ private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, onNext: () ->
     // The server's message already says "Certo!", "Quase!" or "Ainda não";
     // the colour carries the verdict at a glance.
     val colors = feedbackColors(feedback.outcome)
+    // The card pops in; a correct answer bounces a little more.
+    val scale = remember(feedback) { Animatable(0.85f) }
+    LaunchedEffect(feedback) {
+        val bounce = if (feedback.outcome == Outcome.CORRECT) Spring.DampingRatioMediumBouncy else Spring.DampingRatioNoBouncy
+        scale.animateTo(1f, spring(dampingRatio = bounce, stiffness = Spring.StiffnessMediumLow))
+    }
     Card(
         colors = CardDefaults.cardColors(containerColor = colors.container, contentColor = colors.content),
         modifier = Modifier
             .fillMaxWidth()
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+            }
             .testTag("feedback"),
     ) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -299,11 +322,15 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions) {
         state.correct * 2 >= total -> R.string.summary_good
         else -> R.string.summary_keep_going
     }
+    // The score counts up from 0, a small reward for finishing.
+    var target by remember { mutableIntStateOf(0) }
+    LaunchedEffect(state.correct) { target = state.correct }
+    val shown by animateIntAsState(target, tween(durationMillis = 150 * state.correct.coerceAtLeast(1)), label = "score")
     Centered {
         Text(stringResource(praise), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(12.dp))
         Text(
-            text = stringResource(R.string.summary_score, state.correct, total),
+            text = stringResource(R.string.summary_score, shown, total),
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.testTag("score"),
         )

@@ -12,7 +12,6 @@
     <string name="pairing_submit">Ligar</string>
 
     <string name="home_choose_topic">Temas para praticar</string>
-    <string name="home_level">Nível %1$d · %2$s</string>
 
     <string name="test_in_days">Teste de %1$s daqui a %2$d dias</string>
     <string name="test_tomorrow">Teste de %1$s amanhã</string>

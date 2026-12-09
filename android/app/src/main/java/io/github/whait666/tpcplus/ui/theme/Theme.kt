@@ -44,6 +44,15 @@ fun feedbackColors(outcome: Outcome, darkTheme: Boolean = isSystemInDarkTheme())
     }
 
 private val Amber = Color(0xFFFFB300)
+private val Sky = Color(0xFF3D8BFD)
+
+/** Each topic's accent, so she recognises a topic by its colour. */
+fun topicColor(skillId: String): Color = when (skillId) {
+    "mat.fracoes_equivalentes" -> Mint
+    "mat.fracoes_somar_subtrair" -> Coral
+    "mat.fracao_de_quantidade" -> Sky
+    else -> Violet
+}
 
 @Composable
 fun TpcPlusTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
