@@ -219,6 +219,12 @@ paths:
                 $ref: "#/components/schemas/AppRelease"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No release has been published yet; the app keeps its version.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 
 components:
   securitySchemes:

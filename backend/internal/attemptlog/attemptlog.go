@@ -1,0 +1,215 @@
+// Package attemptlog keeps the M2 record of sessions and graded answers in
+// an append-only JSONL file (ADR-021). M3 replaces it with Postgres.
+//
+// Each line is one Event. On Open the file is read back to rebuild the
+// index of sessions and graded positions, so a restart loses nothing and a
+// retried answer is never counted twice. The log holds no names and no free
+// text beyond what the child typed as an answer.
+package attemptlog
+
+import (
+	"bufio"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"slices"
+	"sync"
+	"time"
+)
+
+// Event types.
+const (
+	TypeSession = "session"
+	TypeAttempt = "attempt"
+)
+
+// ErrDuplicateSession is returned when a session ID is already in the log.
+var ErrDuplicateSession = errors.New("session already exists")
+
+// Event is one line of the log.
+type Event struct {
+	Type    string    `json:"type"`
+	Time    time.Time `json:"t"`
+	Device  string    `json:"device"`
+	Session string    `json:"session"`
+
+	// For TypeSession: what was started, and the reference of each exercise
+	// in order.
+	Skill string   `json:"skill,omitempty"`
+	Level int      `json:"level,omitempty"`
+	Refs  []string `json:"refs,omitempty"`
+
+	// For TypeAttempt: one graded answer. Position counts from 1.
+	Position int    `json:"position,omitempty"`
+	Ref      string `json:"ref,omitempty"`
+	Answer   string `json:"answer,omitempty"`
+	Outcome  string `json:"outcome,omitempty"`
+}
+
+// Session is a started session.
+type Session struct {
+	ID      string
+	Device  string
+	Skill   string
+	Level   int
+	Refs    []string
+	Started time.Time
+}
+
+type position struct {
+	session string
+	n       int
+}
+
+// Log is the attempt log. It is safe for concurrent use.
+type Log struct {
+	mu       sync.Mutex
+	f        *os.File
+	sessions map[string]Session
+	graded   map[position]Event
+	skipped  int
+}
+
+// Open reads the log at path, creating it if needed, and keeps it open for
+// appending. Lines that cannot be read (a write cut short by a crash) are
+// skipped and counted; see Skipped.
+func Open(path string) (*Log, error) {
+	l := &Log{sessions: map[string]Session{}, graded: map[position]Event{}}
+
+	if err := l.load(path); err != nil {
+		return nil, fmt.Errorf("open attempt log: %w", err)
+	}
+
+	// 0600: the log is about a child; only the service user may read it.
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
+	if err != nil {
+		return nil, fmt.Errorf("open attempt log: %w", err)
+	}
+	l.f = f
+	return l, nil
+}
+
+func (l *Log) load(path string) error {
+	f, err := os.Open(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer func() { _ = f.Close() }() // read-only: nothing to lose on close
+
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+	for sc.Scan() {
+		var e Event
+		if err := json.Unmarshal(sc.Bytes(), &e); err != nil {
+			l.skipped++
+			continue
+		}
+		l.apply(e)
+	}
+	return sc.Err()
+}
+
+// apply adds an event to the in-memory index. Callers hold mu, or own l.
+func (l *Log) apply(e Event) {
+	switch e.Type {
+	case TypeSession:
+		l.sessions[e.Session] = Session{
+			ID: e.Session, Device: e.Device, Skill: e.Skill, Level: e.Level,
+			Refs: e.Refs, Started: e.Time,
+		}
+	case TypeAttempt:
+		k := position{e.Session, e.Position}
+		if _, done := l.graded[k]; !done {
+			l.graded[k] = e
+		}
+	default:
+		l.skipped++
+	}
+}
+
+// Skipped returns how many lines Open could not read.
+func (l *Log) Skipped() int {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.skipped
+}
+
+// StartSession records a new session.
+func (l *Log) StartSession(s Session) error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	if _, ok := l.sessions[s.ID]; ok {
+		return fmt.Errorf("start session %s: %w", s.ID, ErrDuplicateSession)
+	}
+	e := Event{
+		Type: TypeSession, Time: s.Started.UTC(), Device: s.Device, Session: s.ID,
+		Skill: s.Skill, Level: s.Level, Refs: slices.Clone(s.Refs),
+	}
+	if err := l.write(e); err != nil {
+		return fmt.Errorf("start session %s: %w", s.ID, err)
+	}
+	l.apply(e)
+	return nil
+}
+
+// Session returns a started session.
+func (l *Log) Session(id string) (Session, bool) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	s, ok := l.sessions[id]
+	s.Refs = slices.Clone(s.Refs)
+	return s, ok
+}
+
+// Graded returns the graded answer for a session's position, if there is
+// one.
+func (l *Log) Graded(session string, pos int) (Event, bool) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	e, ok := l.graded[position{session, pos}]
+	return e, ok
+}
+
+// RecordAttempt stores a graded answer unless that position already has
+// one. It returns the event that is now final for the position, and whether
+// it is the one just given.
+func (l *Log) RecordAttempt(e Event) (final Event, recorded bool, err error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	if prev, done := l.graded[position{e.Session, e.Position}]; done {
+		return prev, false, nil
+	}
+	e.Type = TypeAttempt
+	e.Time = e.Time.UTC()
+	if err := l.write(e); err != nil {
+		return Event{}, false, fmt.Errorf("record attempt: %w", err)
+	}
+	l.apply(e)
+	return e, true, nil
+}
+
+// write appends one event as a single line and flushes it to disk, so an
+// answer the child saw graded survives a crash.
+func (l *Log) write(e Event) error {
+	b, err := json.Marshal(e)
+	if err != nil {
+		return err
+	}
+	if _, err := l.f.Write(append(b, '\n')); err != nil {
+		return err
+	}
+	return l.f.Sync()
+}
+
+// Close closes the file.
+func (l *Log) Close() error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.f.Close()
+}

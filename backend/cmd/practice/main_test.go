@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
+	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
 )
 
@@ -36,7 +37,7 @@ func exercises(t *testing.T, skill string, level, n int, seed uint64) []exact.Ex
 func rightAnswer(t *testing.T, e exact.Exercise) string {
 	t.Helper()
 	if e.Kind == grading.KindChoice {
-		return strconv.Itoa(correctOption(e))
+		return strconv.Itoa(feedback.CorrectOption(e))
 	}
 	s, err := grading.Format(e.Answer, e.Kind)
 	if err != nil {
@@ -140,8 +141,9 @@ func TestNotSimplified(t *testing.T) {
 
 func TestMisconceptionHint(t *testing.T) {
 	// Try seeds until each misconception has been chosen once.
+	all := []exact.Misconception{exact.MisconceptionAddSame, exact.MisconceptionOneTerm, exact.MisconceptionSwap}
 	seen := map[exact.Misconception]bool{}
-	for seed := uint64(1); len(seen) < len(misconceptionHints) && seed < 50; seed++ {
+	for seed := uint64(1); len(seen) < len(all) && seed < 50; seed++ {
 		e := exercises(t, exact.SkillEquivalentFractions, 3, 1, seed)[0]
 		for i, o := range e.Options {
 			if o.Correct || seen[o.Misconception] {
@@ -150,16 +152,16 @@ func TestMisconceptionHint(t *testing.T) {
 			args := []string{"-level", "3", "-n", "1", "-seed", strconv.FormatUint(seed, 10)}
 			out := play(t, args, strconv.Itoa(i+1))
 
-			if !strings.Contains(out, misconceptionHints[o.Misconception]) {
+			if !strings.Contains(out, feedback.MisconceptionHint(o.Misconception)) {
 				t.Errorf("seed %d, chose %q: missing hint for %s in:\n%s", seed, o.Text, o.Misconception, out)
 			}
-			if want := "A resposta certa é a opção " + strconv.Itoa(correctOption(e)); !strings.Contains(out, want) {
+			if want := "A resposta certa é a opção " + strconv.Itoa(feedback.CorrectOption(e)); !strings.Contains(out, want) {
 				t.Errorf("seed %d: missing %q in:\n%s", seed, want, out)
 			}
 			seen[o.Misconception] = true
 		}
 	}
-	if len(seen) != len(misconceptionHints) {
+	if len(seen) != len(all) {
 		t.Errorf("only exercised %v", seen)
 	}
 }

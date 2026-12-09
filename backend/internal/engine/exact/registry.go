@@ -16,7 +16,8 @@ var (
 
 // Registry finds generators by skill ID.
 type Registry struct {
-	gens map[string]Generator
+	gens  map[string]Generator
+	order []Generator // as registered: the order a child should meet them
 }
 
 // NewRegistry returns a registry of gens. Skill IDs must be unique.
@@ -28,11 +29,13 @@ func NewRegistry(gens ...Generator) (*Registry, error) {
 			return nil, fmt.Errorf("new registry: %q: %w", id, ErrDuplicateSkill)
 		}
 		r.gens[id] = g
+		r.order = append(r.order, g)
 	}
 	return r, nil
 }
 
-// Default returns a registry with every generator in this package.
+// Default returns a registry with every generator in this package, in
+// teaching order: equivalent fractions come before adding them.
 func Default() (*Registry, error) {
 	return NewRegistry(
 		equivalentFractions{},
@@ -48,6 +51,11 @@ func (r *Registry) Generator(skillID string) (Generator, error) {
 		return nil, fmt.Errorf("generator %q: %w", skillID, ErrUnknownSkill)
 	}
 	return g, nil
+}
+
+// Generators returns every generator in the order they were registered.
+func (r *Registry) Generators() []Generator {
+	return slices.Clone(r.order)
 }
 
 // SkillIDs returns every registered skill ID, sorted.

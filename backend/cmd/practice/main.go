@@ -19,6 +19,7 @@ import (
 	"strings"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
+	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
 )
 
@@ -138,7 +139,11 @@ func (s *session) run() error {
 		case grading.OutcomeNotSimplified:
 			s.notSimplified++
 		}
-		s.printf("%s\n", feedback(e, typed, res))
+		f := feedback.For(e, typed, res)
+		s.printf("%s\n", f.Message)
+		if f.Hint != "" {
+			s.printf("%s\n", f.Hint)
+		}
 	}
 
 	s.printScore()
@@ -166,7 +171,7 @@ func (s *session) ask(e exact.Exercise) (string, grading.Result, error) {
 		if res.Outcome != grading.OutcomeInvalidInput {
 			return typed, res, nil
 		}
-		s.printf("%s Tenta outra vez.\n", invalidHint(e, res.Err))
+		s.printf("%s\n", feedback.For(e, typed, res).Message)
 	}
 }
 

@@ -647,6 +647,20 @@ func (response GetLatestApp401JSONResponse) VisitGetLatestAppResponse(w http.Res
 	return err
 }
 
+type GetLatestApp404JSONResponse Error
+
+func (response GetLatestApp404JSONResponse) VisitGetLatestAppResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type PairDeviceRequestObject struct {
 	Body *PairDeviceJSONRequestBody
 }

@@ -21,8 +21,17 @@ const SkillFractionOfQuantity = "mat.fracao_de_quantidade"
 type fractionOfQuantity struct{}
 
 func (fractionOfQuantity) SkillID() string { return SkillFractionOfQuantity }
+func (fractionOfQuantity) Title() string   { return "Fração de uma quantidade" }
 func (fractionOfQuantity) Version() int    { return 1 }
 func (fractionOfQuantity) Levels() int     { return 3 }
+
+func (fractionOfQuantity) LevelDescriptions() []string {
+	return []string{
+		"Frações unitárias: 1/4 de 20",
+		"Qualquer fração: 3/5 de 35",
+		"Problemas",
+	}
+}
 
 // wordProblem is a level 3 template. Quantities stay realistic for the
 // story: a class has 20–30 pupils, not 90.
