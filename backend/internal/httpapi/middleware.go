@@ -52,7 +52,11 @@ func (s *Server) guard(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		r.Body = http.MaxBytesReader(w, r.Body, maxBodyBytes)
 
-		if publicRoutes[r.Method+" "+r.URL.Path] {
+		method := r.Method
+		if method == http.MethodHead {
+			method = http.MethodGet // the mux answers HEAD with the GET handler
+		}
+		if publicRoutes[method+" "+r.URL.Path] {
 			next.ServeHTTP(w, r)
 			return
 		}

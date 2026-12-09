@@ -156,9 +156,12 @@ func TestDeviceRateLimit(t *testing.T) {
 		t.Errorf("6th request: %d, Retry-After %q; want 429 with Retry-After", resp.StatusCode, resp.Header.Get("Retry-After"))
 	}
 
-	// /healthz is not limited, so Caddy and the deploy job always see it.
-	if status, _ := f.doAs("", http.MethodGet, "/healthz", nil); status != http.StatusOK {
-		t.Errorf("/healthz while limited: %d", status)
+	// /healthz is not limited, so Caddy and the deploy job always see it,
+	// with GET or HEAD.
+	for _, m := range []string{http.MethodGet, http.MethodHead} {
+		if status, _ := f.doAs("", m, "/healthz", nil); status != http.StatusOK {
+			t.Errorf("%s /healthz while limited: %d", m, status)
+		}
 	}
 }
 
