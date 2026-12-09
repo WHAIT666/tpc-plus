@@ -139,16 +139,16 @@ private fun DrawScope.markings(species: Species, look: Look) {
     when (species) {
         Species.FOX -> {
             // White cheeks and chest.
+            // Below the mouth, so the smile always shows on the orange.
             val muzzle = Path().apply {
-                moveTo(19f, 58f)
-                cubicTo(30f, 52f, 42f, 60f, 50f, 66f)
-                cubicTo(58f, 60f, 70f, 52f, 81f, 58f)
-                cubicTo(82f, 78f, 70f, 89f, 50f, 89f)
-                cubicTo(30f, 89f, 18f, 78f, 19f, 58f)
+                moveTo(19.5f, 66f)
+                cubicTo(30f, 62f, 42f, 66f, 50f, 71f)
+                cubicTo(58f, 66f, 70f, 62f, 80.5f, 66f)
+                cubicTo(80f, 81f, 68f, 89f, 50f, 89f)
+                cubicTo(32f, 89f, 20f, 81f, 19.5f, 66f)
                 close()
             }
             drawPath(muzzle, look.patch)
-            drawPath(muzzle, Outline, style = Stroke(LINE * 0.6f))
         }
         Species.PANDA -> {
             // Eye patches, tilted.
@@ -296,8 +296,8 @@ private fun DrawScope.extras(mood: Mood, look: Look) {
             drawCircle(Outline, 0.95f, Offset(91.2f, 13.6f))
         }
         Mood.SLEEPY -> {
-            zee(Offset(74f, 20f), 7f)
-            zee(Offset(84f, 10f), 5f)
+            zee(Offset(88f, 24f), 7f)
+            zee(Offset(95f, 12f), 5f)
         }
         Mood.ENCOURAGING -> {
             // Motion lines next to the fist.
