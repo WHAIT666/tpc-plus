@@ -41,6 +41,15 @@ data class Session(
     val exercises: List<Exercise>,
 )
 
+/** The newest signed app release, for the in-app update (ADR-023). */
+@Serializable
+data class AppRelease(
+    @SerialName("version_code") val versionCode: Int,
+    @SerialName("version_name") val versionName: String,
+    @SerialName("apk_url") val apkUrl: String,
+    val sha256: String,
+)
+
 /** A school test in the next 7 days (ADR-024). */
 @Serializable
 data class UpcomingTest(

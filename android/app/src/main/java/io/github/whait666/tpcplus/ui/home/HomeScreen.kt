@@ -45,6 +45,8 @@ import io.github.whait666.tpcplus.data.api.UpcomingTest
 import io.github.whait666.tpcplus.dayPartOf
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import io.github.whait666.tpcplus.ui.theme.topicColor
+import io.github.whait666.tpcplus.ui.update.UpdateBanner
+import io.github.whait666.tpcplus.ui.update.UpdateState
 import java.time.LocalTime
 
 /** Content never stretches wider than this on a landscape tablet. */
@@ -56,6 +58,8 @@ fun HomeScreen(
     onRetry: () -> Unit,
     onStart: (skillId: String, level: Int) -> Unit,
     onReview: (testId: String) -> Unit = {},
+    update: UpdateState = UpdateState.None,
+    onUpdate: () -> Unit = {},
     hour: Int = LocalTime.now().hour,
 ) {
     val greeting = when (dayPartOf(hour)) {
@@ -84,6 +88,7 @@ fun HomeScreen(
                     modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth(),
                 )
             }
+            item { UpdateBanner(update, onUpdate, Modifier.widthIn(max = MaxContentWidth)) }
             when (state) {
                 HomeUiState.Loading, HomeUiState.Unpaired -> item { CircularProgressIndicator() }
 

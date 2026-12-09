@@ -1,0 +1,129 @@
+name: app release
+
+# Pushing a tag vX.Y.Z on main builds the signed APK, publishes it as a GitHub
+# Release and tells the server, so installed apps update themselves (ADR-023).
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: signed APK, GitHub Release, server
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # create the GitHub Release
+    env:
+      TAG: ${{ github.ref_name }}
+      # The release certificate (private/release-signing, ADR-023). Public
+      # information: it is in every APK. A build signed by any other key fails.
+      RELEASE_CERT_SHA256: 729570924cf7eb452230d4e22a00a1b127c4d2e80444a58af9b7086b64592e81
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: version from the tag
+        id: version
+        run: |
+          if ! [[ "$TAG" =~ ^v([0-9]+)\.([0-9]{1,2})\.([0-9]{1,2})$ ]]; then
+            echo "::error::tag $TAG is not vX.Y.Z (minor and patch below 100)"
+            exit 1
+          fi
+          major=${BASH_REMATCH[1]} minor=${BASH_REMATCH[2]} patch=${BASH_REMATCH[3]}
+          echo "name=$major.$minor.$patch" >> "$GITHUB_OUTPUT"
+          echo "code=$((10#$major * 10000 + 10#$minor * 100 + 10#$patch))" >> "$GITHUB_OUTPUT"
+
+      # Only reviewed code reaches her tablet.
+      - name: tag is on main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "::error::$TAG does not point to a commit on main"
+            exit 1
+          }
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: build and sign
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          TPCPLUS_RELEASE_PASSWORD: ${{ secrets.ANDROID_RELEASE_PASSWORD }}
+          TPCPLUS_RELEASE_KEYSTORE: ${{ runner.temp }}/release.p12
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$TPCPLUS_RELEASE_KEYSTORE"
+          ./gradlew testDebugUnitTest lintRelease assembleRelease \
+            -Ptpcplus.versionCode=${{ steps.version.outputs.code }} \
+            -Ptpcplus.versionName=${{ steps.version.outputs.name }}
+          rm -f "$TPCPLUS_RELEASE_KEYSTORE"
+
+      - name: check the signature
+        id: apk
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          test -f "$apk" || { echo "::error::no signed APK (is the keystore secret set?)"; exit 1; }
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs "$apk" | tee certs.txt
+          grep -q "certificate SHA-256 digest: $RELEASE_CERT_SHA256" certs.txt || {
+            echo "::error::the APK is not signed with the TPC+ release key"
+            exit 1
+          }
+          out="tpcplus-${{ steps.version.outputs.name }}.apk"
+          cp "$apk" "$out"
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$out" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Re-runnable: a run that failed after this step reuses the release.
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "${{ steps.apk.outputs.file }}" --clobber
+          else
+            gh release create "$TAG" "${{ steps.apk.outputs.file }}" \
+              --title "TPC+ ${{ steps.version.outputs.name }}" \
+              --generate-notes
+          fi
+
+      - name: the published APK is the one we built
+        id: url
+        run: |
+          url="https://github.com/${{ github.repository }}/releases/download/$TAG/${{ steps.apk.outputs.file }}"
+          for i in $(seq 1 10); do
+            got=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1) && [ "$got" = "${{ steps.apk.outputs.sha256 }}" ] && break
+            sleep 3
+          done
+          [ "$got" = "${{ steps.apk.outputs.sha256 }}" ] || { echo "::error::download of $url does not match"; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: tell the server
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_USER: ${{ vars.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" \
+            "cd tpcplus && docker compose exec -T api /admin release set \
+              -code ${{ steps.version.outputs.code }} \
+              -name ${{ steps.version.outputs.name }} \
+              -url '${{ steps.url.outputs.url }}' \
+              -sha256 ${{ steps.apk.outputs.sha256 }}"

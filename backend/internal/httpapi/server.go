@@ -19,6 +19,7 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
+	"github.com/WHAIT666/tpc-plus/backend/internal/release"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
@@ -54,6 +55,7 @@ type Server struct {
 	newSeed   func() uint64
 	newID     func() (string, error)
 	release   *AppRelease
+	releases  *release.Store
 	errLogger *slog.Logger
 	calendar  *calendar.Store
 	loc       *time.Location
@@ -84,7 +86,11 @@ func WithCalendar(c *calendar.Store, loc *time.Location) Option {
 	return func(s *Server) { s.calendar, s.loc = c, loc }
 }
 
-// WithRelease sets the app release offered by GET /v1/app/latest.
+// WithReleases sets where GET /v1/app/latest reads the newest release from
+// (ADR-023); `admin release set` writes it.
+func WithReleases(r *release.Store) Option { return func(s *Server) { s.releases = r } }
+
+// WithRelease sets a fixed app release, for tests.
 func WithRelease(r AppRelease) Option { return func(s *Server) { s.release = &r } }
 
 // WithLimits sets the request budgets; see DefaultLimits.
@@ -443,8 +449,17 @@ func (s *Server) StartTestReview(ctx context.Context, req StartTestReviewRequest
 	return StartTestReview201JSONResponse{SessionId: id, TestId: &testID, Exercises: exercises}, nil
 }
 
-// GetLatestApp returns the configured release, if any.
+// GetLatestApp returns the newest published release, if any.
 func (s *Server) GetLatestApp(context.Context, GetLatestAppRequestObject) (GetLatestAppResponseObject, error) {
+	if s.releases != nil {
+		r, err := s.releases.Latest()
+		if err != nil {
+			return nil, fmt.Errorf("latest app: %w", err)
+		}
+		if r != nil {
+			return GetLatestApp200JSONResponse{VersionCode: r.VersionCode, VersionName: r.VersionName, ApkUrl: r.APKURL, Sha256: r.SHA256}, nil
+		}
+	}
 	if s.release == nil {
 		return GetLatestApp404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoRelease)), nil
 	}

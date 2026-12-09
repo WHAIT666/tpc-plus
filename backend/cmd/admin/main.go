@@ -37,6 +37,8 @@ const usage = `usage: admin <command> [flags]
   tests add -subject mat -date YYYY-MM-DD [-topics a,b]
   tests list                  the test calendar
   tests remove TEST_ID
+  release set -code N -name X.Y.Z -url HTTPS_URL -sha256 HEX
+  release show                the release offered to devices
 
 The data directory is TPCPLUS_DATA_DIR (default "data").
 `
@@ -126,6 +128,9 @@ func run(args []string, stdout, stderr io.Writer, getenv func(string) string, no
 		}
 		_, err = fmt.Fprintf(stdout, "Revoked %s.\n", fs.Arg(0))
 		return err
+
+	case "release":
+		return runRelease(rest, stdout, stderr, filepath.Join(dataDir, "release.json"))
 
 	case "tests":
 		return runTests(rest, stdout, stderr, filepath.Join(dataDir, "tests.json"))

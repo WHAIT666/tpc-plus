@@ -39,8 +39,10 @@ jobs:
       # Also validates that gradle-wrapper.jar is an official Gradle release.
       - uses: gradle/actions/setup-gradle@v6
 
+      # The release build is unsigned here (no key on PRs); it checks the
+      # release configuration before a tag ever needs it.
       - name: lint, unit tests, assemble
-        run: ./gradlew lintDebug testDebugUnitTest assembleDebug
+        run: ./gradlew lintDebug lintRelease testDebugUnitTest assembleDebug assembleRelease
 
       # The debug APK can be installed on the tablet straight from the run page.
       - uses: actions/upload-artifact@v7
