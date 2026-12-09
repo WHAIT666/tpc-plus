@@ -89,10 +89,15 @@ jobs:
       - name: GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+        # Re-runnable: a run that failed after this step reuses the release.
         run: |
-          gh release create "$TAG" "${{ steps.apk.outputs.file }}" \
-            --title "TPC+ ${{ steps.version.outputs.name }}" \
-            --generate-notes
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "${{ steps.apk.outputs.file }}" --clobber
+          else
+            gh release create "$TAG" "${{ steps.apk.outputs.file }}" \
+              --title "TPC+ ${{ steps.version.outputs.name }}" \
+              --generate-notes
+          fi
 
       - name: the published APK is the one we built
         id: url

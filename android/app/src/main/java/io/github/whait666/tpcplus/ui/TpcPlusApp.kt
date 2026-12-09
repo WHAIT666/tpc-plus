@@ -8,6 +8,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.whait666.tpcplus.AppContainer
@@ -51,7 +53,10 @@ fun TpcPlusApp(container: AppContainer) {
         null
     }
     val update by updates?.state?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(UpdateState.None) }
+    // Again whenever the app comes back: a tablet keeps it open for days, or
+    // was offline at launch. check() does nothing while an update is shown.
     LaunchedEffect(paired) { if (paired) updates?.check() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { if (paired) updates?.check() }
 
     val unpair = {
         container.tokens.clear()

@@ -26,9 +26,9 @@ The app has one user, on one tablet. After January 2027 the author cannot reach 
   - It re-downloads the APK to check the hash.
   - It calls `admin release set` over SSH. The server keeps the release in `release.json` and serves it without a restart.
 - **The app.**
-  - `UpdateViewModel` checks once the device is paired. A failed check is silent.
+  - `UpdateViewModel` checks once the device is paired and again each time the app comes to the foreground. A failed check is silent.
   - `ApkDownloader` accepts only HTTPS, hashes while it writes, and deletes a mismatched file.
-  - `PackageInstallerApkInstaller` commits a `PackageInstaller` session. Android shows its own confirmation, and the first time it also shows the "install unknown apps" switch.
+  - `PackageInstallerApkInstaller` commits a `PackageInstaller` session. Android shows its own confirmation, and the first time it also shows the "install unknown apps" switch. On Android 12+ (`UPDATE_PACKAGES_WITHOUT_USER_ACTION`), once TPC+ installed itself, later updates skip the confirmation.
   - The offer is a card on the home screen, never during a session.
 - **The switch from debug.** The first release build needs a manual install. Android refuses to replace an app signed with a different key, so the debug build is uninstalled first and the device pairs again once.
 

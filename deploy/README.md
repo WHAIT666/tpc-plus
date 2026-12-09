@@ -70,7 +70,7 @@ Run in `~/tpcplus` on the server.
 
 Apps installed from a release update themselves ([ADR-023](../docs/adr/023-sideloaded-apk-with-in-app-update.md)).
 
-1. Merge the change to `main` and wait for CI to pass.
+1. Merge the change to `main` and wait for CI **and the deploy** to pass. The tag needs the server that matches it.
 2. Tag and push from `main`: `git tag v0.6.0 && git push origin v0.6.0`. The version code comes from the tag: `vX.Y.Z` becomes `X*10000 + Y*100 + Z`, so every new tag must be higher than the last.
 3. The `app release` workflow then does the rest:
    - It checks that the tag is on `main`.
