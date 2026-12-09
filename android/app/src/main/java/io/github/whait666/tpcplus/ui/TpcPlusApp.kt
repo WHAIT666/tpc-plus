@@ -14,6 +14,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.whait666.tpcplus.AppContainer
 import io.github.whait666.tpcplus.BuildConfig
+import io.github.whait666.tpcplus.data.Friend
+import io.github.whait666.tpcplus.ui.friend.ChooseFriendScreen
 import io.github.whait666.tpcplus.ui.update.UpdateState
 import io.github.whait666.tpcplus.ui.update.UpdateViewModel
 import io.github.whait666.tpcplus.ui.home.HomeScreen
@@ -42,6 +44,10 @@ fun TpcPlusApp(container: AppContainer) {
     var sessionReview by rememberSaveable { mutableStateOf<String?>(null) }
     var sessionLevel by rememberSaveable { mutableIntStateOf(0) }
     var sessionCount by rememberSaveable { mutableIntStateOf(0) }
+    // Her friend lives on the tablet only. Devices paired before friends
+    // existed meet the chooser once; she can come back to change it.
+    var friend by remember { mutableStateOf(container.friends.read()) }
+    var choosingFriend by rememberSaveable { mutableStateOf(false) }
 
     // Release builds look for a newer version once paired (ADR-023); debug
     // builds come from CI artifacts and never update themselves.
@@ -65,6 +71,7 @@ fun TpcPlusApp(container: AppContainer) {
         paired = false
     }
 
+    val current = friend
     when {
         !paired -> {
             val vm = viewModel { PairingViewModel(container.api, container.tokens) }
@@ -72,6 +79,16 @@ fun TpcPlusApp(container: AppContainer) {
             LaunchedEffect(state.paired) { if (state.paired) paired = true }
             PairingScreen(state = state, onCodeChange = vm::onCodeChange, onSubmit = vm::submit)
         }
+
+        current == null || choosingFriend -> ChooseFriendScreen(
+            current = current,
+            onBack = if (current != null) ({ choosingFriend = false }) else null,
+            onDone = { chosen: Friend ->
+                container.friends.write(chosen)
+                friend = chosen
+                choosingFriend = false
+            },
+        )
 
         sessionSkill != null || sessionReview != null -> {
             val skill = sessionSkill
@@ -85,6 +102,7 @@ fun TpcPlusApp(container: AppContainer) {
             val state by vm.state.collectAsStateWithLifecycle()
             LaunchedEffect(state.phase) { if (state.phase == Phase.UNPAIRED) unpair() }
             SessionScreen(
+                friend = current.species,
                 state = state,
                 actions = object : SessionActions {
                     override fun onKey(key: Key) = vm.onKey(key)
@@ -123,6 +141,8 @@ fun TpcPlusApp(container: AppContainer) {
                 },
                 update = update,
                 onUpdate = { updates?.update() },
+                friend = current,
+                onFriend = { choosingFriend = true },
             )
         }
     }

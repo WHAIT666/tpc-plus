@@ -44,6 +44,16 @@ jobs:
       - name: lint, unit tests, assemble
         run: ./gradlew lintDebug lintRelease testDebugUnitTest assembleDebug assembleRelease
 
+      # ScreenshotTest renders every screen with demo data: the design review
+      # happens on these images (the author has no Android SDK locally).
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: android/app/build/screenshots/
+          if-no-files-found: warn
+          retention-days: 30
+
       # The debug APK can be installed on the tablet straight from the run page.
       - uses: actions/upload-artifact@v7
         with:
