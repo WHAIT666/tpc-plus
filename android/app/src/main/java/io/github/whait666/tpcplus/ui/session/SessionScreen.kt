@@ -371,6 +371,7 @@ private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, onNext: () ->
     ) {
         Text(feedback.message, style = MaterialTheme.typography.headlineSmall, color = colors.content)
         feedback.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = colors.content) }
+        feedback.steps?.takeIf { it.isNotEmpty() }?.let { Steps(it) }
     }
     PillButton(
         label = stringResource(if (isLast) R.string.session_see_result else R.string.session_next),
@@ -378,6 +379,36 @@ private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, onNext: () ->
         modifier = Modifier.testTag("next"),
         onClick = onNext,
     )
+}
+
+/** "Como se faz": the method, one numbered step per line, on white so it reads like a worked example. */
+@Composable
+private fun Steps(steps: List<String>) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier
+            .padding(top = 8.dp)
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Color.White)
+            .border(2.dp, Ink, shape)
+            .padding(16.dp)
+            .testTag("steps"),
+    ) {
+        Text(stringResource(R.string.session_how_to), style = MaterialTheme.typography.titleMedium, color = Grape)
+        steps.forEachIndexed { i, step ->
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .background(Grape, CircleShape),
+                ) { Text("${i + 1}", style = MaterialTheme.typography.labelLarge, color = Color.White) }
+                Text(step, style = MaterialTheme.typography.bodyLarge, color = Ink, modifier = Modifier.weight(1f))
+            }
+        }
+    }
 }
 
 @Composable

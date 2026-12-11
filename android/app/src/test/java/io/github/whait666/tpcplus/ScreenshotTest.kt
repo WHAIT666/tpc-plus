@@ -133,7 +133,17 @@ class ScreenshotTest {
                 index = 1,
                 input = "1/1",
                 outcomes = listOf(Outcome.CORRECT, Outcome.WRONG, null, null, null),
-                feedback = AnswerResult(Outcome.WRONG, "5/12", "Ainda não. A resposta é 5/12.", "Primeiro põe as frações com o mesmo denominador: 8/12 − 3/12."),
+                feedback = AnswerResult(
+                    Outcome.WRONG,
+                    "5/12",
+                    "Ainda não. A resposta certa é 5/12.",
+                    steps = listOf(
+                        "Os denominadores são diferentes. Um denominador comum é 12.",
+                        "2/3 = 8/12 (multiplica os dois termos por 4).",
+                        "1/4 = 3/12 (multiplica os dois termos por 3).",
+                        "Subtrai os numeradores: 8 − 3 = 5. Fica 5/12.",
+                    ),
+                ),
             ),
             actions = NoActions,
         )

@@ -342,6 +342,9 @@ func toResult(e exact.Exercise, typed string, res grading.Result) AnswerResult {
 	if f.Hint != "" {
 		out.Hint = &f.Hint
 	}
+	if len(f.Steps) > 0 {
+		out.Steps = &f.Steps
+	}
 	return out
 }
 

@@ -34,6 +34,13 @@ type Exercise struct {
 	// Options are the choices of a KindChoice exercise, in display order.
 	// Exactly one is correct.
 	Options []Option `json:"options,omitempty"`
+
+	// Steps solve the exercise with its own numbers, one short sentence
+	// each, ending with the answer. Feedback shows them after a wrong or
+	// almost-right answer, so a mistake teaches the method instead of only
+	// revealing the result. They explain; they never change the exercise,
+	// so adding or rewording them does not need a version bump.
+	Steps []string `json:"steps,omitempty"`
 }
 
 // Option is one choice of a KindChoice exercise.

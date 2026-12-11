@@ -99,11 +99,44 @@ func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error)
 		e.Answer = new(big.Rat).Sub(vx, vy)
 	}
 
+	e.Steps = addSubtractSteps(x, y, op, e.Answer)
 	e.Prompt = fmt.Sprintf("Calcula: %d/%d %s %d/%d", x[0], x[1], op, y[0], y[1])
 	if e.RequireIrreducible {
 		e.Prompt += ". Apresenta o resultado na forma de fração irredutível."
 	}
 	return e, nil
+}
+
+// addSubtractSteps solves x op y: bring both to a common denominator (the
+// larger one when it is a multiple, the least common multiple otherwise),
+// combine the numerators, then simplify when the result allows it.
+func addSubtractSteps(x, y [2]int, op string, answer *big.Rat) []string {
+	verb := "Soma"
+	if op == minus {
+		verb = "Subtrai"
+	}
+	var steps []string
+	d := lcm(x[1], y[1])
+	if x[1] == y[1] {
+		steps = append(steps, fmt.Sprintf("Os denominadores já são iguais: fica %d.", d))
+	} else {
+		steps = append(steps, fmt.Sprintf("Os denominadores são diferentes. Um denominador comum é %d.", d))
+		for _, f := range [][2]int{x, y} {
+			if k := d / f[1]; k > 1 {
+				steps = append(steps, fmt.Sprintf("%d/%d = %d/%d (multiplica os dois termos por %d).", f[0], f[1], f[0]*k, d, k))
+			}
+		}
+	}
+	a, b := x[0]*(d/x[1]), y[0]*(d/y[1])
+	n := a + b
+	if op == minus {
+		n = a - b
+	}
+	steps = append(steps, fmt.Sprintf("%s os numeradores: %d %s %d = %d. Fica %d/%d.", verb, a, op, b, n, n, d))
+	if g := gcd(n, d); g > 1 {
+		steps = append(steps, fmt.Sprintf("Simplifica, dividindo os dois termos por %d: %d/%d = %s.", g, n, d, answer.RatString()))
+	}
+	return steps
 }
 
 // denominatorPairs returns every (small, large) with 2 ≤ small < large ≤ 12

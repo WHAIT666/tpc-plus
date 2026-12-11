@@ -144,6 +144,12 @@ func (s *session) run() error {
 		if f.Hint != "" {
 			s.printf("%s\n", f.Hint)
 		}
+		if len(f.Steps) > 0 {
+			s.printf("Como se faz:\n")
+			for i, step := range f.Steps {
+				s.printf("  %d. %s\n", i+1, step)
+			}
+		}
 	}
 
 	s.printScore()

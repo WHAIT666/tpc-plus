@@ -6,7 +6,12 @@
     "level": 2,
     "prompt": "Calcula: 2/3 de 27",
     "kind": "integer",
-    "answer": "18"
+    "answer": "18",
+    "steps": [
+      "Divide 27 por 3: 27 ÷ 3 = 9. Isso é 1/3 de 27.",
+      "Multiplica pelo numerador: 9 × 2 = 18.",
+      "Por isso, 2/3 de 27 é 18."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -15,7 +20,12 @@
     "level": 2,
     "prompt": "Calcula: 5/6 de 42",
     "kind": "integer",
-    "answer": "35"
+    "answer": "35",
+    "steps": [
+      "Divide 42 por 6: 42 ÷ 6 = 7. Isso é 1/6 de 42.",
+      "Multiplica pelo numerador: 7 × 5 = 35.",
+      "Por isso, 5/6 de 42 é 35."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -24,7 +34,12 @@
     "level": 2,
     "prompt": "Calcula: 7/8 de 72",
     "kind": "integer",
-    "answer": "63"
+    "answer": "63",
+    "steps": [
+      "Divide 72 por 8: 72 ÷ 8 = 9. Isso é 1/8 de 72.",
+      "Multiplica pelo numerador: 9 × 7 = 63.",
+      "Por isso, 7/8 de 72 é 63."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -33,7 +48,12 @@
     "level": 2,
     "prompt": "Calcula: 7/10 de 20",
     "kind": "integer",
-    "answer": "14"
+    "answer": "14",
+    "steps": [
+      "Divide 20 por 10: 20 ÷ 10 = 2. Isso é 1/10 de 20.",
+      "Multiplica pelo numerador: 2 × 7 = 14.",
+      "Por isso, 7/10 de 20 é 14."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -42,7 +62,12 @@
     "level": 2,
     "prompt": "Calcula: 9/10 de 100",
     "kind": "integer",
-    "answer": "90"
+    "answer": "90",
+    "steps": [
+      "Divide 100 por 10: 100 ÷ 10 = 10. Isso é 1/10 de 100.",
+      "Multiplica pelo numerador: 10 × 9 = 90.",
+      "Por isso, 9/10 de 100 é 90."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -51,7 +76,12 @@
     "level": 2,
     "prompt": "Calcula: 5/6 de 60",
     "kind": "integer",
-    "answer": "50"
+    "answer": "50",
+    "steps": [
+      "Divide 60 por 6: 60 ÷ 6 = 10. Isso é 1/6 de 60.",
+      "Multiplica pelo numerador: 10 × 5 = 50.",
+      "Por isso, 5/6 de 60 é 50."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -60,7 +90,12 @@
     "level": 2,
     "prompt": "Calcula: 6/7 de 14",
     "kind": "integer",
-    "answer": "12"
+    "answer": "12",
+    "steps": [
+      "Divide 14 por 7: 14 ÷ 7 = 2. Isso é 1/7 de 14.",
+      "Multiplica pelo numerador: 2 × 6 = 12.",
+      "Por isso, 6/7 de 14 é 12."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -69,7 +104,12 @@
     "level": 2,
     "prompt": "Calcula: 8/9 de 63",
     "kind": "integer",
-    "answer": "56"
+    "answer": "56",
+    "steps": [
+      "Divide 63 por 9: 63 ÷ 9 = 7. Isso é 1/9 de 63.",
+      "Multiplica pelo numerador: 7 × 8 = 56.",
+      "Por isso, 8/9 de 63 é 56."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -78,7 +118,12 @@
     "level": 2,
     "prompt": "Calcula: 3/8 de 72",
     "kind": "integer",
-    "answer": "27"
+    "answer": "27",
+    "steps": [
+      "Divide 72 por 8: 72 ÷ 8 = 9. Isso é 1/8 de 72.",
+      "Multiplica pelo numerador: 9 × 3 = 27.",
+      "Por isso, 3/8 de 72 é 27."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -87,7 +132,12 @@
     "level": 2,
     "prompt": "Calcula: 2/3 de 9",
     "kind": "integer",
-    "answer": "6"
+    "answer": "6",
+    "steps": [
+      "Divide 9 por 3: 9 ÷ 3 = 3. Isso é 1/3 de 9.",
+      "Multiplica pelo numerador: 3 × 2 = 6.",
+      "Por isso, 2/3 de 9 é 6."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -96,7 +146,12 @@
     "level": 2,
     "prompt": "Calcula: 3/8 de 64",
     "kind": "integer",
-    "answer": "24"
+    "answer": "24",
+    "steps": [
+      "Divide 64 por 8: 64 ÷ 8 = 8. Isso é 1/8 de 64.",
+      "Multiplica pelo numerador: 8 × 3 = 24.",
+      "Por isso, 3/8 de 64 é 24."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -105,7 +160,12 @@
     "level": 2,
     "prompt": "Calcula: 9/10 de 40",
     "kind": "integer",
-    "answer": "36"
+    "answer": "36",
+    "steps": [
+      "Divide 40 por 10: 40 ÷ 10 = 4. Isso é 1/10 de 40.",
+      "Multiplica pelo numerador: 4 × 9 = 36.",
+      "Por isso, 9/10 de 40 é 36."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -114,7 +174,12 @@
     "level": 2,
     "prompt": "Calcula: 5/7 de 21",
     "kind": "integer",
-    "answer": "15"
+    "answer": "15",
+    "steps": [
+      "Divide 21 por 7: 21 ÷ 7 = 3. Isso é 1/7 de 21.",
+      "Multiplica pelo numerador: 3 × 5 = 15.",
+      "Por isso, 5/7 de 21 é 15."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -123,7 +188,12 @@
     "level": 2,
     "prompt": "Calcula: 4/5 de 25",
     "kind": "integer",
-    "answer": "20"
+    "answer": "20",
+    "steps": [
+      "Divide 25 por 5: 25 ÷ 5 = 5. Isso é 1/5 de 25.",
+      "Multiplica pelo numerador: 5 × 4 = 20.",
+      "Por isso, 4/5 de 25 é 20."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -132,7 +202,12 @@
     "level": 2,
     "prompt": "Calcula: 2/5 de 15",
     "kind": "integer",
-    "answer": "6"
+    "answer": "6",
+    "steps": [
+      "Divide 15 por 5: 15 ÷ 5 = 3. Isso é 1/5 de 15.",
+      "Multiplica pelo numerador: 3 × 2 = 6.",
+      "Por isso, 2/5 de 15 é 6."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -141,7 +216,12 @@
     "level": 2,
     "prompt": "Calcula: 7/8 de 24",
     "kind": "integer",
-    "answer": "21"
+    "answer": "21",
+    "steps": [
+      "Divide 24 por 8: 24 ÷ 8 = 3. Isso é 1/8 de 24.",
+      "Multiplica pelo numerador: 3 × 7 = 21.",
+      "Por isso, 7/8 de 24 é 21."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -150,7 +230,12 @@
     "level": 2,
     "prompt": "Calcula: 4/5 de 20",
     "kind": "integer",
-    "answer": "16"
+    "answer": "16",
+    "steps": [
+      "Divide 20 por 5: 20 ÷ 5 = 4. Isso é 1/5 de 20.",
+      "Multiplica pelo numerador: 4 × 4 = 16.",
+      "Por isso, 4/5 de 20 é 16."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -159,7 +244,12 @@
     "level": 2,
     "prompt": "Calcula: 2/3 de 24",
     "kind": "integer",
-    "answer": "16"
+    "answer": "16",
+    "steps": [
+      "Divide 24 por 3: 24 ÷ 3 = 8. Isso é 1/3 de 24.",
+      "Multiplica pelo numerador: 8 × 2 = 16.",
+      "Por isso, 2/3 de 24 é 16."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -168,7 +258,12 @@
     "level": 2,
     "prompt": "Calcula: 3/10 de 100",
     "kind": "integer",
-    "answer": "30"
+    "answer": "30",
+    "steps": [
+      "Divide 100 por 10: 100 ÷ 10 = 10. Isso é 1/10 de 100.",
+      "Multiplica pelo numerador: 10 × 3 = 30.",
+      "Por isso, 3/10 de 100 é 30."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -177,6 +272,11 @@
     "level": 2,
     "prompt": "Calcula: 7/8 de 72",
     "kind": "integer",
-    "answer": "63"
+    "answer": "63",
+    "steps": [
+      "Divide 72 por 8: 72 ÷ 8 = 9. Isso é 1/8 de 72.",
+      "Multiplica pelo numerador: 9 × 7 = 63.",
+      "Por isso, 7/8 de 72 é 63."
+    ]
   }
 ]

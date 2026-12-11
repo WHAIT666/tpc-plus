@@ -6,7 +6,12 @@
     "level": 1,
     "prompt": "Calcula: 10/12 − 2/12",
     "kind": "fraction",
-    "answer": "2/3"
+    "answer": "2/3",
+    "steps": [
+      "Os denominadores já são iguais: fica 12.",
+      "Subtrai os numeradores: 10 − 2 = 8. Fica 8/12.",
+      "Simplifica, dividindo os dois termos por 4: 8/12 = 2/3."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -15,7 +20,11 @@
     "level": 1,
     "prompt": "Calcula: 2/3 − 1/3",
     "kind": "fraction",
-    "answer": "1/3"
+    "answer": "1/3",
+    "steps": [
+      "Os denominadores já são iguais: fica 3.",
+      "Subtrai os numeradores: 2 − 1 = 1. Fica 1/3."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -24,7 +33,12 @@
     "level": 1,
     "prompt": "Calcula: 3/4 − 1/4",
     "kind": "fraction",
-    "answer": "1/2"
+    "answer": "1/2",
+    "steps": [
+      "Os denominadores já são iguais: fica 4.",
+      "Subtrai os numeradores: 3 − 1 = 2. Fica 2/4.",
+      "Simplifica, dividindo os dois termos por 2: 2/4 = 1/2."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -33,7 +47,11 @@
     "level": 1,
     "prompt": "Calcula: 7/10 + 6/10",
     "kind": "fraction",
-    "answer": "13/10"
+    "answer": "13/10",
+    "steps": [
+      "Os denominadores já são iguais: fica 10.",
+      "Soma os numeradores: 7 + 6 = 13. Fica 13/10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -42,7 +60,12 @@
     "level": 1,
     "prompt": "Calcula: 7/10 − 5/10",
     "kind": "fraction",
-    "answer": "1/5"
+    "answer": "1/5",
+    "steps": [
+      "Os denominadores já são iguais: fica 10.",
+      "Subtrai os numeradores: 7 − 5 = 2. Fica 2/10.",
+      "Simplifica, dividindo os dois termos por 2: 2/10 = 1/5."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -51,7 +74,12 @@
     "level": 1,
     "prompt": "Calcula: 4/6 + 2/6",
     "kind": "fraction",
-    "answer": "1"
+    "answer": "1",
+    "steps": [
+      "Os denominadores já são iguais: fica 6.",
+      "Soma os numeradores: 4 + 2 = 6. Fica 6/6.",
+      "Simplifica, dividindo os dois termos por 6: 6/6 = 1."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -60,7 +88,11 @@
     "level": 1,
     "prompt": "Calcula: 8/9 − 7/9",
     "kind": "fraction",
-    "answer": "1/9"
+    "answer": "1/9",
+    "steps": [
+      "Os denominadores já são iguais: fica 9.",
+      "Subtrai os numeradores: 8 − 7 = 1. Fica 1/9."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -69,7 +101,11 @@
     "level": 1,
     "prompt": "Calcula: 1/5 + 1/5",
     "kind": "fraction",
-    "answer": "2/5"
+    "answer": "2/5",
+    "steps": [
+      "Os denominadores já são iguais: fica 5.",
+      "Soma os numeradores: 1 + 1 = 2. Fica 2/5."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -78,7 +114,11 @@
     "level": 1,
     "prompt": "Calcula: 3/6 − 2/6",
     "kind": "fraction",
-    "answer": "1/6"
+    "answer": "1/6",
+    "steps": [
+      "Os denominadores já são iguais: fica 6.",
+      "Subtrai os numeradores: 3 − 2 = 1. Fica 1/6."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -87,7 +127,11 @@
     "level": 1,
     "prompt": "Calcula: 4/5 − 1/5",
     "kind": "fraction",
-    "answer": "3/5"
+    "answer": "3/5",
+    "steps": [
+      "Os denominadores já são iguais: fica 5.",
+      "Subtrai os numeradores: 4 − 1 = 3. Fica 3/5."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -96,7 +140,12 @@
     "level": 1,
     "prompt": "Calcula: 11/12 − 7/12",
     "kind": "fraction",
-    "answer": "1/3"
+    "answer": "1/3",
+    "steps": [
+      "Os denominadores já são iguais: fica 12.",
+      "Subtrai os numeradores: 11 − 7 = 4. Fica 4/12.",
+      "Simplifica, dividindo os dois termos por 4: 4/12 = 1/3."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -105,7 +154,11 @@
     "level": 1,
     "prompt": "Calcula: 5/7 − 4/7",
     "kind": "fraction",
-    "answer": "1/7"
+    "answer": "1/7",
+    "steps": [
+      "Os denominadores já são iguais: fica 7.",
+      "Subtrai os numeradores: 5 − 4 = 1. Fica 1/7."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -114,7 +167,12 @@
     "level": 1,
     "prompt": "Calcula: 2/3 + 1/3",
     "kind": "fraction",
-    "answer": "1"
+    "answer": "1",
+    "steps": [
+      "Os denominadores já são iguais: fica 3.",
+      "Soma os numeradores: 2 + 1 = 3. Fica 3/3.",
+      "Simplifica, dividindo os dois termos por 3: 3/3 = 1."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -123,7 +181,12 @@
     "level": 1,
     "prompt": "Calcula: 6/8 + 6/8",
     "kind": "fraction",
-    "answer": "3/2"
+    "answer": "3/2",
+    "steps": [
+      "Os denominadores já são iguais: fica 8.",
+      "Soma os numeradores: 6 + 6 = 12. Fica 12/8.",
+      "Simplifica, dividindo os dois termos por 4: 12/8 = 3/2."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -132,7 +195,11 @@
     "level": 1,
     "prompt": "Calcula: 2/5 − 1/5",
     "kind": "fraction",
-    "answer": "1/5"
+    "answer": "1/5",
+    "steps": [
+      "Os denominadores já são iguais: fica 5.",
+      "Subtrai os numeradores: 2 − 1 = 1. Fica 1/5."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -141,7 +208,12 @@
     "level": 1,
     "prompt": "Calcula: 6/10 − 4/10",
     "kind": "fraction",
-    "answer": "1/5"
+    "answer": "1/5",
+    "steps": [
+      "Os denominadores já são iguais: fica 10.",
+      "Subtrai os numeradores: 6 − 4 = 2. Fica 2/10.",
+      "Simplifica, dividindo os dois termos por 2: 2/10 = 1/5."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -150,7 +222,12 @@
     "level": 1,
     "prompt": "Calcula: 1/3 + 2/3",
     "kind": "fraction",
-    "answer": "1"
+    "answer": "1",
+    "steps": [
+      "Os denominadores já são iguais: fica 3.",
+      "Soma os numeradores: 1 + 2 = 3. Fica 3/3.",
+      "Simplifica, dividindo os dois termos por 3: 3/3 = 1."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -159,7 +236,12 @@
     "level": 1,
     "prompt": "Calcula: 2/8 + 2/8",
     "kind": "fraction",
-    "answer": "1/2"
+    "answer": "1/2",
+    "steps": [
+      "Os denominadores já são iguais: fica 8.",
+      "Soma os numeradores: 2 + 2 = 4. Fica 4/8.",
+      "Simplifica, dividindo os dois termos por 4: 4/8 = 1/2."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -168,7 +250,12 @@
     "level": 1,
     "prompt": "Calcula: 5/6 − 3/6",
     "kind": "fraction",
-    "answer": "1/3"
+    "answer": "1/3",
+    "steps": [
+      "Os denominadores já são iguais: fica 6.",
+      "Subtrai os numeradores: 5 − 3 = 2. Fica 2/6.",
+      "Simplifica, dividindo os dois termos por 2: 2/6 = 1/3."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -177,6 +264,10 @@
     "level": 1,
     "prompt": "Calcula: 8/9 − 3/9",
     "kind": "fraction",
-    "answer": "5/9"
+    "answer": "5/9",
+    "steps": [
+      "Os denominadores já são iguais: fica 9.",
+      "Subtrai os numeradores: 8 − 3 = 5. Fica 5/9."
+    ]
   }
 ]

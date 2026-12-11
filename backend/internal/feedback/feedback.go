@@ -22,6 +22,11 @@ type Feedback struct {
 	// Hint explains the misconception behind a wrong option, when there is
 	// one; otherwise it is empty.
 	Hint string
+
+	// Steps solve the exercise, after a wrong or almost-right answer only:
+	// the moment she would otherwise give up is the moment to show the
+	// method. Never after invalid input, which must not reveal the answer.
+	Steps []string
 }
 
 // misconceptionHints explain the mistake behind each distractor.
@@ -45,7 +50,7 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	case grading.OutcomeCorrect:
 		return Feedback{Message: "Certo!"}
 	case grading.OutcomeNotSimplified:
-		return Feedback{Message: fmt.Sprintf("Quase! Está certo, mas falta simplificar. A fração irredutível é %s.", res.Expected)}
+		return Feedback{Message: fmt.Sprintf("Quase! Está certo, mas falta simplificar. A fração irredutível é %s.", res.Expected), Steps: e.Steps}
 	case grading.OutcomeInvalidInput:
 		// Never reveals the answer: typing nonsense must not be a way to
 		// see it.
@@ -53,11 +58,12 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	}
 
 	if e.Kind != grading.KindChoice {
-		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected)}
+		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Steps: e.Steps}
 	}
 	return Feedback{
 		Message: fmt.Sprintf("Ainda não. A resposta certa é a opção %d: %s.", CorrectOption(e), res.Expected),
 		Hint:    chosenMisconceptionHint(e, typed),
+		Steps:   e.Steps,
 	}
 }
 

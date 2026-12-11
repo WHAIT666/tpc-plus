@@ -148,6 +148,14 @@ type AnswerResult struct {
 	// Examples: Quase! Está certo, mas falta simplificar. A fração irredutível é 3/4.
 	Message string              `json:"message"`
 	Outcome AnswerResultOutcome `json:"outcome"`
+
+	// Steps How to solve this exercise, with its own numbers, one short
+	// sentence each and ending with the answer. Sent only after a wrong
+	// or almost-right answer, so a mistake teaches the method.
+	//
+	//
+	// Examples: ["Divide 40 por 5: 40 ÷ 5 = 8. Isso é 1/5 de 40.","Multiplica pelo numerador: 8 × 3 = 24.","Por isso, 3/5 de 40 é 24."]
+	Steps *[]string `json:"steps,omitempty"`
 }
 
 // AnswerResultOutcome defines model for AnswerResult.Outcome.

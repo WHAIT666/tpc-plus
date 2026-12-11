@@ -60,6 +60,7 @@
     <string name="update_failed">Não foi possível atualizar agora.</string>
 
     <string name="session_exit">✕ Sair</string>
+    <string name="session_how_to">Como se faz</string>
     <string name="session_back">Voltar aos temas</string>
     <string name="session_exercise_of">Exercício %1$d de %2$d</string>
     <string name="session_submit">OK</string>
