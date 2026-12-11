@@ -7,7 +7,12 @@
     "prompt": "Simplifica 5/50. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/10",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "5 e 50 podem dividir-se os dois por 5.",
+      "5 ÷ 5 = 1 e 50 ÷ 5 = 10.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -17,7 +22,12 @@
     "prompt": "Simplifica 5/20. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/4",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "5 e 20 podem dividir-se os dois por 5.",
+      "5 ÷ 5 = 1 e 20 ÷ 5 = 4.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/4."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -27,7 +37,12 @@
     "prompt": "Simplifica 36/42. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "6/7",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "36 e 42 podem dividir-se os dois por 6.",
+      "36 ÷ 6 = 6 e 42 ÷ 6 = 7.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 6/7."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -37,7 +52,12 @@
     "prompt": "Simplifica 2/4. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/2",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "2 e 4 podem dividir-se os dois por 2.",
+      "2 ÷ 2 = 1 e 4 ÷ 2 = 2.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/2."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -47,7 +67,12 @@
     "prompt": "Simplifica 48/54. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "8/9",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "48 e 54 podem dividir-se os dois por 6.",
+      "48 ÷ 6 = 8 e 54 ÷ 6 = 9.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 8/9."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -57,7 +82,12 @@
     "prompt": "Simplifica 18/42. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "3/7",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "18 e 42 podem dividir-se os dois por 6.",
+      "18 ÷ 6 = 3 e 42 ÷ 6 = 7.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 3/7."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -67,7 +97,12 @@
     "prompt": "Simplifica 14/16. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "7/8",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "14 e 16 podem dividir-se os dois por 2.",
+      "14 ÷ 2 = 7 e 16 ÷ 2 = 8.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 7/8."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -77,7 +112,12 @@
     "prompt": "Simplifica 5/50. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/10",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "5 e 50 podem dividir-se os dois por 5.",
+      "5 ÷ 5 = 1 e 50 ÷ 5 = 10.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -87,7 +127,12 @@
     "prompt": "Simplifica 12/42. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "2/7",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "12 e 42 podem dividir-se os dois por 6.",
+      "12 ÷ 6 = 2 e 42 ÷ 6 = 7.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 2/7."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -97,7 +142,12 @@
     "prompt": "Simplifica 2/12. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/6",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "2 e 12 podem dividir-se os dois por 2.",
+      "2 ÷ 2 = 1 e 12 ÷ 2 = 6.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/6."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -107,7 +157,12 @@
     "prompt": "Simplifica 10/45. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "2/9",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "10 e 45 podem dividir-se os dois por 5.",
+      "10 ÷ 5 = 2 e 45 ÷ 5 = 9.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 2/9."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -117,7 +172,12 @@
     "prompt": "Simplifica 9/12. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "3/4",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "9 e 12 podem dividir-se os dois por 3.",
+      "9 ÷ 3 = 3 e 12 ÷ 3 = 4.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 3/4."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -127,7 +187,12 @@
     "prompt": "Simplifica 14/18. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "7/9",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "14 e 18 podem dividir-se os dois por 2.",
+      "14 ÷ 2 = 7 e 18 ÷ 2 = 9.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 7/9."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -137,7 +202,12 @@
     "prompt": "Simplifica 3/30. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/10",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "3 e 30 podem dividir-se os dois por 3.",
+      "3 ÷ 3 = 1 e 30 ÷ 3 = 10.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -147,7 +217,12 @@
     "prompt": "Simplifica 2/24. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/12",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "2 e 24 podem dividir-se os dois por 2.",
+      "2 ÷ 2 = 1 e 24 ÷ 2 = 12.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/12."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -157,7 +232,12 @@
     "prompt": "Simplifica 6/8. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "3/4",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "6 e 8 podem dividir-se os dois por 2.",
+      "6 ÷ 2 = 3 e 8 ÷ 2 = 4.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 3/4."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -167,7 +247,12 @@
     "prompt": "Simplifica 18/21. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "6/7",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "18 e 21 podem dividir-se os dois por 3.",
+      "18 ÷ 3 = 6 e 21 ÷ 3 = 7.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 6/7."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -177,7 +262,12 @@
     "prompt": "Simplifica 5/15. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "1/3",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "5 e 15 podem dividir-se os dois por 5.",
+      "5 ÷ 5 = 1 e 15 ÷ 5 = 3.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 1/3."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -187,7 +277,12 @@
     "prompt": "Simplifica 18/66. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "3/11",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "18 e 66 podem dividir-se os dois por 6.",
+      "18 ÷ 6 = 3 e 66 ÷ 6 = 11.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 3/11."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -197,6 +292,11 @@
     "prompt": "Simplifica 30/42. Escreve a fração irredutível.",
     "kind": "fraction",
     "answer": "5/7",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "30 e 42 podem dividir-se os dois por 6.",
+      "30 ÷ 6 = 5 e 42 ÷ 6 = 7.",
+      "Já não se pode simplificar mais, por isso a fração irredutível é 5/7."
+    ]
   }
 ]

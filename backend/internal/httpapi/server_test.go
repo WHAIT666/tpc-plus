@@ -295,6 +295,9 @@ func TestAnswerOutcomes(t *testing.T) {
 	if res.Outcome != Wrong || res.Expected == nil || *res.Expected != f.right(ex[2].Ref) {
 		t.Errorf("wrong answer: %+v", res)
 	}
+	if res.Steps == nil || len(*res.Steps) < 2 {
+		t.Errorf("a wrong answer must explain the method: %+v", res)
+	}
 }
 
 // Invalid input is not an attempt and never reveals the answer.

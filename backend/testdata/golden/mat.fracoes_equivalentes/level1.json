@@ -6,7 +6,12 @@
     "level": 1,
     "prompt": "Completa: 9/10 = ?/20",
     "kind": "integer",
-    "answer": "18"
+    "answer": "18",
+    "steps": [
+      "O denominador passou de 10 para 20: 10 × 2 = 20.",
+      "Faz o mesmo ao numerador: 9 × 2 = 18.",
+      "Por isso, 9/10 = 18/20 e o número que falta é 18."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -15,7 +20,12 @@
     "level": 1,
     "prompt": "Completa: 1/2 = ?/4",
     "kind": "integer",
-    "answer": "2"
+    "answer": "2",
+    "steps": [
+      "O denominador passou de 2 para 4: 2 × 2 = 4.",
+      "Faz o mesmo ao numerador: 1 × 2 = 2.",
+      "Por isso, 1/2 = 2/4 e o número que falta é 2."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -24,7 +34,12 @@
     "level": 1,
     "prompt": "Completa: 2/3 = ?/12",
     "kind": "integer",
-    "answer": "8"
+    "answer": "8",
+    "steps": [
+      "O denominador passou de 3 para 12: 3 × 4 = 12.",
+      "Faz o mesmo ao numerador: 2 × 4 = 8.",
+      "Por isso, 2/3 = 8/12 e o número que falta é 8."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -33,7 +48,12 @@
     "level": 1,
     "prompt": "Completa: 7/8 = ?/40",
     "kind": "integer",
-    "answer": "35"
+    "answer": "35",
+    "steps": [
+      "O denominador passou de 8 para 40: 8 × 5 = 40.",
+      "Faz o mesmo ao numerador: 7 × 5 = 35.",
+      "Por isso, 7/8 = 35/40 e o número que falta é 35."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -42,7 +62,12 @@
     "level": 1,
     "prompt": "Completa: 4/9 = ?/45",
     "kind": "integer",
-    "answer": "20"
+    "answer": "20",
+    "steps": [
+      "O denominador passou de 9 para 45: 9 × 5 = 45.",
+      "Faz o mesmo ao numerador: 4 × 5 = 20.",
+      "Por isso, 4/9 = 20/45 e o número que falta é 20."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -51,7 +76,12 @@
     "level": 1,
     "prompt": "Completa: 1/5 = ?/10",
     "kind": "integer",
-    "answer": "2"
+    "answer": "2",
+    "steps": [
+      "O denominador passou de 5 para 10: 5 × 2 = 10.",
+      "Faz o mesmo ao numerador: 1 × 2 = 2.",
+      "Por isso, 1/5 = 2/10 e o número que falta é 2."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -60,7 +90,12 @@
     "level": 1,
     "prompt": "Completa: 5/7 = ?/35",
     "kind": "integer",
-    "answer": "25"
+    "answer": "25",
+    "steps": [
+      "O denominador passou de 7 para 35: 7 × 5 = 35.",
+      "Faz o mesmo ao numerador: 5 × 5 = 25.",
+      "Por isso, 5/7 = 25/35 e o número que falta é 25."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -69,7 +104,12 @@
     "level": 1,
     "prompt": "Completa: 1/4 = ?/8",
     "kind": "integer",
-    "answer": "2"
+    "answer": "2",
+    "steps": [
+      "O denominador passou de 4 para 8: 4 × 2 = 8.",
+      "Faz o mesmo ao numerador: 1 × 2 = 2.",
+      "Por isso, 1/4 = 2/8 e o número que falta é 2."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -78,7 +118,12 @@
     "level": 1,
     "prompt": "Completa: 3/4 = ?/8",
     "kind": "integer",
-    "answer": "6"
+    "answer": "6",
+    "steps": [
+      "O denominador passou de 4 para 8: 4 × 2 = 8.",
+      "Faz o mesmo ao numerador: 3 × 2 = 6.",
+      "Por isso, 3/4 = 6/8 e o número que falta é 6."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -87,7 +132,12 @@
     "level": 1,
     "prompt": "Completa: 3/4 = ?/8",
     "kind": "integer",
-    "answer": "6"
+    "answer": "6",
+    "steps": [
+      "O denominador passou de 4 para 8: 4 × 2 = 8.",
+      "Faz o mesmo ao numerador: 3 × 2 = 6.",
+      "Por isso, 3/4 = 6/8 e o número que falta é 6."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -96,7 +146,12 @@
     "level": 1,
     "prompt": "Completa: 3/10 = ?/50",
     "kind": "integer",
-    "answer": "15"
+    "answer": "15",
+    "steps": [
+      "O denominador passou de 10 para 50: 10 × 5 = 50.",
+      "Faz o mesmo ao numerador: 3 × 5 = 15.",
+      "Por isso, 3/10 = 15/50 e o número que falta é 15."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -105,7 +160,12 @@
     "level": 1,
     "prompt": "Completa: 4/5 = ?/15",
     "kind": "integer",
-    "answer": "12"
+    "answer": "12",
+    "steps": [
+      "O denominador passou de 5 para 15: 5 × 3 = 15.",
+      "Faz o mesmo ao numerador: 4 × 3 = 12.",
+      "Por isso, 4/5 = 12/15 e o número que falta é 12."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -114,7 +174,12 @@
     "level": 1,
     "prompt": "Completa: 1/2 = ?/10",
     "kind": "integer",
-    "answer": "5"
+    "answer": "5",
+    "steps": [
+      "O denominador passou de 2 para 10: 2 × 5 = 10.",
+      "Faz o mesmo ao numerador: 1 × 5 = 5.",
+      "Por isso, 1/2 = 5/10 e o número que falta é 5."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -123,7 +188,12 @@
     "level": 1,
     "prompt": "Completa: 5/7 = ?/14",
     "kind": "integer",
-    "answer": "10"
+    "answer": "10",
+    "steps": [
+      "O denominador passou de 7 para 14: 7 × 2 = 14.",
+      "Faz o mesmo ao numerador: 5 × 2 = 10.",
+      "Por isso, 5/7 = 10/14 e o número que falta é 10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -132,7 +202,12 @@
     "level": 1,
     "prompt": "Completa: 1/4 = ?/12",
     "kind": "integer",
-    "answer": "3"
+    "answer": "3",
+    "steps": [
+      "O denominador passou de 4 para 12: 4 × 3 = 12.",
+      "Faz o mesmo ao numerador: 1 × 3 = 3.",
+      "Por isso, 1/4 = 3/12 e o número que falta é 3."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -141,7 +216,12 @@
     "level": 1,
     "prompt": "Completa: 5/8 = ?/40",
     "kind": "integer",
-    "answer": "25"
+    "answer": "25",
+    "steps": [
+      "O denominador passou de 8 para 40: 8 × 5 = 40.",
+      "Faz o mesmo ao numerador: 5 × 5 = 25.",
+      "Por isso, 5/8 = 25/40 e o número que falta é 25."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -150,7 +230,12 @@
     "level": 1,
     "prompt": "Completa: 1/2 = ?/8",
     "kind": "integer",
-    "answer": "4"
+    "answer": "4",
+    "steps": [
+      "O denominador passou de 2 para 8: 2 × 4 = 8.",
+      "Faz o mesmo ao numerador: 1 × 4 = 4.",
+      "Por isso, 1/2 = 4/8 e o número que falta é 4."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -159,7 +244,12 @@
     "level": 1,
     "prompt": "Completa: 2/7 = ?/28",
     "kind": "integer",
-    "answer": "8"
+    "answer": "8",
+    "steps": [
+      "O denominador passou de 7 para 28: 7 × 4 = 28.",
+      "Faz o mesmo ao numerador: 2 × 4 = 8.",
+      "Por isso, 2/7 = 8/28 e o número que falta é 8."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -168,7 +258,12 @@
     "level": 1,
     "prompt": "Completa: 1/5 = ?/15",
     "kind": "integer",
-    "answer": "3"
+    "answer": "3",
+    "steps": [
+      "O denominador passou de 5 para 15: 5 × 3 = 15.",
+      "Faz o mesmo ao numerador: 1 × 3 = 3.",
+      "Por isso, 1/5 = 3/15 e o número que falta é 3."
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -177,6 +272,11 @@
     "level": 1,
     "prompt": "Completa: 1/7 = ?/35",
     "kind": "integer",
-    "answer": "5"
+    "answer": "5",
+    "steps": [
+      "O denominador passou de 7 para 35: 7 × 5 = 35.",
+      "Faz o mesmo ao numerador: 1 × 5 = 5.",
+      "Por isso, 1/7 = 5/35 e o número que falta é 5."
+    ]
   }
 ]

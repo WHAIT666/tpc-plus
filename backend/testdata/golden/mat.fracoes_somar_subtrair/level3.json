@@ -7,7 +7,13 @@
     "prompt": "Calcula: 2/3 + 1/8. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "19/24",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 24.",
+      "2/3 = 16/24 (multiplica os dois termos por 8).",
+      "1/8 = 3/24 (multiplica os dois termos por 3).",
+      "Soma os numeradores: 16 + 3 = 19. Fica 19/24."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -17,7 +23,13 @@
     "prompt": "Calcula: 1/4 + 4/5. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "21/20",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 20.",
+      "1/4 = 5/20 (multiplica os dois termos por 5).",
+      "4/5 = 16/20 (multiplica os dois termos por 4).",
+      "Soma os numeradores: 5 + 16 = 21. Fica 21/20."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -27,7 +39,13 @@
     "prompt": "Calcula: 1/11 + 1/2. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "13/22",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 22.",
+      "1/11 = 2/22 (multiplica os dois termos por 2).",
+      "1/2 = 11/22 (multiplica os dois termos por 11).",
+      "Soma os numeradores: 2 + 11 = 13. Fica 13/22."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -37,7 +55,13 @@
     "prompt": "Calcula: 4/5 − 1/2. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "3/10",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 10.",
+      "4/5 = 8/10 (multiplica os dois termos por 2).",
+      "1/2 = 5/10 (multiplica os dois termos por 5).",
+      "Subtrai os numeradores: 8 − 5 = 3. Fica 3/10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -47,7 +71,13 @@
     "prompt": "Calcula: 2/5 + 1/4. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "13/20",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 20.",
+      "2/5 = 8/20 (multiplica os dois termos por 4).",
+      "1/4 = 5/20 (multiplica os dois termos por 5).",
+      "Soma os numeradores: 8 + 5 = 13. Fica 13/20."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -57,7 +87,13 @@
     "prompt": "Calcula: 1/3 + 5/8. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "23/24",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 24.",
+      "1/3 = 8/24 (multiplica os dois termos por 8).",
+      "5/8 = 15/24 (multiplica os dois termos por 3).",
+      "Soma os numeradores: 8 + 15 = 23. Fica 23/24."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -67,7 +103,13 @@
     "prompt": "Calcula: 1/8 + 1/6. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "7/24",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 24.",
+      "1/8 = 3/24 (multiplica os dois termos por 3).",
+      "1/6 = 4/24 (multiplica os dois termos por 4).",
+      "Soma os numeradores: 3 + 4 = 7. Fica 7/24."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -77,7 +119,13 @@
     "prompt": "Calcula: 1/3 + 1/8. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "11/24",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 24.",
+      "1/3 = 8/24 (multiplica os dois termos por 8).",
+      "1/8 = 3/24 (multiplica os dois termos por 3).",
+      "Soma os numeradores: 8 + 3 = 11. Fica 11/24."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -87,7 +135,13 @@
     "prompt": "Calcula: 1/2 − 1/5. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "3/10",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 10.",
+      "1/2 = 5/10 (multiplica os dois termos por 5).",
+      "1/5 = 2/10 (multiplica os dois termos por 2).",
+      "Subtrai os numeradores: 5 − 2 = 3. Fica 3/10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -97,7 +151,13 @@
     "prompt": "Calcula: 3/5 + 3/4. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "27/20",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 20.",
+      "3/5 = 12/20 (multiplica os dois termos por 4).",
+      "3/4 = 15/20 (multiplica os dois termos por 5).",
+      "Soma os numeradores: 12 + 15 = 27. Fica 27/20."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -107,7 +167,13 @@
     "prompt": "Calcula: 7/9 − 1/2. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "5/18",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 18.",
+      "7/9 = 14/18 (multiplica os dois termos por 2).",
+      "1/2 = 9/18 (multiplica os dois termos por 9).",
+      "Subtrai os numeradores: 14 − 9 = 5. Fica 5/18."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -117,7 +183,13 @@
     "prompt": "Calcula: 6/11 − 1/2. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "1/22",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 22.",
+      "6/11 = 12/22 (multiplica os dois termos por 2).",
+      "1/2 = 11/22 (multiplica os dois termos por 11).",
+      "Subtrai os numeradores: 12 − 11 = 1. Fica 1/22."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -127,7 +199,13 @@
     "prompt": "Calcula: 1/2 + 5/11. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "21/22",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 22.",
+      "1/2 = 11/22 (multiplica os dois termos por 11).",
+      "5/11 = 10/22 (multiplica os dois termos por 2).",
+      "Soma os numeradores: 11 + 10 = 21. Fica 21/22."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -137,7 +215,13 @@
     "prompt": "Calcula: 5/7 + 1/2. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "17/14",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 14.",
+      "5/7 = 10/14 (multiplica os dois termos por 2).",
+      "1/2 = 7/14 (multiplica os dois termos por 7).",
+      "Soma os numeradores: 10 + 7 = 17. Fica 17/14."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -147,7 +231,13 @@
     "prompt": "Calcula: 5/8 − 1/3. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "7/24",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 24.",
+      "5/8 = 15/24 (multiplica os dois termos por 3).",
+      "1/3 = 8/24 (multiplica os dois termos por 8).",
+      "Subtrai os numeradores: 15 − 8 = 7. Fica 7/24."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -157,7 +247,13 @@
     "prompt": "Calcula: 3/5 − 1/2. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "1/10",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 10.",
+      "3/5 = 6/10 (multiplica os dois termos por 2).",
+      "1/2 = 5/10 (multiplica os dois termos por 5).",
+      "Subtrai os numeradores: 6 − 5 = 1. Fica 1/10."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -167,7 +263,13 @@
     "prompt": "Calcula: 1/3 + 3/4. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "13/12",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 12.",
+      "1/3 = 4/12 (multiplica os dois termos por 4).",
+      "3/4 = 9/12 (multiplica os dois termos por 3).",
+      "Soma os numeradores: 4 + 9 = 13. Fica 13/12."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -177,7 +279,13 @@
     "prompt": "Calcula: 9/10 − 1/4. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "13/20",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 20.",
+      "9/10 = 18/20 (multiplica os dois termos por 2).",
+      "1/4 = 5/20 (multiplica os dois termos por 5).",
+      "Subtrai os numeradores: 18 − 5 = 13. Fica 13/20."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -187,7 +295,13 @@
     "prompt": "Calcula: 10/11 − 1/2. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "9/22",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 22.",
+      "10/11 = 20/22 (multiplica os dois termos por 2).",
+      "1/2 = 11/22 (multiplica os dois termos por 11).",
+      "Subtrai os numeradores: 20 − 11 = 9. Fica 9/22."
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -197,6 +311,12 @@
     "prompt": "Calcula: 5/8 − 1/3. Apresenta o resultado na forma de fração irredutível.",
     "kind": "fraction",
     "answer": "7/24",
-    "require_irreducible": true
+    "require_irreducible": true,
+    "steps": [
+      "Os denominadores são diferentes. Um denominador comum é 24.",
+      "5/8 = 15/24 (multiplica os dois termos por 3).",
+      "1/3 = 8/24 (multiplica os dois termos por 8).",
+      "Subtrai os numeradores: 15 − 8 = 7. Fica 7/24."
+    ]
   }
 ]

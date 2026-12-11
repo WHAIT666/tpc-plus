@@ -51,6 +51,11 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Prompt = fmt.Sprintf("Completa: %d/%d = ?/%d", num, den, den*m)
 		e.Kind = grading.KindInteger
 		e.Answer = big.NewRat(int64(num*m), 1)
+		e.Steps = []string{
+			fmt.Sprintf("O denominador passou de %d para %d: %d × %d = %d.", den, den*m, den, m, den*m),
+			fmt.Sprintf("Faz o mesmo ao numerador: %d × %d = %d.", num, m, num*m),
+			fmt.Sprintf("Por isso, %d/%d = %d/%d e o número que falta é %d.", num, den, num*m, den*m, num*m),
+		}
 
 	case 2:
 		// Irreducible base with denominator 2–12, multiplier 2–6.
@@ -62,6 +67,11 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Kind = grading.KindFraction
 		e.Answer = big.NewRat(int64(num), int64(den))
 		e.RequireIrreducible = true
+		e.Steps = []string{
+			fmt.Sprintf("%d e %d podem dividir-se os dois por %d.", num*m, den*m, m),
+			fmt.Sprintf("%d ÷ %d = %d e %d ÷ %d = %d.", num*m, m, num, den*m, m, den),
+			fmt.Sprintf("Já não se pode simplificar mais, por isso a fração irredutível é %d/%d.", num, den),
+		}
 
 	case 3:
 		// Same ranges as level 1: denominator 2–10, multiplier 2–5.
@@ -72,6 +82,11 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Prompt = fmt.Sprintf("Qual destas frações é equivalente a %d/%d?", num, den)
 		e.Kind = grading.KindChoice
 		e.Options = equivalentOptions(r, num, den, m)
+		e.Steps = []string{
+			"Uma fração equivalente tem os dois termos multiplicados pelo mesmo número.",
+			fmt.Sprintf("%d × %d = %d e %d × %d = %d.", num, m, num*m, den, m, den*m),
+			fmt.Sprintf("Por isso, %d/%d = %d/%d.", num, den, num*m, den*m),
+		}
 
 	default:
 		return Exercise{}, fmt.Errorf("generate %s level %d: %w", g.SkillID(), level, ErrUnknownLevel)

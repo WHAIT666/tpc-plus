@@ -6,7 +6,13 @@
     "level": 3,
     "prompt": "O Rodrigo já leu 7/10 de um livro com 90 páginas. Quantas páginas faltam ler?",
     "kind": "integer",
-    "answer": "27"
+    "answer": "27",
+    "steps": [
+      "Divide 90 por 10: 90 ÷ 10 = 9. Isso é 1/10 de 90.",
+      "Multiplica pelo numerador: 9 × 7 = 63.",
+      "Por isso, 7/10 de 90 é 63.",
+      "A pergunta é o que sobra: 90 − 63 = 27."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -15,7 +21,12 @@
     "level": 3,
     "prompt": "A Matilde tinha 48 cromos e deu 1/3 ao irmão. Com quantos cromos ficou?",
     "kind": "integer",
-    "answer": "32"
+    "answer": "32",
+    "steps": [
+      "Divide 48 por 3: 48 ÷ 3 = 16. Isso é 1/3 de 48.",
+      "Por isso, 1/3 de 48 é 16.",
+      "A pergunta é o que sobra: 48 − 16 = 32."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -24,7 +35,11 @@
     "level": 3,
     "prompt": "Numa turma de 26 alunos, 1/2 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "13"
+    "answer": "13",
+    "steps": [
+      "Divide 26 por 2: 26 ÷ 2 = 13. Isso é 1/2 de 26.",
+      "Por isso, 1/2 de 26 é 13."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -33,7 +48,12 @@
     "level": 3,
     "prompt": "O Afonso comprou 40 rebuçados e comeu 7/8. Quantos rebuçados comeu?",
     "kind": "integer",
-    "answer": "35"
+    "answer": "35",
+    "steps": [
+      "Divide 40 por 8: 40 ÷ 8 = 5. Isso é 1/8 de 40.",
+      "Multiplica pelo numerador: 5 × 7 = 35.",
+      "Por isso, 7/8 de 40 é 35."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -42,7 +62,12 @@
     "level": 3,
     "prompt": "A Rita já leu 1/2 de um livro com 98 páginas. Quantas páginas faltam ler?",
     "kind": "integer",
-    "answer": "49"
+    "answer": "49",
+    "steps": [
+      "Divide 98 por 2: 98 ÷ 2 = 49. Isso é 1/2 de 98.",
+      "Por isso, 1/2 de 98 é 49.",
+      "A pergunta é o que sobra: 98 − 49 = 49."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -51,7 +76,11 @@
     "level": 3,
     "prompt": "Numa turma de 24 alunos, 1/6 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "4"
+    "answer": "4",
+    "steps": [
+      "Divide 24 por 6: 24 ÷ 6 = 4. Isso é 1/6 de 24.",
+      "Por isso, 1/6 de 24 é 4."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -60,7 +89,12 @@
     "level": 3,
     "prompt": "Numa turma de 24 alunos, 3/4 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "18"
+    "answer": "18",
+    "steps": [
+      "Divide 24 por 4: 24 ÷ 4 = 6. Isso é 1/4 de 24.",
+      "Multiplica pelo numerador: 6 × 3 = 18.",
+      "Por isso, 3/4 de 24 é 18."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -69,7 +103,12 @@
     "level": 3,
     "prompt": "Numa turma de 21 alunos, 3/7 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "9"
+    "answer": "9",
+    "steps": [
+      "Divide 21 por 7: 21 ÷ 7 = 3. Isso é 1/7 de 21.",
+      "Multiplica pelo numerador: 3 × 3 = 9.",
+      "Por isso, 3/7 de 21 é 9."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -78,7 +117,12 @@
     "level": 3,
     "prompt": "O Afonso comprou 18 rebuçados e comeu 5/6. Quantos rebuçados comeu?",
     "kind": "integer",
-    "answer": "15"
+    "answer": "15",
+    "steps": [
+      "Divide 18 por 6: 18 ÷ 6 = 3. Isso é 1/6 de 18.",
+      "Multiplica pelo numerador: 3 × 5 = 15.",
+      "Por isso, 5/6 de 18 é 15."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -87,7 +131,12 @@
     "level": 3,
     "prompt": "O Rodrigo comprou 18 rebuçados e comeu 2/3. Quantos rebuçados comeu?",
     "kind": "integer",
-    "answer": "12"
+    "answer": "12",
+    "steps": [
+      "Divide 18 por 3: 18 ÷ 3 = 6. Isso é 1/3 de 18.",
+      "Multiplica pelo numerador: 6 × 2 = 12.",
+      "Por isso, 2/3 de 18 é 12."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -96,7 +145,11 @@
     "level": 3,
     "prompt": "Numa turma de 24 alunos, 1/8 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "3"
+    "answer": "3",
+    "steps": [
+      "Divide 24 por 8: 24 ÷ 8 = 3. Isso é 1/8 de 24.",
+      "Por isso, 1/8 de 24 é 3."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -105,7 +158,12 @@
     "level": 3,
     "prompt": "A Leonor comprou 18 rebuçados e comeu 5/6. Quantos rebuçados comeu?",
     "kind": "integer",
-    "answer": "15"
+    "answer": "15",
+    "steps": [
+      "Divide 18 por 6: 18 ÷ 6 = 3. Isso é 1/6 de 18.",
+      "Multiplica pelo numerador: 3 × 5 = 15.",
+      "Por isso, 5/6 de 18 é 15."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -114,7 +172,11 @@
     "level": 3,
     "prompt": "Numa turma de 24 alunos, 1/6 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "4"
+    "answer": "4",
+    "steps": [
+      "Divide 24 por 6: 24 ÷ 6 = 4. Isso é 1/6 de 24.",
+      "Por isso, 1/6 de 24 é 4."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -123,7 +185,12 @@
     "level": 3,
     "prompt": "Numa turma de 24 alunos, 3/8 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "9"
+    "answer": "9",
+    "steps": [
+      "Divide 24 por 8: 24 ÷ 8 = 3. Isso é 1/8 de 24.",
+      "Multiplica pelo numerador: 3 × 3 = 9.",
+      "Por isso, 3/8 de 24 é 9."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -132,7 +199,12 @@
     "level": 3,
     "prompt": "A Beatriz tinha 54 cromos e deu 1/3 ao irmão. Com quantos cromos ficou?",
     "kind": "integer",
-    "answer": "36"
+    "answer": "36",
+    "steps": [
+      "Divide 54 por 3: 54 ÷ 3 = 18. Isso é 1/3 de 54.",
+      "Por isso, 1/3 de 54 é 18.",
+      "A pergunta é o que sobra: 54 − 18 = 36."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -141,7 +213,12 @@
     "level": 3,
     "prompt": "A Rita já leu 1/2 de um livro com 116 páginas. Quantas páginas faltam ler?",
     "kind": "integer",
-    "answer": "58"
+    "answer": "58",
+    "steps": [
+      "Divide 116 por 2: 116 ÷ 2 = 58. Isso é 1/2 de 116.",
+      "Por isso, 1/2 de 116 é 58.",
+      "A pergunta é o que sobra: 116 − 58 = 58."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -150,7 +227,13 @@
     "level": 3,
     "prompt": "A Rita já leu 3/5 de um livro com 115 páginas. Quantas páginas faltam ler?",
     "kind": "integer",
-    "answer": "46"
+    "answer": "46",
+    "steps": [
+      "Divide 115 por 5: 115 ÷ 5 = 23. Isso é 1/5 de 115.",
+      "Multiplica pelo numerador: 23 × 3 = 69.",
+      "Por isso, 3/5 de 115 é 69.",
+      "A pergunta é o que sobra: 115 − 69 = 46."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -159,7 +242,12 @@
     "level": 3,
     "prompt": "Numa turma de 30 alunos, 3/10 vão de autocarro para a escola. Quantos alunos vão de autocarro?",
     "kind": "integer",
-    "answer": "9"
+    "answer": "9",
+    "steps": [
+      "Divide 30 por 10: 30 ÷ 10 = 3. Isso é 1/10 de 30.",
+      "Multiplica pelo numerador: 3 × 3 = 9.",
+      "Por isso, 3/10 de 30 é 9."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -168,7 +256,11 @@
     "level": 3,
     "prompt": "O Afonso comprou 20 rebuçados e comeu 1/10. Quantos rebuçados comeu?",
     "kind": "integer",
-    "answer": "2"
+    "answer": "2",
+    "steps": [
+      "Divide 20 por 10: 20 ÷ 10 = 2. Isso é 1/10 de 20.",
+      "Por isso, 1/10 de 20 é 2."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -177,6 +269,12 @@
     "level": 3,
     "prompt": "A Rita já leu 2/3 de um livro com 90 páginas. Quantas páginas faltam ler?",
     "kind": "integer",
-    "answer": "30"
+    "answer": "30",
+    "steps": [
+      "Divide 90 por 3: 90 ÷ 3 = 30. Isso é 1/3 de 90.",
+      "Multiplica pelo numerador: 30 × 2 = 60.",
+      "Por isso, 2/3 de 90 é 60.",
+      "A pergunta é o que sobra: 90 − 60 = 30."
+    ]
   }
 ]

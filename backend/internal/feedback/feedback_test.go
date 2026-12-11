@@ -65,6 +65,29 @@ func TestFor(t *testing.T) {
 	}
 }
 
+// A mistake teaches the method: wrong and almost-right answers come with
+// the exercise's own steps; a right answer and invalid input do not.
+func TestStepsAfterAMistake(t *testing.T) {
+	e := generate(t, exact.SkillEquivalentFractions, 2, 1)
+	n, d := e.Answer.Num().Int64(), e.Answer.Denom().Int64()
+	doubled := strconv.FormatInt(2*n, 10) + "/" + strconv.FormatInt(2*d, 10)
+
+	for typed, want := range map[string]bool{
+		"999/1000":           true,
+		doubled:              true,
+		e.Answer.RatString(): false,
+		"abc":                false,
+	} {
+		got := For(e, typed, grade(t, e, typed))
+		if has := len(got.Steps) > 0; has != want {
+			t.Errorf("For(%q): steps %q, want steps %v", typed, got.Steps, want)
+		}
+		if want && strings.Join(got.Steps, "|") != strings.Join(e.Steps, "|") {
+			t.Errorf("For(%q): steps %q, want the exercise's %q", typed, got.Steps, e.Steps)
+		}
+	}
+}
+
 func TestInvalidInputNeverRevealsTheAnswer(t *testing.T) {
 	e := generate(t, exact.SkillFractionOfQuantity, 1, 5)
 	right, err := grading.Format(e.Answer, e.Kind)
