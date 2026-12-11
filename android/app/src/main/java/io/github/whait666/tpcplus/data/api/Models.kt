@@ -92,6 +92,8 @@ data class AnswerResult(
     val expected: String? = null,
     val message: String,
     val hint: String? = null,
+    /** How to solve it, sent after a wrong or almost-right answer. */
+    val steps: List<String>? = null,
 )
 
 @Serializable
