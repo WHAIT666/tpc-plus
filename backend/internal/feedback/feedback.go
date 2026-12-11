@@ -9,6 +9,7 @@ package feedback
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
@@ -50,7 +51,7 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	case grading.OutcomeCorrect:
 		return Feedback{Message: "Certo!"}
 	case grading.OutcomeNotSimplified:
-		return Feedback{Message: fmt.Sprintf("Quase! Está certo, mas falta simplificar. A fração irredutível é %s.", res.Expected), Steps: e.Steps}
+		return Feedback{Message: fmt.Sprintf("Quase! Está certo, mas falta simplificar. A fração irredutível é %s.", res.Expected), Steps: unbreakable(e.Steps)}
 	case grading.OutcomeInvalidInput:
 		// Never reveals the answer: typing nonsense must not be a way to
 		// see it.
@@ -58,13 +59,35 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	}
 
 	if e.Kind != grading.KindChoice {
-		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Steps: e.Steps}
+		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Steps: unbreakable(e.Steps)}
 	}
 	return Feedback{
 		Message: fmt.Sprintf("Ainda não. A resposta certa é a opção %d: %s.", CorrectOption(e), res.Expected),
 		Hint:    chosenMisconceptionHint(e, typed),
-		Steps:   e.Steps,
+		Steps:   unbreakable(e.Steps),
 	}
+}
+
+// equationSpaces turns the spaces around each operator into no-break spaces,
+// so a narrow screen wraps between words but never inside "7 × 4 = 28".
+var equationSpaces = strings.NewReplacer(
+	" × ", "\u00a0×\u00a0",
+	" ÷ ", "\u00a0÷\u00a0",
+	" = ", "\u00a0=\u00a0",
+	" − ", "\u00a0−\u00a0",
+	" + ", "\u00a0+\u00a0",
+)
+
+// unbreakable returns the steps with each equation kept on one line.
+func unbreakable(steps []string) []string {
+	if len(steps) == 0 {
+		return nil
+	}
+	out := make([]string, len(steps))
+	for i, s := range steps {
+		out[i] = equationSpaces.Replace(s)
+	}
+	return out
 }
 
 // CorrectOption returns the number shown next to the correct option, from 1,

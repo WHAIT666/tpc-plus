@@ -82,8 +82,28 @@ func TestStepsAfterAMistake(t *testing.T) {
 		if has := len(got.Steps) > 0; has != want {
 			t.Errorf("For(%q): steps %q, want steps %v", typed, got.Steps, want)
 		}
-		if want && strings.Join(got.Steps, "|") != strings.Join(e.Steps, "|") {
+		if want && strings.ReplaceAll(strings.Join(got.Steps, "|"), "\u00a0", " ") != strings.Join(e.Steps, "|") {
 			t.Errorf("For(%q): steps %q, want the exercise's %q", typed, got.Steps, e.Steps)
+		}
+	}
+}
+
+// A sum must never break across lines ("7 ×" then "4 = 28"): the spaces
+// around every operator are no-break spaces, and nothing else changes.
+func TestStepsKeepEachEquationOnOneLine(t *testing.T) {
+	e := generate(t, exact.SkillFractionOfQuantity, 3, 602985228)
+	got := For(e, "15", grade(t, e, "15")).Steps
+	if len(got) != len(e.Steps) {
+		t.Fatalf("steps = %q", got)
+	}
+	for i, s := range got {
+		for _, op := range []string{"×", "÷", "=", "−", "+"} {
+			if strings.Contains(s, " "+op) || strings.Contains(s, op+" ") {
+				t.Errorf("step %q can break around %s", s, op)
+			}
+		}
+		if strings.ReplaceAll(s, "\u00a0", " ") != e.Steps[i] {
+			t.Errorf("step %q changed more than its spaces (was %q)", s, e.Steps[i])
 		}
 	}
 }
