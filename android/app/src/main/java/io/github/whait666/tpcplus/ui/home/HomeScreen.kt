@@ -362,7 +362,7 @@ private fun HomeScreenPreview() {
                     Skill(
                         "mat.fracoes_equivalentes",
                         "Frações equivalentes",
-                        listOf(SkillLevel(1, "Completar: 2/3 = ?/12"), SkillLevel(2, "Simplificar até à fração irredutível")),
+                        listOf(SkillLevel(1, "Completar: 2/3 = ?/12"), SkillLevel(2, "Simplificar o mais possível")),
                     ),
                 ),
                 tests = listOf(UpcomingTest("t_1", "mat", "Matemática", "2026-12-17", 2, emptyList(), true)),

@@ -32,5 +32,5 @@ The app has to practise what she learns at school, not what a programmer thinks 
 
 ## Next
 
-- A letter to her class director asks for the yearly plan and each test's topics, so the app follows the class, not only the national minimum.
+- A letter to her class director is drafted, to ask for the yearly plan and each test's topics, so the app follows the class and not only the national minimum.
 - Chapter 1 of the book (multiples and divisors, primes, powers) is the next maths skill.

@@ -74,7 +74,7 @@ Fractions are still the right first topic:
 
 The national curriculum says *what* the 5th grade covers. It does not give the *order*: each school decides that in its yearly plan (*planificação*).
 
-Her textbook is a certified manual first published in 2022, written for the 2021 AE, in two parts: part 1 for the first semester, part 2 for the second. Its index was checked on 2026-12-13 from a photo, which stays private. Part 1 follows the 5th-grade AE in the same order:
+Her textbook is written for the 2021 AE (its cover carries the AE seal) and comes in two parts: part 1 for the first semester, part 2 for the second. Its index was checked on 2026-12-13 from a photo, which stays private. Part 1 follows the 5th-grade AE in the same order:
 
 | Part 1 chapter | Sections | In the app |
 |---|---|---|

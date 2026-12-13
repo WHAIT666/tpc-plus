@@ -215,13 +215,13 @@ class ScreenshotTest {
             Skill(
                 "mat.fracoes_equivalentes",
                 "Frações equivalentes",
-                listOf(SkillLevel(1, "Completar: 2/3 = ?/12"), SkillLevel(2, "Simplificar até à fração irredutível"), SkillLevel(3, "Escolher a fração equivalente")),
+                listOf(SkillLevel(1, "Completar: 2/3 = ?/12"), SkillLevel(2, "Simplificar o mais possível"), SkillLevel(3, "Escolher a fração equivalente")),
                 unlockedLevel = 2,
             ),
             Skill(
                 "mat.fracoes_somar_subtrair",
                 "Somar e subtrair frações",
-                listOf(SkillLevel(1, "Com o mesmo denominador"), SkillLevel(2, "Um denominador é múltiplo do outro"), SkillLevel(3, "Com denominadores diferentes")),
+                listOf(SkillLevel(1, "Com o mesmo denominador"), SkillLevel(2, "Um denominador é múltiplo do outro"), SkillLevel(3, "Três parcelas: 1 + 1/5 + 1/10")),
                 unlockedLevel = 1,
             ),
             Skill(
