@@ -1,6 +1,7 @@
 package io.github.whait666.tpcplus
 
 import android.app.Application
+import io.github.whait666.tpcplus.reminder.Reminders
 import io.github.whait666.tpcplus.data.update.ApkDownloader
 import io.github.whait666.tpcplus.data.update.ApkInstaller
 import io.github.whait666.tpcplus.data.update.ApkSource
@@ -24,6 +25,7 @@ class TpcPlusApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        Reminders.createChannel(this)
     }
 }
 

@@ -27,6 +27,9 @@ interface DeviceApi {
     /** Every test from today on, for the calendar screen. */
     suspend fun allTests(): ApiResult<List<UpcomingTest>>
 
+    /** Whether to remind her to practise now (the server decides). */
+    suspend fun reminder(): ApiResult<Reminder>
+
     /** A review session that mixes an upcoming test's topics and levels. */
     suspend fun startReview(testId: String): ApiResult<Session>
 
@@ -69,6 +72,8 @@ class ApiClient(
     override suspend fun upcomingTests(): ApiResult<List<UpcomingTest>> = call { upcomingTests() }
 
     override suspend fun allTests(): ApiResult<List<UpcomingTest>> = call { allTests() }
+
+    override suspend fun reminder(): ApiResult<Reminder> = call { reminder() }
 
     override suspend fun startReview(testId: String): ApiResult<Session> = call { startTestReview(testId) }
 

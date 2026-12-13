@@ -101,6 +101,15 @@ class ApiClientTest {
     }
 
     @Test
+    fun reminderAsksTheServer() = runTest {
+        respond(200, """{"remind":true,"test":{"id":"t_0000abcd","subject":"mat","subject_title":"Matemática","date":"2026-12-17","days_left":3,"topics":[],"review_offered":true}}""")
+        val r = (client.reminder() as ApiResult.Success).value
+        assertEquals(true, r.remind)
+        assertEquals(3, r.test?.daysLeft)
+        assertEquals("/v1/reminder", server.takeRequest().url.encodedPath)
+    }
+
+    @Test
     fun noReleaseYetIsNotAnError() = runTest {
         respond(404, """{"error":{"code":"not_found","message":"Ainda não há versão."}}""")
         assertEquals(ApiResult.Success(null), client.latestApp())
