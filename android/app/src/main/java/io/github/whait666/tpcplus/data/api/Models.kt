@@ -17,6 +17,8 @@ data class Skill(
     val id: String,
     val title: String,
     val levels: List<SkillLevel>,
+    /** The highest level she may start; the next opens after 4 of 5 right. */
+    @SerialName("unlocked_level") val unlockedLevel: Int = Int.MAX_VALUE,
 )
 
 @Serializable

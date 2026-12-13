@@ -50,10 +50,37 @@ class SessionScreenTest {
         options = if (kind == AnswerKind.CHOICE) listOf("6/10", "5/7", "6/5", "5/3") else null,
     )
 
-    private fun show(state: SessionUiState): Recorder {
+    private fun show(state: SessionUiState, unlocks: Int? = null): Recorder {
         val recorder = Recorder()
-        compose.setContent { TpcPlusTheme { SessionScreen(state, recorder) } }
+        compose.setContent { TpcPlusTheme { SessionScreen(state, recorder, unlocks = unlocks) } }
         return recorder
+    }
+
+    private fun summary(vararg outcomes: Outcome) = SessionUiState(
+        phase = Phase.SUMMARY,
+        exercises = List(outcomes.size) { exercise(AnswerKind.INTEGER) },
+        outcomes = outcomes.toList(),
+    )
+
+    @Test
+    fun fourRightOpenTheNextLevel() {
+        show(summary(Outcome.CORRECT, Outcome.CORRECT, Outcome.WRONG, Outcome.CORRECT, Outcome.CORRECT), unlocks = 2)
+        compose.onNodeWithTag("unlocked").assertIsDisplayed()
+        compose.onNodeWithText("Desbloqueaste o nível 2!").assertIsDisplayed()
+    }
+
+    @Test
+    fun threeRightOpenNothing() {
+        show(summary(Outcome.CORRECT, Outcome.CORRECT, Outcome.WRONG, Outcome.WRONG, Outcome.CORRECT), unlocks = 2)
+        compose.onNodeWithTag("unlocked").assertDoesNotExist()
+    }
+
+    @Test
+    fun aFastWrongAnswerGetsAGentleNudge() {
+        val verdict = AnswerResult(Outcome.WRONG, "24", "Ainda não. A resposta certa é 24.")
+        show(exerciseState(AnswerKind.INTEGER, feedback = verdict).copy(rushed = true))
+        compose.onNodeWithTag("calm").assertIsDisplayed()
+        compose.onNodeWithText("Com calma! Lê o exercício com atenção, tu consegues.").assertIsDisplayed()
     }
 
     private fun exerciseState(kind: AnswerKind, input: String = "", feedback: AnswerResult? = null) = SessionUiState(

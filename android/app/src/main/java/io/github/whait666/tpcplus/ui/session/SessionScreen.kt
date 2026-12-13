@@ -63,6 +63,7 @@ import io.github.whait666.tpcplus.ui.theme.GlassCard
 import io.github.whait666.tpcplus.ui.theme.GradientScreen
 import io.github.whait666.tpcplus.ui.theme.Grape
 import io.github.whait666.tpcplus.ui.theme.Ink
+import io.github.whait666.tpcplus.ui.theme.LockIcon
 import io.github.whait666.tpcplus.ui.theme.Mint
 import io.github.whait666.tpcplus.ui.theme.Sky
 import io.github.whait666.tpcplus.ui.theme.SpeechBubble
@@ -101,7 +102,13 @@ private fun moodFor(state: SessionUiState): Mood = when (state.feedback?.outcome
 }
 
 @Composable
-fun SessionScreen(state: SessionUiState, actions: SessionActions, friend: Species = Species.FOX) {
+fun SessionScreen(
+    state: SessionUiState,
+    actions: SessionActions,
+    friend: Species = Species.FOX,
+    /** The level this session would open with enough right answers, or null when none. */
+    unlocks: Int? = null,
+) {
     BackHandler(onBack = actions::onExit)
     GradientScreen {
         Column(
@@ -125,7 +132,7 @@ fun SessionScreen(state: SessionUiState, actions: SessionActions, friend: Specie
                     PillButton(stringResource(R.string.session_back), Grape, onClick = actions::onExit)
                 }
                 Phase.EXERCISE -> ExerciseContent(state, actions, friend)
-                Phase.SUMMARY -> SummaryContent(state, actions, friend)
+                Phase.SUMMARY -> SummaryContent(state, actions, friend, unlocks)
             }
         }
         // A burst of confetti for every right answer, and for a good score.
@@ -193,7 +200,7 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
         }
 
         when {
-            state.feedback != null -> FeedbackPanel(state.feedback, state.isLast, actions::onNext)
+            state.feedback != null -> FeedbackPanel(state.feedback, state.isLast, state.rushed, actions::onNext)
             state.error != null -> ErrorPanel(state.error, actions::onRetry)
             exercise.kind == AnswerKind.CHOICE -> Options(exercise, state.busy, actions::onChoose)
             else -> {
@@ -209,13 +216,13 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
 }
 
 @Composable
-private fun Hint(text: String) {
+private fun Hint(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         color = Ink,
         style = MaterialTheme.typography.titleSmall,
         textAlign = TextAlign.Center,
-        modifier = Modifier
+        modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(Sunshine.copy(alpha = 0.35f))
             .border(2.dp, Ink, RoundedCornerShape(16.dp))
@@ -344,7 +351,9 @@ private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) 
 }
 
 @Composable
-private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, onNext: () -> Unit) {
+private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, rushed: Boolean, onNext: () -> Unit) {
+    // A wrong answer in a few seconds was a guess: the friend asks her to slow down.
+    if (rushed) Hint(stringResource(R.string.session_calm), Modifier.testTag("calm"))
     // The server's message already says "Certo!", "Quase!" or "Ainda não";
     // the colour and the friend's face carry the verdict at a glance.
     val colors = feedbackColors(feedback.outcome)
@@ -433,7 +442,7 @@ private fun PillButton(label: String, color: Color, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun SummaryContent(state: SessionUiState, actions: SessionActions, friend: Species) {
+private fun SummaryContent(state: SessionUiState, actions: SessionActions, friend: Species, unlocks: Int?) {
     val total = state.exercises.size
     val good = state.correct * 2 >= total
     val praise = when {
@@ -441,17 +450,21 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions, frien
         good -> R.string.summary_good
         else -> R.string.summary_keep_going
     }
+    // Stars come from right answers only, so racing to the end earns nothing.
     val stars = when {
         state.correct == total -> 3
         good -> 2
-        else -> 1 // finishing always earns a star
+        state.correct > 0 -> 1
+        else -> 0
     }
+    val unlocked = unlocks?.takeIf { state.correct >= SessionViewModel.PASS_MARK }
     // The score counts up from 0, a small reward for finishing.
     var target by remember { mutableIntStateOf(0) }
     LaunchedEffect(state.correct) { target = state.correct }
     val shown by animateIntAsState(target, tween(durationMillis = 150 * state.correct.coerceAtLeast(1)), label = "score")
     Centered {
         Stars(earned = stars)
+        unlocked?.let { Unlocked(it) }
         FriendArt(friend, if (good) Mood.CHEERING else Mood.ENCOURAGING, size = 190.dp)
         Spacer(Modifier.height(8.dp))
         Text(stringResource(praise), style = MaterialTheme.typography.headlineLarge, color = Grape, textAlign = TextAlign.Center)
@@ -480,6 +493,26 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions, frien
         ) {
             Text(stringResource(R.string.summary_back_to_topics), style = MaterialTheme.typography.titleMedium)
         }
+    }
+}
+
+/** "Desbloqueaste o nível N!" with an open padlock: the reward for learning the level. */
+@Composable
+private fun Unlocked(level: Int) {
+    val shape = RoundedCornerShape(50)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier
+            .padding(top = 12.dp)
+            .clip(shape)
+            .background(Sunshine)
+            .border(2.5.dp, Ink, shape)
+            .padding(horizontal = 18.dp, vertical = 8.dp)
+            .testTag("unlocked"),
+    ) {
+        LockIcon(30.dp, open = true, body = Color.White)
+        Text(stringResource(R.string.summary_unlocked, level), style = MaterialTheme.typography.titleMedium, color = Ink)
     }
 }
 

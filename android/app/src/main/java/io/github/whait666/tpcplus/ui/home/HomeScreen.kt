@@ -50,6 +50,7 @@ import io.github.whait666.tpcplus.ui.theme.CountdownIcon
 import io.github.whait666.tpcplus.ui.theme.GlassCard
 import io.github.whait666.tpcplus.ui.theme.GradientScreen
 import io.github.whait666.tpcplus.ui.theme.Ink
+import io.github.whait666.tpcplus.ui.theme.LockIcon
 import io.github.whait666.tpcplus.ui.theme.Pill
 import io.github.whait666.tpcplus.ui.theme.SpeechBubble
 import io.github.whait666.tpcplus.ui.theme.StarIcon
@@ -283,16 +284,20 @@ private fun SkillCard(skill: Skill, forTest: Boolean, onStart: (String, Int) -> 
                     }
                 }
             }
-            skill.levels.forEach { level -> LevelButton(skill.id, level, style, onStart) }
+            skill.levels.forEach { level -> LevelButton(skill.id, level, style, locked = level.level > skill.unlockedLevel, onStart) }
         }
     }
 }
 
-/** A level as one chunky coloured button: the number, what it practises, and "play". */
+/**
+ * A level as one chunky coloured button: the number, what it practises, and
+ * "play". A locked level is greyed with a padlock and says what opens it.
+ */
 @Composable
-private fun LevelButton(skillId: String, level: SkillLevel, style: TopicStyle, onStart: (String, Int) -> Unit) {
+private fun LevelButton(skillId: String, level: SkillLevel, style: TopicStyle, locked: Boolean, onStart: (String, Int) -> Unit) {
     ChunkyButton(
         onClick = { onStart(skillId, level.level) },
+        enabled = !locked,
         color = style.tint,
         contentColor = Ink,
         shape = RoundedCornerShape(22.dp),
@@ -307,27 +312,42 @@ private fun LevelButton(skillId: String, level: SkillLevel, style: TopicStyle, o
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .size(42.dp)
-                .background(style.color, CircleShape)
-                .border(2.dp, Ink, CircleShape),
+                .background(if (locked) Color(0xFFCFC7DE) else style.color, CircleShape)
+                .border(2.dp, if (locked) Color(0xFFB3A9C6) else Ink, CircleShape),
         ) {
             Text(level.level.toString(), style = MaterialTheme.typography.titleLarge, color = Color.White)
         }
-        Text(
-            text = level.description,
-            style = MaterialTheme.typography.titleMedium,
-            color = Ink,
+        Column(
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 14.dp),
-        )
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(34.dp)
-                .background(Color.White, CircleShape)
-                .border(2.dp, Ink, CircleShape),
         ) {
-            Text("▶", color = style.color, style = MaterialTheme.typography.labelLarge)
+            Text(
+                text = level.description,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (locked) Ink.copy(alpha = 0.45f) else Ink,
+            )
+            if (locked) {
+                Text(
+                    stringResource(R.string.home_locked, level.level - 1),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Ink.copy(alpha = 0.6f),
+                    modifier = Modifier.testTag("locked_${skillId}_${level.level}"),
+                )
+            }
+        }
+        if (locked) {
+            LockIcon(34.dp, body = Color(0xFFE6E0F0))
+        } else {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(34.dp)
+                    .background(Color.White, CircleShape)
+                    .border(2.dp, Ink, CircleShape),
+            ) {
+                Text("▶", color = style.color, style = MaterialTheme.typography.labelLarge)
+            }
         }
     }
 }

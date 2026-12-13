@@ -148,6 +148,25 @@ fun GiftIcon(size: Dp, modifier: Modifier = Modifier) {
     }
 }
 
+/** A padlock, closed on a locked level or open when one unlocks. */
+@Composable
+fun LockIcon(size: Dp, modifier: Modifier = Modifier, open: Boolean = false, body: Color = Sunshine) {
+    Icon100(size, modifier) {
+        val shackle = Path().apply {
+            val lift = if (open) 14f else 0f
+            moveTo(30f, 46f - lift)
+            lineTo(30f, 32f - lift)
+            cubicTo(30f, 6f - lift, 70f, 6f - lift, 70f, 32f - lift)
+            lineTo(70f, if (open) 26f else 46f)
+        }
+        drawPath(shackle, Ink, style = Stroke(9f, cap = StrokeCap.Round))
+        drawRoundRect(body, Offset(18f, 44f), Size(64f, 48f), CornerRadius(12f))
+        drawRoundRect(Ink, Offset(18f, 44f), Size(64f, 48f), CornerRadius(12f), style = Stroke(ICON_LINE))
+        drawCircle(Ink, 6f, Offset(50f, 64f))
+        drawLine(Ink, Offset(50f, 66f), Offset(50f, 78f), strokeWidth = 5f, cap = StrokeCap.Round)
+    }
+}
+
 /** A small calendar: the button to the calendar screen. */
 @Composable
 fun CalendarIcon(size: Dp, modifier: Modifier = Modifier) {
