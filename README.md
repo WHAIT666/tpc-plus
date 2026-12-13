@@ -165,6 +165,7 @@ The user is a minor. Her parents gave written consent before any of her data was
 - [M1 specification](docs/m1-spec.md)
 - [M2 specification](docs/m2-spec.md)
 - [Discovery summary](docs/m0-discovery.md)
+- [Curriculum alignment (5th grade, Portugal)](docs/curriculum-alignment.md)
 - [Devlog](docs/devlog/)
 
 ---
