@@ -74,7 +74,19 @@ Fractions are still the right first topic:
 
 The national curriculum says *what* the 5th grade covers. It does not give the *order*: each school decides that in its yearly plan (*planificação*).
 
-Her textbook is a certified manual first published in 2022, written for the 2021 AE, in two parts: part 1 for the first semester, part 2 for the second. Its table of contents is not published online, so the order is confirmed from photos of its index and from her teachers' test topics. Both stay private.
+Her textbook is a certified manual first published in 2022, written for the 2021 AE, in two parts: part 1 for the first semester, part 2 for the second. Its index was checked on 2026-12-13 from a photo, which stays private. Part 1 follows the 5th-grade AE in the same order:
+
+| Part 1 chapter | Sections | In the app |
+|---|---|---|
+| 1. Natural numbers | Multiples and divisors · Prime numbers · Powers | ❌ Not yet |
+| 2. Fractions, decimals and percentages | 1. Fraction as part of a whole and as a quotient | ❌ Not yet |
+| | 2. Equivalent fractions; comparing and ordering | ✅ Equivalent fractions (comparing and ordering not yet) |
+| | 3. Adding and subtracting fractions | ✅ L1–L2 (L3 goes beyond the AE, see above) |
+| | 4. Multiplying a natural number by a fraction | ✅ Fraction of a quantity |
+| | 5. Multiplying with decimals · 6. Dividing with decimals · 7. Percentages | ❌ Not yet |
+| 3. Angles and triangles | Lines · Angles · Triangles · Triangle inequality, congruence, construction | ❌ Not yet (geometry needs drawing, not only typed answers) |
+
+So the app covers sections 2–4 of chapter 2. Chapter 1 (multiples, divisors, primes, powers) comes before it in the book, and it fits the exact engine as well as fractions do: every answer is a whole number or a list of them. It is the next maths skill to add. Which section her class is on now is confirmed from her teachers' test topics.
 
 ## HGP: what the 5th grade covers
 
