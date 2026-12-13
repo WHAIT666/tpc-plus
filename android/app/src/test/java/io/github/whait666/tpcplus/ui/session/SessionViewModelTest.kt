@@ -71,7 +71,7 @@ class SessionViewModelTest {
     fun aFastWrongAnswerAsksHerToSlowDown() = runTest(dispatcher) {
         var now = 0L
         val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions))
-        val vm = SessionViewModel(api, { startSession("mat.fracoes_equivalentes", 1) }, clock = { now })
+        val vm = SessionViewModel(api, clock = { now }) { startSession("mat.fracoes_equivalentes", 1) }
         advanceUntilIdle()
 
         api.grade = { ApiResult.Success(AnswerResult(Outcome.WRONG, "1/2", "Ainda não.")) }

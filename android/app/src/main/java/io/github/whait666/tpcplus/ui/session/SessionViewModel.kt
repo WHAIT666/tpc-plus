@@ -70,9 +70,9 @@ data class SessionUiState(
  */
 class SessionViewModel(
     private val api: DeviceApi,
-    private val start: suspend DeviceApi.() -> ApiResult<Session>,
-    /** Milliseconds from any fixed point; tests pass a fake clock. */
+    /** Milliseconds from any fixed point; tests pass a fake clock. Before [start], so that stays the trailing lambda. */
     private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
+    private val start: suspend DeviceApi.() -> ApiResult<Session>,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SessionUiState())
     val state: StateFlow<SessionUiState> = _state.asStateFlow()
