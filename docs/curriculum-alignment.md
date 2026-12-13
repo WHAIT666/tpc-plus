@@ -1,6 +1,8 @@
 # Curriculum alignment: 5th grade, Portugal
 
-**Checked:** 2026-12-13, against the official documents from the Direção-Geral da Educação (DGE). Each claim below was read in the PDF itself, not in a summary.
+**Checked:** 2026-12-13, against the official documents from the Direção-Geral da Educação (DGE). Every curriculum quote and topic below was read in the official PDF itself. The status facts (despachos, consultation dates, pilot, entry into force) come from the DGE news page and the press articles in [Sources](#sources).
+
+The AE are the national **minimum**: a school may teach more, or teach it earlier. "6th-grade content" below means "beyond the 5th-grade minimum", not "she cannot have seen it".
 
 TPC+ must practise what she is learning at school. This page records which official documents apply in the 2026/27 school year, what they say about the topics the app covers, and where the app goes beyond them.
 
@@ -29,16 +31,18 @@ The revision mainly adds performance descriptors. The app is therefore aligned w
 | `mat.fracoes_equivalentes` L1, complete 2/3 = ?/12 | "Reconhecer e determinar frações equivalentes através de uma relação multiplicativa" | ✅ In the 5th grade |
 | `mat.fracoes_equivalentes` L2, simplify to the irreducible fraction | Finding an equivalent fraction is in the 5th grade. **"Frações irredutíveis"** is a named topic of the **6th-grade** AE ("Determinar a fração irredutível equivalente a uma fração dada") | ⚠️ Borderline. Dividing both terms is in the 5th grade; asking for the *irreducible* form is in the 6th |
 | `mat.fracoes_equivalentes` L3, choose the equivalent fraction | Same objective as L1 | ✅ In the 5th grade |
-| `mat.fracoes_somar_subtrair` L1, same denominator | Covered by the 5th-grade objective (and by the 1st cycle) | ✅ In the 5th grade |
+| `mat.fracoes_somar_subtrair` L1, same denominator | The simplest case of the 5th-grade objective | ✅ In the 5th grade |
 | `mat.fracoes_somar_subtrair` L2, one denominator is a multiple of the other | "Adicionar e subtrair frações, **em casos em que um denominador é múltiplo do outro**" | ✅ Exactly the 5th-grade objective |
 | `mat.fracoes_somar_subtrair` L3, unrelated denominators, irreducible answer | The 6th-grade AE: "Adicionar e subtrair frações, **reduzindo ao mesmo denominador**", plus irreducible fractions | ❌ **6th-grade content** |
 | `mat.fracao_de_quantidade` L1–L3, fraction of a quantity, word problems | "Multiplicar uma fração por um número natural, dando significado à fração como **operador**" (example in the AE: 3/4 × 12 via 1/4 × 12) | ✅ In the 5th grade. The worked steps use the same method as the AE example |
 
-Guided levels ([ADR-025](adr/025-guided-level-progression.md)) mean she reaches L3 only after passing L2. Even so, a level she cannot have been taught yet is the wrong reward for passing. A fix is proposed below.
+Guided levels ([ADR-025](adr/025-guided-level-progression.md)) mean she reaches L3 only after passing L2. Even so, a level beyond the 5th-grade minimum is the wrong reward for passing. A fix is proposed below.
+
+The test review session (ADR-024) does not serve this level. For a maths test without topics, it plans equivalent fractions L1, add/subtract L2, fraction of a quantity L3, then equivalent fractions L1 and add/subtract L2 again.
 
 ### 5th-grade maths the app does not cover yet
 
-From the 2021 AE, by theme:
+These are the topics and subtopics in the 5th-grade table of the 2021 AE, by theme:
 
 - **Numbers:**
   - multiples and divisors;
@@ -50,31 +54,33 @@ From the 2021 AE, by theme:
   - multiplying and dividing with decimals;
   - mental calculation with fractions and decimals.
 - **Algebra:**
-  - growth sequences;
-  - algebraic expressions;
-  - a first look at direct proportionality.
-- **Data and probability:**
-  - statistical questions and charts;
-  - the mean and the modal class;
-  - probability.
+  - growth sequences and their rules;
+  - algebraic expressions with letters, and equivalent expressions.
+- **Data:**
+  - statistical questions, collecting data and frequency tables;
+  - pie charts, bar charts and side-by-side bar charts, and reading charts critically;
+  - the mean;
+  - relative frequency as an estimate of probability.
 - **Geometry and measurement:**
-  - angles and their measurement;
-  - triangles (classification, construction, congruence);
-  - polygons;
-  - area;
-  - symmetry.
+  - lines, rays and segments, and their relative position;
+  - measuring, drawing and classifying angles;
+  - classifying and constructing triangles, and triangle congruence criteria;
+  - plane figures of equal area, and the area of the parallelogram and the triangle;
+  - properties of polyhedra and their nets.
 
 Fractions are still the right first topic:
 - [M0](m0-discovery.md) chose them as the classic 5th-grade hurdle and the best fit for exact arithmetic;
 - multiples and divisors come next naturally, since the AE link them to operations with fractions.
 
-The national curriculum says *what* the 5th grade covers. It does not give the *order*: each school decides that in its yearly plan (*planificação*). That order is confirmed only from her textbook index and her teachers' test topics, which stay private.
+The national curriculum says *what* the 5th grade covers. It does not give the *order*: each school decides that in its yearly plan (*planificação*).
+
+Her textbook is a certified manual first published in 2022, written for the 2021 AE, in two parts: part 1 for the first semester, part 2 for the second. Its table of contents is not published online, so the order is confirmed from photos of its index and from her teachers' test topics. Both stay private.
 
 ## HGP: what the 5th grade covers
 
 The app has no HGP exercises yet (planned for [M5](milestones.md)). The 5th-grade AE have three themes:
 
-1. **The Iberian Peninsula: location and natural setting.** Maps (compass rose, legend, scale), geographic coordinates on the globe, locating Portugal, relief, climate, rivers, vegetation, and how people change the landscape.
+1. **The Iberian Peninsula: location and natural setting.** Maps (compass rose, legend, scale), the geometric elements of the globe (equator, tropics, hemispheres), locating Portugal, relief, climate, rivers, vegetation, and how people change the landscape.
 2. **The Iberian Peninsula: from the first peoples to the founding of Portugal.**
    - The first peoples: hunter-gatherers versus farming communities, and the *castros*.
    - The Romans: resistance to them, their legacy, and dating with BC and AD.
