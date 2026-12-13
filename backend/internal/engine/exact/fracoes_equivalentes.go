@@ -14,7 +14,8 @@ const SkillEquivalentFractions = "mat.fracoes_equivalentes"
 // equivalentFractions generates mat.fracoes_equivalentes.
 //
 //	Level 1: complete 2/3 = ?/12 (integer answer)
-//	Level 2: simplify 18/24 to its irreducible form
+//	Level 2: simplify 18/24 as far as it goes (5th grade calls it simplifying;
+//	the word "irredutível" is 6th-grade vocabulary, so the prompt avoids it)
 //	Level 3: which fraction is equivalent to 3/5? (4 options)
 //
 // Every level starts from a proper, irreducible base fraction and scales it
@@ -27,14 +28,14 @@ func (equivalentFractions) Title() string   { return "Frações equivalentes" }
 func (equivalentFractions) LevelDescriptions() []string {
 	return []string{
 		"Completar: 2/3 = ?/12",
-		"Simplificar até à fração irredutível",
+		"Simplificar o mais possível",
 		"Escolher a fração equivalente",
 	}
 }
 
 // Version 1 covers levels 1–3. Adding level 3 did not change the output of
 // any existing seed and level, so it did not need a bump.
-func (equivalentFractions) Version() int { return 1 }
+func (equivalentFractions) Version() int { return 2 }
 func (equivalentFractions) Levels() int  { return 3 }
 
 func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) {
@@ -63,14 +64,14 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		num := pick(r, coprimes(den))
 		m := between(r, 2, 6)
 
-		e.Prompt = fmt.Sprintf("Simplifica %d/%d. Escreve a fração irredutível.", num*m, den*m)
+		e.Prompt = fmt.Sprintf("Simplifica %d/%d o mais que conseguires.", num*m, den*m)
 		e.Kind = grading.KindFraction
 		e.Answer = big.NewRat(int64(num), int64(den))
 		e.RequireIrreducible = true
 		e.Steps = []string{
 			fmt.Sprintf("%d e %d podem dividir-se os dois por %d.", num*m, den*m, m),
 			fmt.Sprintf("%d ÷ %d = %d e %d ÷ %d = %d.", num*m, m, num, den*m, m, den),
-			fmt.Sprintf("Já não se pode simplificar mais, por isso a fração irredutível é %d/%d.", num, den),
+			fmt.Sprintf("Já não dá para simplificar mais, por isso fica %d/%d.", num, den),
 		}
 
 	case 3:

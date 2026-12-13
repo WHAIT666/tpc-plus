@@ -47,7 +47,7 @@ func TestFor(t *testing.T) {
 		wantHint    string
 	}{
 		{"correct", right, "Certo!", ""},
-		{"not simplified", doubled, "Quase! Está certo, mas falta simplificar. A fração irredutível é " + right + ".", ""},
+		{"not simplified", doubled, "Quase! Está certo, mas ainda dá para simplificar mais. Fica " + right + ".", ""},
 		{"wrong", "999/1000", "Ainda não. A resposta certa é " + right + ".", ""},
 		{"malformed", "abc", "Não percebi. Escreve uma fração, por exemplo 3/4. Tenta outra vez.", ""},
 		{"empty", " ", "Escreve uma resposta. Tenta outra vez.", ""},

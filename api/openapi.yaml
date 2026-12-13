@@ -531,7 +531,7 @@ components:
         message:
           type: string
           description: The feedback to show, in European Portuguese.
-          examples: ["Quase! Está certo, mas falta simplificar. A fração irredutível é 3/4."]
+          examples: ["Quase! Está certo, mas ainda dá para simplificar mais. Fica 3/4."]
         hint:
           type: string
           description: Explains the misconception behind a wrong option, when there is one.

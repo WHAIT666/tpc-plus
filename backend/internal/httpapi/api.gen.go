@@ -148,7 +148,7 @@ type AnswerResult struct {
 
 	// Message The feedback to show, in European Portuguese.
 	//
-	// Examples: Quase! Está certo, mas falta simplificar. A fração irredutível é 3/4.
+	// Examples: Quase! Está certo, mas ainda dá para simplificar mais. Fica 3/4.
 	Message string              `json:"message"`
 	Outcome AnswerResultOutcome `json:"outcome"`
 

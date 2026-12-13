@@ -72,8 +72,11 @@ func TestRegenerateFailures(t *testing.T) {
 		want error
 	}{
 		{Ref{SkillID: "mat.nao_existe", Version: 1, Level: 1}, ErrUnknownSkill},
-		{Ref{SkillID: SkillEquivalentFractions, Version: 2, Level: 1}, ErrVersionGone},
-		{Ref{SkillID: SkillEquivalentFractions, Version: 1, Level: 9}, ErrUnknownLevel},
+		{Ref{SkillID: SkillEquivalentFractions, Version: equivalentFractions{}.Version() + 1, Level: 1}, ErrVersionGone},
+		// Version 1 had "Escreve a fração irredutível" at level 2; it is retired.
+		{Ref{SkillID: SkillEquivalentFractions, Version: 1, Level: 2}, ErrVersionGone},
+		{Ref{SkillID: SkillAddSubtractFractions, Version: 1, Level: 3}, ErrVersionGone},
+		{Ref{SkillID: SkillEquivalentFractions, Version: equivalentFractions{}.Version(), Level: 9}, ErrUnknownLevel},
 	}
 	for _, tt := range tests {
 		if _, err := reg.Regenerate(tt.ref); !errors.Is(err, tt.want) {

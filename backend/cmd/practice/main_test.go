@@ -130,7 +130,7 @@ func TestNotSimplified(t *testing.T) {
 	out := play(t, []string{"-level", "2", "-n", "1", "-seed", "1"}, typed)
 
 	for _, want := range []string{
-		"Quase! Está certo, mas falta simplificar. A fração irredutível é " + e.Answer.RatString() + ".",
+		"Quase! Está certo, mas ainda dá para simplificar mais. Fica " + e.Answer.RatString() + ".",
 		"Resultado: 0 de 1 certas. Mais 1 certas mas por simplificar.",
 	} {
 		if !strings.Contains(out, want) {

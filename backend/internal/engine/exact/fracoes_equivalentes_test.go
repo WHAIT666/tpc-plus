@@ -12,7 +12,7 @@ import (
 
 var (
 	completeTemplate = regexp.MustCompile(`^Completa: (\d+)/(\d+) = \?/(\d+)$`)
-	simplifyTemplate = regexp.MustCompile(`^Simplifica (\d+)/(\d+)\. Escreve a fração irredutível\.$`)
+	simplifyTemplate = regexp.MustCompile(`^Simplifica (\d+)/(\d+) o mais que conseguires\.$`)
 )
 
 // Level 1: "Completa: a/b = ?/c". The answer is a·c/b, which must be whole.
