@@ -66,6 +66,32 @@ class SessionViewModelTest {
         )
     }
 
+    /** A guess is a wrong answer within 4 s of the exercise appearing; a quick right answer is fine. */
+    @Test
+    fun aFastWrongAnswerAsksHerToSlowDown() = runTest(dispatcher) {
+        var now = 0L
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions))
+        val vm = SessionViewModel(api, clock = { now }) { startSession("mat.fracoes_equivalentes", 1) }
+        advanceUntilIdle()
+
+        api.grade = { ApiResult.Success(AnswerResult(Outcome.WRONG, "1/2", "Ainda não.")) }
+        now = 2_000
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        assertTrue("wrong in 2 s", vm.state.value.rushed)
+
+        vm.next()
+        assertFalse("a new exercise starts calm", vm.state.value.rushed)
+        now += 30_000
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        assertFalse("wrong after 30 s of thinking", vm.state.value.rushed)
+
+        vm.next()
+        api.grade = { ApiResult.Success(AnswerResult(Outcome.CORRECT, "1/2", "Certo!")) }
+        now += 1_000
+        vm.type("1/2"); vm.submit(); advanceUntilIdle()
+        assertFalse("right in 1 s is just quick", vm.state.value.rushed)
+    }
+
     @Test
     fun startsWithTheFirstExercise() = runTest(dispatcher) {
         val vm = started(FakeApi(sessionResult = ApiResult.Success(fiveFractions)))

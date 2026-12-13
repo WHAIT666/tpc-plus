@@ -124,6 +124,14 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: |
+            The level is still locked for this device (code `locked`): the
+            level below needs a session with at least 4 of 5 right first.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: No such skill or level.
           content:
@@ -330,7 +338,7 @@ components:
           properties:
             code:
               type: string
-              enum: [bad_request, unauthorized, not_found, gone, too_many_requests, internal]
+              enum: [bad_request, unauthorized, not_found, locked, gone, too_many_requests, internal]
             message:
               type: string
               description: Safe to show to the child, in European Portuguese.
@@ -366,13 +374,20 @@ components:
     Skill:
       type: object
       additionalProperties: false
-      required: [id, title, levels]
+      required: [id, title, levels, unlocked_level]
       properties:
         id:
           $ref: "#/components/schemas/SkillId"
         title:
           type: string
           examples: ["Frações equivalentes"]
+        unlocked_level:
+          type: integer
+          minimum: 1
+          description: |
+            The highest level this device may start. Each topic starts at
+            level 1; the next level unlocks after a session with at least
+            4 of 5 right, so she learns the method before the word problems.
         levels:
           type: array
           minItems: 1

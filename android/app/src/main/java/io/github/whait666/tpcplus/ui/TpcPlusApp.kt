@@ -122,8 +122,16 @@ fun TpcPlusApp(container: AppContainer) {
             }
             val state by vm.state.collectAsStateWithLifecycle()
             LaunchedEffect(state.phase) { if (state.phase == Phase.UNPAIRED) unpair() }
+            // The level this session opens with 4 of 5 right: only when it is
+            // the highest one open and not the last (the server decides; the
+            // summary just celebrates it).
+            val home = viewModel { HomeViewModel(container.api) }
+            val homeState by home.state.collectAsStateWithLifecycle()
+            val topic = (homeState as? HomeUiState.Ready)?.skills?.find { it.id == skill }
+            val unlocks = topic?.takeIf { review == null && level == it.unlockedLevel && level < it.levels.size }?.let { level + 1 }
             SessionScreen(
                 friend = current.species,
+                unlocks = unlocks,
                 state = state,
                 actions = object : SessionActions {
                     override fun onKey(key: Key) = vm.onKey(key)
@@ -146,6 +154,8 @@ fun TpcPlusApp(container: AppContainer) {
             val vm = viewModel { HomeViewModel(container.api) }
             val state by vm.state.collectAsStateWithLifecycle()
             LaunchedEffect(state) { if (state is HomeUiState.Unpaired) unpair() }
+            // Back from a session or the calendar: a level she just unlocked opens.
+            LaunchedEffect(Unit) { vm.refresh() }
             HomeScreen(
                 state = state,
                 onRetry = vm::load,

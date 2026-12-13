@@ -133,6 +133,7 @@ class ScreenshotTest {
                 index = 1,
                 input = "1/1",
                 outcomes = listOf(Outcome.CORRECT, Outcome.WRONG, null, null, null),
+                rushed = true,
                 feedback = AnswerResult(
                     Outcome.WRONG,
                     "5/12",
@@ -152,6 +153,7 @@ class ScreenshotTest {
     @Test
     fun summary() = shoot("summary", atMillis = 1_200) {
         SessionScreen(
+            unlocks = 2,
             state = SessionUiState(
                 phase = Phase.SUMMARY,
                 exercises = List(5) { Exercise("r$it", "x", AnswerKind.FRACTION) },
@@ -214,11 +216,13 @@ class ScreenshotTest {
                 "mat.fracoes_equivalentes",
                 "Frações equivalentes",
                 listOf(SkillLevel(1, "Completar: 2/3 = ?/12"), SkillLevel(2, "Simplificar até à fração irredutível"), SkillLevel(3, "Escolher a fração equivalente")),
+                unlockedLevel = 2,
             ),
             Skill(
                 "mat.fracoes_somar_subtrair",
                 "Somar e subtrair frações",
                 listOf(SkillLevel(1, "Com o mesmo denominador"), SkillLevel(2, "Um denominador é múltiplo do outro"), SkillLevel(3, "Com denominadores diferentes")),
+                unlockedLevel = 1,
             ),
             Skill(
                 "mat.fracao_de_quantidade",

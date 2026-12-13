@@ -42,6 +42,8 @@ data class SessionUiState(
     val error: String? = null,
     /** Outcome per position, null until graded. */
     val outcomes: List<Outcome?> = emptyList(),
+    /** The last wrong answer came too fast to have been worked out: the friend says "Com calma!". */
+    val rushed: Boolean = false,
 ) {
     val exercise: Exercise? get() = exercises.getOrNull(index)
     val isLast: Boolean get() = index == exercises.lastIndex
@@ -68,6 +70,8 @@ data class SessionUiState(
  */
 class SessionViewModel(
     private val api: DeviceApi,
+    /** Milliseconds from any fixed point; tests pass a fake clock. Before [start], so that stays the trailing lambda. */
+    private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
     private val start: suspend DeviceApi.() -> ApiResult<Session>,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SessionUiState())
@@ -75,6 +79,9 @@ class SessionViewModel(
 
     private var sessionId: String? = null
     private var pendingAnswer: String? = null
+
+    /** When the current exercise appeared, to tell a guess from an answer. */
+    private var shownAt = 0L
 
     init {
         begin()
@@ -86,6 +93,7 @@ class SessionViewModel(
             when (val result = api.start()) {
                 is ApiResult.Success -> {
                     sessionId = result.value.sessionId
+                    shownAt = clock()
                     val exercises = result.value.exercises
                     _state.value = SessionUiState(
                         phase = Phase.EXERCISE,
@@ -134,9 +142,10 @@ class SessionViewModel(
     fun next() {
         val s = _state.value
         if (s.feedback == null) return
+        shownAt = clock()
         _state.update {
-            if (it.isLast) it.copy(phase = Phase.SUMMARY)
-            else it.copy(index = it.index + 1, input = "", hint = null, feedback = null)
+            if (it.isLast) it.copy(phase = Phase.SUMMARY, rushed = false)
+            else it.copy(index = it.index + 1, input = "", hint = null, feedback = null, rushed = false)
         }
     }
 
@@ -146,6 +155,7 @@ class SessionViewModel(
         val exercise = s.exercise ?: return
         val position = s.index + 1
         pendingAnswer = answer
+        val took = clock() - shownAt
 
         _state.update { it.copy(busy = true, hint = null, error = null) }
         viewModelScope.launch {
@@ -159,7 +169,8 @@ class SessionViewModel(
                             current.copy(busy = false, hint = verdict.message)
                         } else {
                             val outcomes = current.outcomes.toMutableList().also { it[current.index] = verdict.outcome }
-                            current.copy(busy = false, feedback = verdict, outcomes = outcomes)
+                            val rushed = verdict.outcome != Outcome.CORRECT && took < RUSH_MILLIS
+                            current.copy(busy = false, feedback = verdict, outcomes = outcomes, rushed = rushed)
                         }
                     }
                     is ApiResult.Failure -> when (result.kind) {
@@ -183,5 +194,11 @@ class SessionViewModel(
     companion object {
         /** Far below the server's 32, enough for any answer in M2. */
         const val MAX_INPUT = 12
+
+        /** A wrong answer faster than this was a guess: nobody reads and works out a problem in 4 s. */
+        const val RUSH_MILLIS = 4_000L
+
+        /** Right answers out of 5 that open the next level; the server decides, this only celebrates. */
+        const val PASS_MARK = 4
     }
 }

@@ -40,8 +40,18 @@ class HomeViewModel(private val api: DeviceApi) : ViewModel() {
         load()
     }
 
-    fun load() {
-        _state.value = HomeUiState.Loading
+    /**
+     * Reloads quietly when she comes back from a session, so a level she
+     * just unlocked opens; the list stays on screen meanwhile.
+     */
+    fun refresh() {
+        if (_state.value is HomeUiState.Ready) load(quietly = true)
+    }
+
+    fun load() = load(quietly = false)
+
+    private fun load(quietly: Boolean) {
+        if (!quietly) _state.value = HomeUiState.Loading
         viewModelScope.launch {
             val testsCall = async { api.upcomingTests() }
             val skills = api.skills()

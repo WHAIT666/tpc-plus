@@ -28,3 +28,4 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 | [ADR-022](022-stateless-exercise-references.md) | Stateless exercise references | Accepted |
 | [ADR-023](023-sideloaded-apk-with-in-app-update.md) | Sideloaded APK with in-app update | Accepted |
 | [ADR-024](024-test-calendar-drives-practice.md) | The test calendar drives practice priority | Accepted |
+| [ADR-025](025-guided-level-progression.md) | Levels unlock one by one (4 of 5 right) | Accepted |
