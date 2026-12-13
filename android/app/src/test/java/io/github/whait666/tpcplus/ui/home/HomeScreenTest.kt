@@ -60,10 +60,10 @@ class HomeScreenTest {
         val locked = listOf(Skill("mat.fracoes_equivalentes", "Frações equivalentes", listOf(SkillLevel(1, "Completar"), SkillLevel(2, "Simplificar")), unlockedLevel = 1))
         show(HomeUiState.Ready(locked), onStart = { s, l -> started += s to l })
 
-        compose.onNodeWithTag("locked_mat.fracoes_equivalentes_2").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("locked_mat.fracoes_equivalentes_2", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Acerta 4 em 5 no nível 1 para abrir").assertIsDisplayed()
         compose.onNodeWithTag("start_mat.fracoes_equivalentes_2").performClick()
-        compose.onNodeWithTag("locked_mat.fracoes_equivalentes_1").assertDoesNotExist()
+        compose.onNodeWithTag("locked_mat.fracoes_equivalentes_1", useUnmergedTree = true).assertDoesNotExist()
         compose.onNodeWithTag("start_mat.fracoes_equivalentes_1").performScrollTo().performClick()
         assertEquals(listOf("mat.fracoes_equivalentes" to 1), started)
     }
