@@ -160,6 +160,31 @@ func (l *Log) Unlocked(device, skill string, levels, sessionLength, need int) in
 	return min(unlocked, levels)
 }
 
+// CompletedOn counts the device's sessions started on the same calendar day
+// as now, in loc, that have every one of their sessionLength answers
+// graded. A single exercise is not studying.
+func (l *Log) CompletedOn(device string, now time.Time, loc *time.Location, sessionLength int) int {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	today := now.In(loc).Format(time.DateOnly)
+	done := 0
+	for _, s := range l.sessions {
+		if s.Device != device || s.Started.In(loc).Format(time.DateOnly) != today {
+			continue
+		}
+		graded := 0
+		for n := 1; n <= sessionLength; n++ {
+			if _, ok := l.graded[position{s.ID, n}]; ok {
+				graded++
+			}
+		}
+		if graded == sessionLength {
+			done++
+		}
+	}
+	return done
+}
+
 // Skipped returns how many lines Open could not read.
 func (l *Log) Skipped() int {
 	l.mu.Lock()
