@@ -9,6 +9,12 @@ A running log of CV and portfolio material. **Rule:** a bullet moves to "Ready" 
 - Hardened the answer parser for a child's keypad with table tests and native Go fuzzing: 25.1 million inputs in 60 s, 0 crashes; fuzzing runs on every CI build with `go vet`, golangci-lint and the race detector.
 - Designed multiple-choice wrong answers from named misconceptions, so feedback explains the child's mistake instead of just saying "wrong".
 
+- Shipped an Android app (Kotlin, Jetpack Compose) and a Go API to a real 10-year-old user. Releases are signed from Git tags and published by CI; the app downloads each new version, verifies its SHA-256 and installs it without a cable. The API deploys to an EU VPS on every merge.
+- Iterated from field data within days: reading the attempt log showed abandoned sessions, then guessing. I shipped worked-step feedback for every exercise (checked over 9,000 generated exercises), guided level progression enforced by the server, and a nudge against guessing.
+- Built a contract-first API: one OpenAPI 3.1 file generates the Go server types and checks the Kotlin models, so a renamed field fails in CI instead of on the tablet.
+- Reviewed every UI change without an Android SDK, using screenshot tests rendered in CI (Robolectric native graphics) with demo data.
+- 315 backend tests (Go) and 103 Android tests (JVM and Robolectric UI) run on every push.
+
 ## Drafts — fill the [ ] with real numbers, do not use before they are true
 
 - Built an Android app (Kotlin, Jetpack Compose) and a Go backend that turn a photo of any 5th-grade homework page into new practice on the same subject and topic, designed with and for a real student.
@@ -19,6 +25,10 @@ A running log of CV and portfolio material. **Rule:** a bullet moves to "Ready" 
 
 ## Interview stories (STAR)
 
+- **The first user asked for a feature on day one.** The day the app reached her tablet, she asked to see every test, not just the next week. A new endpoint, a calendar screen and the release were live the same afternoon ([devlog](devlog/2026-12-09-m2-calendar-screen.md)).
+- **Data beat my design.** I gave her free choice of levels and a star for finishing. The attempt log showed her jumping to the hardest level and racing through answers to reach the confetti. Levels now unlock with 4 of 5 right, stars come only from right answers, and a wrong answer gets the method, not just the result ([ADR-025](adr/025-guided-level-progression.md)).
+- **"It looked fine in CI".** Screenshot tests rendered a variable font correctly, but her phone ignored variation settings and drew every title at the thinnest weight. Static weights cut from the same OFL font fixed it. The lesson: test on the real device, not only on the renderer.
+
 - **The standard library was too permissive.** `big.Rat.SetString` accepts `-3/4`, `1e5`, `0x10` and reads `010/3` as 8/3. A grader built on it would mark nonsense correct. Wrote strict validation first and fuzzed it (25.1M inputs, 0 crashes) ([ADR-019](adr/019-strict-answer-input.md)).
 - **Tests that prove they can fail.** Property tests check 90,000 exercises against an oracle that reads the prompt back with `int64` maths; each one was shown to fail on a deliberate bug. They also caught a real edge case: two misconceptions giving the same value (2/4 and 3/6 for 1/4) ([ADR-020](adr/020-misconception-distractors.md)).
 - **Discovery changed the plan.** The interview and the school report moved the first text subject from Natural Sciences to History & Geography, and showed that the real competitor is the class group chat ([m0-discovery.md](m0-discovery.md)).
@@ -26,6 +36,7 @@ A running log of CV and portfolio material. **Rule:** a bullet moves to "Ready" 
 ## Media to capture
 
 - [x] M1: terminal GIF of a practice session ([`docs/media/m1_cli-session_2026-11-20.gif`](media/m1_cli-session_2026-11-20.gif))
+- [x] M2: screenshots of every screen, rendered in CI with demo data ([`docs/media/m2-look`](media/m2-look/))
 - [ ] M2: screen recording of a full session on the tablet, in demo mode
 - [ ] M5: screenshot of the review queue with Wilson statistics
 - [ ] M6: 60-second product video
