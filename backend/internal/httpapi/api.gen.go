@@ -69,6 +69,7 @@ const (
 	ErrorErrorCodeBadRequest      ErrorErrorCode = "bad_request"
 	ErrorErrorCodeGone            ErrorErrorCode = "gone"
 	ErrorErrorCodeInternal        ErrorErrorCode = "internal"
+	ErrorErrorCodeLocked          ErrorErrorCode = "locked"
 	ErrorErrorCodeNotFound        ErrorErrorCode = "not_found"
 	ErrorErrorCodeTooManyRequests ErrorErrorCode = "too_many_requests"
 	ErrorErrorCodeUnauthorized    ErrorErrorCode = "unauthorized"
@@ -82,6 +83,8 @@ func (e ErrorErrorCode) Valid() bool {
 	case ErrorErrorCodeGone:
 		return true
 	case ErrorErrorCodeInternal:
+		return true
+	case ErrorErrorCodeLocked:
 		return true
 	case ErrorErrorCodeNotFound:
 		return true
@@ -271,6 +274,11 @@ type Skill struct {
 
 	// Title Examples: Frações equivalentes
 	Title string `json:"title"`
+
+	// UnlockedLevel The highest level this device may start. Each topic starts at
+	// level 1; the next level unlocks after a session with at least
+	// 4 of 5 right, so she learns the method before the word problems.
+	UnlockedLevel int `json:"unlocked_level"`
 }
 
 // SkillId A catalogue ID ([ADR-004](../docs/adr/004-fixed-catalogue-of-topics.md)).
@@ -838,6 +846,20 @@ func (response CreateSession401JSONResponse) VisitCreateSessionResponse(w http.R
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSession403JSONResponse Error
+
+func (response CreateSession403JSONResponse) VisitCreateSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
 	_, err := buf.WriteTo(w)
 	return err
 }

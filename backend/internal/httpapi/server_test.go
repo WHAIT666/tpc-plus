@@ -132,6 +132,25 @@ func (f *fixture) startSession(skill string, level int) Session {
 	return s
 }
 
+// unlock records a passed session on each level from 1 to level−1 of
+// skill, straight into the log (the HTTP route would hit the rate limit),
+// so a test can start a session at level.
+func (f *fixture) unlock(skill string, level int) {
+	f.t.Helper()
+	for l := 1; l < level; l++ {
+		id := fmt.Sprintf("s_unlock_%s_%d", skill, l)
+		if err := f.log.StartSession(attemptlog.Session{ID: id, Device: f.deviceID, Skill: skill, Level: l}); err != nil {
+			f.t.Fatal(err)
+		}
+		for n := 1; n <= SessionLength; n++ {
+			e := attemptlog.Event{Type: attemptlog.TypeAttempt, Device: f.deviceID, Session: id, Position: n, Outcome: "correct"}
+			if _, _, err := f.log.RecordAttempt(e); err != nil {
+				f.t.Fatal(err)
+			}
+		}
+	}
+}
+
 func (f *fixture) answer(sessionID string, position int, ref, answer string) (int, AnswerResult, []byte) {
 	f.t.Helper()
 	status, raw := f.do(http.MethodPost, "/v1/sessions/"+sessionID+"/answers",
@@ -229,6 +248,7 @@ func TestListSkills(t *testing.T) {
 func TestSessionCarriesNoAnswers(t *testing.T) {
 	f := newFixture(t)
 	for _, g := range f.reg.Generators() {
+		f.unlock(g.SkillID(), g.Levels())
 		for level := 1; level <= g.Levels(); level++ {
 			status, raw := f.do(http.MethodPost, "/v1/sessions", CreateSessionRequest{SkillId: g.SkillID(), Level: level})
 			if status != http.StatusCreated {
@@ -275,6 +295,7 @@ func TestCreateSessionRejects(t *testing.T) {
 
 func TestAnswerOutcomes(t *testing.T) {
 	f := newFixture(t)
+	f.unlock(exact.SkillEquivalentFractions, 2)
 	s := f.startSession(exact.SkillEquivalentFractions, 2) // simplify: irreducible answer required
 	ex := s.Exercises
 
@@ -327,6 +348,7 @@ func TestInvalidInputIsNotAnAttempt(t *testing.T) {
 // grader expects; the option's text is not an answer.
 func TestChoiceWireFormat(t *testing.T) {
 	f := newFixture(t)
+	f.unlock(exact.SkillEquivalentFractions, 3)
 	s := f.startSession(exact.SkillEquivalentFractions, 3)
 
 	ex := s.Exercises[0]

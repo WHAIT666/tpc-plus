@@ -35,6 +35,7 @@ const (
 	msgBadRequest      = "Não percebi o pedido. Atualiza a app e tenta outra vez."
 	msgNoSkill         = "Este tema não existe."
 	msgNoLevel         = "Este nível não existe."
+	msgLocked          = "Este nível ainda está fechado. Primeiro acerta 4 em 5 no nível %d."
 	msgNoSession       = "Esta sessão já não existe. Começa uma nova."
 	msgExerciseChanged = "Este exercício mudou. Começa uma nova sessão."
 	msgNoRelease       = "Ainda não há uma versão nova da app."
@@ -174,7 +175,7 @@ func (s *Server) PairDevice(_ context.Context, req PairDeviceRequestObject) (Pai
 }
 
 // ListSkills lists every skill in teaching order.
-func (s *Server) ListSkills(context.Context, ListSkillsRequestObject) (ListSkillsResponseObject, error) {
+func (s *Server) ListSkills(ctx context.Context, _ ListSkillsRequestObject) (ListSkillsResponseObject, error) {
 	gens := s.reg.Generators()
 	skills := make(ListSkills200JSONResponse, 0, len(gens))
 	for _, g := range gens {
@@ -183,7 +184,7 @@ func (s *Server) ListSkills(context.Context, ListSkillsRequestObject) (ListSkill
 		for i, d := range descriptions {
 			levels[i] = SkillLevel{Level: i + 1, Description: d}
 		}
-		skills = append(skills, Skill{Id: g.SkillID(), Title: g.Title(), Levels: levels})
+		skills = append(skills, Skill{Id: g.SkillID(), Title: g.Title(), Levels: levels, UnlockedLevel: s.unlocked(ctx, g)})
 	}
 	return skills, nil
 }
@@ -202,6 +203,9 @@ func (s *Server) CreateSession(ctx context.Context, req CreateSessionRequestObje
 	if level < 1 || level > g.Levels() {
 		return CreateSession404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoLevel)), nil
 	}
+	if open := s.unlocked(ctx, g); level > open {
+		return CreateSession403JSONResponse(errorBody(ErrorErrorCodeLocked, fmt.Sprintf(msgLocked, open))), nil
+	}
 
 	plan := make([]planned, SessionLength)
 	for i := range plan {
@@ -213,6 +217,15 @@ func (s *Server) CreateSession(ctx context.Context, req CreateSessionRequestObje
 	}
 	skill := g.SkillID()
 	return CreateSession201JSONResponse{SessionId: id, SkillId: &skill, Level: &level, Exercises: exercises}, nil
+}
+
+// PassMark is how many right answers out of SessionLength unlock the next
+// level: most of them, so the method is learnt, not guessed.
+const PassMark = 4
+
+// unlocked is the highest level of g this device may start.
+func (s *Server) unlocked(ctx context.Context, g exact.Generator) int {
+	return s.log.Unlocked(DeviceFrom(ctx), g.SkillID(), g.Levels(), SessionLength, PassMark)
 }
 
 // planned is one exercise of a session before it is generated.

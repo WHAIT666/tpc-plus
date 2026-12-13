@@ -131,6 +131,35 @@ func (l *Log) apply(e Event) {
 	}
 }
 
+// Unlocked returns the highest level of skill this device may start: one
+// above the highest level it passed, at least 1 and at most levels. A level
+// is passed by a finished session (sessionLength graded answers) with at
+// least need right. Test reviews are logged under their own label, so they
+// never unlock anything.
+func (l *Log) Unlocked(device, skill string, levels, sessionLength, need int) int {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	unlocked := 1
+	for _, s := range l.sessions {
+		if s.Device != device || s.Skill != skill || s.Level+1 <= unlocked {
+			continue
+		}
+		graded, right := 0, 0
+		for n := 1; n <= sessionLength; n++ {
+			if e, ok := l.graded[position{s.ID, n}]; ok {
+				graded++
+				if e.Outcome == "correct" {
+					right++
+				}
+			}
+		}
+		if graded == sessionLength && right >= need {
+			unlocked = s.Level + 1
+		}
+	}
+	return min(unlocked, levels)
+}
+
 // Skipped returns how many lines Open could not read.
 func (l *Log) Skipped() int {
 	l.mu.Lock()
