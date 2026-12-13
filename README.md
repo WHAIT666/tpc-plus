@@ -1,14 +1,32 @@
 # TPC+
 
 [![backend](https://github.com/WHAIT666/tpc-plus/actions/workflows/backend.yml/badge.svg)](https://github.com/WHAIT666/tpc-plus/actions/workflows/backend.yml)
+[![android](https://github.com/WHAIT666/tpc-plus/actions/workflows/android.yml/badge.svg)](https://github.com/WHAIT666/tpc-plus/actions/workflows/android.yml)
+[![deploy](https://github.com/WHAIT666/tpc-plus/actions/workflows/deploy.yml/badge.svg)](https://github.com/WHAIT666/tpc-plus/actions/workflows/deploy.yml)
 
 > Photograph a finished homework page. Get fresh practice on the same topic, at the right level, with instant feedback.
 
 TPC+ ("TPC" is Portuguese for *trabalhos para casa*, homework) is an Android tablet app and a Go backend built for one real user: a 5th-grade student in Portugal who struggles with maths. When she finishes her homework, in any subject, she photographs the page. The app works out the subject and the topic and gives her new exercises she has not seen, checked before she ever sees them.
 
-**Status:** M0 (discovery) done, apart from the observation session, the photos and the tablet check · **M1 (exact maths engine) done** · M2 (usable app) planned · see [Roadmap](#roadmap)
+**Status:** M0 (discovery) done · **M1 (exact maths engine) done** · **M2 (usable app) live on her tablet**, field test in progress · see [What works today](#what-works-today-m2) and the [Roadmap](#roadmap)
 
 ---
+
+## What works today (M2)
+
+The app runs on her tablet, talks to an API in the EU and updates itself. Every screen below uses **demo data**.
+
+| Choose a friend | Home | A question | After a mistake | Summary |
+|---|---|---|---|---|
+| ![](docs/media/m2-look/choose-friend.png) | ![](docs/media/m2-look/home.png) | ![](docs/media/m2-look/exercise.png) | ![](docs/media/m2-look/feedback-wrong.png) | ![](docs/media/m2-look/summary.png) |
+
+- **A friend to study with.** She chooses one of four original characters, drawn in code with five moods, and names it. The friend greets her, asks each question, cheers right answers with confetti and encourages after mistakes ([devlog](docs/devlog/2026-12-09-m2-kid-friendly-look.md)).
+- **Maths practice from the exact engine.** Sessions of 5 exercises are graded on the server, and answers never reach the tablet ([ADR-022](docs/adr/022-stateless-exercise-references.md)).
+- **Mistakes teach the method.** A wrong answer shows "Como se faz", worked steps with the exercise's own numbers. The steps are checked over 9,000 generated exercises ([devlog](docs/devlog/2026-12-11-m2-teaching-feedback.md)).
+- **Levels unlock one by one.** Each topic starts at level 1; 4 of 5 right open the next. A guess in a few seconds gets "Com calma!", and stars come only from right answers ([ADR-025](docs/adr/025-guided-level-progression.md)).
+- **Her school tests drive practice.** Each test shows a countdown on the home screen, and a review is offered in the last 3 days. A calendar shows the whole term, and her friend reminds her twice a day in the week before a test if she has not practised ([ADR-024](docs/adr/024-test-calendar-drives-practice.md)).
+- **Updates without a cable.** Git tags produce signed releases. The app downloads the new version, checks its SHA-256 and installs it ([ADR-023](docs/adr/023-sideloaded-apk-with-in-app-update.md)).
+- **Driven by field data.** The calendar was her own request on day one. Teaching feedback, guided levels and the "Com calma!" nudge followed what the attempt log showed. Her data stays on the server and is never quoted here.
 
 ## The problem
 
@@ -61,33 +79,41 @@ The features below are designed and documented, and get built milestone by miles
 | Mode B pass rate in human review (95% Wilson lower bound) | *M5 — not measured yet* | Stratified review per topic |
 | p95 latency per session | *M6 — not measured yet* | Production metrics |
 | Average AI cost per session | *M5 — not measured yet* | `ai_usage` table |
-| She completes 3 sessions alone on different days | *M2 — not met yet* | Session log |
+| Generated exercises whose worked steps end with the right answer | **9,000**, 0 failures (3 skills × 3 levels × 1,000 seeds) | `TestStepsEndWithTheAnswer` |
+| Automated tests | **315** backend (Go, incl. subtests) · **103** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
+| She completes 3 sessions alone on different days | **Met on 3 different days**; the quality of those sessions is still under watch ([devlog](docs/devlog/2026-12-13-m2-guided-levels.md)) | Attempt log, `admin report` |
 
 ## Tech stack
 
 | Layer | Choice | Why |
 |---|---|---|
-| Android app | Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit | Native Android: strong demand in the target job market, direct access to ML Kit |
+| Android app | Kotlin, Jetpack Compose, Material 3, Retrofit, kotlinx.serialization, manual DI (Hilt and Room when M3 needs them) | Native Android: strong demand in the target job market, direct access to ML Kit |
 | Vision | ML Kit Document Scanner + Text Recognition v2 | Runs on the device, so photos never leave the tablet |
 | Backend | Go (`net/http`, `log/slog`), modular monolith | Simple to run and test; standard library first |
-| Data | PostgreSQL, `pgx`, `sqlc`, `goose` | Real SQL with type-checked queries |
+| Data | Now: an append-only JSONL attempt log and JSON stores ([ADR-021](docs/adr/021-early-eu-hosting-and-device-pairing.md)). From M3: PostgreSQL, `pgx`, `sqlc`, `goose` | Start small and replaceable; real SQL with type-checked queries when families arrive |
 | AI | Claude API (structured outputs, prompt caching) | Classification, grounded generation and verification, all constrained by schemas |
-| Quality | Property tests, native fuzzing, testcontainers-go, golangci-lint, ktlint/detekt | Bugs caught before a child sees them |
-| Delivery | Docker, GitHub Actions, EU hosting, Caddy | Small, cheap and reproducible |
+| Quality | Property and golden tests, native fuzzing, golangci-lint, an OpenAPI contract checked on both sides, Robolectric screenshot tests | Bugs caught before a child sees them |
+| Delivery | Docker, GitHub Actions, a VPS in Helsinki, Caddy; signed APKs on GitHub Releases with in-app update | Small, cheap and reproducible |
 
 ## Repository layout
 
 ```text
+api/openapi.yaml      The API contract (OpenAPI 3.1): Go server types are generated from it, Kotlin models are checked against it
 backend/
+  cmd/api/            The HTTP API
+  cmd/admin/          Pairing, test calendar, releases and the practice report, run on the server
   cmd/practice/       Terminal practice session
+  internal/engine/exact/  Deterministic generators with worked steps; property and golden tests
   internal/grading/   Answer parser (fuzzed), exact grader, formatting
-  internal/engine/exact/  Deterministic generators, registry, property and golden tests
+  internal/feedback/  What she reads after each answer
+  internal/httpapi/   Handlers, auth, rate limits, levels and reminders
+  internal/attemptlog/, calendar/, devices/, release/   Small file-backed stores (M2)
   testdata/golden/    Pinned generator output
-android/            Kotlin + Compose app (from M2)
-docs/adr/           Architecture decision records
-docs/devlog/        What was built, what broke, what was learned
-docs/media/         Screenshots, GIFs and videos per milestone
-docs/architecture.md, docs/milestones.md, docs/m1-spec.md, docs/m0-discovery.md
+android/app/          Kotlin + Compose app: friends, home, sessions, calendar, update, reminders
+deploy/               Compose file, Caddyfile and the server runbook
+docs/adr/             Architecture decision records
+docs/devlog/          What was built, what broke, what was learned
+docs/media/           Screenshots (rendered in CI with demo data), GIFs and videos
 ```
 
 ## Getting started
@@ -96,14 +122,21 @@ The backend needs only Go (the version in [`backend/go.mod`](backend/go.mod)), n
 
 ```bash
 cd backend
-go test ./...                                   # 221 tests, including 90,000 property-checked exercises
+go test ./...                                   # 315 tests, incl. 90,000 property-checked exercises
 go run ./cmd/practice -level 3 -n 5             # a practice session in the terminal
 go run ./cmd/practice -skill mat.fracoes_somar_subtrair -level 2 -seed 42   # replay a session exactly
 ```
 
 ![A practice session in the terminal: options, feedback that names the misconception, a hint after invalid input, and the score](docs/media/m1_cli-session_2026-11-20.gif)
 
-Skills: `mat.fracoes_equivalentes`, `mat.fracoes_somar_subtrair`, `mat.fracao_de_quantidade`, each with levels 1–3.
+Skills: `mat.fracoes_equivalentes`, `mat.fracoes_somar_subtrair`, `mat.fracao_de_quantidade`, each with levels 1–3. A wrong answer prints the worked steps.
+
+The Android app builds with the Gradle wrapper (JDK 21):
+
+```bash
+cd android
+./gradlew testDebugUnitTest assembleDebug       # unit and UI tests; screenshots land in app/build/screenshots
+```
 
 ## Roadmap
 

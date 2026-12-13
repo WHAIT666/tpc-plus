@@ -18,17 +18,24 @@
 
 ---
 
-## Status (2026-12-09)
+## Status (2026-12-13) · live version v0.9.1
 
 | Steps | State |
 |---|---|
-| 1–8 | Merged; the server is live and the app runs on a test phone |
-| 9 · Look and feel | Done: a friend she chooses, in a bright mixed style (v0.7.0, fonts fixed in v0.7.1) ([devlog](devlog/2026-12-09-m2-kid-friendly-look.md)); still to show her once |
-| 10 · Release and update | Done: signed releases from tags; the app updated itself from 0.6.0 to 0.6.1 on a test phone ([devlog](devlog/2026-12-09-m2-auto-update.md)) |
-| 11 · Field test | In progress: the parents' written consent is on file; v0.7.1 is installed and paired on her tablet, and she chose her friend |
-| 12 · Docs | Not started |
+| 1–8 | Merged; the server is live in the EU and deploys on every merge to `main` |
+| 9 · Look and feel | Done: a friend she chooses, in a bright mixed style ([devlog](devlog/2026-12-09-m2-kid-friendly-look.md)); she has seen it and chose hers |
+| 10 · Release and update | Done: signed releases from tags; verified on a phone and on her tablet ([devlog](devlog/2026-12-09-m2-auto-update.md)) |
+| 11 · Field test | In progress: consent on file, installed on her tablet since v0.7.1. She finished sessions on 3 different days, which meets the criterion on paper. The data drove four changes, listed below |
+| 12 · Docs | In progress: README, devlogs and screenshots current; a screen recording on the tablet is still to come |
 
-Details: [devlog](devlog/2026-12-09-m2-app-server-calendar.md).
+**What the field test changed**, in order:
+
+| Version | Change | Why | Record |
+|---|---|---|---|
+| v0.8.0 | Calendar with every test of the term | Her request, on install day | [devlog](devlog/2026-12-09-m2-calendar-screen.md) |
+| v0.8.1 | "Como se faz": worked steps after a mistake | She left sessions after one or two wrong answers | [devlog](devlog/2026-12-11-m2-teaching-feedback.md) |
+| v0.9.0 | Levels unlock one by one; "Com calma!"; stars only for right answers | She went straight to level 3 and finished sessions by guessing | [ADR-025](adr/025-guided-level-progression.md) |
+| v0.9.1 | Twice-a-day reminders from her friend in the week before a test | The author's request | [devlog](devlog/2026-12-13-m2-study-reminders.md) |
 
 ## Decisions for M2
 
