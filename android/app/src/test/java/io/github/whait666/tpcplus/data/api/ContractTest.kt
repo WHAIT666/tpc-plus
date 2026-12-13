@@ -59,6 +59,9 @@ class ContractTest {
     @Test
     fun appRelease() = assertMatches("AppRelease", AppRelease.serializer())
 
+    @Test
+    fun reminder() = assertMatches("Reminder", Reminder.serializer())
+
     /** Every enum value the contract allows is one the app knows, and no more. */
     @Test
     @Suppress("UNCHECKED_CAST")

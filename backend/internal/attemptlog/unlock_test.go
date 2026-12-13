@@ -21,6 +21,43 @@ func play(t *testing.T, l *Log, id, device, skill string, level int, outcomes ..
 	}
 }
 
+// "Studied today" means a finished session that day, in her time zone: one
+// exercise is not studying.
+func TestCompletedOn(t *testing.T) {
+	l, err := Open(filepath.Join(t.TempDir(), "attempts.jsonl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = l.Close() })
+	lisbon, _ := time.LoadLocation("Europe/Lisbon")
+	day := func(s string) time.Time { d, _ := time.ParseInLocation(time.DateTime, s, lisbon); return d }
+
+	start := func(id string, at time.Time, outcomes ...string) {
+		t.Helper()
+		if err := l.StartSession(Session{ID: id, Device: "d_1", Skill: "mat.a", Level: 1, Started: at}); err != nil {
+			t.Fatal(err)
+		}
+		for i, o := range outcomes {
+			if _, _, err := l.RecordAttempt(Event{Type: TypeAttempt, Device: "d_1", Session: id, Position: i + 1, Outcome: o}); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	five := []string{"wrong", "wrong", "correct", "wrong", "wrong"}
+	start("s1", day("2026-12-14 10:00:00"), "correct") // one exercise only
+	start("s2", day("2026-12-13 23:30:00"), five...)   // yesterday, Lisbon time
+	if got := l.CompletedOn("d_1", day("2026-12-14 17:30:00"), lisbon, 5); got != 0 {
+		t.Fatalf("one exercise and yesterday's session: %d, want 0", got)
+	}
+	start("s3", day("2026-12-14 16:00:00"), five...)
+	if got := l.CompletedOn("d_1", day("2026-12-14 17:30:00"), lisbon, 5); got != 1 {
+		t.Fatalf("a finished session today: %d, want 1", got)
+	}
+	if got := l.CompletedOn("d_2", day("2026-12-14 17:30:00"), lisbon, 5); got != 0 {
+		t.Fatalf("another device: %d, want 0", got)
+	}
+}
+
 func TestUnlockedLevels(t *testing.T) {
 	l, err := Open(filepath.Join(t.TempDir(), "attempts.jsonl"))
 	if err != nil {

@@ -42,6 +42,7 @@
     <string name="for_the_test">Para o teste</string>
 
     <string name="home_calendar">Calendário de testes</string>
+    <string name="reminder_channel">Lembretes de estudo</string>
     <string name="calendar_back">← Voltar</string>
     <string name="calendar_title">Os teus testes</string>
     <string name="calendar_none">Ainda não há testes marcados.</string>

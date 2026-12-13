@@ -1,6 +1,12 @@
 package io.github.whait666.tpcplus.ui
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import io.github.whait666.tpcplus.reminder.Reminders
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -73,6 +79,18 @@ fun TpcPlusApp(container: AppContainer) {
         sessionSkill = null
         sessionReview = null
         paired = false
+    }
+
+    // Study reminders: ask once for permission to notify (Android 13+), then
+    // keep the next alarm set while the tablet is paired.
+    val context = LocalContext.current
+    val askToNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(paired, friend) {
+        if (!paired || friend == null) return@LaunchedEffect
+        Reminders.schedule(context)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Reminders.canNotify(context)) {
+            askToNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     val current = friend

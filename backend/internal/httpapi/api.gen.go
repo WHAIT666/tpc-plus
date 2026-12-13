@@ -244,6 +244,12 @@ type PairResponse struct {
 	DeviceToken string `json:"device_token"`
 }
 
+// Reminder defines model for Reminder.
+type Reminder struct {
+	Remind bool          `json:"remind"`
+	Test   *UpcomingTest `json:"test,omitempty"`
+}
+
 // Session A practice session on one skill and level, or a review for a test (`test_id`), which mixes skills and levels.
 type Session struct {
 	Exercises []Exercise `json:"exercises"`
@@ -348,6 +354,9 @@ type ServerInterface interface {
 	// PairDevice Exchange a pairing code for a device token
 	// (POST /v1/pair)
 	PairDevice(w http.ResponseWriter, r *http.Request)
+	// GetReminder Whether to remind her to practise now
+	// (GET /v1/reminder)
+	GetReminder(w http.ResponseWriter, r *http.Request)
 	// CreateSession Start a session of 5 exercises
 	// (POST /v1/sessions)
 	CreateSession(w http.ResponseWriter, r *http.Request)
@@ -410,6 +419,20 @@ func (siw *ServerInterfaceWrapper) PairDevice(w http.ResponseWriter, r *http.Req
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PairDevice(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetReminder operation middleware
+func (siw *ServerInterfaceWrapper) GetReminder(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetReminder(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -653,6 +676,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions", wrapper.CreateSession)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/answers", wrapper.SubmitAnswer)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests", wrapper.ListTests)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reminder", wrapper.GetReminder)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests/upcoming", wrapper.ListUpcomingTests)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/tests/{test_id}/review", wrapper.StartTestReview)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/app/latest", wrapper.GetLatestApp)
@@ -796,6 +820,41 @@ func (response PairDevice429JSONResponse) VisitPairDeviceResponse(w http.Respons
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReminderRequestObject struct {
+}
+
+type GetReminderResponseObject interface {
+	VisitGetReminderResponse(w http.ResponseWriter) error
+}
+
+type GetReminder200JSONResponse Reminder
+
+func (response GetReminder200JSONResponse) VisitGetReminderResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetReminder401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetReminder401JSONResponse) VisitGetReminderResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -1165,6 +1224,9 @@ type StrictServerInterface interface {
 	// PairDevice Exchange a pairing code for a device token
 	// (POST /v1/pair)
 	PairDevice(ctx context.Context, request PairDeviceRequestObject) (PairDeviceResponseObject, error)
+	// GetReminder Whether to remind her to practise now
+	// (GET /v1/reminder)
+	GetReminder(ctx context.Context, request GetReminderRequestObject) (GetReminderResponseObject, error)
 	// CreateSession Start a session of 5 exercises
 	// (POST /v1/sessions)
 	CreateSession(ctx context.Context, request CreateSessionRequestObject) (CreateSessionResponseObject, error)
@@ -1296,6 +1358,30 @@ func (sh *strictHandler) PairDevice(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(PairDeviceResponseObject); ok {
 		if err := validResponse.VisitPairDeviceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetReminder operation middleware
+func (sh *strictHandler) GetReminder(w http.ResponseWriter, r *http.Request) {
+	var request GetReminderRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetReminder(ctx, request.(GetReminderRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetReminder")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetReminderResponseObject); ok {
+		if err := validResponse.VisitGetReminderResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

@@ -44,3 +44,13 @@ On the day the app reached her tablet, she asked to see **all** her tests, not o
 - `GET /v1/tests` lists every test from today on, with the same countdown and review rule. `calendar.Rule` now filters the same `calendar.Ahead` list down to the 7-day window, so the two lists cannot drift apart.
 - The home screen keeps the 7-day window for its cards and for ordering topics. A "Calendário de testes" button opens the whole term, grouped by month. Each test shows a date tile in its subject's colour, a countdown, and the review in the last 3 days.
 - Nothing new is stored. The dates stay on the server, as before.
+
+## Amendment (2026-12-13): reminders before a test
+
+The author asked: when a test is near and she has not studied that day, remind her, at least twice a day.
+
+- **The server decides.** `GET /v1/reminder` says remind only when all of these hold:
+  - a test **with exercises** is **1 to 7 days** away (never on the test day);
+  - she has **not finished a session today**, in her time zone. One exercise is not studying.
+- **The tablet asks twice a day**, at 17:30 and at 19:30, through an inexact Android alarm. The alarm is set again after every check, after a restart and after an update. When the answer is yes, it posts a notification in her friend's voice: "Faltam 3 dias para o teste de Matemática! Bambu está à tua espera." Tapping it opens the app.
+- **No Google services** (no push messaging). Nothing about her leaves the server; the tablet only gets the yes or no and the test to mention. Android 13+ asks once for permission to notify.

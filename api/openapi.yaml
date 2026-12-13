@@ -213,6 +213,26 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
 
+  /v1/reminder:
+    get:
+      operationId: getReminder
+      summary: Whether to remind her to practise now
+      description: |
+        The app asks twice a day (late afternoon and early evening) and posts
+        a notification only when `remind` is true: a test with exercises is
+        1 to 7 days away and she has not finished a session today, in her
+        time zone. One exercise is not studying. Never on the test day itself.
+      tags: [calendar]
+      responses:
+        "200":
+          description: The decision, with the test to mention when there is one.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reminder"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
   /v1/tests/upcoming:
     get:
       operationId: listUpcomingTests
@@ -561,6 +581,16 @@ components:
         review_offered:
           type: boolean
           description: True 3, 2 and 1 days before the test; not on the test day itself.
+
+    Reminder:
+      type: object
+      additionalProperties: false
+      required: [remind]
+      properties:
+        remind:
+          type: boolean
+        test:
+          $ref: "#/components/schemas/UpcomingTest"
 
     AppRelease:
       type: object

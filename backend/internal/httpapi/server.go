@@ -381,6 +381,28 @@ func (s *Server) today() time.Time {
 	return s.now().In(s.loc)
 }
 
+// GetReminder decides whether the tablet should remind her to practise: the
+// soonest test with exercises 1 to 7 days away, and no session finished
+// today. The app asks twice a day; the rule lives here so it is tested once.
+func (s *Server) GetReminder(ctx context.Context, _ GetReminderRequestObject) (GetReminderResponseObject, error) {
+	if s.calendar == nil {
+		return GetReminder200JSONResponse{Remind: false}, nil
+	}
+	if s.log.CompletedOn(DeviceFrom(ctx), s.now(), s.loc, SessionLength) > 0 {
+		return GetReminder200JSONResponse{Remind: false}, nil
+	}
+	tests, err := s.tests(calendar.Rule)
+	if err != nil {
+		return nil, fmt.Errorf("reminder: %w", err)
+	}
+	for _, t := range tests {
+		if t.DaysLeft >= 1 && s.hasPractice(t.Subject) {
+			return GetReminder200JSONResponse{Remind: true, Test: &t}, nil
+		}
+	}
+	return GetReminder200JSONResponse{Remind: false}, nil
+}
+
 // ListUpcomingTests applies the calendar rule (ADR-024) to today.
 func (s *Server) ListUpcomingTests(context.Context, ListUpcomingTestsRequestObject) (ListUpcomingTestsResponseObject, error) {
 	out, err := s.tests(calendar.Rule)

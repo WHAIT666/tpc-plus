@@ -30,6 +30,7 @@ class FakeApi(
     var sessionResult: ApiResult<Session>? = null,
     var testsResult: ApiResult<List<UpcomingTest>> = ApiResult.Success(emptyList()),
     var allTestsResult: ApiResult<List<UpcomingTest>> = ApiResult.Success(emptyList()),
+    var reminderResult: ApiResult<io.github.whait666.tpcplus.data.api.Reminder> = ApiResult.Success(io.github.whait666.tpcplus.data.api.Reminder(false)),
     var latestResult: ApiResult<AppRelease?> = ApiResult.Success(null),
     /** Decides each answer's result; by default every answer is correct. */
     var grade: (SentAnswer) -> ApiResult<AnswerResult> = {
@@ -53,6 +54,8 @@ class FakeApi(
     override suspend fun upcomingTests(): ApiResult<List<UpcomingTest>> = testsResult
 
     override suspend fun allTests(): ApiResult<List<UpcomingTest>> = allTestsResult
+
+    override suspend fun reminder(): ApiResult<io.github.whait666.tpcplus.data.api.Reminder> = reminderResult
 
     override suspend fun startReview(testId: String): ApiResult<Session> {
         reviews += testId

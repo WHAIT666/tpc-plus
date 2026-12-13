@@ -52,6 +52,13 @@ data class AppRelease(
     val sha256: String,
 )
 
+/** Whether to remind her to practise now, and for which test. */
+@Serializable
+data class Reminder(
+    val remind: Boolean,
+    val test: UpcomingTest? = null,
+)
+
 /** A school test in the next 7 days (ADR-024). */
 @Serializable
 data class UpcomingTest(
