@@ -3,6 +3,8 @@ package exact_test
 import (
 	"fmt"
 	"regexp"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -10,10 +12,7 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
 )
 
-var (
-	sumTemplate            = regexp.MustCompile(`^Calcula: (\d+)/(\d+) (?:\+|−) (\d+)/(\d+)$`)
-	sumIrreducibleTemplate = regexp.MustCompile(`^Calcula: (\d+)/(\d+) (?:\+|−) (\d+)/(\d+)\. Apresenta o resultado na forma de fração irredutível\.$`)
-)
+var sumTemplate = regexp.MustCompile(`^Calcula: (\d+)/(\d+) (?:\+|−) (\d+)/(\d+)$`)
 
 // sumCase is one add/subtract exercise read back from its prompt.
 type sumCase struct {
@@ -96,43 +95,121 @@ func TestPropertyAddSubtractFractionsLevel2(t *testing.T) {
 }
 
 func TestPropertyAddSubtractFractionsLevel3(t *testing.T) {
-	want := oraclePairs(func(small, large int64) bool {
-		return large%small != 0 && small*large/oracleGCD(small, large) <= 24
-	})
-	pairs, ops := map[[2]int64]bool{}, map[bool]bool{}
+	want := oracleChains()
+	chains, ops, wholes := map[[3]int64]bool{}, map[bool]bool{}, map[int64]bool{}
 
 	forEachSeed(t, exact.SkillAddSubtractFractions, 3, func(e exact.Exercise) {
-		s := checkSum(t, e, sumIrreducibleTemplate)
-
-		p := [2]int64{min(s.b, s.d), max(s.b, s.d)}
-		if !want[p] {
-			t.Fatalf("seed %d: %q: denominators %v divide each other or have lcm > 24", e.Seed, e.Prompt, p)
+		m := threeTermTemplate.FindStringSubmatch(e.Prompt)
+		if m == nil {
+			t.Fatalf("seed %d: prompt %q does not match the level 3 template", e.Seed, e.Prompt)
 		}
-		if oracleGCD(s.a, s.b) != 1 || oracleGCD(s.c, s.d) != 1 {
-			t.Fatalf("seed %d: %q: operands are not irreducible", e.Seed, e.Prompt)
-		}
-		if !e.RequireIrreducible {
-			t.Fatalf("seed %d: level 3 does not require irreducible", e.Seed)
+		if e.Kind != grading.KindFraction || e.RequireIrreducible {
+			t.Fatalf("seed %d: kind %v, irreducible %v; want fraction, false", e.Seed, e.Kind, e.RequireIrreducible)
 		}
 
-		// The unsimplified result over b·d must be graded "not simplified"
-		// whenever it can be simplified.
-		num := s.a*s.d + s.c*s.b
-		if s.minus {
-			num = s.a*s.d - s.c*s.b
-		}
-		if oracleGCD(num, s.b*s.d) > 1 {
-			res, err := grading.Grade(fmt.Sprintf("%d/%d", num, s.b*s.d), e.Key())
-			if err != nil || res.Outcome != grading.OutcomeNotSimplified {
-				t.Fatalf("seed %d: unsimplified %d/%d graded %v, %v", e.Seed, num, s.b*s.d, res.Outcome, err)
+		var nums, dens [3]int64
+		for i, term := range []string{m[1], m[3], m[5]} {
+			nums[i], dens[i] = parseTerm(t, term)
+			if dens[i] == 1 {
+				if i != 0 || nums[i] < 1 || nums[i] > 2 {
+					t.Fatalf("seed %d: %q: whole number %d at term %d", e.Seed, e.Prompt, nums[i], i+1)
+				}
+				wholes[nums[i]] = true
+				continue
+			}
+			if nums[i] < 1 || nums[i] >= dens[i] || oracleGCD(nums[i], dens[i]) != 1 {
+				t.Fatalf("seed %d: %q: %d/%d is not proper and irreducible", e.Seed, e.Prompt, nums[i], dens[i])
 			}
 		}
 
-		pairs[p], ops[s.minus] = true, true
+		// Every pair of denominators: one is a multiple of the other (the
+		// 5th-grade rule), and they are not all the same.
+		for i := range dens {
+			for j := i + 1; j < len(dens); j++ {
+				if dens[i]%dens[j] != 0 && dens[j]%dens[i] != 0 {
+					t.Fatalf("seed %d: %q: neither %d nor %d is a multiple of the other", e.Seed, e.Prompt, dens[i], dens[j])
+				}
+			}
+		}
+		sorted := dens
+		slices.Sort(sorted[:])
+		if !want[sorted] {
+			t.Fatalf("seed %d: %q: denominators %v are not a chain", e.Seed, e.Prompt, sorted)
+		}
+
+		// Left to right over the common denominator, every partial result
+		// stays positive.
+		d := sorted[2]
+		n := nums[0] * (d / dens[0])
+		for i, op := range []string{m[2], m[4]} {
+			v := nums[i+1] * (d / dens[i+1])
+			if op == "−" {
+				n -= v
+				ops[true] = true
+			} else {
+				n += v
+				ops[false] = true
+			}
+			if n <= 0 {
+				t.Fatalf("seed %d: %q: partial result %d/%d is not positive", e.Seed, e.Prompt, n, d)
+			}
+		}
+		g := oracleGCD(n, d)
+		assertAnswer(t, e, n/g, d/g)
+
+		// Simplifying is not required at this level: the unsimplified
+		// result is right too.
+		res, err := grading.Grade(fmt.Sprintf("%d/%d", n, d), e.Key())
+		if err != nil || res.Outcome != grading.OutcomeCorrect {
+			t.Fatalf("seed %d: unsimplified %d/%d graded %v, %v", e.Seed, n, d, res.Outcome, err)
+		}
+
+		chains[sorted] = true
 	})
 
-	assertCoversPairs(t, pairs, want)
+	for c := range want {
+		if !chains[c] {
+			t.Errorf("denominators %v never generated", c)
+		}
+	}
 	assertBothOps(t, ops)
+	if !wholes[1] || !wholes[2] {
+		t.Errorf("whole numbers seen %v, want 1 and 2", wholes)
+	}
+}
+
+var threeTermTemplate = regexp.MustCompile(`^Calcula: (\d+(?:/\d+)?) (\+|−) (\d+/\d+) (\+|−) (\d+/\d+)$`)
+
+// parseTerm reads "n/d" or a whole number "n" (denominator 1).
+func parseTerm(t *testing.T, s string) (num, den int64) {
+	t.Helper()
+	n, d, ok := strings.Cut(s, "/")
+	if !ok {
+		d = "1"
+	}
+	a, err1 := strconv.ParseInt(n, 10, 64)
+	b, err2 := strconv.ParseInt(d, 10, 64)
+	if err1 != nil || err2 != nil {
+		t.Fatalf("term %q: %v %v", s, err1, err2)
+	}
+	return a, b
+}
+
+// oracleChains lists the sorted denominators level 3 may use: x ≤ y ≤ z ≤ 12,
+// x divides y, y divides z, y at least 2 (only the first term can be a whole
+// number) and not all equal.
+func oracleChains() map[[3]int64]bool {
+	out := map[[3]int64]bool{}
+	for x := int64(1); x <= 12; x++ {
+		for y := max(x, 2); y <= 12; y++ {
+			for z := y; z <= 12; z++ {
+				if y%x == 0 && z%y == 0 && x != z {
+					out[[3]int64{x, y, z}] = true
+				}
+			}
+		}
+	}
+	return out
 }
 
 // oraclePairs lists (small, large) denominators 2–12 that keep accepts.

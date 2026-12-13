@@ -1,7 +1,7 @@
 [
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 1,
     "level": 1,
     "prompt": "Completa: 9/10 = ?/20",
@@ -15,7 +15,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 2,
     "level": 1,
     "prompt": "Completa: 1/2 = ?/4",
@@ -29,7 +29,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 3,
     "level": 1,
     "prompt": "Completa: 2/3 = ?/12",
@@ -43,7 +43,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 4,
     "level": 1,
     "prompt": "Completa: 7/8 = ?/40",
@@ -57,7 +57,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 5,
     "level": 1,
     "prompt": "Completa: 4/9 = ?/45",
@@ -71,7 +71,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 6,
     "level": 1,
     "prompt": "Completa: 1/5 = ?/10",
@@ -85,7 +85,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 7,
     "level": 1,
     "prompt": "Completa: 5/7 = ?/35",
@@ -99,7 +99,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 8,
     "level": 1,
     "prompt": "Completa: 1/4 = ?/8",
@@ -113,7 +113,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 9,
     "level": 1,
     "prompt": "Completa: 3/4 = ?/8",
@@ -127,7 +127,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 10,
     "level": 1,
     "prompt": "Completa: 3/4 = ?/8",
@@ -141,7 +141,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 11,
     "level": 1,
     "prompt": "Completa: 3/10 = ?/50",
@@ -155,7 +155,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 12,
     "level": 1,
     "prompt": "Completa: 4/5 = ?/15",
@@ -169,7 +169,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 13,
     "level": 1,
     "prompt": "Completa: 1/2 = ?/10",
@@ -183,7 +183,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 14,
     "level": 1,
     "prompt": "Completa: 5/7 = ?/14",
@@ -197,7 +197,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 15,
     "level": 1,
     "prompt": "Completa: 1/4 = ?/12",
@@ -211,7 +211,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 16,
     "level": 1,
     "prompt": "Completa: 5/8 = ?/40",
@@ -225,7 +225,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 17,
     "level": 1,
     "prompt": "Completa: 1/2 = ?/8",
@@ -239,7 +239,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 18,
     "level": 1,
     "prompt": "Completa: 2/7 = ?/28",
@@ -253,7 +253,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 19,
     "level": 1,
     "prompt": "Completa: 1/5 = ?/15",
@@ -267,7 +267,7 @@
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
-    "version": 1,
+    "version": 2,
     "seed": 20,
     "level": 1,
     "prompt": "Completa: 1/7 = ?/35",

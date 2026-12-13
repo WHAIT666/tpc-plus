@@ -3,6 +3,8 @@ package exact
 import (
 	"fmt"
 	"math/big"
+	"math/rand/v2"
+	"strings"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
 )
@@ -18,21 +20,27 @@ const minus = "−"
 //
 //	Level 1: same denominator, 2/7 + 3/7
 //	Level 2: one denominator is a multiple of the other, 1/4 + 3/8
-//	Level 3: different denominators, 2/3 − 1/4, irreducible answer
+//	Level 3: three terms whose denominators are multiples, 1 + 1/5 + 1/10
 //
-// Operands are always proper fractions and the result is always positive.
+// Every level stays inside the 5th-grade Aprendizagens Essenciais, which add
+// and subtract fractions only when one denominator is a multiple of the other.
+// Unrelated denominators (2/3 − 1/4) are 6th-grade content; version 1 had
+// them at level 3. See docs/curriculum-alignment.md.
+//
+// Fractions are always proper, and the result, and every partial result
+// read from left to right, is always positive.
 type addSubtractFractions struct{}
 
 func (addSubtractFractions) SkillID() string { return SkillAddSubtractFractions }
 func (addSubtractFractions) Title() string   { return "Somar e subtrair frações" }
-func (addSubtractFractions) Version() int    { return 1 }
+func (addSubtractFractions) Version() int    { return 2 }
 func (addSubtractFractions) Levels() int     { return 3 }
 
 func (addSubtractFractions) LevelDescriptions() []string {
 	return []string{
 		"Com o mesmo denominador",
 		"Um denominador é múltiplo do outro",
-		"Com denominadores diferentes",
+		"Três parcelas: 1 + 1/5 + 1/10",
 	}
 }
 
@@ -42,11 +50,23 @@ var multiplePairs = denominatorPairs(func(small, large int) bool {
 	return large%small == 0 && large/small <= 4
 })
 
-// unrelatedPairs are the denominator pairs for level 3: neither divides the
-// other and the least common multiple is at most 24.
-var unrelatedPairs = denominatorPairs(func(small, large int) bool {
-	return large%small != 0 && lcm(small, large) <= 24
-})
+// chains are the denominators for level 3: x ≤ y ≤ z up to 12, each
+// dividing the next, so every pair has one denominator that is a multiple of
+// the other and z is a common denominator. They are not all equal. A chain
+// that starts at 1 puts a whole number first, as in 1 + 1/5 + 1/10.
+var chains = func() [][3]int {
+	var out [][3]int
+	for x := 1; x <= 12; x++ {
+		for y := max(x, 2); y <= 12; y += x {
+			for z := y; z <= 12; z += y {
+				if x != z && y%x == 0 {
+					out = append(out, [3]int{x, y, z})
+				}
+			}
+		}
+	}
+	return out
+}()
 
 func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error) {
 	r := newRand(seed, level)
@@ -66,10 +86,7 @@ func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error)
 		y = [2]int{between(r, 1, p[1]-1), p[1]}
 
 	case 3:
-		p := pick(r, unrelatedPairs)
-		x = [2]int{pick(r, coprimes(p[0])), p[0]}
-		y = [2]int{pick(r, coprimes(p[1])), p[1]}
-		e.RequireIrreducible = true
+		return g.threeTerms(r, e), nil
 
 	default:
 		return Exercise{}, fmt.Errorf("generate %s level %d: %w", g.SkillID(), level, ErrUnknownLevel)
@@ -101,10 +118,88 @@ func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error)
 
 	e.Steps = addSubtractSteps(x, y, op, e.Answer)
 	e.Prompt = fmt.Sprintf("Calcula: %d/%d %s %d/%d", x[0], x[1], op, y[0], y[1])
-	if e.RequireIrreducible {
-		e.Prompt += ". Apresenta o resultado na forma de fração irredutível."
-	}
 	return e, nil
+}
+
+// threeTerms builds a level 3 exercise: a chain of denominators, a proper
+// irreducible numerator for each fraction (a whole number 1–2 when the
+// chain starts at 1), and + or − between them, turning a − into + whenever
+// it would make a partial result zero or negative.
+func (addSubtractFractions) threeTerms(r *rand.Rand, e Exercise) Exercise {
+	c := pick(r, chains)
+	terms := make([][2]int, 3)
+	for i, d := range c {
+		if d == 1 {
+			terms[i] = [2]int{between(r, 1, 2), 1}
+		} else {
+			terms[i] = [2]int{pick(r, coprimes(d)), d}
+		}
+	}
+	if c[0] != 1 {
+		// Without a whole number the order is free: start anywhere.
+		r.Shuffle(len(terms), func(i, j int) { terms[i], terms[j] = terms[j], terms[i] })
+	}
+
+	ops := make([]string, 2)
+	sum := big.NewRat(int64(terms[0][0]), int64(terms[0][1]))
+	for i := range ops {
+		v := big.NewRat(int64(terms[i+1][0]), int64(terms[i+1][1]))
+		ops[i] = "+"
+		if r.IntN(2) == 1 && sum.Cmp(v) > 0 {
+			ops[i] = minus
+			sum.Sub(sum, v)
+		} else {
+			sum.Add(sum, v)
+		}
+	}
+
+	e.Answer = sum
+	e.Steps = threeTermSteps(terms, ops, c[2], sum)
+	e.Prompt = "Calcula: " + termText(terms[0])
+	for i, op := range ops {
+		e.Prompt += " " + op + " " + termText(terms[i+1])
+	}
+	return e
+}
+
+// termText writes a whole number as itself and a fraction as n/d.
+func termText(t [2]int) string {
+	if t[1] == 1 {
+		return fmt.Sprint(t[0])
+	}
+	return fmt.Sprintf("%d/%d", t[0], t[1])
+}
+
+// threeTermSteps solves a level 3 exercise over the common denominator d,
+// the largest one, which every other denominator divides.
+func threeTermSteps(terms [][2]int, ops []string, d int, answer *big.Rat) []string {
+	var conv []string
+	nums := make([]int, len(terms))
+	for i, t := range terms {
+		nums[i] = t[0] * (d / t[1])
+		if t[1] != d {
+			conv = append(conv, fmt.Sprintf("%s = %d/%d", termText(t), nums[i], d))
+		}
+	}
+	steps := []string{
+		fmt.Sprintf("Os outros denominadores dividem o %d, por isso %d é um denominador comum.", d, d),
+		"Escreve tudo com esse denominador: " + strings.Join(conv, ", ") + ".",
+	}
+
+	n, expr := nums[0], fmt.Sprint(nums[0])
+	for i, op := range ops {
+		if op == "+" {
+			n += nums[i+1]
+		} else {
+			n -= nums[i+1]
+		}
+		expr += fmt.Sprintf(" %s %d", op, nums[i+1])
+	}
+	steps = append(steps, fmt.Sprintf("Calcula os numeradores: %s = %d. Fica %d/%d.", expr, n, n, d))
+	if g := gcd(n, d); g > 1 {
+		steps = append(steps, fmt.Sprintf("Simplifica, dividindo os dois termos por %d: %d/%d = %s.", g, n, d, answer.RatString()))
+	}
+	return steps
 }
 
 // addSubtractSteps solves x op y: bring both to a common denominator (the

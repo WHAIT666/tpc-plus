@@ -29,16 +29,16 @@ The revision mainly adds performance descriptors. The app is therefore aligned w
 | App skill and level | 5th-grade AE (2021) | Verdict |
 |---|---|---|
 | `mat.fracoes_equivalentes` L1, complete 2/3 = ?/12 | "Reconhecer e determinar frações equivalentes através de uma relação multiplicativa" | ✅ In the 5th grade |
-| `mat.fracoes_equivalentes` L2, simplify to the irreducible fraction | Finding an equivalent fraction is in the 5th grade. **"Frações irredutíveis"** is a named topic of the **6th-grade** AE ("Determinar a fração irredutível equivalente a uma fração dada") | ⚠️ Borderline. Dividing both terms is in the 5th grade; asking for the *irreducible* form is in the 6th |
+| `mat.fracoes_equivalentes` L2, simplify to the irreducible fraction | Finding an equivalent fraction is in the 5th grade. **"Frações irredutíveis"** is a named topic of the **6th-grade** AE ("Determinar a fração irredutível equivalente a uma fração dada") | ⚠️ Borderline. Dividing both terms is in the 5th grade; the word *irredutível* belongs to the 6th. Reworded in version 2 |
 | `mat.fracoes_equivalentes` L3, choose the equivalent fraction | Same objective as L1 | ✅ In the 5th grade |
 | `mat.fracoes_somar_subtrair` L1, same denominator | The simplest case of the 5th-grade objective | ✅ In the 5th grade |
 | `mat.fracoes_somar_subtrair` L2, one denominator is a multiple of the other | "Adicionar e subtrair frações, **em casos em que um denominador é múltiplo do outro**" | ✅ Exactly the 5th-grade objective |
-| `mat.fracoes_somar_subtrair` L3, unrelated denominators, irreducible answer | The 6th-grade AE: "Adicionar e subtrair frações, **reduzindo ao mesmo denominador**", plus irreducible fractions | ❌ **6th-grade content** |
+| `mat.fracoes_somar_subtrair` L3 (version 1), unrelated denominators, irreducible answer | The 6th-grade AE: "Adicionar e subtrair frações, **reduzindo ao mesmo denominador**", plus irreducible fractions | ❌ **6th-grade content**. Replaced in version 2, see [Fix](#fix-done-2026-12-13) |
 | `mat.fracao_de_quantidade` L1–L3, fraction of a quantity, word problems | "Multiplicar uma fração por um número natural, dando significado à fração como **operador**" (example in the AE: 3/4 × 12 via 1/4 × 12) | ✅ In the 5th grade. The worked steps use the same method as the AE example |
 
 Guided levels ([ADR-025](adr/025-guided-level-progression.md)) mean she reaches L3 only after passing L2. Even so, a level beyond the 5th-grade minimum is the wrong reward for passing. A fix is proposed below.
 
-The test review session (ADR-024) does not serve this level. For a maths test without topics, it plans equivalent fractions L1, add/subtract L2, fraction of a quantity L3, then equivalent fractions L1 and add/subtract L2 again.
+The test review session (ADR-024) did not serve this level. For a maths test without topics, it plans equivalent fractions L1, add/subtract L2, fraction of a quantity L3, then equivalent fractions L1 and add/subtract L2 again.
 
 ### 5th-grade maths the app does not cover yet
 
@@ -81,7 +81,7 @@ Her textbook is a certified manual first published in 2022, written for the 2021
 | 1. Natural numbers | Multiples and divisors · Prime numbers · Powers | ❌ Not yet |
 | 2. Fractions, decimals and percentages | 1. Fraction as part of a whole and as a quotient | ❌ Not yet |
 | | 2. Equivalent fractions; comparing and ordering | ✅ Equivalent fractions (comparing and ordering not yet) |
-| | 3. Adding and subtracting fractions | ✅ L1–L2 (L3 goes beyond the AE, see above) |
+| | 3. Adding and subtracting fractions | ✅ L1–L3 (since version 2) |
 | | 4. Multiplying a natural number by a fraction | ✅ Fraction of a quantity |
 | | 5. Multiplying with decimals · 6. Dividing with decimals · 7. Percentages | ❌ Not yet |
 | 3. Angles and triangles | Lines · Angles · Triangles · Triangle inequality, congruence, construction | ❌ Not yet (geometry needs drawing, not only typed answers) |
@@ -106,11 +106,20 @@ The app has no HGP exercises yet (planned for [M5](milestones.md)). The 5th-grad
 
 M5 starts from this list. The topics catalogue ([ADR-004](adr/004-fixed-catalogue-of-topics.md)) takes its HGP IDs from these themes.
 
-## Proposed fix
+## Fix (done 2026-12-13)
 
-1. `mat.fracoes_somar_subtrair` **level 3** is replaced by a 5th-grade level. One option uses three fractions whose denominators are multiples, e.g. "1 + 1/5 + 1/10" (an example from the AE itself). Another uses a whole number and a fraction greater than one. This is a new generator version: old refs keep working until they are retired (ADR-022).
-2. `mat.fracoes_equivalentes` **level 2** keeps "simplify", but stops requiring the irreducible form in the prompt. Any correct simplification counts, and the hint shows how to keep going.
-3. Each skill gets a line in the catalogue naming the AE objective it practises, so this check is repeatable.
+1. **`mat.fracoes_somar_subtrair` level 3** is now a 5th-grade level, in generator **version 2**. It has three terms whose denominators form a chain (each divides the next), as in "1 + 1/5 + 1/10", an example from the AE itself.
+   - A whole number may come first.
+   - Every partial result stays positive.
+   - Results above 1 are fine.
+   - An unsimplified answer is accepted, because simplifying is not asked at this level.
+2. **`mat.fracoes_equivalentes` level 2**, in **version 2**, still asks for the simplest form, but in 5th-grade words:
+   - the prompt is "Simplifica 18/24 o mais que conseguires";
+   - the almost-right feedback is "Quase! Está certo, mas ainda dá para simplificar mais. Fica 3/4.";
+   - "irredutível" no longer appears in what she reads.
+3. **Retired references.** Version 1 references of both skills are retired (ADR-022): a session that was open during the deploy gets "this exercise changed" and starts again. The attempt log and the unlocked levels are not affected.
+
+Still open: a short note per skill in the catalogue naming the AE objective it practises, so this check is repeatable.
 
 ## Sources
 

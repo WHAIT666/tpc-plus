@@ -73,7 +73,7 @@ The first three are fractions: the classic 5th-grade difficulty and a good fit f
 | Level | Exercise | Kind | Parameters |
 |---|---|---|---|
 | 1 | Complete: `2/3 = ?/12` | integer | denominator 2–10, multiplier 2–5 |
-| 2 | Simplify `18/24` to its irreducible form | fraction, irreducible | irreducible base with denominator 2–12, multiplier 2–6 |
+| 2 | Simplify `18/24` as far as it goes | fraction, irreducible | irreducible base with denominator 2–12, multiplier 2–6. Since version 2 (2026-12-13) the prompt says "o mais que conseguires": "irredutível" is 6th-grade vocabulary ([curriculum alignment](curriculum-alignment.md)) |
 | 3 | Which fraction is equivalent to `3/5`? (4 options) | choice | distractors from misconceptions: add the same number to both terms (`5/7`), multiply only one term (`6/5`), swap them (`5/3`) |
 
 ### 2 · `mat.fracoes_somar_subtrair` — adding and subtracting fractions
@@ -82,7 +82,7 @@ The first three are fractions: the classic 5th-grade difficulty and a good fit f
 |---|---|---|---|
 | 1 | Same denominator: `2/7 + 3/7` | fraction | denominator 3–12, result between 0 and 2 |
 | 2 | One denominator is a multiple of the other: `1/4 + 3/8` | fraction | |
-| 3 | Different denominators: `2/3 − 1/4` | fraction, irreducible | least common multiple ≤ 24; result never negative |
+| 3 | Three terms: `1 + 1/5 + 1/10` | fraction | since version 2 (2026-12-13): denominators form a chain up to 12 (each divides the next), so one is always a multiple of the other; a whole number 1–2 may come first; every partial result positive. Version 1 used unrelated denominators (`2/3 − 1/4`), which is 6th-grade content ([curriculum alignment](curriculum-alignment.md)) |
 
 ### 3 · `mat.fracao_de_quantidade` — fraction of a quantity
 

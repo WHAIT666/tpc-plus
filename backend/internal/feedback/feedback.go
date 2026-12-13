@@ -51,7 +51,7 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	case grading.OutcomeCorrect:
 		return Feedback{Message: "Certo!"}
 	case grading.OutcomeNotSimplified:
-		return Feedback{Message: fmt.Sprintf("Quase! Está certo, mas falta simplificar. A fração irredutível é %s.", res.Expected), Steps: unbreakable(e.Steps)}
+		return Feedback{Message: fmt.Sprintf("Quase! Está certo, mas ainda dá para simplificar mais. Fica %s.", res.Expected), Steps: unbreakable(e.Steps)}
 	case grading.OutcomeInvalidInput:
 		// Never reveals the answer: typing nonsense must not be a way to
 		// see it.
