@@ -126,7 +126,8 @@ fun TpcPlusApp(container: AppContainer) {
             // the highest one open and not the last (the server decides; the
             // summary just celebrates it).
             val home = viewModel { HomeViewModel(container.api) }
-            val topic = (home.state.value as? HomeUiState.Ready)?.skills?.find { it.id == skill }
+            val homeState by home.state.collectAsStateWithLifecycle()
+            val topic = (homeState as? HomeUiState.Ready)?.skills?.find { it.id == skill }
             val unlocks = topic?.takeIf { review == null && level == it.unlockedLevel && level < it.levels.size }?.let { level + 1 }
             SessionScreen(
                 friend = current.species,
