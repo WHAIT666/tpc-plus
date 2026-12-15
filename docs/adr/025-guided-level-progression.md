@@ -1,6 +1,6 @@
 # ADR-025: Levels unlock one by one
 
-**Status:** Accepted · 2026-12-13
+**Status:** Accepted · 2026-12-13 · Amended by [ADR-026](026-second-try-with-a-clue.md): "right" means right on the first try
 
 ## Context
 
