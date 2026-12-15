@@ -13,7 +13,7 @@
 
     <string name="home_subtitle">Vamos praticar um bocadinho?</string>
     <string name="home_choose_topic">Temas para praticar</string>
-    <string name="home_locked">Acerta 4 em 5 no nível %1$d para abrir</string>
+    <string name="home_locked">Acerta 4 em 5 à primeira no nível %1$d para abrir</string>
     <string name="home_change_friend">Trocar de amigo</string>
     <string name="home_offline">Estou sem rede… Vê se o Wi-Fi está ligado.</string>
 
@@ -76,6 +76,7 @@
     <string name="summary_good">Muito bem!</string>
     <string name="summary_keep_going">Boa! Cada exercício ajuda.</string>
     <string name="summary_score">%1$d de %2$d certas</string>
+    <string name="summary_recovered">Mais %1$d à segunda tentativa. Não desististe!</string>
     <string name="summary_almost">Mais %1$d quase: só faltava simplificar.</string>
     <string name="summary_again">Mais uma</string>
     <string name="summary_back_to_topics">Voltar aos temas</string>

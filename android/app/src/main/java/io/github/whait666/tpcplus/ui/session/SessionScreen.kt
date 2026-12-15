@@ -94,11 +94,17 @@ private val DigitKey = Color(0xFFEDE4FF)
 private val SymbolKey = Color(0xFFDDEEFF)
 private val DeleteKey = Color(0xFFFFE3DF)
 
+private val ClueCard = Color(0xFFFFF0C7)
+
 /** The friend's mood for what is on screen. */
 private fun moodFor(state: SessionUiState): Mood = when (state.feedback?.outcome) {
     Outcome.CORRECT -> Mood.CHEERING
     Outcome.WRONG, Outcome.NOT_SIMPLIFIED -> Mood.ENCOURAGING
-    else -> if (state.error != null) Mood.SLEEPY else Mood.THINKING
+    else -> when {
+        state.error != null -> Mood.SLEEPY
+        state.clue != null -> Mood.ENCOURAGING
+        else -> Mood.THINKING
+    }
 }
 
 @Composable
@@ -173,11 +179,14 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
     }
     Spacer(Modifier.height(10.dp))
 
+    val scroll = rememberScrollState()
+    // She pressed OK at the bottom of the keypad; the clue appears above it.
+    LaunchedEffect(state.clue) { if (state.clue != null) scroll.animateScrollTo(0) }
     Column(
         modifier = Modifier
             .weight(1f)
             .widthIn(max = 640.dp)
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(scroll),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -199,10 +208,11 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
             }
         }
 
+        if (state.clue != null && state.feedback == null) CluePanel(state.clue, state.rushed)
         when {
             state.feedback != null -> FeedbackPanel(state.feedback, state.isLast, state.rushed, actions::onNext)
             state.error != null -> ErrorPanel(state.error, actions::onRetry)
-            exercise.kind == AnswerKind.CHOICE -> Options(exercise, state.busy, actions::onChoose)
+            exercise.kind == AnswerKind.CHOICE -> Options(exercise, state.busy, state.tried, actions::onChoose)
             else -> {
                 AnswerBox(state.input)
                 state.hint?.let { Hint(it) }
@@ -330,12 +340,12 @@ private fun KeyButton(label: String, tag: String, color: Color, modifier: Modifi
 private val OptionColors = listOf(Color(0xFFFFE3DF), Color(0xFFDDEEFF), Color(0xFFD6F6EA), Color(0xFFFFF0C7))
 
 @Composable
-private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) {
+private fun Options(exercise: Exercise, busy: Boolean, tried: Int?, onChoose: (Int) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.widthIn(max = 440.dp)) {
         exercise.options.orEmpty().forEachIndexed { i, text ->
             ChunkyButton(
                 onClick = { onChoose(i) },
-                enabled = !busy,
+                enabled = !busy && i != tried,
                 color = OptionColors[i % OptionColors.size],
                 contentColor = Ink,
                 shape = RoundedCornerShape(24.dp),
@@ -347,6 +357,27 @@ private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) 
                 Text(text, style = MaterialTheme.typography.headlineMedium)
             }
         }
+    }
+}
+
+/** After a first miss: what went wrong and how to go on, above the keypad she answers with again. */
+@Composable
+private fun CluePanel(clue: AnswerResult, rushed: Boolean) {
+    if (rushed) Hint(stringResource(R.string.session_calm), Modifier.testTag("calm"))
+    val shape = RoundedCornerShape(28.dp)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(ClueCard)
+            .border(3.dp, Ink, shape)
+            .padding(18.dp)
+            .testTag("clue"),
+    ) {
+        Text(clue.message, style = MaterialTheme.typography.titleLarge, color = Ink)
+        clue.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = Ink) }
+        clue.bars?.let { FractionBars(it) }
     }
 }
 
@@ -380,6 +411,7 @@ private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, rushed: Boole
     ) {
         Text(feedback.message, style = MaterialTheme.typography.headlineSmall, color = colors.content)
         feedback.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = colors.content) }
+        feedback.bars?.let { FractionBars(it) }
         feedback.steps?.takeIf { it.isNotEmpty() }?.let { Steps(it) }
     }
     PillButton(
@@ -451,10 +483,11 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions, frien
         else -> R.string.summary_keep_going
     }
     // Stars come from right answers only, so racing to the end earns nothing.
+    // Two and three need them right at first; getting there later earns one.
     val stars = when {
         state.correct == total -> 3
         good -> 2
-        state.correct > 0 -> 1
+        state.correct + state.recovered > 0 -> 1
         else -> 0
     }
     val unlocked = unlocks?.takeIf { state.correct >= SessionViewModel.PASS_MARK }
@@ -474,6 +507,10 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions, frien
             color = Ink,
             modifier = Modifier.testTag("score"),
         )
+        if (state.recovered > 0) {
+            Spacer(Modifier.height(8.dp))
+            Hint(stringResource(R.string.summary_recovered, state.recovered), Modifier.testTag("recovered"))
+        }
         if (state.almost > 0) {
             Spacer(Modifier.height(8.dp))
             Hint(stringResource(R.string.summary_almost, state.almost))

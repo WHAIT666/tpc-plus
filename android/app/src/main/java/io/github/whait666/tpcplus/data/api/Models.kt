@@ -93,6 +93,8 @@ data class AnswerRequest(
     val position: Int,
     val ref: String,
     val answer: String,
+    /** 1, or 2 for the second try. Sending it tells the server this app can offer one. */
+    val attempt: Int,
 )
 
 @Serializable
@@ -103,6 +105,19 @@ data class AnswerResult(
     val hint: String? = null,
     /** How to solve it, sent after a wrong or almost-right answer. */
     val steps: List<String>? = null,
+    /** True after a first miss: she answers the same exercise once more, with [hint] as the clue. */
+    @SerialName("try_again") val tryAgain: Boolean = false,
+    /** Drawings for a subtraction of fractions, from top to bottom. */
+    val bars: List<FractionBar>? = null,
+)
+
+/** A bar cut into [parts] equal parts: the first [filled] are coloured, and the last [crossed] of those are taken away. */
+@Serializable
+data class FractionBar(
+    val label: String,
+    val parts: Int,
+    val filled: Int,
+    val crossed: Int,
 )
 
 @Serializable

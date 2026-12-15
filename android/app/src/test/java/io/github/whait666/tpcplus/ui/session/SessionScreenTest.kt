@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performScrollTo
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import org.junit.Assert.assertEquals
@@ -153,6 +154,41 @@ class SessionScreenTest {
         compose.onNodeWithTag("steps").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Como se faz").assertIsDisplayed()
         compose.onNodeWithText("Multiplica pelo numerador: 8 × 3 = 24.").assertIsDisplayed()
+    }
+
+    @Test
+    fun theClueSitsAboveAWorkingKeypad() {
+        val clue = AnswerResult(
+            outcome = Outcome.WRONG,
+            message = "Ainda não. Lê a pista e tenta outra vez!",
+            hint = "Subtraíste também os denominadores.",
+            tryAgain = true,
+            bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
+        )
+        val recorder = show(exerciseState(AnswerKind.FRACTION).copy(clue = clue))
+        compose.onNodeWithText(clue.message).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(clue.hint!!).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("bars").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("1/4").assertIsDisplayed()
+        compose.onNodeWithTag("next").assertDoesNotExist()
+        compose.onNodeWithTag("key_3").performScrollTo().performClick()
+        assertEquals(listOf("key:Digit(digit=3)"), recorder.calls)
+    }
+
+    @Test
+    fun theTriedOptionIsSwitchedOff() {
+        val clue = AnswerResult(Outcome.WRONG, message = "Ainda não.", hint = "Trocaste.", tryAgain = true)
+        show(exerciseState(AnswerKind.CHOICE).copy(clue = clue, tried = 3))
+        compose.onNodeWithTag("option_3").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("option_0").performScrollTo().assertIsEnabled()
+    }
+
+    @Test
+    fun secondTriesAreCelebratedButOpenNothing() {
+        show(summary(*Array(5) { Outcome.CORRECT }).copy(recoveredAt = setOf(1, 4)), unlocks = 2)
+        compose.onNodeWithTag("score").assertTextEquals("3 de 5 certas")
+        compose.onNodeWithText("Mais 2 à segunda tentativa. Não desististe!").assertIsDisplayed()
+        compose.onNodeWithTag("unlocked").assertDoesNotExist()
     }
 
     @Test

@@ -178,6 +178,97 @@ class SessionViewModelTest {
         assertNull(vm.state.value.error)
     }
 
+    private val clue = AnswerResult(Outcome.WRONG, message = "Ainda não.", hint = "Reparte 20 em 4 partes.", tryAgain = true)
+
+    @Test
+    fun aFirstMissKeepsTheExerciseForASecondTry() = runTest(dispatcher) {
+        var now = 0L
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) { sent ->
+            ApiResult.Success(if (sent.attempt == 1) clue else AnswerResult(Outcome.CORRECT, "1/2", "Certo! Conseguiste à segunda."))
+        }
+        val vm = SessionViewModel(api, clock = { now }) { startSession("mat.fracoes_equivalentes", 1) }
+        advanceUntilIdle()
+
+        now = 1_000
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        val s = vm.state.value
+        assertEquals(clue, s.clue)
+        assertNull("no verdict yet", s.feedback)
+        assertNull(s.outcomes[0])
+        assertEquals("the keypad is ready for a new answer", "", s.input)
+        assertEquals(0, s.index)
+        assertTrue("wrong in 1 s", s.rushed)
+
+        vm.type("1/2"); vm.submit(); advanceUntilIdle()
+        assertEquals(listOf(1, 2), api.answers.map { it.attempt })
+        assertEquals(Outcome.CORRECT, vm.state.value.feedback?.outcome)
+        assertFalse(vm.state.value.rushed)
+        assertEquals("the next level counts first tries only", 0, vm.state.value.correct)
+        assertEquals(1, vm.state.value.recovered)
+
+        vm.next()
+        assertNull("the next exercise starts without a clue", vm.state.value.clue)
+        vm.type("1/2"); vm.submit(); advanceUntilIdle()
+        assertEquals("and on the first try", 1, api.answers.last().attempt)
+    }
+
+    @Test
+    fun theSecondTryHasItsOwnClock() = runTest(dispatcher) {
+        var now = 0L
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) { sent ->
+            ApiResult.Success(if (sent.attempt == 1) clue else AnswerResult(Outcome.WRONG, "1/2", "Ainda não."))
+        }
+        val vm = SessionViewModel(api, clock = { now }) { startSession("mat.fracoes_equivalentes", 1) }
+        advanceUntilIdle()
+        now = 30_000
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        assertFalse(vm.state.value.rushed)
+        now += 1_000
+        vm.type("8/8"); vm.submit(); advanceUntilIdle()
+        assertTrue("1 s after the clue is a guess", vm.state.value.rushed)
+        assertEquals(Outcome.WRONG, vm.state.value.outcomes[0])
+        assertEquals(0, vm.state.value.recovered)
+    }
+
+    @Test
+    fun losingTheConnectionUsesUpNoTry() = runTest(dispatcher) {
+        var offline = false
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) { sent ->
+            when {
+                offline -> ApiResult.Failure("Sem ligação.", ApiResult.Kind.Offline)
+                sent.attempt == 1 -> ApiResult.Success(clue)
+                else -> ApiResult.Success(AnswerResult(Outcome.CORRECT, "1/2", "Certo!"))
+            }
+        }
+        val vm = started(api)
+        offline = true
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        vm.retry(); advanceUntilIdle()
+        offline = false
+        vm.retry(); advanceUntilIdle()
+        assertEquals(clue, vm.state.value.clue)
+
+        offline = true
+        vm.type("1/2"); vm.submit(); advanceUntilIdle()
+        assertEquals("the clue stays while offline", clue, vm.state.value.clue)
+        offline = false
+        vm.retry(); advanceUntilIdle()
+        assertEquals(listOf(1, 1, 1, 2, 2), api.answers.map { it.attempt })
+        assertEquals(1, vm.state.value.recovered)
+    }
+
+    @Test
+    fun theOptionSheTriedCannotBeChosenAgain() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(session(AnswerKind.CHOICE))) { ApiResult.Success(clue) }
+        val vm = started(api)
+        vm.choose(2); advanceUntilIdle()
+        assertEquals(2, vm.state.value.tried)
+        vm.choose(2); advanceUntilIdle()
+        assertEquals(1, api.answers.size)
+        vm.choose(0); advanceUntilIdle()
+        assertEquals(listOf("3" to 1, "1" to 2), api.answers.map { it.answer to it.attempt })
+    }
+
     @Test
     fun choicesAreAnsweredWithTheNumberFromOne() = runTest(dispatcher) {
         val api = FakeApi(sessionResult = ApiResult.Success(session(AnswerKind.CHOICE)))

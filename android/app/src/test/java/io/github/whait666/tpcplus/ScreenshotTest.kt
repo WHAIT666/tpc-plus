@@ -10,6 +10,7 @@ import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.AppRelease
 import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.data.api.Skill
 import io.github.whait666.tpcplus.data.api.SkillLevel
@@ -85,9 +86,9 @@ class ScreenshotTest {
         SessionScreen(
             state = SessionUiState(
                 phase = Phase.EXERCISE,
-                exercises = List(5) { Exercise("r$it", "Calcula: 2/3 − 1/4", AnswerKind.FRACTION) },
+                exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
                 index = 1,
-                input = "5/12",
+                input = "3/8",
                 outcomes = listOf(Outcome.CORRECT, null, null, null, null),
             ),
             actions = NoActions,
@@ -114,11 +115,53 @@ class ScreenshotTest {
         SessionScreen(
             state = SessionUiState(
                 phase = Phase.EXERCISE,
-                exercises = List(5) { Exercise("r$it", "Calcula: 2/3 − 1/4", AnswerKind.FRACTION) },
+                exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
                 index = 1,
-                input = "5/12",
+                input = "3/8",
                 outcomes = listOf(Outcome.CORRECT, Outcome.CORRECT, null, null, null),
-                feedback = AnswerResult(Outcome.CORRECT, "5/12", "Certo! 2/3 − 1/4 = 5/12."),
+                feedback = AnswerResult(Outcome.CORRECT, "3/8", "Certo! 5/8 − 1/4 = 3/8."),
+            ),
+            actions = NoActions,
+        )
+    }
+
+    @Test
+    fun clue() = shoot("clue-subtraction") {
+        SessionScreen(
+            state = SessionUiState(
+                phase = Phase.EXERCISE,
+                exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
+                index = 1,
+                outcomes = listOf(Outcome.CORRECT, null, null, null, null),
+                clue = AnswerResult(
+                    Outcome.WRONG,
+                    message = "Ainda não. Lê a pista e tenta outra vez!",
+                    hint = "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços. " +
+                        "Faz como na soma: com os dois iguais, subtrai só os numeradores.",
+                    tryAgain = true,
+                    bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
+                ),
+            ),
+            actions = NoActions,
+        )
+    }
+
+    @Test
+    fun clueChoice() = shoot("clue-choice") {
+        SessionScreen(
+            state = SessionUiState(
+                phase = Phase.EXERCISE,
+                exercises = List(5) {
+                    Exercise("r$it", "Qual destas frações é equivalente a 3/5?", AnswerKind.CHOICE, listOf("6/10", "5/7", "6/5", "5/3"))
+                },
+                outcomes = List(5) { null },
+                clue = AnswerResult(
+                    Outcome.WRONG,
+                    message = "Ainda não. Lê a pista e tenta outra vez!",
+                    hint = "Trocaste o numerador com o denominador.",
+                    tryAgain = true,
+                ),
+                tried = 3,
             ),
             actions = NoActions,
         )
@@ -129,22 +172,33 @@ class ScreenshotTest {
         SessionScreen(
             state = SessionUiState(
                 phase = Phase.EXERCISE,
-                exercises = List(5) { Exercise("r$it", "Calcula: 2/3 − 1/4", AnswerKind.FRACTION) },
+                exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
                 index = 1,
-                input = "1/1",
                 outcomes = listOf(Outcome.CORRECT, Outcome.WRONG, null, null, null),
-                rushed = true,
                 feedback = AnswerResult(
                     Outcome.WRONG,
-                    "5/12",
-                    "Ainda não. A resposta certa é 5/12.",
+                    "3/8",
+                    "Ainda não. A resposta certa é 3/8.",
                     steps = listOf(
-                        "Os denominadores são diferentes. Um denominador comum é 12.",
-                        "2/3 = 8/12 (multiplica os dois termos por 4).",
-                        "1/4 = 3/12 (multiplica os dois termos por 3).",
-                        "Subtrai os numeradores: 8 − 3 = 5. Fica 5/12.",
+                        "Os denominadores são diferentes. Um denominador comum é 8.",
+                        "1/4 = 2/8 (multiplica os dois termos por 2).",
+                        "Subtrai os numeradores: 5 − 2 = 3. Fica 3/8.",
                     ),
+                    bars = listOf(FractionBar("1/4 = 2/8", 8, 2, 0), FractionBar("5/8 − 2/8 = 3/8", 8, 5, 2)),
                 ),
+            ),
+            actions = NoActions,
+        )
+    }
+
+    @Test
+    fun summaryRecovered() = shoot("summary-recovered", atMillis = 1_200) {
+        SessionScreen(
+            state = SessionUiState(
+                phase = Phase.SUMMARY,
+                exercises = List(5) { Exercise("r$it", "x", AnswerKind.FRACTION) },
+                outcomes = listOf(Outcome.CORRECT, Outcome.CORRECT, Outcome.WRONG, Outcome.CORRECT, Outcome.CORRECT),
+                recoveredAt = setOf(1, 3),
             ),
             actions = NoActions,
         )
