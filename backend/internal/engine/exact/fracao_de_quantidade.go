@@ -161,6 +161,14 @@ func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 			e.Answer = big.NewRat(int64(q-part), 1)
 			e.Steps = append(e.Steps, fmt.Sprintf("A pergunta é o que sobra: %d − %d = %d.", q, part, q-part))
 			e.Clue += " No fim, vê quanto sobra."
+			if num == den-1 {
+				// One part is left, so the size of a part is the answer.
+				e.Guide = []string{
+					fmt.Sprintf("Imagina %d rebuçados divididos por %d sacos iguais.", q, den),
+					fmt.Sprintf("Quanto leva cada saco? Pensa na tabuada do %d: %d × ? = %d.", den, den, q),
+					fmt.Sprintf("Junta %d desses sacos.", num),
+				}
+			}
 			e.Guide = append(e.Guide, fmt.Sprintf("Isso é o que já saiu. Quanto falta para chegar a %d?", q))
 		} else {
 			e.Answer = big.NewRat(int64(part), 1)

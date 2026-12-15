@@ -64,6 +64,16 @@ func TestGuidesStopBeforeTheAnswer(t *testing.T) {
 						t.Fatalf("%s: long step %q", e.Ref(), s)
 					}
 				}
+				// For a whole-number answer, not even an intermediate result
+				// may equal it: 2/3 of 39 leaves 13, which is also one part.
+				if e.Kind == grading.KindInteger {
+					prompt := number.FindAllString(e.Prompt, -1)
+					for _, n := range number.FindAllString(all, -1) {
+						if n == e.Answer.RatString() && !slices.Contains(prompt, n) {
+							t.Fatalf("%s: %q has its answer %s in the guide %q", e.Ref(), e.Prompt, n, e.Guide)
+						}
+					}
+				}
 				texts := slices.Clone(e.Guide)
 				for _, b := range slices.Concat(e.ClueBars, e.GuideBars) {
 					if b.Crossed > 0 {

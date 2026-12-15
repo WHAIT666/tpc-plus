@@ -2,20 +2,20 @@
 
 ## Why
 
-Three requests from home on the same day:
+Three requests from the author:
 
 - After a mistake, she should be able to keep going.
-- She can add fractions but not subtract them. Could the app explain it?
-- An assistant that explained by voice, without giving the answer, worked. Could the app do the same, and never give the answer?
+- Subtracting fractions needs a better explanation than adding them.
+- Explain by voice, step by step, and never give the answer.
 
-The attempt log explained the second one. Her additions were right, common denominator included. In subtractions she subtracted the denominators as well. She was not missing the method, only the idea that subtraction starts the same way as addition.
+The attempt log pointed at one pattern: subtracting the denominators as well as the numerators. What is missing then is not the method, only the idea that subtraction starts the same way as addition.
 
 ## The change ([ADR-026](../adr/026-keep-trying-never-the-answer.md))
 
 - **The exercise stays until she solves it or skips it.** The answer is never shown.
 - **Each miss explains in another way:** first the mistake and how to start, then everything but the last operation, then a similar exercise solved, a new one each time.
 - **The clue names the mistake when it is a known one:** "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços: esse não se subtrai."
-- **The clue says what happens to both fractions:** "O 5/8 fica como está. Muda só o 1/4 para ter 8 em baixo, e depois subtrai só os numeradores." The first version only named the one to change, and "what do I do with the other one?" turned out to be the question she asks.
+- **The clue says what happens to both fractions:** "O 5/8 fica como está. Muda só o 1/4 para ter 8 em baixo, e depois subtrai só os numeradores." The first version only named the one to change and left the other unexplained.
 - **Subtractions are drawn** as bars.
 - **"Ouvir a explicação"** reads it aloud with the tablet's own voice.
 - **"Quadro"** opens a board to work things out on.

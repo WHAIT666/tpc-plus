@@ -100,8 +100,13 @@ func TestNotSimplifiedGoesOn(t *testing.T) {
 	e := f.exercise(ref)
 	typed := strconv.FormatInt(2*e.Answer.Num().Int64(), 10) + "/" + strconv.FormatInt(2*e.Answer.Denom().Int64(), 10)
 
+	before := []byte(nil)
 	for n := 1; n <= 3; n++ {
 		_, res, raw := f.try(s.SessionId, 1, n, ref, typed)
+		if bytes.Equal(raw, before) {
+			t.Errorf("try %d explains exactly like the one before: %s", n, raw)
+		}
+		before = raw
 		if res.Outcome != NotSimplified || res.TryAgain == nil || res.Expected != nil || !strings.Contains(res.Message, typed) {
 			t.Errorf("not simplified: %s", raw)
 		}

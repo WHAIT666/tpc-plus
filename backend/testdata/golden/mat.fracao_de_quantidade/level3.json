@@ -92,8 +92,9 @@
     ],
     "clue": "Reparte 98 em 2 partes iguais para saberes quanto vale cada parte. No fim, vê quanto sobra.",
     "guide": [
-      "Imagina 98 rebuçados para dividir igualmente por 2 amigos.",
-      "Pensa na tabuada do 2: 2 × ? = 98.",
+      "Imagina 98 rebuçados divididos por 2 sacos iguais.",
+      "Quanto leva cada saco? Pensa na tabuada do 2: 2 × ? = 98.",
+      "Junta 1 desses sacos.",
       "Isso é o que já saiu. Quanto falta para chegar a 98?"
     ]
   },
@@ -300,8 +301,9 @@
     ],
     "clue": "Reparte 116 em 2 partes iguais para saberes quanto vale cada parte. No fim, vê quanto sobra.",
     "guide": [
-      "Imagina 116 rebuçados para dividir igualmente por 2 amigos.",
-      "Pensa na tabuada do 2: 2 × ? = 116.",
+      "Imagina 116 rebuçados divididos por 2 sacos iguais.",
+      "Quanto leva cada saco? Pensa na tabuada do 2: 2 × ? = 116.",
+      "Junta 1 desses sacos.",
       "Isso é o que já saiu. Quanto falta para chegar a 116?"
     ]
   },
@@ -379,8 +381,9 @@
     ],
     "clue": "Reparte 90 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes. No fim, vê quanto sobra.",
     "guide": [
-      "Imagina 90 rebuçados divididos por 3 sacos iguais. Cada saco leva 30.",
-      "Precisas de 2 sacos. Quanto é 2 × 30?",
+      "Imagina 90 rebuçados divididos por 3 sacos iguais.",
+      "Quanto leva cada saco? Pensa na tabuada do 3: 3 × ? = 90.",
+      "Junta 2 desses sacos.",
       "Isso é o que já saiu. Quanto falta para chegar a 90?"
     ]
   }

@@ -88,10 +88,13 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 // another returns a different exercise of the same kind for each miss.
 func Miss(e exact.Exercise, typed string, res grading.Result, miss int, another func() (exact.Exercise, error)) (Feedback, error) {
 	if res.Outcome == grading.OutcomeNotSimplified {
-		return Feedback{
-			Message: fmt.Sprintf("Quase! %s está certo, mas ainda dá para simplificar mais.", strings.TrimSpace(typed)),
-			Hint:    "Continua: procura outro número que divida os dois termos.",
-		}, nil
+		almost := fmt.Sprintf("Quase! %s está certo, mas ainda dá para simplificar mais.", strings.TrimSpace(typed))
+		if miss == 1 {
+			return Feedback{Message: almost, Hint: "Continua: procura outro número que divida os dois termos."}, nil
+		}
+		f, err := Miss(e, typed, grading.Result{Outcome: grading.OutcomeWrong}, miss, another)
+		f.Message = almost
+		return f, err
 	}
 
 	switch miss {
