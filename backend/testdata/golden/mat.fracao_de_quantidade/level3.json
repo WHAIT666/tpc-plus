@@ -18,6 +18,41 @@
       "Imagina 90 rebuçados divididos por 10 sacos iguais. Cada saco leva 9.",
       "Precisas de 7 sacos. Quanto é 7 × 9?",
       "Isso é o que já saiu. Quanto falta para chegar a 90?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 90 em 10 partes iguais.",
+          "Quanto é 90 ÷ 10?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 10: 10 vezes quanto dá 90?",
+          "Reparte 90 em 10 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 7 dessas partes.",
+          "Quanto é 7 × 9?"
+        ],
+        "answer": 63,
+        "help": [
+          "Faz 7 grupos de 9 e conta tudo.",
+          "Desenha no quadro 7 filas com 9 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Isso é o que já saiu.",
+          "Quanto é 90 − 63?"
+        ],
+        "answer": 27,
+        "help": [
+          "Começa no 63 e conta para a frente até ao 90. Quanto andaste?",
+          "Faz a conta de subtrair no quadro: 90 em cima e 63 em baixo."
+        ]
+      }
     ]
   },
   {
@@ -38,6 +73,30 @@
       "Imagina 48 rebuçados para dividir igualmente por 3 amigos.",
       "Pensa na tabuada do 3: 3 × ? = 48.",
       "Isso é o que já saiu. Quanto falta para chegar a 48?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 48 em 3 partes iguais.",
+          "Quanto é 48 ÷ 3?"
+        ],
+        "answer": 16,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 48?",
+          "Reparte 48 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Isso é o que já saiu.",
+          "Quanto é 48 − 16?"
+        ],
+        "answer": 32,
+        "help": [
+          "Começa no 16 e conta para a frente até ao 48. Quanto andaste?",
+          "Faz a conta de subtrair no quadro: 48 em cima e 16 em baixo."
+        ]
+      }
     ]
   },
   {
@@ -56,6 +115,19 @@
     "guide": [
       "Imagina 26 rebuçados para dividir igualmente por 2 amigos.",
       "Pensa na tabuada do 2: 2 × ? = 26."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 26 em 2 partes iguais.",
+          "Quanto é 26 ÷ 2?"
+        ],
+        "answer": 13,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 26?",
+          "Reparte 26 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -75,6 +147,30 @@
     "guide": [
       "Imagina 40 rebuçados divididos por 8 sacos iguais. Cada saco leva 5.",
       "Precisas de 7 sacos. Quanto é 7 × 5?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 40 em 8 partes iguais.",
+          "Quanto é 40 ÷ 8?"
+        ],
+        "answer": 5,
+        "help": [
+          "Pensa na tabuada do 8: 8 vezes quanto dá 40?",
+          "Reparte 40 em 8 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 7 dessas partes.",
+          "Quanto é 7 × 5?"
+        ],
+        "answer": 35,
+        "help": [
+          "Faz 7 grupos de 5 e conta tudo.",
+          "Desenha no quadro 7 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -96,6 +192,30 @@
       "Quanto leva cada saco? Pensa na tabuada do 2: 2 × ? = 98.",
       "Junta 1 desses sacos.",
       "Isso é o que já saiu. Quanto falta para chegar a 98?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 98 em 2 partes iguais.",
+          "Quanto é 98 ÷ 2?"
+        ],
+        "answer": 49,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 98?",
+          "Reparte 98 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Isso é o que já saiu.",
+          "Quanto é 98 − 49?"
+        ],
+        "answer": 49,
+        "help": [
+          "Começa no 49 e conta para a frente até ao 98. Quanto andaste?",
+          "Faz a conta de subtrair no quadro: 98 em cima e 49 em baixo."
+        ]
+      }
     ]
   },
   {
@@ -114,6 +234,19 @@
     "guide": [
       "Imagina 24 rebuçados para dividir igualmente por 6 amigos.",
       "Pensa na tabuada do 6: 6 × ? = 24."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 24 em 6 partes iguais.",
+          "Quanto é 24 ÷ 6?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 6: 6 vezes quanto dá 24?",
+          "Reparte 24 em 6 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -133,6 +266,30 @@
     "guide": [
       "Imagina 24 rebuçados divididos por 4 sacos iguais. Cada saco leva 6.",
       "Precisas de 3 sacos. Quanto é 3 × 6?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 24 em 4 partes iguais.",
+          "Quanto é 24 ÷ 4?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 4: 4 vezes quanto dá 24?",
+          "Reparte 24 em 4 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 3 dessas partes.",
+          "Quanto é 3 × 6?"
+        ],
+        "answer": 18,
+        "help": [
+          "Faz 3 grupos de 6 e conta tudo.",
+          "Desenha no quadro 3 filas com 6 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -152,6 +309,30 @@
     "guide": [
       "Imagina 21 rebuçados divididos por 7 sacos iguais. Cada saco leva 3.",
       "Precisas de 3 sacos. Quanto é 3 × 3?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 21 em 7 partes iguais.",
+          "Quanto é 21 ÷ 7?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 7: 7 vezes quanto dá 21?",
+          "Reparte 21 em 7 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 3 dessas partes.",
+          "Quanto é 3 × 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Faz 3 grupos de 3 e conta tudo.",
+          "Desenha no quadro 3 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -171,6 +352,30 @@
     "guide": [
       "Imagina 18 rebuçados divididos por 6 sacos iguais. Cada saco leva 3.",
       "Precisas de 5 sacos. Quanto é 5 × 3?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 18 em 6 partes iguais.",
+          "Quanto é 18 ÷ 6?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 6: 6 vezes quanto dá 18?",
+          "Reparte 18 em 6 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 5 dessas partes.",
+          "Quanto é 5 × 3?"
+        ],
+        "answer": 15,
+        "help": [
+          "Faz 5 grupos de 3 e conta tudo.",
+          "Desenha no quadro 5 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -190,6 +395,30 @@
     "guide": [
       "Imagina 18 rebuçados divididos por 3 sacos iguais. Cada saco leva 6.",
       "Precisas de 2 sacos. Quanto é 2 × 6?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 18 em 3 partes iguais.",
+          "Quanto é 18 ÷ 3?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 18?",
+          "Reparte 18 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 2 dessas partes.",
+          "Quanto é 2 × 6?"
+        ],
+        "answer": 12,
+        "help": [
+          "Faz 2 grupos de 6 e conta tudo.",
+          "Desenha no quadro 2 filas com 6 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -208,6 +437,19 @@
     "guide": [
       "Imagina 24 rebuçados para dividir igualmente por 8 amigos.",
       "Pensa na tabuada do 8: 8 × ? = 24."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 24 em 8 partes iguais.",
+          "Quanto é 24 ÷ 8?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 8: 8 vezes quanto dá 24?",
+          "Reparte 24 em 8 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -227,6 +469,30 @@
     "guide": [
       "Imagina 18 rebuçados divididos por 6 sacos iguais. Cada saco leva 3.",
       "Precisas de 5 sacos. Quanto é 5 × 3?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 18 em 6 partes iguais.",
+          "Quanto é 18 ÷ 6?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 6: 6 vezes quanto dá 18?",
+          "Reparte 18 em 6 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 5 dessas partes.",
+          "Quanto é 5 × 3?"
+        ],
+        "answer": 15,
+        "help": [
+          "Faz 5 grupos de 3 e conta tudo.",
+          "Desenha no quadro 5 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -245,6 +511,19 @@
     "guide": [
       "Imagina 24 rebuçados para dividir igualmente por 6 amigos.",
       "Pensa na tabuada do 6: 6 × ? = 24."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 24 em 6 partes iguais.",
+          "Quanto é 24 ÷ 6?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 6: 6 vezes quanto dá 24?",
+          "Reparte 24 em 6 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -264,6 +543,30 @@
     "guide": [
       "Imagina 24 rebuçados divididos por 8 sacos iguais. Cada saco leva 3.",
       "Precisas de 3 sacos. Quanto é 3 × 3?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 24 em 8 partes iguais.",
+          "Quanto é 24 ÷ 8?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 8: 8 vezes quanto dá 24?",
+          "Reparte 24 em 8 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 3 dessas partes.",
+          "Quanto é 3 × 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Faz 3 grupos de 3 e conta tudo.",
+          "Desenha no quadro 3 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -284,6 +587,30 @@
       "Imagina 54 rebuçados para dividir igualmente por 3 amigos.",
       "Pensa na tabuada do 3: 3 × ? = 54.",
       "Isso é o que já saiu. Quanto falta para chegar a 54?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 54 em 3 partes iguais.",
+          "Quanto é 54 ÷ 3?"
+        ],
+        "answer": 18,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 54?",
+          "Reparte 54 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Isso é o que já saiu.",
+          "Quanto é 54 − 18?"
+        ],
+        "answer": 36,
+        "help": [
+          "Começa no 18 e conta para a frente até ao 54. Quanto andaste?",
+          "Faz a conta de subtrair no quadro: 54 em cima e 18 em baixo."
+        ]
+      }
     ]
   },
   {
@@ -305,6 +632,30 @@
       "Quanto leva cada saco? Pensa na tabuada do 2: 2 × ? = 116.",
       "Junta 1 desses sacos.",
       "Isso é o que já saiu. Quanto falta para chegar a 116?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 116 em 2 partes iguais.",
+          "Quanto é 116 ÷ 2?"
+        ],
+        "answer": 58,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 116?",
+          "Reparte 116 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Isso é o que já saiu.",
+          "Quanto é 116 − 58?"
+        ],
+        "answer": 58,
+        "help": [
+          "Começa no 58 e conta para a frente até ao 116. Quanto andaste?",
+          "Faz a conta de subtrair no quadro: 116 em cima e 58 em baixo."
+        ]
+      }
     ]
   },
   {
@@ -326,6 +677,41 @@
       "Imagina 115 rebuçados divididos por 5 sacos iguais. Cada saco leva 23.",
       "Precisas de 3 sacos. Quanto é 3 × 23?",
       "Isso é o que já saiu. Quanto falta para chegar a 115?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 115 em 5 partes iguais.",
+          "Quanto é 115 ÷ 5?"
+        ],
+        "answer": 23,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 115?",
+          "Reparte 115 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 3 dessas partes.",
+          "Quanto é 3 × 23?"
+        ],
+        "answer": 69,
+        "help": [
+          "Faz 3 grupos de 23 e conta tudo.",
+          "Desenha no quadro 3 filas com 23 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Isso é o que já saiu.",
+          "Quanto é 115 − 69?"
+        ],
+        "answer": 46,
+        "help": [
+          "Começa no 69 e conta para a frente até ao 115. Quanto andaste?",
+          "Faz a conta de subtrair no quadro: 115 em cima e 69 em baixo."
+        ]
+      }
     ]
   },
   {
@@ -345,6 +731,30 @@
     "guide": [
       "Imagina 30 rebuçados divididos por 10 sacos iguais. Cada saco leva 3.",
       "Precisas de 3 sacos. Quanto é 3 × 3?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 30 em 10 partes iguais.",
+          "Quanto é 30 ÷ 10?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 10: 10 vezes quanto dá 30?",
+          "Reparte 30 em 10 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 3 dessas partes.",
+          "Quanto é 3 × 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Faz 3 grupos de 3 e conta tudo.",
+          "Desenha no quadro 3 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -363,6 +773,19 @@
     "guide": [
       "Imagina 20 rebuçados para dividir igualmente por 10 amigos.",
       "Pensa na tabuada do 10: 10 × ? = 20."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 20 em 10 partes iguais.",
+          "Quanto é 20 ÷ 10?"
+        ],
+        "answer": 2,
+        "help": [
+          "Pensa na tabuada do 10: 10 vezes quanto dá 20?",
+          "Reparte 20 em 10 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -385,6 +808,41 @@
       "Quanto leva cada saco? Pensa na tabuada do 3: 3 × ? = 90.",
       "Junta 2 desses sacos.",
       "Isso é o que já saiu. Quanto falta para chegar a 90?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 90 em 3 partes iguais.",
+          "Quanto é 90 ÷ 3?"
+        ],
+        "answer": 30,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 90?",
+          "Reparte 90 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Precisas de 2 dessas partes.",
+          "Quanto é 2 × 30?"
+        ],
+        "answer": 60,
+        "help": [
+          "Faz 2 grupos de 30 e conta tudo.",
+          "Desenha no quadro 2 filas com 30 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Isso é o que já saiu.",
+          "Quanto é 90 − 60?"
+        ],
+        "answer": 30,
+        "help": [
+          "Começa no 60 e conta para a frente até ao 90. Quanto andaste?",
+          "Faz a conta de subtrair no quadro: 90 em cima e 60 em baixo."
+        ]
+      }
     ]
   }
 ]

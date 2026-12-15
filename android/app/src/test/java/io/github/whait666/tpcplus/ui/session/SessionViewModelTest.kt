@@ -6,8 +6,11 @@ import io.github.whait666.tpcplus.data.ApiResult
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.data.api.Session
+import io.github.whait666.tpcplus.data.api.StepResult
+import io.github.whait666.tpcplus.data.api.TalkStep
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -296,6 +299,91 @@ class SessionViewModelTest {
         vm.choose(0); advanceUntilIdle()
         assertEquals(listOf("3" to 1, "1" to 2), api.answers.map { it.answer to it.attempt })
         assertEquals(setOf(0, 2), vm.state.value.tried)
+    }
+
+    private val first = TalkStep(1, 2, listOf("Por que número multiplicas o 4 para dar 8?"))
+    private val second = TalkStep(2, 2, listOf("Agora faz o mesmo em cima.", "Quanto é 1 × 2?"))
+
+    /** An exercise that is always wrong, with a conversation where the answer to both questions is 2. */
+    private fun talkingApi() = FakeApi(sessionResult = ApiResult.Success(fiveFractions)) { ApiResult.Success(clue.copy(talk = first)) }
+        .apply {
+            talkReply = { sent ->
+                ApiResult.Success(
+                    when {
+                        sent.answer != "2" -> StepResult(false, "Ainda não. Ajuda ${sent.attempt}.")
+                        sent.step == 1 -> StepResult(true, "Boa!", second)
+                        else -> StepResult(true, "Conseguiste todos os passos!")
+                    },
+                )
+            }
+        }
+
+    @Test
+    fun theConversationOpensOnTheSecondMiss() = runTest(dispatcher) {
+        val asWritten = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0))
+        val rewritten = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4 = 2/8", 8, 2, 0))
+        val api = talkingApi()
+        api.grade = { sent -> ApiResult.Success(clue.copy(talk = first, bars = if (sent.attempt == 1) asWritten else rewritten)) }
+        val vm = started(api)
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        assertNull("after one miss she can still do it alone", vm.state.value.talk)
+        vm.type("8/8"); vm.submit(); advanceUntilIdle()
+        assertEquals(first, vm.state.value.talk?.step)
+        assertTrue(vm.state.value.talking)
+        assertEquals("the drawing must not answer the questions", asWritten, vm.state.value.drawing)
+        vm.leaveTalk()
+        vm.type("7/7"); vm.submit(); advanceUntilIdle()
+        assertNull("from the third on, an example comes first", vm.state.value.talk)
+    }
+
+    @Test
+    fun theConversationAsksUntilEachStepIsRight() = runTest(dispatcher) {
+        val api = talkingApi()
+        val vm = started(api)
+        vm.startTalk()
+        assertNull("only after a miss", vm.state.value.talk)
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        vm.startTalk()
+
+        vm.type("3/"); vm.submit(); advanceUntilIdle()
+        assertEquals("a step is a whole number: the / key does nothing", "3", api.steps.last().answer)
+        vm.type("5"); vm.submit(); advanceUntilIdle()
+        assertEquals("Ainda não. Ajuda 2.", vm.state.value.talk?.message)
+        assertEquals("", vm.state.value.input)
+
+        vm.type("2"); vm.submit(); advanceUntilIdle()
+        assertEquals(second, vm.state.value.talk?.step)
+        assertEquals(0, vm.state.value.talk?.misses)
+        assertEquals(listOf("Por que número multiplicas o 4 para dar 8?" to "2"), vm.state.value.talk?.solved)
+
+        vm.type("2"); vm.submit(); advanceUntilIdle()
+        val s = vm.state.value
+        assertTrue(s.talk!!.finished)
+        assertFalse("the keypad is back on the exercise", s.talking)
+        assertEquals(Key.Slash, s.extraKey)
+        assertEquals(2, s.talk?.solved?.size)
+        assertEquals(listOf(1 to 1, 1 to 2, 1 to 3, 2 to 1), api.steps.map { it.step to it.attempt })
+        assertEquals("the conversation is not an answer to the exercise", 1, api.answers.size)
+
+        vm.type("1/8"); vm.submit(); advanceUntilIdle()
+        assertEquals(2, api.answers.last().attempt)
+    }
+
+    @Test
+    fun losingTheConnectionInTheConversationRepeatsTheStep() = runTest(dispatcher) {
+        val api = talkingApi()
+        val vm = started(api)
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        vm.startTalk()
+        val online = api.talkReply
+        api.talkReply = { ApiResult.Failure("Sem ligação.", ApiResult.Kind.Offline) }
+        vm.type("2"); vm.submit(); advanceUntilIdle()
+        assertEquals("Sem ligação.", vm.state.value.error)
+        api.talkReply = online
+        vm.retry(); advanceUntilIdle()
+        assertEquals(api.steps[0], api.steps[1])
+        assertEquals(second, vm.state.value.talk?.step)
+        assertEquals(1, api.answers.size)
     }
 
     @Test

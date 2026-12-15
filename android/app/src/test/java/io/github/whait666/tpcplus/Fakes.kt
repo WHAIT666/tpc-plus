@@ -6,6 +6,8 @@ import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.AppRelease
 import io.github.whait666.tpcplus.data.api.DeviceApi
 import io.github.whait666.tpcplus.data.api.Session
+import io.github.whait666.tpcplus.data.api.StepRequest
+import io.github.whait666.tpcplus.data.api.StepResult
 import io.github.whait666.tpcplus.data.api.Skill
 import io.github.whait666.tpcplus.data.api.UpcomingTest
 
@@ -66,6 +68,16 @@ class FakeApi(
         val sent = SentAnswer(sessionId, position, ref, answer, attempt)
         answers += sent
         return grade(sent)
+    }
+
+    val steps = mutableListOf<StepRequest>()
+
+    /** Decides each reply of the guided conversation. */
+    var talkReply: (StepRequest) -> ApiResult<StepResult> = { error("answerStep not expected") }
+
+    override suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult> {
+        steps += request
+        return talkReply(request)
     }
 
     override suspend fun latestApp(): ApiResult<AppRelease?> = latestResult

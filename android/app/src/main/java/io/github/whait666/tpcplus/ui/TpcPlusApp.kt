@@ -150,7 +150,7 @@ fun TpcPlusApp(container: AppContainer) {
             val unlocks = topic?.takeIf { review == null && level == it.unlockedLevel && level < it.levels.size }?.let { level + 1 }
             val voice = rememberVoice()
             // A new explanation or exercise cuts off what is being read.
-            LaunchedEffect(state.index, state.clue, state.feedback, state.phase) { voice.stop() }
+            LaunchedEffect(state.index, state.clue, state.talk, state.feedback, state.phase) { voice.stop() }
             SessionScreen(
                 friend = current.species,
                 onSpeak = if (voice.available) voice::speak else null,
@@ -163,6 +163,8 @@ fun TpcPlusApp(container: AppContainer) {
                     override fun onRetry() = vm.retry()
                     override fun onNext() = vm.next()
                     override fun onSkip() = vm.skip()
+                    override fun onTalk() = vm.startTalk()
+                    override fun onLeaveTalk() = vm.leaveTalk()
                     override fun onExit() {
                         sessionSkill = null
                         sessionReview = null

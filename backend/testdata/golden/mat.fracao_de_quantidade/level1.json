@@ -15,6 +15,19 @@
     "guide": [
       "Imagina 20 rebuçados para dividir igualmente por 10 amigos.",
       "Pensa na tabuada do 10: 10 × ? = 20."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 20 em 10 partes iguais.",
+          "Quanto é 20 ÷ 10?"
+        ],
+        "answer": 2,
+        "help": [
+          "Pensa na tabuada do 10: 10 vezes quanto dá 20?",
+          "Reparte 20 em 10 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -33,6 +46,19 @@
     "guide": [
       "Imagina 4 rebuçados para dividir igualmente por 2 amigos.",
       "Pensa na tabuada do 2: 2 × ? = 4."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 4 em 2 partes iguais.",
+          "Quanto é 4 ÷ 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 4?",
+          "Reparte 4 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -51,6 +77,19 @@
     "guide": [
       "Imagina 27 rebuçados para dividir igualmente por 3 amigos.",
       "Pensa na tabuada do 3: 3 × ? = 27."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 27 em 3 partes iguais.",
+          "Quanto é 27 ÷ 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 27?",
+          "Reparte 27 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -69,6 +108,19 @@
     "guide": [
       "Imagina 56 rebuçados para dividir igualmente por 8 amigos.",
       "Pensa na tabuada do 8: 8 × ? = 56."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 56 em 8 partes iguais.",
+          "Quanto é 56 ÷ 8?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 8: 8 vezes quanto dá 56?",
+          "Reparte 56 em 8 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -87,6 +139,19 @@
     "guide": [
       "Imagina 54 rebuçados para dividir igualmente por 9 amigos.",
       "Pensa na tabuada do 9: 9 × ? = 54."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 54 em 9 partes iguais.",
+          "Quanto é 54 ÷ 9?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 9: 9 vezes quanto dá 54?",
+          "Reparte 54 em 9 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -105,6 +170,19 @@
     "guide": [
       "Imagina 20 rebuçados para dividir igualmente por 5 amigos.",
       "Pensa na tabuada do 5: 5 × ? = 20."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 20 em 5 partes iguais.",
+          "Quanto é 20 ÷ 5?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 20?",
+          "Reparte 20 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -123,6 +201,19 @@
     "guide": [
       "Imagina 63 rebuçados para dividir igualmente por 7 amigos.",
       "Pensa na tabuada do 7: 7 × ? = 63."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 63 em 7 partes iguais.",
+          "Quanto é 63 ÷ 7?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 7: 7 vezes quanto dá 63?",
+          "Reparte 63 em 7 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -141,6 +232,19 @@
     "guide": [
       "Imagina 24 rebuçados para dividir igualmente por 4 amigos.",
       "Pensa na tabuada do 4: 4 × ? = 24."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 24 em 4 partes iguais.",
+          "Quanto é 24 ÷ 4?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 4: 4 vezes quanto dá 24?",
+          "Reparte 24 em 4 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -159,6 +263,19 @@
     "guide": [
       "Imagina 16 rebuçados para dividir igualmente por 4 amigos.",
       "Pensa na tabuada do 4: 4 × ? = 16."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 16 em 4 partes iguais.",
+          "Quanto é 16 ÷ 4?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 4: 4 vezes quanto dá 16?",
+          "Reparte 16 em 4 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -177,6 +294,19 @@
     "guide": [
       "Imagina 16 rebuçados para dividir igualmente por 4 amigos.",
       "Pensa na tabuada do 4: 4 × ? = 16."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 16 em 4 partes iguais.",
+          "Quanto é 16 ÷ 4?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 4: 4 vezes quanto dá 16?",
+          "Reparte 16 em 4 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -195,6 +325,19 @@
     "guide": [
       "Imagina 70 rebuçados para dividir igualmente por 10 amigos.",
       "Pensa na tabuada do 10: 10 × ? = 70."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 70 em 10 partes iguais.",
+          "Quanto é 70 ÷ 10?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 10: 10 vezes quanto dá 70?",
+          "Reparte 70 em 10 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -213,6 +356,19 @@
     "guide": [
       "Imagina 35 rebuçados para dividir igualmente por 5 amigos.",
       "Pensa na tabuada do 5: 5 × ? = 35."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 35 em 5 partes iguais.",
+          "Quanto é 35 ÷ 5?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 35?",
+          "Reparte 35 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -231,6 +387,19 @@
     "guide": [
       "Imagina 16 rebuçados para dividir igualmente por 2 amigos.",
       "Pensa na tabuada do 2: 2 × ? = 16."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 16 em 2 partes iguais.",
+          "Quanto é 16 ÷ 2?"
+        ],
+        "answer": 8,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 16?",
+          "Reparte 16 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -249,6 +418,19 @@
     "guide": [
       "Imagina 63 rebuçados para dividir igualmente por 7 amigos.",
       "Pensa na tabuada do 7: 7 × ? = 63."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 63 em 7 partes iguais.",
+          "Quanto é 63 ÷ 7?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 7: 7 vezes quanto dá 63?",
+          "Reparte 63 em 7 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -267,6 +449,19 @@
     "guide": [
       "Imagina 28 rebuçados para dividir igualmente por 4 amigos.",
       "Pensa na tabuada do 4: 4 × ? = 28."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 28 em 4 partes iguais.",
+          "Quanto é 28 ÷ 4?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 4: 4 vezes quanto dá 28?",
+          "Reparte 28 em 4 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -285,6 +480,19 @@
     "guide": [
       "Imagina 40 rebuçados para dividir igualmente por 8 amigos.",
       "Pensa na tabuada do 8: 8 × ? = 40."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 40 em 8 partes iguais.",
+          "Quanto é 40 ÷ 8?"
+        ],
+        "answer": 5,
+        "help": [
+          "Pensa na tabuada do 8: 8 vezes quanto dá 40?",
+          "Reparte 40 em 8 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -303,6 +511,19 @@
     "guide": [
       "Imagina 18 rebuçados para dividir igualmente por 2 amigos.",
       "Pensa na tabuada do 2: 2 × ? = 18."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 18 em 2 partes iguais.",
+          "Quanto é 18 ÷ 2?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 18?",
+          "Reparte 18 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -321,6 +542,19 @@
     "guide": [
       "Imagina 21 rebuçados para dividir igualmente por 7 amigos.",
       "Pensa na tabuada do 7: 7 × ? = 21."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 21 em 7 partes iguais.",
+          "Quanto é 21 ÷ 7?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 7: 7 vezes quanto dá 21?",
+          "Reparte 21 em 7 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -339,6 +573,19 @@
     "guide": [
       "Imagina 30 rebuçados para dividir igualmente por 5 amigos.",
       "Pensa na tabuada do 5: 5 × ? = 30."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 30 em 5 partes iguais.",
+          "Quanto é 30 ÷ 5?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 30?",
+          "Reparte 30 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -357,6 +604,19 @@
     "guide": [
       "Imagina 14 rebuçados para dividir igualmente por 7 amigos.",
       "Pensa na tabuada do 7: 7 × ? = 14."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Reparte 14 em 7 partes iguais.",
+          "Quanto é 14 ÷ 7?"
+        ],
+        "answer": 2,
+        "help": [
+          "Pensa na tabuada do 7: 7 vezes quanto dá 14?",
+          "Reparte 14 em 7 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   }
 ]

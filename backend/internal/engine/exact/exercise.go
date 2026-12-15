@@ -53,6 +53,12 @@ type Exercise struct {
 	// question. It never states the answer.
 	Guide []string `json:"guide,omitempty"`
 
+	// Talk solves the exercise as a conversation (ADR-027): one small
+	// question at a time, each answered by her. Their answers lead to
+	// Answer: the last one is it, or the last two are its terms. Choices
+	// have none.
+	Talk []Question `json:"talk,omitempty"`
+
 	// Mistakes are the wrong answers that known misconceptions lead to, so
 	// feedback on a typed answer can name the mistake, as it does for the
 	// options of a choice. None of them equals Answer.

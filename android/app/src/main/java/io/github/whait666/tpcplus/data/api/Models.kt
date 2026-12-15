@@ -109,6 +109,35 @@ data class AnswerResult(
     @SerialName("try_again") val tryAgain: Boolean = false,
     /** Drawings for a subtraction of fractions, from top to bottom. */
     val bars: List<FractionBar>? = null,
+    /** The first question of the guided conversation, when the exercise has one. */
+    val talk: TalkStep? = null,
+)
+
+/** One small question of the guided conversation (ADR-027); the answer is a whole number. */
+@Serializable
+data class TalkStep(
+    /** From 1. */
+    val step: Int,
+    val steps: Int,
+    /** One sentence per item. */
+    val say: List<String>,
+)
+
+@Serializable
+data class StepRequest(
+    val position: Int,
+    val ref: String,
+    val step: Int,
+    @SerialName("try") val attempt: Int,
+    val answer: String,
+)
+
+@Serializable
+data class StepResult(
+    val right: Boolean,
+    val message: String,
+    /** The next question; null after a wrong answer and after the last question. */
+    val next: TalkStep? = null,
 )
 
 /** A bar cut into [parts] equal parts: the first [filled] are coloured, and the last [crossed] of those are taken away. */

@@ -22,6 +22,7 @@ import (
 const (
 	TypeSession = "session"
 	TypeAttempt = "attempt"
+	TypeStep    = "step"
 )
 
 // ErrDuplicateSession is returned when a session ID is already in the log.
@@ -50,6 +51,10 @@ type Event struct {
 	// second, and so on. The first one leaves it out, so lines written
 	// before there were more tries still read as first answers.
 	Try int `json:"try,omitempty"`
+
+	// For TypeStep: which question of the guided conversation Answer is
+	// for, from 1 (ADR-027). Try counts her answers to that question.
+	Step int `json:"step,omitempty"`
 }
 
 // IsRetry reports whether the attempt came after a wrong answer to the same
@@ -147,6 +152,8 @@ func (l *Log) apply(e Event) {
 		} else {
 			l.graded[k] = e
 		}
+	case TypeStep:
+		// Kept in the file to see where she gets stuck; counts for nothing.
 	default:
 		l.skipped++
 	}
@@ -287,6 +294,18 @@ func (l *Log) RecordAttempt(e Event) (final Event, recorded bool, err error) {
 	}
 	l.apply(e)
 	return e, true, nil
+}
+
+// RecordStep stores an answer to one question of the guided conversation.
+func (l *Log) RecordStep(e Event) error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	e.Type = TypeStep
+	e.Time = e.Time.UTC()
+	if err := l.write(e); err != nil {
+		return fmt.Errorf("record step: %w", err)
+	}
+	return nil
 }
 
 // write appends one event as a single line and flushes it to disk, so an

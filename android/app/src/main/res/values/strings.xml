@@ -64,6 +64,10 @@
     <string name="session_exit">✕ Sair</string>
     <string name="session_how_to">Como se faz</string>
     <string name="session_listen">Ouvir a explicação</string>
+    <string name="session_talk">Vamos juntos, passo a passo</string>
+    <string name="session_talk_step">Passo %1$d de %2$d</string>
+    <string name="session_talk_listen">Ouvir</string>
+    <string name="session_talk_leave">Já sei a resposta</string>
     <string name="session_skip">Saltar este por agora</string>
     <string name="session_board">✎ Quadro</string>
     <string name="board_undo">Desfazer</string>

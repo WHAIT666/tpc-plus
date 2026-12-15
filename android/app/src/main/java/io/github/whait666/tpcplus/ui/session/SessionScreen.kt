@@ -55,6 +55,7 @@ import io.github.whait666.tpcplus.R
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.ui.friend.FriendArt
 import io.github.whait666.tpcplus.ui.friend.Mood
@@ -88,6 +89,11 @@ interface SessionActions {
     fun onNext()
 
     fun onSkip()
+
+    /** Opens the guided conversation. */
+    fun onTalk()
+
+    fun onLeaveTalk()
 
     fun onExit()
 
@@ -205,7 +211,7 @@ private fun ColumnScope.ExerciseContent(
 
     val scroll = rememberScrollState()
     // She pressed OK at the bottom of the keypad; the clue appears above it.
-    LaunchedEffect(state.clue) { if (state.clue != null) scroll.animateScrollTo(0) }
+    LaunchedEffect(state.clue, state.talk) { if (state.clue != null) scroll.animateScrollTo(0) }
     Column(
         modifier = Modifier
             .weight(1f)
@@ -232,7 +238,14 @@ private fun ColumnScope.ExerciseContent(
             }
         }
 
-        if (state.clue != null && state.feedback == null) CluePanel(state.clue, state.rushed, onSpeak)
+        if (state.clue != null && state.feedback == null) {
+            if (state.talk != null) {
+                // Not the clue's own drawing: "1/4 = 2/8" would answer the questions.
+                TalkPanel(state.talk, state.drawing, actions::onLeaveTalk, onSpeak)
+            } else {
+                CluePanel(state.clue, state.rushed, actions::onTalk, onSpeak)
+            }
+        }
         if (boardOpen && state.feedback == null) key(state.index) { DrawingBoard() }
         when {
             state.feedback != null -> FeedbackPanel(state.feedback, state.isLast, state.rushed, actions::onNext)
@@ -398,7 +411,7 @@ private fun Options(exercise: Exercise, busy: Boolean, tried: Set<Int>, onChoose
 
 /** After a miss: another explanation, above the keypad she answers with again. It never has the answer. */
 @Composable
-private fun CluePanel(clue: AnswerResult, rushed: Boolean, onSpeak: ((String) -> Unit)?) {
+private fun CluePanel(clue: AnswerResult, rushed: Boolean, onTalk: () -> Unit, onSpeak: ((String) -> Unit)?) {
     if (rushed) Hint(stringResource(R.string.session_calm), Modifier.testTag("calm"))
     val shape = RoundedCornerShape(28.dp)
     Column(
@@ -424,6 +437,94 @@ private fun CluePanel(clue: AnswerResult, rushed: Boolean, onSpeak: ((String) ->
                     .align(Alignment.CenterHorizontally)
                     .testTag("speak"),
             ) { Text(stringResource(R.string.session_listen), style = MaterialTheme.typography.titleMedium) }
+        }
+        if (clue.talk != null) {
+            ChunkyButton(
+                onClick = onTalk,
+                color = Grape,
+                depth = 4.dp,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .testTag("talk_start"),
+            ) { Text(stringResource(R.string.session_talk), style = MaterialTheme.typography.titleMedium) }
+        }
+    }
+}
+
+/**
+ * The guided conversation: what she already worked out, and one small
+ * question. The keypad below answers it. Once finished, her own steps stay
+ * on screen while she writes the answer to the exercise.
+ */
+@Composable
+private fun TalkPanel(talk: Talk, bars: List<FractionBar>?, onLeave: () -> Unit, onSpeak: ((String) -> Unit)?) {
+    val shape = RoundedCornerShape(28.dp)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(ClueCard)
+            .border(3.dp, Ink, shape)
+            .padding(18.dp)
+            .testTag("talk"),
+    ) {
+        bars?.let { FractionBars(it) }
+        talk.solved.forEach { (question, answer) ->
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(question, style = MaterialTheme.typography.bodyMedium, color = Ink, modifier = Modifier.weight(1f))
+                Text(
+                    answer,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White,
+                    modifier = Modifier
+                        .background(Mint, RoundedCornerShape(12.dp))
+                        .border(2.dp, Ink, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+            }
+        }
+        talk.message?.let {
+            Text(it, style = MaterialTheme.typography.titleMedium, color = Ink, modifier = Modifier.testTag("talk_message"))
+        }
+        if (!talk.finished) {
+            val card = RoundedCornerShape(20.dp)
+            Column(
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(card)
+                    .background(Color.White)
+                    .border(2.dp, Ink, card)
+                    .padding(16.dp),
+            ) {
+                Text(
+                    stringResource(R.string.session_talk_step, talk.step.step, talk.step.steps),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Grape,
+                )
+                Text(talk.question, style = MaterialTheme.typography.titleLarge, color = Ink, modifier = Modifier.testTag("talk_question"))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                if (onSpeak != null) {
+                    ChunkyButton(
+                        onClick = { onSpeak(spokenMaths(talk.question)) },
+                        color = Sky,
+                        depth = 3.dp,
+                        contentPadding = 14.dp,
+                        modifier = Modifier.testTag("talk_speak"),
+                    ) { Text(stringResource(R.string.session_talk_listen), style = MaterialTheme.typography.titleSmall) }
+                }
+                ChunkyButton(
+                    onClick = onLeave,
+                    color = Color.White,
+                    contentColor = Ink,
+                    gloss = false,
+                    depth = 3.dp,
+                    contentPadding = 14.dp,
+                    modifier = Modifier.testTag("talk_leave"),
+                ) { Text(stringResource(R.string.session_talk_leave), style = MaterialTheme.typography.titleSmall) }
+            }
         }
     }
 }
@@ -634,6 +735,8 @@ private object PreviewActions : SessionActions {
     override fun onRetry() = Unit
     override fun onNext() = Unit
     override fun onSkip() = Unit
+    override fun onTalk() = Unit
+    override fun onLeaveTalk() = Unit
     override fun onExit() = Unit
     override fun onAgain() = Unit
 }

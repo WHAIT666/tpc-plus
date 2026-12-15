@@ -199,6 +199,59 @@ paths:
         "429":
           $ref: "#/components/responses/TooManyRequests"
 
+  /v1/sessions/{session_id}/steps:
+    post:
+      operationId: answerStep
+      summary: Answer one small question of the guided conversation
+      description: |
+        After a miss, the app can solve the exercise with her as a
+        conversation ([ADR-027](../docs/adr/027-guided-conversation.md)): one
+        small question at a time, starting from `talk` in the answer's
+        result. The server checks each answer and sends the next question,
+        or explains this one in another way. No reply contains the answer to
+        a question she has not solved.
+
+        The conversation counts for nothing. At the end she still answers the
+        exercise itself.
+      tags: [practice]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/SessionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StepRequest"
+      responses:
+        "200":
+          description: Whether it is right, and what comes next.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StepResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such session for this device.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "410":
+          description: The exercise's generator version no longer exists. Start a new session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
   /v1/tests:
     get:
       operationId: listTests
@@ -575,6 +628,71 @@ components:
             sent with `try_again`.
           items:
             $ref: "#/components/schemas/FractionBar"
+        talk:
+          $ref: "#/components/schemas/TalkStep"
+
+    TalkStep:
+      type: object
+      description: One question of the guided conversation. Sent with `try_again` for every exercise except choices. The answer is a whole number.
+      additionalProperties: false
+      required: [step, steps, say]
+      properties:
+        step:
+          type: integer
+          minimum: 1
+          description: Which question this is, from 1.
+        steps:
+          type: integer
+          minimum: 1
+          description: How many questions there are.
+        say:
+          type: array
+          description: The question, one sentence per item, in European Portuguese.
+          minItems: 1
+          items:
+            type: string
+          examples: [["Agora faz o mesmo em cima.", "Quanto é 1 × 2?"]]
+
+    StepRequest:
+      type: object
+      additionalProperties: false
+      required: [position, ref, step, try, answer]
+      properties:
+        position:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: The exercise's place in the session, from 1.
+        ref:
+          $ref: "#/components/schemas/ExerciseRef"
+        step:
+          type: integer
+          minimum: 1
+          description: Which question, from 1.
+        try:
+          type: integer
+          minimum: 1
+          maximum: 99
+          description: Which answer to this question, from 1. It picks the explanation, so each one is different.
+        answer:
+          type: string
+          maxLength: 256
+          description: Exactly what the child entered.
+          examples: ["2"]
+
+    StepResult:
+      type: object
+      additionalProperties: false
+      required: [right, message]
+      properties:
+        right:
+          type: boolean
+        message:
+          type: string
+          description: Praise, or another way to look at the question.
+          examples: ["Ainda não. Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?"]
+        next:
+          $ref: "#/components/schemas/TalkStep"
 
     FractionBar:
       type: object

@@ -18,6 +18,30 @@
       "O 5 e o 50 podem dividir-se os dois por 5.",
       "Quanto é 5 ÷ 5? E 50 ÷ 5?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 5.",
+          "Quanto é 5 ÷ 5?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 5?",
+          "Reparte 5 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 50 ÷ 5?"
+        ],
+        "answer": 10,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 50?",
+          "Reparte 50 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -39,6 +63,30 @@
       "O 5 e o 20 podem dividir-se os dois por 5.",
       "Quanto é 5 ÷ 5? E 20 ÷ 5?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 5.",
+          "Quanto é 5 ÷ 5?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 5?",
+          "Reparte 5 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 20 ÷ 5?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 20?",
+          "Reparte 20 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -60,6 +108,52 @@
       "O 36 e o 42 podem dividir-se os dois por 2.",
       "Quanto é 36 ÷ 2? E 42 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 36 ÷ 2?"
+        ],
+        "answer": 18,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 36?",
+          "Reparte 36 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 42 ÷ 2?"
+        ],
+        "answer": 21,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 42?",
+          "Reparte 42 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Ainda dá para simplificar: os dois dividem-se por 3.",
+          "Quanto é 18 ÷ 3?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 18?",
+          "Reparte 18 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 21 ÷ 3?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 21?",
+          "Reparte 21 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -81,6 +175,30 @@
       "O 2 e o 4 podem dividir-se os dois por 2.",
       "Quanto é 2 ÷ 2? E 4 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 2 ÷ 2?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 2?",
+          "Reparte 2 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 4 ÷ 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 4?",
+          "Reparte 4 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -102,6 +220,52 @@
       "O 48 e o 54 podem dividir-se os dois por 2.",
       "Quanto é 48 ÷ 2? E 54 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 48 ÷ 2?"
+        ],
+        "answer": 24,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 48?",
+          "Reparte 48 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 54 ÷ 2?"
+        ],
+        "answer": 27,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 54?",
+          "Reparte 54 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Ainda dá para simplificar: os dois dividem-se por 3.",
+          "Quanto é 24 ÷ 3?"
+        ],
+        "answer": 8,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 24?",
+          "Reparte 24 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 27 ÷ 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 27?",
+          "Reparte 27 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -123,6 +287,52 @@
       "O 18 e o 42 podem dividir-se os dois por 2.",
       "Quanto é 18 ÷ 2? E 42 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 18 ÷ 2?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 18?",
+          "Reparte 18 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 42 ÷ 2?"
+        ],
+        "answer": 21,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 42?",
+          "Reparte 42 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Ainda dá para simplificar: os dois dividem-se por 3.",
+          "Quanto é 9 ÷ 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 9?",
+          "Reparte 9 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 21 ÷ 3?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 21?",
+          "Reparte 21 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -144,6 +354,30 @@
       "O 14 e o 16 podem dividir-se os dois por 2.",
       "Quanto é 14 ÷ 2? E 16 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 14 ÷ 2?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 14?",
+          "Reparte 14 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 16 ÷ 2?"
+        ],
+        "answer": 8,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 16?",
+          "Reparte 16 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -165,6 +399,30 @@
       "O 5 e o 50 podem dividir-se os dois por 5.",
       "Quanto é 5 ÷ 5? E 50 ÷ 5?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 5.",
+          "Quanto é 5 ÷ 5?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 5?",
+          "Reparte 5 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 50 ÷ 5?"
+        ],
+        "answer": 10,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 50?",
+          "Reparte 50 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -186,6 +444,52 @@
       "O 12 e o 42 podem dividir-se os dois por 2.",
       "Quanto é 12 ÷ 2? E 42 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 12 ÷ 2?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 12?",
+          "Reparte 12 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 42 ÷ 2?"
+        ],
+        "answer": 21,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 42?",
+          "Reparte 42 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Ainda dá para simplificar: os dois dividem-se por 3.",
+          "Quanto é 6 ÷ 3?"
+        ],
+        "answer": 2,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 6?",
+          "Reparte 6 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 21 ÷ 3?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 21?",
+          "Reparte 21 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -207,6 +511,30 @@
       "O 2 e o 12 podem dividir-se os dois por 2.",
       "Quanto é 2 ÷ 2? E 12 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 2 ÷ 2?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 2?",
+          "Reparte 2 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 12 ÷ 2?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 12?",
+          "Reparte 12 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -228,6 +556,30 @@
       "O 10 e o 45 podem dividir-se os dois por 5.",
       "Quanto é 10 ÷ 5? E 45 ÷ 5?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 5.",
+          "Quanto é 10 ÷ 5?"
+        ],
+        "answer": 2,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 10?",
+          "Reparte 10 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 45 ÷ 5?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 45?",
+          "Reparte 45 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -249,6 +601,30 @@
       "O 9 e o 12 podem dividir-se os dois por 3.",
       "Quanto é 9 ÷ 3? E 12 ÷ 3?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 3.",
+          "Quanto é 9 ÷ 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 9?",
+          "Reparte 9 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 12 ÷ 3?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 12?",
+          "Reparte 12 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -270,6 +646,30 @@
       "O 14 e o 18 podem dividir-se os dois por 2.",
       "Quanto é 14 ÷ 2? E 18 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 14 ÷ 2?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 14?",
+          "Reparte 14 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 18 ÷ 2?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 18?",
+          "Reparte 18 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -291,6 +691,30 @@
       "O 3 e o 30 podem dividir-se os dois por 3.",
       "Quanto é 3 ÷ 3? E 30 ÷ 3?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 3.",
+          "Quanto é 3 ÷ 3?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 3?",
+          "Reparte 3 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 30 ÷ 3?"
+        ],
+        "answer": 10,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 30?",
+          "Reparte 30 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -312,6 +736,30 @@
       "O 2 e o 24 podem dividir-se os dois por 2.",
       "Quanto é 2 ÷ 2? E 24 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 2 ÷ 2?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 2?",
+          "Reparte 2 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 24 ÷ 2?"
+        ],
+        "answer": 12,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 24?",
+          "Reparte 24 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -333,6 +781,30 @@
       "O 6 e o 8 podem dividir-se os dois por 2.",
       "Quanto é 6 ÷ 2? E 8 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 6 ÷ 2?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 6?",
+          "Reparte 6 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 8 ÷ 2?"
+        ],
+        "answer": 4,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 8?",
+          "Reparte 8 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -354,6 +826,30 @@
       "O 18 e o 21 podem dividir-se os dois por 3.",
       "Quanto é 18 ÷ 3? E 21 ÷ 3?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 3.",
+          "Quanto é 18 ÷ 3?"
+        ],
+        "answer": 6,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 18?",
+          "Reparte 18 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 21 ÷ 3?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 21?",
+          "Reparte 21 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -375,6 +871,30 @@
       "O 5 e o 15 podem dividir-se os dois por 5.",
       "Quanto é 5 ÷ 5? E 15 ÷ 5?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 5.",
+          "Quanto é 5 ÷ 5?"
+        ],
+        "answer": 1,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 5?",
+          "Reparte 5 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 15 ÷ 5?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 5: 5 vezes quanto dá 15?",
+          "Reparte 15 em 5 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -396,6 +916,52 @@
       "O 18 e o 66 podem dividir-se os dois por 2.",
       "Quanto é 18 ÷ 2? E 66 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 18 ÷ 2?"
+        ],
+        "answer": 9,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 18?",
+          "Reparte 18 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 66 ÷ 2?"
+        ],
+        "answer": 33,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 66?",
+          "Reparte 66 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Ainda dá para simplificar: os dois dividem-se por 3.",
+          "Quanto é 9 ÷ 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 9?",
+          "Reparte 9 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 33 ÷ 3?"
+        ],
+        "answer": 11,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 33?",
+          "Reparte 33 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   },
   {
@@ -417,6 +983,52 @@
       "O 30 e o 42 podem dividir-se os dois por 2.",
       "Quanto é 30 ÷ 2? E 42 ÷ 2?",
       "Olha para os dois números novos: ainda há algum que divida os dois?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os dois números dividem-se por 2.",
+          "Quanto é 30 ÷ 2?"
+        ],
+        "answer": 15,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 30?",
+          "Reparte 30 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 42 ÷ 2?"
+        ],
+        "answer": 21,
+        "help": [
+          "Pensa na tabuada do 2: 2 vezes quanto dá 42?",
+          "Reparte 42 em 2 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Ainda dá para simplificar: os dois dividem-se por 3.",
+          "Quanto é 15 ÷ 3?"
+        ],
+        "answer": 5,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 15?",
+          "Reparte 15 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      },
+      {
+        "say": [
+          "Agora o de baixo.",
+          "Quanto é 21 ÷ 3?"
+        ],
+        "answer": 7,
+        "help": [
+          "Pensa na tabuada do 3: 3 vezes quanto dá 21?",
+          "Reparte 21 em 3 grupos iguais. Quantos ficam em cada grupo?"
+        ]
+      }
     ]
   }
 ]

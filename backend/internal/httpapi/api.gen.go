@@ -173,6 +173,9 @@ type AnswerResult struct {
 	// Examples: ["Divide 40 por 5: 40 ÷ 5 = 8. Isso é 1/5 de 40.","Multiplica pelo numerador: 8 × 3 = 24.","Por isso, 3/5 de 40 é 24."]
 	Steps *[]string `json:"steps,omitempty"`
 
+	// Talk One question of the guided conversation. Sent with `try_again` for every exercise except choices. The answer is a whole number.
+	Talk *TalkStep `json:"talk,omitempty"`
+
 	// TryAgain True when she should answer the same exercise again, with the next `attempt`. Absent otherwise.
 	TryAgain *bool `json:"try_again,omitempty"`
 }
@@ -325,6 +328,54 @@ type SkillLevel struct {
 	Level       int    `json:"level"`
 }
 
+// StepRequest defines model for StepRequest.
+type StepRequest struct {
+	// Answer Exactly what the child entered.
+	//
+	// Examples: 2
+	Answer string `json:"answer"`
+
+	// Position The exercise's place in the session, from 1.
+	Position int `json:"position"`
+
+	// Ref `skill@version:level:seed`; the server regenerates the exercise from it.
+	//
+	// Examples: mat.fracoes_equivalentes@1:3:812
+	Ref ExerciseRef `json:"ref"`
+
+	// Step Which question, from 1.
+	Step int `json:"step"`
+
+	// Try Which answer to this question, from 1. It picks the explanation, so each one is different.
+	Try int `json:"try"`
+}
+
+// StepResult defines model for StepResult.
+type StepResult struct {
+	// Message Praise, or another way to look at the question.
+	//
+	// Examples: Ainda não. Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?
+	Message string `json:"message"`
+
+	// Next One question of the guided conversation. Sent with `try_again` for every exercise except choices. The answer is a whole number.
+	Next  *TalkStep `json:"next,omitempty"`
+	Right bool      `json:"right"`
+}
+
+// TalkStep One question of the guided conversation. Sent with `try_again` for every exercise except choices. The answer is a whole number.
+type TalkStep struct {
+	// Say The question, one sentence per item, in European Portuguese.
+	//
+	// Examples: ["Agora faz o mesmo em cima.","Quanto é 1 × 2?"]
+	Say []string `json:"say"`
+
+	// Step Which question this is, from 1.
+	Step int `json:"step"`
+
+	// Steps How many questions there are.
+	Steps int `json:"steps"`
+}
+
 // TestId Examples: t_3f9a01bc
 type TestId = string
 
@@ -369,6 +420,9 @@ type CreateSessionJSONRequestBody = CreateSessionRequest
 // SubmitAnswerJSONRequestBody defines body for SubmitAnswer for application/json ContentType.
 type SubmitAnswerJSONRequestBody = AnswerRequest
 
+// AnswerStepJSONRequestBody defines body for AnswerStep for application/json ContentType.
+type AnswerStepJSONRequestBody = StepRequest
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 	// GetHealth Liveness check
@@ -389,6 +443,9 @@ type ServerInterface interface {
 	// SubmitAnswer Grade one answer
 	// (POST /v1/sessions/{session_id}/answers)
 	SubmitAnswer(w http.ResponseWriter, r *http.Request, sessionId SessionId)
+	// AnswerStep Answer one small question of the guided conversation
+	// (POST /v1/sessions/{session_id}/steps)
+	AnswerStep(w http.ResponseWriter, r *http.Request, sessionId SessionId)
 	// ListSkills List the skills she can practise
 	// (GET /v1/skills)
 	ListSkills(w http.ResponseWriter, r *http.Request)
@@ -499,6 +556,32 @@ func (siw *ServerInterfaceWrapper) SubmitAnswer(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SubmitAnswer(w, r, sessionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AnswerStep operation middleware
+func (siw *ServerInterfaceWrapper) AnswerStep(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "session_id" -------------
+	var sessionId SessionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "session_id", r.PathValue("session_id"), &sessionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "session_id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AnswerStep(w, r, sessionId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -701,6 +784,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/skills", wrapper.ListSkills)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions", wrapper.CreateSession)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/answers", wrapper.SubmitAnswer)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/steps", wrapper.AnswerStep)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests", wrapper.ListTests)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reminder", wrapper.GetReminder)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests/upcoming", wrapper.ListUpcomingTests)
@@ -1070,6 +1154,99 @@ func (response SubmitAnswer429JSONResponse) VisitSubmitAnswerResponse(w http.Res
 	return err
 }
 
+type AnswerStepRequestObject struct {
+	SessionId SessionId `json:"session_id"`
+	Body      *AnswerStepJSONRequestBody
+}
+
+type AnswerStepResponseObject interface {
+	VisitAnswerStepResponse(w http.ResponseWriter) error
+}
+
+type AnswerStep200JSONResponse StepResult
+
+func (response AnswerStep200JSONResponse) VisitAnswerStepResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerStep400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response AnswerStep400JSONResponse) VisitAnswerStepResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerStep401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response AnswerStep401JSONResponse) VisitAnswerStepResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerStep404JSONResponse Error
+
+func (response AnswerStep404JSONResponse) VisitAnswerStepResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerStep410JSONResponse Error
+
+func (response AnswerStep410JSONResponse) VisitAnswerStepResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerStep429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response AnswerStep429JSONResponse) VisitAnswerStepResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListSkillsRequestObject struct {
 }
 
@@ -1259,6 +1436,9 @@ type StrictServerInterface interface {
 	// SubmitAnswer Grade one answer
 	// (POST /v1/sessions/{session_id}/answers)
 	SubmitAnswer(ctx context.Context, request SubmitAnswerRequestObject) (SubmitAnswerResponseObject, error)
+	// AnswerStep Answer one small question of the guided conversation
+	// (POST /v1/sessions/{session_id}/steps)
+	AnswerStep(ctx context.Context, request AnswerStepRequestObject) (AnswerStepResponseObject, error)
 	// ListSkills List the skills she can practise
 	// (GET /v1/skills)
 	ListSkills(ctx context.Context, request ListSkillsRequestObject) (ListSkillsResponseObject, error)
@@ -1472,6 +1652,39 @@ func (sh *strictHandler) SubmitAnswer(w http.ResponseWriter, r *http.Request, se
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SubmitAnswerResponseObject); ok {
 		if err := validResponse.VisitSubmitAnswerResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AnswerStep operation middleware
+func (sh *strictHandler) AnswerStep(w http.ResponseWriter, r *http.Request, sessionId SessionId) {
+	var request AnswerStepRequestObject
+
+	request.SessionId = sessionId
+
+	var body AnswerStepJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AnswerStep(ctx, request.(AnswerStepRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AnswerStep")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AnswerStepResponseObject); ok {
+		if err := validResponse.VisitAnswerStepResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
