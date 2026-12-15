@@ -88,9 +88,9 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 // another returns a different exercise of the same kind for each miss.
 func Miss(e exact.Exercise, typed string, res grading.Result, miss int, another func() (exact.Exercise, error)) (Feedback, error) {
 	if res.Outcome == grading.OutcomeNotSimplified {
-		almost := fmt.Sprintf("Quase! %s está certo, mas ainda dá para simplificar mais.", strings.TrimSpace(typed))
+		almost := fmt.Sprintf(missNotSimplified, strings.TrimSpace(typed))
 		if miss == 1 {
-			return Feedback{Message: almost, Hint: "Continua: procura outro número que divida os dois termos."}, nil
+			return Feedback{Message: almost, Hint: missAlmost}, nil
 		}
 		f, err := Miss(e, typed, grading.Result{Outcome: grading.OutcomeWrong}, miss, another)
 		f.Message = almost
@@ -99,16 +99,16 @@ func Miss(e exact.Exercise, typed string, res grading.Result, miss int, another 
 
 	switch miss {
 	case 1:
-		return Feedback{Message: "Ainda não. Lê a pista e tenta outra vez!", Hint: firstHint(e, typed), Bars: e.ClueBars}, nil
+		return Feedback{Message: missFirst, Hint: firstHint(e, typed), Bars: e.ClueBars}, nil
 	case 2:
-		return Feedback{Message: "Estás quase! Vamos juntos, passo a passo.", Steps: unbreakable(e.Guide), Bars: e.GuideBars}, nil
+		return Feedback{Message: missSecond, Steps: unbreakable(e.Guide), Bars: e.GuideBars}, nil
 	}
 	x, err := another()
 	if err != nil {
 		return Feedback{}, err
 	}
 	return Feedback{
-		Message: "Não desistas! Vê este exemplo e depois faz igual no teu.",
+		Message: missLater,
 		Hint:    equationSpaces.Replace(x.Prompt),
 		Steps:   unbreakable(x.Steps),
 		Bars:    x.StepBars,
@@ -122,7 +122,7 @@ const StepUnreadable = "Aqui a resposta é só um número inteiro. Tenta outra v
 // StepHelp explains a question of the guided conversation after her nth
 // wrong answer to it, in another way each time.
 func StepHelp(q exact.Question, n int) string {
-	return "Ainda não. " + q.Help[(n-1)%len(q.Help)]
+	return stepWrong + " " + q.Help[(n-1)%len(q.Help)]
 }
 
 // StepRight is the praise for question step of steps.
@@ -130,8 +130,44 @@ func StepRight(step, steps int) string {
 	if step == steps {
 		return "Conseguiste todos os passos! Agora escreve a resposta."
 	}
-	return [...]string{"Boa!", "Isso mesmo!", "Muito bem!"}[(step-1)%3]
+	return stepPraise[(step-1)%len(stepPraise)]
 }
+
+// Aloud is what is read of the feedback for her nth miss. The guide and the
+// solved example stay on the screen: they are full of numbers, and the
+// conversation says the same better.
+func Aloud(f Feedback, miss int) string {
+	if miss == 1 {
+		return f.Message + " " + f.Hint
+	}
+	return f.Message
+}
+
+// Spoken returns the texts of this package that the app can read aloud,
+// apart from what an exercise brings. Each is exactly as it is shown.
+func Spoken() []string {
+	out := []string{
+		missFirst, missSecond, missLater, missAlmost, StepUnreadable, stepWrong,
+		fmt.Sprintf(missNotSimplified, "6/8"),
+		StepRight(1, 1),
+	}
+	for _, hint := range misconceptionHints {
+		out = append(out, hint)
+	}
+	return append(out, stepPraise[:]...)
+}
+
+// What she reads after a miss.
+const (
+	missFirst         = "Ainda não. Lê a pista e tenta outra vez!"
+	missSecond        = "Estás quase! Vamos juntos, passo a passo."
+	missLater         = "Não desistas! Vê este exemplo e depois faz igual no teu."
+	missNotSimplified = "Quase! %s está certo, mas ainda dá para simplificar mais."
+	missAlmost        = "Continua: procura outro número que divida os dois termos."
+	stepWrong         = "Ainda não."
+)
+
+var stepPraise = [...]string{"Boa!", "Isso mesmo!", "Muito bem!"}
 
 // firstHint names the mistake behind her answer, when it is a known one, and
 // says how to go on.

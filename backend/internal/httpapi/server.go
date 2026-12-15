@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -10,6 +11,7 @@ import (
 	"log/slog"
 	mathrand "math/rand/v2"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 
@@ -20,6 +22,7 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
 	"github.com/WHAIT666/tpc-plus/backend/internal/release"
+	"github.com/WHAIT666/tpc-plus/backend/internal/voice"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
@@ -35,6 +38,7 @@ const (
 	msgBadRequest      = "Não percebi o pedido. Atualiza a app e tenta outra vez."
 	msgNoSkill         = "Este tema não existe."
 	msgNoLevel         = "Este nível não existe."
+	msgNoVoice         = "Não há gravação para isto."
 	msgLocked          = "Este nível ainda está fechado. Acerta 4 em 5 à primeira no nível %d para o abrir."
 	msgNoSession       = "Esta sessão já não existe. Começa uma nova."
 	msgExerciseChanged = "Este exercício mudou. Começa uma nova sessão."
@@ -59,6 +63,7 @@ type Server struct {
 	releases  *release.Store
 	errLogger *slog.Logger
 	calendar  *calendar.Store
+	voice     *voice.Store
 	loc       *time.Location
 
 	deviceLimit *limiter
@@ -93,6 +98,10 @@ func WithReleases(r *release.Store) Option { return func(s *Server) { s.releases
 
 // WithRelease sets a fixed app release, for tests.
 func WithRelease(r AppRelease) Option { return func(s *Server) { s.release = &r } }
+
+// WithVoice sets where the recordings are (ADR-028). Without it nothing can
+// be listened to.
+func WithVoice(v *voice.Store) Option { return func(s *Server) { s.voice = v } }
 
 // WithLimits sets the request budgets; see DefaultLimits.
 func WithLimits(l Limits) Option { return func(s *Server) { s.limits = l } }
@@ -412,7 +421,7 @@ func (s *Server) AnswerStep(ctx context.Context, req AnswerStepRequestObject) (A
 	typed, err := grading.Parse(body.Answer, grading.KindInteger)
 	if err != nil {
 		// Not an answer, so it is not logged and uses up no explanation.
-		return AnswerStep200JSONResponse{Right: false, Message: feedback.StepUnreadable}, nil
+		return AnswerStep200JSONResponse{Right: false, Message: feedback.StepUnreadable, Voice: s.clips(feedback.StepUnreadable)}, nil
 	}
 	right := typed.Value.IsInt() && typed.Value.Num().IsInt64() && typed.Value.Num().Int64() == int64(q.Answer)
 
@@ -429,21 +438,50 @@ func (s *Server) AnswerStep(ctx context.Context, req AnswerStepRequestObject) (A
 	}
 
 	if !right {
-		return AnswerStep200JSONResponse{Right: false, Message: feedback.StepHelp(q, body.Try)}, nil
+		help := feedback.StepHelp(q, body.Try)
+		return AnswerStep200JSONResponse{Right: false, Message: help, Voice: s.clips(help)}, nil
 	}
-	out := AnswerStep200JSONResponse{Right: true, Message: feedback.StepRight(body.Step, len(e.Talk))}
+	praise := feedback.StepRight(body.Step, len(e.Talk))
+	out := AnswerStep200JSONResponse{Right: true, Message: praise, Voice: s.clips(praise)}
 	if body.Step < len(e.Talk) {
-		out.Next = talkStep(e, body.Step+1)
+		out.Next = s.talkStep(e, body.Step+1)
 	}
 	return out, nil
 }
 
 // talkStep is question n of e's conversation, from 1, or nil without one.
-func talkStep(e exact.Exercise, n int) *TalkStep {
+func (s *Server) talkStep(e exact.Exercise, n int) *TalkStep {
 	if n > len(e.Talk) {
 		return nil
 	}
-	return &TalkStep{Step: n, Steps: len(e.Talk), Say: e.Talk[n-1].Say}
+	say := e.Talk[n-1].Say
+	return &TalkStep{Step: n, Steps: len(e.Talk), Say: say, Voice: s.clips(strings.Join(say, " "))}
+}
+
+// clips are the recordings that read text aloud, or nil when it has to stay
+// silent.
+func (s *Server) clips(text string) *[]string {
+	if c := s.voice.Clips(text); len(c) > 0 {
+		return &c
+	}
+	return nil
+}
+
+// GetVoice serves one recording. They never change, so the app keeps them.
+func (s *Server) GetVoice(_ context.Context, req GetVoiceRequestObject) (GetVoiceResponseObject, error) {
+	notFound := GetVoice404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoVoice))
+	path, ok := s.voice.File(req.Clip)
+	if !ok {
+		return notFound, nil
+	}
+	audio, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return notFound, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("voice: %w", err)
+	}
+	return GetVoice200AudiompegResponse{Body: bytes.NewReader(audio), ContentLength: int64(len(audio))}, nil
 }
 
 // regrade answers with the result of an answer already in the log. Grading
@@ -475,7 +513,8 @@ func (s *Server) result(e exact.Exercise, typed string, res grading.Result, try 
 	out := AnswerResult{Outcome: AnswerResultOutcome(outcome(res.Outcome)), Message: f.Message}
 	if tryAgain {
 		out.TryAgain = &tryAgain
-		out.Talk = talkStep(e, 1)
+		out.Talk = s.talkStep(e, 1)
+		out.Voice = s.clips(feedback.Aloud(f, try))
 	} else if res.Outcome != grading.OutcomeInvalidInput {
 		// Never for invalid input or while she can try again: neither may
 		// reveal the answer.

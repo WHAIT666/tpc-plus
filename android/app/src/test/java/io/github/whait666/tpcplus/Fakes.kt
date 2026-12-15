@@ -80,5 +80,14 @@ class FakeApi(
         return talkReply(request)
     }
 
+    /** Recordings the server has. */
+    val recordings = mutableMapOf<String, ByteArray>()
+    val downloads = mutableListOf<String>()
+
+    override suspend fun voice(clip: String): ApiResult<ByteArray> {
+        downloads += clip
+        return recordings[clip]?.let { ApiResult.Success(it) } ?: ApiResult.Failure("Sem ligação.", ApiResult.Kind.Offline)
+    }
+
     override suspend fun latestApp(): ApiResult<AppRelease?> = latestResult
 }

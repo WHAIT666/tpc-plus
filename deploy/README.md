@@ -94,3 +94,14 @@ scp -r deploy@<host>:tpcplus/backup-* ./private/backups/    # on your PC; privat
 ```
 
 The data is about a child: keep copies on your own disk only.
+
+## The recorded voice
+
+The recordings ([ADR-028](../docs/adr/028-recorded-voice.md)) are not in the repository. They live in the data volume, one `<id>.mp3` per sentence of `backend/internal/voice/sentences.txt`:
+
+```sh
+docker compose cp voice api:/data/        # copies ./voice/*.mp3
+docker compose exec -T api /admin voice missing
+```
+
+No restart is needed. Until a sentence is there, the explanations that use it have no "Ouvir" button.

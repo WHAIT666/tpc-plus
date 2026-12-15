@@ -39,6 +39,8 @@ const usage = `usage: admin <command> [flags]
   tests remove TEST_ID
   release set -code N -name X.Y.Z -url HTTPS_URL -sha256 HEX
   release show                the release offered to devices
+  voice list                  every sentence the app can say, to be recorded
+  voice missing               the recordings this server does not have
 
 The data directory is TPCPLUS_DATA_DIR (default "data").
 `
@@ -131,6 +133,9 @@ func run(args []string, stdout, stderr io.Writer, getenv func(string) string, no
 
 	case "release":
 		return runRelease(rest, stdout, stderr, filepath.Join(dataDir, "release.json"))
+
+	case "voice":
+		return runVoice(rest, stdout, stderr, filepath.Join(dataDir, "voice"))
 
 	case "tests":
 		return runTests(rest, stdout, stderr, filepath.Join(dataDir, "tests.json"))

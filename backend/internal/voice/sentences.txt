@@ -1,0 +1,741 @@
+Agora escreve a resposta.
+Agora faz o mesmo em cima.
+Agora o de baixo.
+Agora os pedaços são todos do mesmo tamanho.
+Ainda dá para simplificar: os dois dividem-se por 2.
+Ainda dá para simplificar: os dois dividem-se por 3.
+Ainda não.
+Aqui a resposta é só um número inteiro.
+As unidades inteiras também se cortam em pedaços.
+Boa!
+Começa no número maior e conta para trás.
+Começa no número mais pequeno e conta até ao maior.
+Começa no primeiro número e conta para a frente.
+Conseguiste todos os passos!
+Conta aos saltos até lá chegares.
+Conta os que sobraram.
+Conta tudo.
+Continua: procura outro número que divida os dois termos.
+Depois faz a conta só com os numeradores, da esquerda para a direita.
+Depois faz o mesmo em cima.
+Depois junta as partes que a fração pede.
+Descobre por que número se multiplicou em baixo.
+Descobriste por que número se multiplica.
+Desenha no quadro filas de pontos, todas iguais.
+Desenha no quadro filas iguais, até teres tudo.
+Desenha os pedaços no quadro e junta os outros.
+Desenha os pedaços no quadro e risca os que tiras.
+Divide os dois e repete até não dar mais.
+E em baixo, que número fica?
+Escreve tudo com o mesmo denominador.
+Esse número vai para cima.
+Estás quase!
+Falta a última parte da conta.
+Falta multiplicar o numerador por ele.
+Faz a conta de subtrair no quadro, com o número maior em cima.
+Faz grupos iguais e conta tudo.
+Faz o mesmo em cima.
+Isso mesmo!
+Isso é o que já saiu.
+Junta os pedaços. Com quantos ficas?
+Juntar ou tirar pedaços não muda o tamanho deles.
+Lê a pista e tenta outra vez!
+Muda só a outra, para ficarem com o mesmo número em baixo, e depois soma só os numeradores.
+Muda só a outra, para ficarem com o mesmo número em baixo, e depois subtrai só os numeradores.
+Muito bem!
+Multiplica o de cima e o de baixo pelo mesmo número e procura o resultado nas opções.
+Multiplica ou divide os dois termos pelo mesmo número.
+No fim, vê quanto sobra.
+Não desistas!
+O denominador só diz o tamanho dos pedaços: esse não se soma.
+O denominador só diz o tamanho dos pedaços: esse não se subtrai.
+O número de baixo diz o tamanho dos pedaços.
+Olha para as duas frações quando já têm o mesmo número em baixo.
+Os denominadores são iguais, por isso o denominador não muda: soma só os numeradores.
+Os denominadores são iguais, por isso o denominador não muda: subtrai só os numeradores.
+Os dois números dividem-se por 2.
+Os dois números dividem-se por 3.
+Os dois números dividem-se por 5.
+Os pedaços já são todos do mesmo tamanho.
+Para os números de baixo ficarem iguais, multiplica-se por 2.
+Para os números de baixo ficarem iguais, multiplica-se por 3.
+Para os números de baixo ficarem iguais, multiplica-se por 4.
+Para os números de baixo ficarem iguais, multiplica-se por 5.
+Para os números de baixo ficarem iguais, multiplica-se por 6.
+Pensa na tabuada do 10.
+Pensa na tabuada do 2.
+Pensa na tabuada do 3.
+Pensa na tabuada do 4.
+Pensa na tabuada do 5.
+Pensa na tabuada do 6.
+Pensa na tabuada do 7.
+Pensa na tabuada do 8.
+Pensa na tabuada do 9.
+Por que número multiplicas o 10 para dar 20?
+Por que número multiplicas o 10 para dar 30?
+Por que número multiplicas o 10 para dar 40?
+Por que número multiplicas o 10 para dar 50?
+Por que número multiplicas o 2 para dar 10?
+Por que número multiplicas o 2 para dar 4?
+Por que número multiplicas o 2 para dar 6?
+Por que número multiplicas o 2 para dar 8?
+Por que número multiplicas o 3 para dar 12?
+Por que número multiplicas o 3 para dar 15?
+Por que número multiplicas o 3 para dar 6?
+Por que número multiplicas o 3 para dar 9?
+Por que número multiplicas o 4 para dar 12?
+Por que número multiplicas o 4 para dar 16?
+Por que número multiplicas o 4 para dar 20?
+Por que número multiplicas o 4 para dar 8?
+Por que número multiplicas o 5 para dar 10?
+Por que número multiplicas o 5 para dar 15?
+Por que número multiplicas o 5 para dar 20?
+Por que número multiplicas o 5 para dar 25?
+Por que número multiplicas o 6 para dar 12?
+Por que número multiplicas o 6 para dar 18?
+Por que número multiplicas o 6 para dar 24?
+Por que número multiplicas o 6 para dar 30?
+Por que número multiplicas o 7 para dar 14?
+Por que número multiplicas o 7 para dar 21?
+Por que número multiplicas o 7 para dar 28?
+Por que número multiplicas o 7 para dar 35?
+Por que número multiplicas o 8 para dar 16?
+Por que número multiplicas o 8 para dar 24?
+Por que número multiplicas o 8 para dar 32?
+Por que número multiplicas o 8 para dar 40?
+Por que número multiplicas o 9 para dar 18?
+Por que número multiplicas o 9 para dar 27?
+Por que número multiplicas o 9 para dar 36?
+Por que número multiplicas o 9 para dar 45?
+Precisas de 2 dessas partes.
+Precisas de 3 dessas partes.
+Precisas de 4 dessas partes.
+Precisas de 5 dessas partes.
+Precisas de 6 dessas partes.
+Precisas de 7 dessas partes.
+Precisas de 8 dessas partes.
+Precisas de 9 dessas partes.
+Procura um número que divida os dois ao mesmo tempo.
+Quantas filas são?
+Quantas vezes contaste?
+Quanto andaste?
+Quanto sobra?
+Quanto é 1 vezes 10?
+Quanto é 1 vezes 11?
+Quanto é 1 vezes 12?
+Quanto é 1 vezes 2?
+Quanto é 1 vezes 3?
+Quanto é 1 vezes 4?
+Quanto é 1 vezes 5?
+Quanto é 1 vezes 6?
+Quanto é 1 vezes 7?
+Quanto é 1 vezes 8?
+Quanto é 1 vezes 9?
+Quanto é 10 a dividir por 10?
+Quanto é 10 a dividir por 2?
+Quanto é 10 a dividir por 5?
+Quanto é 100 a dividir por 10?
+Quanto é 100 a dividir por 2?
+Quanto é 100 a dividir por 4?
+Quanto é 100 a dividir por 5?
+Quanto é 102 a dividir por 2?
+Quanto é 102 a dividir por 3?
+Quanto é 102 a dividir por 6?
+Quanto é 104 a dividir por 2?
+Quanto é 104 a dividir por 4?
+Quanto é 104 a dividir por 8?
+Quanto é 105 a dividir por 3?
+Quanto é 105 a dividir por 5?
+Quanto é 105 a dividir por 7?
+Quanto é 106 a dividir por 2?
+Quanto é 108 a dividir por 2?
+Quanto é 108 a dividir por 3?
+Quanto é 108 a dividir por 4?
+Quanto é 108 a dividir por 6?
+Quanto é 108 a dividir por 9?
+Quanto é 110 a dividir por 10?
+Quanto é 110 a dividir por 2?
+Quanto é 110 a dividir por 5?
+Quanto é 111 a dividir por 3?
+Quanto é 112 a dividir por 2?
+Quanto é 112 a dividir por 4?
+Quanto é 112 a dividir por 7?
+Quanto é 112 a dividir por 8?
+Quanto é 114 a dividir por 2?
+Quanto é 114 a dividir por 3?
+Quanto é 114 a dividir por 6?
+Quanto é 115 a dividir por 5?
+Quanto é 116 a dividir por 2?
+Quanto é 116 a dividir por 4?
+Quanto é 117 a dividir por 3?
+Quanto é 117 a dividir por 9?
+Quanto é 118 a dividir por 2?
+Quanto é 119 a dividir por 7?
+Quanto é 12 a dividir por 2?
+Quanto é 12 a dividir por 3?
+Quanto é 12 a dividir por 4?
+Quanto é 12 a dividir por 6?
+Quanto é 120 a dividir por 10?
+Quanto é 120 a dividir por 2?
+Quanto é 120 a dividir por 3?
+Quanto é 120 a dividir por 4?
+Quanto é 120 a dividir por 5?
+Quanto é 120 a dividir por 6?
+Quanto é 120 a dividir por 8?
+Quanto é 14 a dividir por 2?
+Quanto é 14 a dividir por 7?
+Quanto é 15 a dividir por 3?
+Quanto é 15 a dividir por 5?
+Quanto é 16 a dividir por 2?
+Quanto é 16 a dividir por 4?
+Quanto é 16 a dividir por 8?
+Quanto é 18 a dividir por 2?
+Quanto é 18 a dividir por 3?
+Quanto é 18 a dividir por 6?
+Quanto é 18 a dividir por 9?
+Quanto é 2 a dividir por 2?
+Quanto é 2 vezes 10?
+Quanto é 2 vezes 11?
+Quanto é 2 vezes 12?
+Quanto é 2 vezes 13?
+Quanto é 2 vezes 14?
+Quanto é 2 vezes 15?
+Quanto é 2 vezes 16?
+Quanto é 2 vezes 17?
+Quanto é 2 vezes 18?
+Quanto é 2 vezes 19?
+Quanto é 2 vezes 20?
+Quanto é 2 vezes 21?
+Quanto é 2 vezes 22?
+Quanto é 2 vezes 23?
+Quanto é 2 vezes 24?
+Quanto é 2 vezes 25?
+Quanto é 2 vezes 26?
+Quanto é 2 vezes 27?
+Quanto é 2 vezes 28?
+Quanto é 2 vezes 29?
+Quanto é 2 vezes 2?
+Quanto é 2 vezes 30?
+Quanto é 2 vezes 31?
+Quanto é 2 vezes 32?
+Quanto é 2 vezes 33?
+Quanto é 2 vezes 34?
+Quanto é 2 vezes 35?
+Quanto é 2 vezes 36?
+Quanto é 2 vezes 37?
+Quanto é 2 vezes 38?
+Quanto é 2 vezes 39?
+Quanto é 2 vezes 3?
+Quanto é 2 vezes 40?
+Quanto é 2 vezes 4?
+Quanto é 2 vezes 5?
+Quanto é 2 vezes 6?
+Quanto é 2 vezes 7?
+Quanto é 2 vezes 8?
+Quanto é 2 vezes 9?
+Quanto é 20 a dividir por 10?
+Quanto é 20 a dividir por 2?
+Quanto é 20 a dividir por 4?
+Quanto é 20 a dividir por 5?
+Quanto é 21 a dividir por 3?
+Quanto é 21 a dividir por 7?
+Quanto é 22 a dividir por 2?
+Quanto é 24 a dividir por 2?
+Quanto é 24 a dividir por 3?
+Quanto é 24 a dividir por 4?
+Quanto é 24 a dividir por 6?
+Quanto é 24 a dividir por 8?
+Quanto é 25 a dividir por 5?
+Quanto é 26 a dividir por 2?
+Quanto é 27 a dividir por 3?
+Quanto é 27 a dividir por 9?
+Quanto é 28 a dividir por 2?
+Quanto é 28 a dividir por 4?
+Quanto é 28 a dividir por 7?
+Quanto é 3 a dividir por 3?
+Quanto é 3 vezes 10?
+Quanto é 3 vezes 11?
+Quanto é 3 vezes 12?
+Quanto é 3 vezes 13?
+Quanto é 3 vezes 14?
+Quanto é 3 vezes 15?
+Quanto é 3 vezes 16?
+Quanto é 3 vezes 17?
+Quanto é 3 vezes 18?
+Quanto é 3 vezes 19?
+Quanto é 3 vezes 1?
+Quanto é 3 vezes 20?
+Quanto é 3 vezes 21?
+Quanto é 3 vezes 22?
+Quanto é 3 vezes 23?
+Quanto é 3 vezes 24?
+Quanto é 3 vezes 25?
+Quanto é 3 vezes 26?
+Quanto é 3 vezes 27?
+Quanto é 3 vezes 28?
+Quanto é 3 vezes 29?
+Quanto é 3 vezes 2?
+Quanto é 3 vezes 30?
+Quanto é 3 vezes 3?
+Quanto é 3 vezes 4?
+Quanto é 3 vezes 5?
+Quanto é 3 vezes 6?
+Quanto é 3 vezes 7?
+Quanto é 3 vezes 8?
+Quanto é 3 vezes 9?
+Quanto é 30 a dividir por 10?
+Quanto é 30 a dividir por 2?
+Quanto é 30 a dividir por 3?
+Quanto é 30 a dividir por 5?
+Quanto é 30 a dividir por 6?
+Quanto é 32 a dividir por 2?
+Quanto é 32 a dividir por 4?
+Quanto é 32 a dividir por 8?
+Quanto é 33 a dividir por 3?
+Quanto é 34 a dividir por 2?
+Quanto é 35 a dividir por 5?
+Quanto é 35 a dividir por 7?
+Quanto é 36 a dividir por 2?
+Quanto é 36 a dividir por 3?
+Quanto é 36 a dividir por 4?
+Quanto é 36 a dividir por 6?
+Quanto é 36 a dividir por 9?
+Quanto é 38 a dividir por 2?
+Quanto é 39 a dividir por 3?
+Quanto é 4 a dividir por 2?
+Quanto é 4 vezes 10?
+Quanto é 4 vezes 11?
+Quanto é 4 vezes 12?
+Quanto é 4 vezes 13?
+Quanto é 4 vezes 14?
+Quanto é 4 vezes 15?
+Quanto é 4 vezes 16?
+Quanto é 4 vezes 17?
+Quanto é 4 vezes 18?
+Quanto é 4 vezes 19?
+Quanto é 4 vezes 20?
+Quanto é 4 vezes 21?
+Quanto é 4 vezes 22?
+Quanto é 4 vezes 23?
+Quanto é 4 vezes 24?
+Quanto é 4 vezes 2?
+Quanto é 4 vezes 3?
+Quanto é 4 vezes 4?
+Quanto é 4 vezes 5?
+Quanto é 4 vezes 6?
+Quanto é 4 vezes 7?
+Quanto é 4 vezes 8?
+Quanto é 4 vezes 9?
+Quanto é 40 a dividir por 10?
+Quanto é 40 a dividir por 2?
+Quanto é 40 a dividir por 4?
+Quanto é 40 a dividir por 5?
+Quanto é 40 a dividir por 8?
+Quanto é 42 a dividir por 2?
+Quanto é 42 a dividir por 3?
+Quanto é 42 a dividir por 6?
+Quanto é 42 a dividir por 7?
+Quanto é 44 a dividir por 2?
+Quanto é 44 a dividir por 4?
+Quanto é 45 a dividir por 3?
+Quanto é 45 a dividir por 5?
+Quanto é 45 a dividir por 9?
+Quanto é 46 a dividir por 2?
+Quanto é 48 a dividir por 2?
+Quanto é 48 a dividir por 3?
+Quanto é 48 a dividir por 4?
+Quanto é 48 a dividir por 6?
+Quanto é 48 a dividir por 8?
+Quanto é 49 a dividir por 7?
+Quanto é 5 a dividir por 5?
+Quanto é 5 vezes 10?
+Quanto é 5 vezes 11?
+Quanto é 5 vezes 12?
+Quanto é 5 vezes 13?
+Quanto é 5 vezes 14?
+Quanto é 5 vezes 15?
+Quanto é 5 vezes 16?
+Quanto é 5 vezes 17?
+Quanto é 5 vezes 18?
+Quanto é 5 vezes 19?
+Quanto é 5 vezes 20?
+Quanto é 5 vezes 2?
+Quanto é 5 vezes 3?
+Quanto é 5 vezes 4?
+Quanto é 5 vezes 5?
+Quanto é 5 vezes 6?
+Quanto é 5 vezes 7?
+Quanto é 5 vezes 8?
+Quanto é 5 vezes 9?
+Quanto é 50 a dividir por 10?
+Quanto é 50 a dividir por 2?
+Quanto é 50 a dividir por 5?
+Quanto é 51 a dividir por 3?
+Quanto é 52 a dividir por 2?
+Quanto é 52 a dividir por 4?
+Quanto é 54 a dividir por 2?
+Quanto é 54 a dividir por 3?
+Quanto é 54 a dividir por 6?
+Quanto é 54 a dividir por 9?
+Quanto é 55 a dividir por 5?
+Quanto é 56 a dividir por 2?
+Quanto é 56 a dividir por 4?
+Quanto é 56 a dividir por 7?
+Quanto é 56 a dividir por 8?
+Quanto é 57 a dividir por 3?
+Quanto é 58 a dividir por 2?
+Quanto é 6 a dividir por 2?
+Quanto é 6 a dividir por 3?
+Quanto é 6 vezes 10?
+Quanto é 6 vezes 11?
+Quanto é 6 vezes 12?
+Quanto é 6 vezes 13?
+Quanto é 6 vezes 14?
+Quanto é 6 vezes 15?
+Quanto é 6 vezes 16?
+Quanto é 6 vezes 17?
+Quanto é 6 vezes 2?
+Quanto é 6 vezes 3?
+Quanto é 6 vezes 4?
+Quanto é 6 vezes 5?
+Quanto é 6 vezes 6?
+Quanto é 6 vezes 7?
+Quanto é 6 vezes 8?
+Quanto é 6 vezes 9?
+Quanto é 60 a dividir por 10?
+Quanto é 60 a dividir por 2?
+Quanto é 60 a dividir por 3?
+Quanto é 60 a dividir por 4?
+Quanto é 60 a dividir por 5?
+Quanto é 60 a dividir por 6?
+Quanto é 62 a dividir por 2?
+Quanto é 63 a dividir por 3?
+Quanto é 63 a dividir por 7?
+Quanto é 63 a dividir por 9?
+Quanto é 64 a dividir por 2?
+Quanto é 64 a dividir por 4?
+Quanto é 64 a dividir por 8?
+Quanto é 65 a dividir por 5?
+Quanto é 66 a dividir por 2?
+Quanto é 66 a dividir por 3?
+Quanto é 66 a dividir por 6?
+Quanto é 68 a dividir por 2?
+Quanto é 68 a dividir por 4?
+Quanto é 69 a dividir por 3?
+Quanto é 7 vezes 10?
+Quanto é 7 vezes 11?
+Quanto é 7 vezes 12?
+Quanto é 7 vezes 13?
+Quanto é 7 vezes 14?
+Quanto é 7 vezes 15?
+Quanto é 7 vezes 1?
+Quanto é 7 vezes 2?
+Quanto é 7 vezes 3?
+Quanto é 7 vezes 4?
+Quanto é 7 vezes 5?
+Quanto é 7 vezes 6?
+Quanto é 7 vezes 7?
+Quanto é 7 vezes 8?
+Quanto é 7 vezes 9?
+Quanto é 70 a dividir por 10?
+Quanto é 70 a dividir por 2?
+Quanto é 70 a dividir por 5?
+Quanto é 70 a dividir por 7?
+Quanto é 72 a dividir por 2?
+Quanto é 72 a dividir por 3?
+Quanto é 72 a dividir por 4?
+Quanto é 72 a dividir por 6?
+Quanto é 72 a dividir por 8?
+Quanto é 72 a dividir por 9?
+Quanto é 74 a dividir por 2?
+Quanto é 75 a dividir por 3?
+Quanto é 75 a dividir por 5?
+Quanto é 76 a dividir por 2?
+Quanto é 76 a dividir por 4?
+Quanto é 77 a dividir por 7?
+Quanto é 78 a dividir por 2?
+Quanto é 78 a dividir por 3?
+Quanto é 78 a dividir por 6?
+Quanto é 8 a dividir por 2?
+Quanto é 8 a dividir por 4?
+Quanto é 8 vezes 10?
+Quanto é 8 vezes 11?
+Quanto é 8 vezes 12?
+Quanto é 8 vezes 13?
+Quanto é 8 vezes 2?
+Quanto é 8 vezes 3?
+Quanto é 8 vezes 4?
+Quanto é 8 vezes 5?
+Quanto é 8 vezes 6?
+Quanto é 8 vezes 7?
+Quanto é 8 vezes 8?
+Quanto é 8 vezes 9?
+Quanto é 80 a dividir por 10?
+Quanto é 80 a dividir por 2?
+Quanto é 80 a dividir por 4?
+Quanto é 80 a dividir por 5?
+Quanto é 80 a dividir por 8?
+Quanto é 81 a dividir por 3?
+Quanto é 81 a dividir por 9?
+Quanto é 82 a dividir por 2?
+Quanto é 84 a dividir por 2?
+Quanto é 84 a dividir por 3?
+Quanto é 84 a dividir por 4?
+Quanto é 84 a dividir por 6?
+Quanto é 84 a dividir por 7?
+Quanto é 85 a dividir por 5?
+Quanto é 86 a dividir por 2?
+Quanto é 87 a dividir por 3?
+Quanto é 88 a dividir por 2?
+Quanto é 88 a dividir por 4?
+Quanto é 88 a dividir por 8?
+Quanto é 9 a dividir por 3?
+Quanto é 9 vezes 10?
+Quanto é 9 vezes 11?
+Quanto é 9 vezes 12?
+Quanto é 9 vezes 1?
+Quanto é 9 vezes 2?
+Quanto é 9 vezes 3?
+Quanto é 9 vezes 4?
+Quanto é 9 vezes 5?
+Quanto é 9 vezes 6?
+Quanto é 9 vezes 7?
+Quanto é 9 vezes 8?
+Quanto é 9 vezes 9?
+Quanto é 90 a dividir por 10?
+Quanto é 90 a dividir por 2?
+Quanto é 90 a dividir por 3?
+Quanto é 90 a dividir por 5?
+Quanto é 90 a dividir por 6?
+Quanto é 90 a dividir por 9?
+Quanto é 91 a dividir por 7?
+Quanto é 92 a dividir por 2?
+Quanto é 92 a dividir por 4?
+Quanto é 93 a dividir por 3?
+Quanto é 94 a dividir por 2?
+Quanto é 95 a dividir por 5?
+Quanto é 96 a dividir por 2?
+Quanto é 96 a dividir por 3?
+Quanto é 96 a dividir por 4?
+Quanto é 96 a dividir por 6?
+Quanto é 96 a dividir por 8?
+Quanto é 98 a dividir por 2?
+Quanto é 98 a dividir por 7?
+Quanto é 99 a dividir por 3?
+Quanto é 99 a dividir por 9?
+Quantos ficam em cada grupo?
+Quantos pontos são?
+Quase! Está certo, mas ainda dá para simplificar mais.
+Reparte tudo em grupos iguais.
+Reparte tudo em partes iguais, para saberes quanto vale cada parte.
+Reparte tudo em partes iguais.
+Somar o mesmo número aos dois termos não dá uma fração equivalente.
+Somaste também os denominadores.
+Subtraíste também os denominadores.
+Tens 1 pedaço e juntas 1. Com quantos ficas?
+Tens 1 pedaço e juntas 10. Com quantos ficas?
+Tens 1 pedaço e juntas 11. Com quantos ficas?
+Tens 1 pedaço e juntas 2. Com quantos ficas?
+Tens 1 pedaço e juntas 3. Com quantos ficas?
+Tens 1 pedaço e juntas 4. Com quantos ficas?
+Tens 1 pedaço e juntas 5. Com quantos ficas?
+Tens 1 pedaço e juntas 6. Com quantos ficas?
+Tens 1 pedaço e juntas 7. Com quantos ficas?
+Tens 1 pedaço e juntas 8. Com quantos ficas?
+Tens 1 pedaço e juntas 9. Com quantos ficas?
+Tens 10 pedaços e juntas 1. Com quantos ficas?
+Tens 10 pedaços e juntas 10. Com quantos ficas?
+Tens 10 pedaços e juntas 11. Com quantos ficas?
+Tens 10 pedaços e juntas 2. Com quantos ficas?
+Tens 10 pedaços e juntas 3. Com quantos ficas?
+Tens 10 pedaços e juntas 4. Com quantos ficas?
+Tens 10 pedaços e juntas 5. Com quantos ficas?
+Tens 10 pedaços e juntas 6. Com quantos ficas?
+Tens 10 pedaços e juntas 7. Com quantos ficas?
+Tens 10 pedaços e juntas 8. Com quantos ficas?
+Tens 10 pedaços e juntas 9. Com quantos ficas?
+Tens 10 pedaços e tiras 1. Com quantos ficas?
+Tens 10 pedaços e tiras 2. Com quantos ficas?
+Tens 10 pedaços e tiras 3. Com quantos ficas?
+Tens 10 pedaços e tiras 4. Com quantos ficas?
+Tens 10 pedaços e tiras 5. Com quantos ficas?
+Tens 10 pedaços e tiras 6. Com quantos ficas?
+Tens 10 pedaços e tiras 7. Com quantos ficas?
+Tens 10 pedaços e tiras 8. Com quantos ficas?
+Tens 10 pedaços e tiras 9. Com quantos ficas?
+Tens 11 pedaços e juntas 1. Com quantos ficas?
+Tens 11 pedaços e juntas 10. Com quantos ficas?
+Tens 11 pedaços e juntas 11. Com quantos ficas?
+Tens 11 pedaços e juntas 2. Com quantos ficas?
+Tens 11 pedaços e juntas 3. Com quantos ficas?
+Tens 11 pedaços e juntas 4. Com quantos ficas?
+Tens 11 pedaços e juntas 5. Com quantos ficas?
+Tens 11 pedaços e juntas 6. Com quantos ficas?
+Tens 11 pedaços e juntas 7. Com quantos ficas?
+Tens 11 pedaços e juntas 8. Com quantos ficas?
+Tens 11 pedaços e juntas 9. Com quantos ficas?
+Tens 11 pedaços e tiras 1. Com quantos ficas?
+Tens 11 pedaços e tiras 10. Com quantos ficas?
+Tens 11 pedaços e tiras 2. Com quantos ficas?
+Tens 11 pedaços e tiras 3. Com quantos ficas?
+Tens 11 pedaços e tiras 4. Com quantos ficas?
+Tens 11 pedaços e tiras 5. Com quantos ficas?
+Tens 11 pedaços e tiras 6. Com quantos ficas?
+Tens 11 pedaços e tiras 7. Com quantos ficas?
+Tens 11 pedaços e tiras 8. Com quantos ficas?
+Tens 11 pedaços e tiras 9. Com quantos ficas?
+Tens 12 pedaços e juntas 1. Com quantos ficas?
+Tens 12 pedaços e juntas 10. Com quantos ficas?
+Tens 12 pedaços e juntas 11. Com quantos ficas?
+Tens 12 pedaços e juntas 2. Com quantos ficas?
+Tens 12 pedaços e juntas 3. Com quantos ficas?
+Tens 12 pedaços e juntas 4. Com quantos ficas?
+Tens 12 pedaços e juntas 5. Com quantos ficas?
+Tens 12 pedaços e juntas 6. Com quantos ficas?
+Tens 12 pedaços e juntas 7. Com quantos ficas?
+Tens 12 pedaços e juntas 8. Com quantos ficas?
+Tens 12 pedaços e juntas 9. Com quantos ficas?
+Tens 12 pedaços e tiras 1. Com quantos ficas?
+Tens 12 pedaços e tiras 10. Com quantos ficas?
+Tens 12 pedaços e tiras 11. Com quantos ficas?
+Tens 12 pedaços e tiras 2. Com quantos ficas?
+Tens 12 pedaços e tiras 3. Com quantos ficas?
+Tens 12 pedaços e tiras 4. Com quantos ficas?
+Tens 12 pedaços e tiras 5. Com quantos ficas?
+Tens 12 pedaços e tiras 6. Com quantos ficas?
+Tens 12 pedaços e tiras 7. Com quantos ficas?
+Tens 12 pedaços e tiras 8. Com quantos ficas?
+Tens 12 pedaços e tiras 9. Com quantos ficas?
+Tens 2 pedaços e juntas 1. Com quantos ficas?
+Tens 2 pedaços e juntas 10. Com quantos ficas?
+Tens 2 pedaços e juntas 11. Com quantos ficas?
+Tens 2 pedaços e juntas 2. Com quantos ficas?
+Tens 2 pedaços e juntas 3. Com quantos ficas?
+Tens 2 pedaços e juntas 4. Com quantos ficas?
+Tens 2 pedaços e juntas 5. Com quantos ficas?
+Tens 2 pedaços e juntas 6. Com quantos ficas?
+Tens 2 pedaços e juntas 7. Com quantos ficas?
+Tens 2 pedaços e juntas 8. Com quantos ficas?
+Tens 2 pedaços e juntas 9. Com quantos ficas?
+Tens 2 pedaços e tiras 1. Com quantos ficas?
+Tens 3 pedaços e juntas 1. Com quantos ficas?
+Tens 3 pedaços e juntas 10. Com quantos ficas?
+Tens 3 pedaços e juntas 11. Com quantos ficas?
+Tens 3 pedaços e juntas 2. Com quantos ficas?
+Tens 3 pedaços e juntas 3. Com quantos ficas?
+Tens 3 pedaços e juntas 4. Com quantos ficas?
+Tens 3 pedaços e juntas 5. Com quantos ficas?
+Tens 3 pedaços e juntas 6. Com quantos ficas?
+Tens 3 pedaços e juntas 7. Com quantos ficas?
+Tens 3 pedaços e juntas 8. Com quantos ficas?
+Tens 3 pedaços e juntas 9. Com quantos ficas?
+Tens 3 pedaços e tiras 1. Com quantos ficas?
+Tens 3 pedaços e tiras 2. Com quantos ficas?
+Tens 4 pedaços e juntas 1. Com quantos ficas?
+Tens 4 pedaços e juntas 10. Com quantos ficas?
+Tens 4 pedaços e juntas 11. Com quantos ficas?
+Tens 4 pedaços e juntas 2. Com quantos ficas?
+Tens 4 pedaços e juntas 3. Com quantos ficas?
+Tens 4 pedaços e juntas 4. Com quantos ficas?
+Tens 4 pedaços e juntas 5. Com quantos ficas?
+Tens 4 pedaços e juntas 6. Com quantos ficas?
+Tens 4 pedaços e juntas 7. Com quantos ficas?
+Tens 4 pedaços e juntas 8. Com quantos ficas?
+Tens 4 pedaços e juntas 9. Com quantos ficas?
+Tens 4 pedaços e tiras 1. Com quantos ficas?
+Tens 4 pedaços e tiras 2. Com quantos ficas?
+Tens 4 pedaços e tiras 3. Com quantos ficas?
+Tens 5 pedaços e juntas 1. Com quantos ficas?
+Tens 5 pedaços e juntas 10. Com quantos ficas?
+Tens 5 pedaços e juntas 11. Com quantos ficas?
+Tens 5 pedaços e juntas 2. Com quantos ficas?
+Tens 5 pedaços e juntas 3. Com quantos ficas?
+Tens 5 pedaços e juntas 4. Com quantos ficas?
+Tens 5 pedaços e juntas 5. Com quantos ficas?
+Tens 5 pedaços e juntas 6. Com quantos ficas?
+Tens 5 pedaços e juntas 7. Com quantos ficas?
+Tens 5 pedaços e juntas 8. Com quantos ficas?
+Tens 5 pedaços e juntas 9. Com quantos ficas?
+Tens 5 pedaços e tiras 1. Com quantos ficas?
+Tens 5 pedaços e tiras 2. Com quantos ficas?
+Tens 5 pedaços e tiras 3. Com quantos ficas?
+Tens 5 pedaços e tiras 4. Com quantos ficas?
+Tens 6 pedaços e juntas 1. Com quantos ficas?
+Tens 6 pedaços e juntas 10. Com quantos ficas?
+Tens 6 pedaços e juntas 11. Com quantos ficas?
+Tens 6 pedaços e juntas 2. Com quantos ficas?
+Tens 6 pedaços e juntas 3. Com quantos ficas?
+Tens 6 pedaços e juntas 4. Com quantos ficas?
+Tens 6 pedaços e juntas 5. Com quantos ficas?
+Tens 6 pedaços e juntas 6. Com quantos ficas?
+Tens 6 pedaços e juntas 7. Com quantos ficas?
+Tens 6 pedaços e juntas 8. Com quantos ficas?
+Tens 6 pedaços e juntas 9. Com quantos ficas?
+Tens 6 pedaços e tiras 1. Com quantos ficas?
+Tens 6 pedaços e tiras 2. Com quantos ficas?
+Tens 6 pedaços e tiras 3. Com quantos ficas?
+Tens 6 pedaços e tiras 4. Com quantos ficas?
+Tens 6 pedaços e tiras 5. Com quantos ficas?
+Tens 7 pedaços e juntas 1. Com quantos ficas?
+Tens 7 pedaços e juntas 10. Com quantos ficas?
+Tens 7 pedaços e juntas 11. Com quantos ficas?
+Tens 7 pedaços e juntas 2. Com quantos ficas?
+Tens 7 pedaços e juntas 3. Com quantos ficas?
+Tens 7 pedaços e juntas 4. Com quantos ficas?
+Tens 7 pedaços e juntas 5. Com quantos ficas?
+Tens 7 pedaços e juntas 6. Com quantos ficas?
+Tens 7 pedaços e juntas 7. Com quantos ficas?
+Tens 7 pedaços e juntas 8. Com quantos ficas?
+Tens 7 pedaços e juntas 9. Com quantos ficas?
+Tens 7 pedaços e tiras 1. Com quantos ficas?
+Tens 7 pedaços e tiras 2. Com quantos ficas?
+Tens 7 pedaços e tiras 3. Com quantos ficas?
+Tens 7 pedaços e tiras 4. Com quantos ficas?
+Tens 7 pedaços e tiras 5. Com quantos ficas?
+Tens 7 pedaços e tiras 6. Com quantos ficas?
+Tens 8 pedaços e juntas 1. Com quantos ficas?
+Tens 8 pedaços e juntas 10. Com quantos ficas?
+Tens 8 pedaços e juntas 11. Com quantos ficas?
+Tens 8 pedaços e juntas 2. Com quantos ficas?
+Tens 8 pedaços e juntas 3. Com quantos ficas?
+Tens 8 pedaços e juntas 4. Com quantos ficas?
+Tens 8 pedaços e juntas 5. Com quantos ficas?
+Tens 8 pedaços e juntas 6. Com quantos ficas?
+Tens 8 pedaços e juntas 7. Com quantos ficas?
+Tens 8 pedaços e juntas 8. Com quantos ficas?
+Tens 8 pedaços e juntas 9. Com quantos ficas?
+Tens 8 pedaços e tiras 1. Com quantos ficas?
+Tens 8 pedaços e tiras 2. Com quantos ficas?
+Tens 8 pedaços e tiras 3. Com quantos ficas?
+Tens 8 pedaços e tiras 4. Com quantos ficas?
+Tens 8 pedaços e tiras 5. Com quantos ficas?
+Tens 8 pedaços e tiras 6. Com quantos ficas?
+Tens 8 pedaços e tiras 7. Com quantos ficas?
+Tens 9 pedaços e juntas 1. Com quantos ficas?
+Tens 9 pedaços e juntas 10. Com quantos ficas?
+Tens 9 pedaços e juntas 11. Com quantos ficas?
+Tens 9 pedaços e juntas 2. Com quantos ficas?
+Tens 9 pedaços e juntas 3. Com quantos ficas?
+Tens 9 pedaços e juntas 4. Com quantos ficas?
+Tens 9 pedaços e juntas 5. Com quantos ficas?
+Tens 9 pedaços e juntas 6. Com quantos ficas?
+Tens 9 pedaços e juntas 7. Com quantos ficas?
+Tens 9 pedaços e juntas 8. Com quantos ficas?
+Tens 9 pedaços e juntas 9. Com quantos ficas?
+Tens 9 pedaços e tiras 1. Com quantos ficas?
+Tens 9 pedaços e tiras 2. Com quantos ficas?
+Tens 9 pedaços e tiras 3. Com quantos ficas?
+Tens 9 pedaços e tiras 4. Com quantos ficas?
+Tens 9 pedaços e tiras 5. Com quantos ficas?
+Tens 9 pedaços e tiras 6. Com quantos ficas?
+Tens 9 pedaços e tiras 7. Com quantos ficas?
+Tens 9 pedaços e tiras 8. Com quantos ficas?
+Tens de multiplicar os dois termos pelo mesmo número, não só um.
+Tenta outra vez.
+Tira os pedaços. Com quantos ficas?
+Trocaste o numerador com o denominador.
+Uma das frações fica como está.
+Vamos juntos, passo a passo.
+Vamos mudar só uma das frações, para ficarem com o mesmo número em baixo.
+Vê este exemplo e depois faz igual no teu.
+É esse que fica.

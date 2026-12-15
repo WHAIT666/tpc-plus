@@ -111,6 +111,8 @@ data class AnswerResult(
     val bars: List<FractionBar>? = null,
     /** The first question of the guided conversation, when the exercise has one. */
     val talk: TalkStep? = null,
+    /** Recordings that read the explanation aloud, in order; null when there are none. */
+    val voice: List<String>? = null,
 )
 
 /** One small question of the guided conversation (ADR-027); the answer is a whole number. */
@@ -121,6 +123,7 @@ data class TalkStep(
     val steps: Int,
     /** One sentence per item. */
     val say: List<String>,
+    val voice: List<String>? = null,
 )
 
 @Serializable
@@ -138,6 +141,7 @@ data class StepResult(
     val message: String,
     /** The next question; null after a wrong answer and after the last question. */
     val next: TalkStep? = null,
+    val voice: List<String>? = null,
 )
 
 /** A bar cut into [parts] equal parts: the first [filled] are coloured, and the last [crossed] of those are taken away. */

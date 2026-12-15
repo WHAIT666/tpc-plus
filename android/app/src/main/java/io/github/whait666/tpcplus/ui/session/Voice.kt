@@ -1,91 +1,83 @@
 package io.github.whait666.tpcplus.ui.session
 
 import android.content.Context
-import android.speech.tts.TextToSpeech
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
-import io.github.whait666.tpcplus.data.api.AnswerResult
-import java.util.Locale
+import android.media.MediaPlayer
+import io.github.whait666.tpcplus.data.ApiResult
+import io.github.whait666.tpcplus.data.api.DeviceApi
+import java.io.File
+import java.io.IOException
+import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 
 /**
- * Reads explanations aloud with the tablet's own text-to-speech engine. It
- * is given the text of the explanation and nothing about her.
+ * Keeps recordings on the tablet (ADR-028). A recording never changes, so
+ * each one is downloaded once, and the next time it plays without waiting.
  */
-class Voice(context: Context) {
-    /** False until the engine is ready, and for good when it has no Portuguese. */
-    var available by mutableStateOf(false)
-        private set
-
-    private var tts: TextToSpeech? = null
-
-    init {
-        tts = TextToSpeech(context.applicationContext) { status ->
-            val engine = tts
-            if (status == TextToSpeech.SUCCESS && engine != null) {
-                available = engine.setLanguage(Locale.forLanguageTag("pt-PT")) >= TextToSpeech.LANG_AVAILABLE
-                engine.setSpeechRate(0.9f) // she is working it out while she listens
-            }
+class ClipCache(private val dir: File, private val api: DeviceApi) {
+    /** The file with [clip], or null when it cannot be had now. */
+    suspend fun file(clip: String): File? = withContext(Dispatchers.IO) {
+        // The name comes from the server: nothing but a clip ID becomes a path.
+        if (!ClipId.matches(clip)) return@withContext null
+        val file = File(dir, "$clip.mp3")
+        if (file.length() > 0) return@withContext file
+        val audio = (api.voice(clip) as? ApiResult.Success)?.value ?: return@withContext null
+        try {
+            dir.mkdirs()
+            // Written aside and renamed, so a cut download never looks complete.
+            val part = File.createTempFile(clip, ".part", dir)
+            part.writeBytes(audio)
+            file.takeIf { part.renameTo(it) }
+        } catch (_: IOException) {
+            null // no room: she can still read it
         }
     }
 
-    fun speak(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "explanation")
+    private companion object {
+        val ClipId = Regex("[0-9a-f]{16}")
+    }
+}
+
+/** Plays recordings one after another. A new text cuts off the one before. */
+class Voice(context: Context, api: DeviceApi, private val scope: CoroutineScope) {
+    private val cache = ClipCache(File(context.applicationContext.cacheDir, "voice"), api)
+    private var playing: Job? = null
+
+    fun play(clips: List<String>) {
+        stop()
+        playing = scope.launch {
+            // All of them first: no gaps, and never half an explanation.
+            val files = clips.map { cache.file(it) ?: return@launch }
+            files.forEach { playToEnd(it) }
+        }
     }
 
     fun stop() {
-        tts?.stop()
+        playing?.cancel()
+        playing = null
     }
 
-    fun close() {
-        tts?.shutdown()
-        tts = null
-    }
-}
-
-@Composable
-fun rememberVoice(): Voice {
-    val context = LocalContext.current
-    val voice = remember { Voice(context) }
-    DisposableEffect(voice) { onDispose { voice.close() } }
-    return voice
-}
-
-/** The whole explanation, in the order it is on the screen. */
-internal fun AnswerResult.spoken(): String =
-    (listOfNotNull(message, hint) + steps.orEmpty()).joinToString(" ") { part ->
-        val text = spokenMaths(part).trim()
-        if (text.isEmpty() || text.last() in ".!?:") text else "$text."
-    }
-
-private val Denominators = mapOf(
-    2 to "meio", 3 to "terço", 4 to "quarto", 5 to "quinto", 6 to "sexto",
-    7 to "sétimo", 8 to "oitavo", 9 to "nono", 10 to "décimo", 100 to "centésimo",
-)
-
-private val Fraction = Regex("""(\d+)/(\d+)""")
-private val MissingNumerator = Regex("""\?/(\d+)""")
-
-/** Maths as it is said, not as it is written: an engine may read 5/8 as a date, and skip − and ×. */
-internal fun spokenMaths(text: String): String = text
-    .replace(' ', ' ')
-    .replace(MissingNumerator) { "quanto sobre ${it.groupValues[1]}" }
-    .replace(Fraction) { m ->
-        val numerator = m.groupValues[1]
-        val name = Denominators[m.groupValues[2].toInt()]
-        when {
-            name == null -> "$numerator ${m.groupValues[2]} avos"
-            numerator == "1" -> "1 $name"
-            else -> "$numerator ${name}s"
+    private suspend fun playToEnd(file: File) {
+        val player = MediaPlayer()
+        try {
+            suspendCancellableCoroutine { done ->
+                player.setOnCompletionListener { if (done.isActive) done.resume(Unit) }
+                player.setOnErrorListener { _, _, _ ->
+                    if (done.isActive) done.resume(Unit)
+                    true
+                }
+                player.setDataSource(file.path)
+                player.prepare() // a short local file
+                player.start()
+            }
+        } catch (_: IOException) {
+            file.delete() // unreadable: fetched again next time
+        } finally {
+            player.release()
         }
     }
-    .replace(" ? ", " quanto ")
-    .replace(" × ", " vezes ")
-    .replace(" ÷ ", " a dividir por ")
-    .replace(" − ", " menos ")
-    .replace(" + ", " mais ")
-    .replace(" = ", " é igual a ")
+}

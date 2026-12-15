@@ -4,6 +4,8 @@ import io.github.whait666.tpcplus.data.ApiResult
 import io.github.whait666.tpcplus.data.TokenStore
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
@@ -38,6 +40,9 @@ interface DeviceApi {
 
     /** Answers one question of the guided conversation. */
     suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult>
+
+    /** One recorded sentence, as MP3. */
+    suspend fun voice(clip: String): ApiResult<ByteArray>
 
     /** The newest app release, or null while none has been published. */
     suspend fun latestApp(): ApiResult<AppRelease?>
@@ -85,6 +90,9 @@ class ApiClient(
 
     override suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult> =
         call { answerStep(sessionId, request) }
+
+    override suspend fun voice(clip: String): ApiResult<ByteArray> =
+        call { withContext(Dispatchers.IO) { voice(clip).bytes() } }
 
     override suspend fun latestApp(): ApiResult<AppRelease?> = call {
         val response = latestApp()

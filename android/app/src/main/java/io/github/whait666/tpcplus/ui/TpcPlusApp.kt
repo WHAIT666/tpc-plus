@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
@@ -37,7 +38,7 @@ import io.github.whait666.tpcplus.ui.session.Phase
 import io.github.whait666.tpcplus.ui.session.SessionActions
 import io.github.whait666.tpcplus.ui.session.SessionScreen
 import io.github.whait666.tpcplus.ui.session.SessionViewModel
-import io.github.whait666.tpcplus.ui.session.rememberVoice
+import io.github.whait666.tpcplus.ui.session.Voice
 
 /**
  * The app's root: pairing until the device has a token, then home, and a
@@ -148,12 +149,18 @@ fun TpcPlusApp(container: AppContainer) {
             val homeState by home.state.collectAsStateWithLifecycle()
             val topic = (homeState as? HomeUiState.Ready)?.skills?.find { it.id == skill }
             val unlocks = topic?.takeIf { review == null && level == it.unlockedLevel && level < it.levels.size }?.let { level + 1 }
-            val voice = rememberVoice()
-            // A new explanation or exercise cuts off what is being read.
-            LaunchedEffect(state.index, state.clue, state.talk, state.feedback, state.phase) { voice.stop() }
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            val voice = remember { Voice(context, container.api, scope) }
+            // Silent until she asks to listen. After that each new explanation
+            // is read too, as in a conversation, until the session ends.
+            var listening by rememberSaveable(sessionCount) { mutableStateOf(false) }
+            LaunchedEffect(state.index, state.clue, state.talk, state.feedback, state.phase) {
+                val clips = state.voice
+                if (listening && clips != null) voice.play(clips) else voice.stop()
+            }
             SessionScreen(
                 friend = current.species,
-                onSpeak = if (voice.available) voice::speak else null,
                 unlocks = unlocks,
                 state = state,
                 actions = object : SessionActions {
@@ -165,6 +172,10 @@ fun TpcPlusApp(container: AppContainer) {
                     override fun onSkip() = vm.skip()
                     override fun onTalk() = vm.startTalk()
                     override fun onLeaveTalk() = vm.leaveTalk()
+                    override fun onListen() {
+                        listening = true
+                        state.voice?.let(voice::play)
+                    }
                     override fun onExit() {
                         sessionSkill = null
                         sessionReview = null

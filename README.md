@@ -22,7 +22,7 @@ The app runs on her tablet, talks to an API in the EU and updates itself. Every 
 
 - **A friend to study with.** She chooses one of four original characters, drawn in code with five moods, and names it. The friend greets her, asks each question, cheers right answers with confetti and encourages after mistakes ([devlog](docs/devlog/2026-12-09-m2-kid-friendly-look.md)).
 - **Maths practice from the exact engine.** Sessions of 5 exercises are graded on the server, and answers never reach the tablet ([ADR-022](docs/adr/022-stateless-exercise-references.md)).
-- **She keeps trying, and never gets the answer.** Every mistake brings another explanation: first a clue that names the mistake, then a conversation that solves it with her one small question at a time, then a similar exercise solved. No language model is involved ([ADR-027](docs/adr/027-guided-conversation.md)). It can be read aloud, subtractions are drawn as bars, and there is a board to write on ([ADR-026](docs/adr/026-keep-trying-never-the-answer.md)).
+- **She keeps trying, and never gets the answer.** Every mistake brings another explanation: first a clue that names the mistake, then a conversation that solves it with her one small question at a time, then a similar exercise solved. No language model is involved ([ADR-027](docs/adr/027-guided-conversation.md)). Explanations have a recorded voice ([ADR-028](docs/adr/028-recorded-voice.md)), subtractions are drawn as bars, and there is a board to write on ([ADR-026](docs/adr/026-keep-trying-never-the-answer.md)).
 - **The rules are tested, not hoped for.** 90,000 generated exercises are checked so that no clue or guide contains the answer, and 9,000 so that every worked step ends in the right one.
 - **Levels unlock one by one.** Each topic starts at level 1; 4 of 5 right on the first try open the next. A guess in a few seconds gets "Com calma!", and stars come only from right answers ([ADR-025](docs/adr/025-guided-level-progression.md)).
 - **Her school tests drive practice.** Each test shows a countdown on the home screen, and a review is offered in the last 3 days. A calendar shows the whole term, and her friend reminds her twice a day in the week before a test if she has not practised ([ADR-024](docs/adr/024-test-calendar-drives-practice.md)).
@@ -81,7 +81,7 @@ The features below are designed and documented, and get built milestone by miles
 | p95 latency per session | *M6 — not measured yet* | Production metrics |
 | Average AI cost per session | *M5 — not measured yet* | `ai_usage` table |
 | Generated exercises whose worked steps end with the right answer | **9,000**, 0 failures (3 skills × 3 levels × 1,000 seeds) | `TestStepsEndWithTheAnswer` |
-| Automated tests | **336** backend (Go, incl. subtests) · **129** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
+| Automated tests | **340** backend (Go, incl. subtests) · **130** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
 | She completes 3 sessions alone on different days | **Met on 3 different days**; the quality of those sessions is still under watch ([devlog](docs/devlog/2026-12-13-m2-guided-levels.md)) | Attempt log, `admin report` |
 
 ## Tech stack
@@ -123,7 +123,7 @@ The backend needs only Go (the version in [`backend/go.mod`](backend/go.mod)), n
 
 ```bash
 cd backend
-go test ./...                                   # 336 tests, incl. 90,000 property-checked exercises
+go test ./...                                   # 340 tests, incl. 90,000 property-checked exercises
 go run ./cmd/practice -level 3 -n 5             # a practice session in the terminal
 go run ./cmd/practice -skill mat.fracoes_somar_subtrair -level 2 -seed 42   # replay a session exactly
 ```
