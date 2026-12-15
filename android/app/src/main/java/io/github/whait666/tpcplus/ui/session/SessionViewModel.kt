@@ -42,6 +42,8 @@ data class Talk(
     /** The questions she solved, with her answers: all she needs for the exercise. */
     val solved: List<Pair<String, String>> = emptyList(),
     val finished: Boolean = false,
+    /** Recordings of [message] and the question. */
+    val voice: List<String>? = step.voice,
 ) {
     val question: String get() = step.say.joinToString(" ")
 }
@@ -85,6 +87,14 @@ data class SessionUiState(
     /** Right after one or more misses. */
     val recovered: Int get() = recoveredAt.size
     val almost: Int get() = outcomes.count { it == Outcome.NOT_SIMPLIFIED }
+
+    /** Recordings of what is being explained now, or null when it can only be read. */
+    val voice: List<String>?
+        get() = when {
+            feedback != null -> null
+            talk != null -> talk.voice
+            else -> clue?.voice
+        }?.takeIf { it.isNotEmpty() }
 
     /** The keypad answers the conversation's question, not the exercise. */
     val talking: Boolean get() = talk != null && !talk.finished
@@ -317,9 +327,14 @@ class SessionViewModel(
                                 message = reply.message,
                                 solved = talk.solved + (talk.step.say.last() to answer),
                                 finished = reply.next == null,
+                                voice = when {
+                                    reply.next == null -> reply.voice
+                                    reply.next.voice == null -> null // the praise alone says nothing
+                                    else -> reply.voice.orEmpty() + reply.next.voice
+                                },
                             )
                         } else {
-                            talk.copy(misses = talk.misses + 1, message = reply.message)
+                            talk.copy(misses = talk.misses + 1, message = reply.message, voice = reply.voice)
                         }
                         current.copy(busy = false, input = "", talk = next)
                     }

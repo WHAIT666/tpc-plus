@@ -136,7 +136,6 @@ class ScreenshotTest {
     @Test
     fun clue() = shoot("clue-subtraction") {
         SessionScreen(
-            onSpeak = {},
             state = SessionUiState(
                 phase = Phase.EXERCISE,
                 exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
@@ -148,6 +147,7 @@ class ScreenshotTest {
                     hint = "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços: esse não se subtrai. " +
                         "O 5/8 fica como está. Muda só o 1/4 para ter 8 em baixo, e depois subtrai só os numeradores.",
                     tryAgain = true,
+                    voice = listOf("3f9a01bc5d2e7788"),
                     bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
                 ),
             ),
@@ -169,6 +169,7 @@ class ScreenshotTest {
                     message = "Ainda não. Lê a pista e tenta outra vez!",
                     hint = "Trocaste o numerador com o denominador.",
                     tryAgain = true,
+                    voice = listOf("3f9a01bc5d2e7788"),
                 ),
                 tried = setOf(3),
             ),
@@ -189,12 +190,12 @@ class ScreenshotTest {
     @Config(qualifiers = "w411dp-h1400dp-xxhdpi")
     fun guide() = shoot("clue-guide") {
         SessionScreen(
-            onSpeak = {},
             state = subtraction(
                 AnswerResult(
                     Outcome.WRONG,
                     message = "Estás quase! Vamos juntos, passo a passo.",
                     tryAgain = true,
+                    voice = listOf("3f9a01bc5d2e7788"),
                     steps = listOf(
                         "No 1/4 multiplica por 2 em baixo e em cima: fica 2/8.",
                         "Agora os pedaços são todos do mesmo tamanho. Tens 5 pedaços. Tiras 2. Quantos ficam?",
@@ -212,13 +213,13 @@ class ScreenshotTest {
     @Config(qualifiers = "w411dp-h1400dp-xxhdpi")
     fun example() = shoot("clue-example") {
         SessionScreen(
-            onSpeak = {},
             state = subtraction(
                 AnswerResult(
                     Outcome.WRONG,
                     message = "Não desistas! Vê este exemplo e depois faz igual no teu.",
                     hint = "Calcula: 5/6 − 1/3",
                     tryAgain = true,
+                    voice = listOf("3f9a01bc5d2e7788"),
                     steps = listOf(
                         "Os denominadores são diferentes. Um denominador comum é 6.",
                         "1/3 = 2/6 (multiplica os dois termos por 2).",
@@ -241,6 +242,7 @@ class ScreenshotTest {
         Outcome.WRONG,
         message = "Estás quase! Vamos juntos, passo a passo.",
         tryAgain = true,
+        voice = listOf("3f9a01bc5d2e7788"),
         bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4 = 2/8", 8, 2, 0)),
         talk = TalkStep(1, 4, listOf("Vamos mudar só o 1/4, para ter 8 em baixo.", "Por que número multiplicas o 4 para dar 8?")),
     )
@@ -249,12 +251,11 @@ class ScreenshotTest {
     @Config(qualifiers = "w411dp-h1200dp-xxhdpi")
     fun talk() = shoot("talk") {
         SessionScreen(
-            onSpeak = {},
             state = subtraction(talkClue, misses = 2).copy(
                 drawing = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
                 input = "2",
                 talk = Talk(
-                    TalkStep(3, 4, listOf("Agora os pedaços são todos do mesmo tamanho.", "Tens 5 pedaços e tiras 2. Com quantos ficas?")),
+                    TalkStep(3, 4, listOf("Agora os pedaços são todos do mesmo tamanho.", "Tens 5 pedaços e tiras 2. Com quantos ficas?"), listOf("3f9a01bc5d2e7788")),
                     misses = 1,
                     message = "Ainda não. Desenha 5 pedaços no quadro e risca 2. Conta os que sobraram.",
                     solved = listOf("Por que número multiplicas o 4 para dar 8?" to "2", "Quanto é 1 × 2?" to "2"),
@@ -268,7 +269,6 @@ class ScreenshotTest {
     @Config(qualifiers = "w800dp-h1280dp-xhdpi")
     fun talkFinished() = shoot("talk-finished-tablet") {
         SessionScreen(
-            onSpeak = {},
             state = subtraction(talkClue, misses = 2).copy(
                 drawing = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
                 talk = Talk(
@@ -304,7 +304,7 @@ class ScreenshotTest {
             Snapshot.sendApplyNotifications()
         },
     ) {
-        SessionScreen(state = subtraction(clue = null, misses = 0), actions = NoActions, onSpeak = {})
+        SessionScreen(state = subtraction(clue = null, misses = 0), actions = NoActions)
     }
 
     @Test
@@ -379,6 +379,7 @@ class ScreenshotTest {
         override fun onSkip() = Unit
         override fun onTalk() = Unit
         override fun onLeaveTalk() = Unit
+        override fun onListen() = Unit
         override fun onExit() = Unit
         override fun onAgain() = Unit
     }

@@ -370,6 +370,33 @@ class SessionViewModelTest {
     }
 
     @Test
+    fun theVoiceFollowsWhatIsOnScreen() = runTest(dispatcher) {
+        val api = talkingApi()
+        api.grade = { ApiResult.Success(clue.copy(voice = listOf("clue"), talk = first.copy(voice = listOf("q1")))) }
+        api.talkReply = { sent ->
+            ApiResult.Success(
+                when {
+                    sent.answer != "2" -> StepResult(false, "Ainda não.", voice = listOf("help"))
+                    sent.step == 1 -> StepResult(true, "Boa!", second.copy(voice = listOf("q2")), voice = listOf("praise"))
+                    else -> StepResult(true, "Conseguiste!", voice = listOf("done"))
+                },
+            )
+        }
+        val vm = started(api)
+        assertNull(vm.state.value.voice)
+        vm.type("9/9"); vm.submit(); advanceUntilIdle()
+        assertEquals(listOf("clue"), vm.state.value.voice)
+        vm.startTalk()
+        assertEquals(listOf("q1"), vm.state.value.voice)
+        vm.type("7"); vm.submit(); advanceUntilIdle()
+        assertEquals(listOf("help"), vm.state.value.voice)
+        vm.type("2"); vm.submit(); advanceUntilIdle()
+        assertEquals(listOf("praise", "q2"), vm.state.value.voice)
+        vm.type("2"); vm.submit(); advanceUntilIdle()
+        assertEquals(listOf("done"), vm.state.value.voice)
+    }
+
+    @Test
     fun losingTheConnectionInTheConversationRepeatsTheStep() = runTest(dispatcher) {
         val api = talkingApi()
         val vm = started(api)

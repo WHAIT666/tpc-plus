@@ -95,6 +95,9 @@ interface SessionActions {
 
     fun onLeaveTalk()
 
+    /** Plays the recording of the explanation on screen. */
+    fun onListen()
+
     fun onExit()
 
     fun onAgain()
@@ -125,8 +128,6 @@ fun SessionScreen(
     friend: Species = Species.FOX,
     /** The level this session would open with enough right answers, or null when none. */
     unlocks: Int? = null,
-    /** Reads a text aloud, or null when the tablet has no Portuguese voice. */
-    onSpeak: ((String) -> Unit)? = null,
 ) {
     BackHandler(onBack = actions::onExit)
     GradientScreen {
@@ -150,7 +151,7 @@ fun SessionScreen(
                     Spacer(Modifier.height(20.dp))
                     PillButton(stringResource(R.string.session_back), Grape, onClick = actions::onExit)
                 }
-                Phase.EXERCISE -> ExerciseContent(state, actions, friend, onSpeak)
+                Phase.EXERCISE -> ExerciseContent(state, actions, friend)
                 Phase.SUMMARY -> SummaryContent(state, actions, friend, unlocks)
             }
         }
@@ -175,12 +176,7 @@ private fun Centered(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun ColumnScope.ExerciseContent(
-    state: SessionUiState,
-    actions: SessionActions,
-    friend: Species,
-    onSpeak: ((String) -> Unit)?,
-) {
+private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionActions, friend: Species) {
     val exercise = state.exercise ?: return
     // Stays open from one exercise to the next; the drawing starts clean.
     var boardOpen by rememberSaveable { mutableStateOf(false) }
@@ -239,11 +235,13 @@ private fun ColumnScope.ExerciseContent(
         }
 
         if (state.clue != null && state.feedback == null) {
+            // Without a recording there is nothing to listen to, and no button.
+            val onListen = if (state.voice != null) actions::onListen else null
             if (state.talk != null) {
                 // Not the clue's own drawing: "1/4 = 2/8" would answer the questions.
-                TalkPanel(state.talk, state.drawing, actions::onLeaveTalk, onSpeak)
+                TalkPanel(state.talk, state.drawing, actions::onLeaveTalk, onListen)
             } else {
-                CluePanel(state.clue, state.rushed, actions::onTalk, onSpeak)
+                CluePanel(state.clue, state.rushed, actions::onTalk, onListen)
             }
         }
         if (boardOpen && state.feedback == null) key(state.index) { DrawingBoard() }
@@ -411,7 +409,7 @@ private fun Options(exercise: Exercise, busy: Boolean, tried: Set<Int>, onChoose
 
 /** After a miss: another explanation, above the keypad she answers with again. It never has the answer. */
 @Composable
-private fun CluePanel(clue: AnswerResult, rushed: Boolean, onTalk: () -> Unit, onSpeak: ((String) -> Unit)?) {
+private fun CluePanel(clue: AnswerResult, rushed: Boolean, onTalk: () -> Unit, onListen: (() -> Unit)?) {
     if (rushed) Hint(stringResource(R.string.session_calm), Modifier.testTag("calm"))
     val shape = RoundedCornerShape(28.dp)
     Column(
@@ -428,9 +426,9 @@ private fun CluePanel(clue: AnswerResult, rushed: Boolean, onTalk: () -> Unit, o
         clue.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = Ink) }
         clue.bars?.let { FractionBars(it) }
         clue.steps?.takeIf { it.isNotEmpty() }?.let { Steps(it, title = null) }
-        if (onSpeak != null) {
+        if (onListen != null) {
             ChunkyButton(
-                onClick = { onSpeak(clue.spoken()) },
+                onClick = onListen,
                 color = Sky,
                 depth = 4.dp,
                 modifier = Modifier
@@ -457,7 +455,7 @@ private fun CluePanel(clue: AnswerResult, rushed: Boolean, onTalk: () -> Unit, o
  * on screen while she writes the answer to the exercise.
  */
 @Composable
-private fun TalkPanel(talk: Talk, bars: List<FractionBar>?, onLeave: () -> Unit, onSpeak: ((String) -> Unit)?) {
+private fun TalkPanel(talk: Talk, bars: List<FractionBar>?, onLeave: () -> Unit, onListen: (() -> Unit)?) {
     val shape = RoundedCornerShape(28.dp)
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -506,9 +504,9 @@ private fun TalkPanel(talk: Talk, bars: List<FractionBar>?, onLeave: () -> Unit,
                 Text(talk.question, style = MaterialTheme.typography.titleLarge, color = Ink, modifier = Modifier.testTag("talk_question"))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                if (onSpeak != null) {
+                if (onListen != null) {
                     ChunkyButton(
-                        onClick = { onSpeak(spokenMaths(talk.question)) },
+                        onClick = onListen,
                         color = Sky,
                         depth = 3.dp,
                         contentPadding = 14.dp,
@@ -737,6 +735,7 @@ private object PreviewActions : SessionActions {
     override fun onSkip() = Unit
     override fun onTalk() = Unit
     override fun onLeaveTalk() = Unit
+    override fun onListen() = Unit
     override fun onExit() = Unit
     override fun onAgain() = Unit
 }

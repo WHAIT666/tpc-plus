@@ -39,6 +39,7 @@
 | server, 2026-12-13 | Fraction levels kept inside the 5th-grade curriculum | Checked against the official documents and her textbook | [devlog](devlog/2026-12-13-m2-curriculum-check.md) |
 | v0.10.0 | She keeps trying and never gets the answer; mistakes explained, drawn and read aloud; a board to write on | Subtractions went wrong in one recognisable way, and a mistake ended the exercise | [ADR-026](adr/026-keep-trying-never-the-answer.md) |
 | v0.11.0 | The second miss opens a conversation: one small question at a time | Small questions teach more than written steps | [ADR-027](adr/027-guided-conversation.md) |
+| v0.12.0 | Recorded explanations instead of the tablet's voice | The tablet's voice sounded like a machine | [ADR-028](adr/028-recorded-voice.md) |
 
 ## Decisions for M2
 

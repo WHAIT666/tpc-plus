@@ -10,6 +10,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 
 	"github.com/oapi-codegen/runtime"
@@ -178,6 +179,9 @@ type AnswerResult struct {
 
 	// TryAgain True when she should answer the same exercise again, with the next `attempt`. Absent otherwise.
 	TryAgain *bool `json:"try_again,omitempty"`
+
+	// Voice The recordings that read this text aloud, in order. Absent when there are none, and the app then offers nothing to listen to.
+	Voice *Voice `json:"voice,omitempty"`
 }
 
 // AnswerResultOutcome defines model for AnswerResult.Outcome.
@@ -360,6 +364,9 @@ type StepResult struct {
 	// Next One question of the guided conversation. Sent with `try_again` for every exercise except choices. The answer is a whole number.
 	Next  *TalkStep `json:"next,omitempty"`
 	Right bool      `json:"right"`
+
+	// Voice The recordings that read this text aloud, in order. Absent when there are none, and the app then offers nothing to listen to.
+	Voice *Voice `json:"voice,omitempty"`
 }
 
 // TalkStep One question of the guided conversation. Sent with `try_again` for every exercise except choices. The answer is a whole number.
@@ -374,6 +381,9 @@ type TalkStep struct {
 
 	// Steps How many questions there are.
 	Steps int `json:"steps"`
+
+	// Voice The recordings that read this text aloud, in order. Absent when there are none, and the app then offers nothing to listen to.
+	Voice *Voice `json:"voice,omitempty"`
 }
 
 // TestId Examples: t_3f9a01bc
@@ -401,6 +411,12 @@ type UpcomingTest struct {
 	// Topics Skills the test covers, listed first on the home screen. May be empty.
 	Topics []SkillId `json:"topics"`
 }
+
+// Voice The recordings that read this text aloud, in order. Absent when there are none, and the app then offers nothing to listen to.
+type Voice = []VoiceClip
+
+// VoiceClip Examples: 3f9a01bc5d2e7788
+type VoiceClip = string
 
 // BadRequest defines model for BadRequest.
 type BadRequest = Error
@@ -458,6 +474,9 @@ type ServerInterface interface {
 	// StartTestReview Start a review session for an upcoming test
 	// (POST /v1/tests/{test_id}/review)
 	StartTestReview(w http.ResponseWriter, r *http.Request, testId TestId)
+	// GetVoice One recorded sentence
+	// (GET /v1/voice/{clip})
+	GetVoice(w http.ResponseWriter, r *http.Request, clip VoiceClip)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -659,6 +678,32 @@ func (siw *ServerInterfaceWrapper) StartTestReview(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// GetVoice operation middleware
+func (siw *ServerInterfaceWrapper) GetVoice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "clip" -------------
+	var clip VoiceClip
+
+	err = runtime.BindStyledParameterWithOptions("simple", "clip", r.PathValue("clip"), &clip, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "clip", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetVoice(w, r, clip)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 type UnescapedCookieParamError struct {
 	ParamName string
 	Err       error
@@ -785,6 +830,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions", wrapper.CreateSession)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/answers", wrapper.SubmitAnswer)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/steps", wrapper.AnswerStep)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/voice/{clip}", wrapper.GetVoice)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests", wrapper.ListTests)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reminder", wrapper.GetReminder)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests/upcoming", wrapper.ListUpcomingTests)
@@ -1416,6 +1462,76 @@ func (response StartTestReview429JSONResponse) VisitStartTestReviewResponse(w ht
 	return err
 }
 
+type GetVoiceRequestObject struct {
+	Clip VoiceClip `json:"clip"`
+}
+
+type GetVoiceResponseObject interface {
+	VisitGetVoiceResponse(w http.ResponseWriter) error
+}
+
+type GetVoice200AudiompegResponse struct {
+	Body          io.Reader
+	ContentLength int64
+}
+
+func (response GetVoice200AudiompegResponse) VisitGetVoiceResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "audio/mpeg")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetVoice401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response GetVoice401JSONResponse) VisitGetVoiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetVoice404JSONResponse Error
+
+func (response GetVoice404JSONResponse) VisitGetVoiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetVoice429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response GetVoice429JSONResponse) VisitGetVoiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 	// GetHealth Liveness check
@@ -1451,6 +1567,9 @@ type StrictServerInterface interface {
 	// StartTestReview Start a review session for an upcoming test
 	// (POST /v1/tests/{test_id}/review)
 	StartTestReview(ctx context.Context, request StartTestReviewRequestObject) (StartTestReviewResponseObject, error)
+	// GetVoice One recorded sentence
+	// (GET /v1/voice/{clip})
+	GetVoice(ctx context.Context, request GetVoiceRequestObject) (GetVoiceResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -1783,6 +1902,32 @@ func (sh *strictHandler) StartTestReview(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(StartTestReviewResponseObject); ok {
 		if err := validResponse.VisitStartTestReviewResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetVoice operation middleware
+func (sh *strictHandler) GetVoice(w http.ResponseWriter, r *http.Request, clip VoiceClip) {
+	var request GetVoiceRequestObject
+
+	request.Clip = clip
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetVoice(ctx, request.(GetVoiceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetVoice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetVoiceResponseObject); ok {
+		if err := validResponse.VisitGetVoiceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

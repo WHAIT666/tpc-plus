@@ -252,6 +252,40 @@ paths:
         "429":
           $ref: "#/components/responses/TooManyRequests"
 
+  /v1/voice/{clip}:
+    get:
+      operationId: getVoice
+      summary: One recorded sentence
+      description: |
+        The app plays the clips listed in `voice`, in order
+        ([ADR-028](../docs/adr/028-recorded-voice.md)). A clip never changes,
+        so the app keeps it.
+      tags: [practice]
+      parameters:
+        - name: clip
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/VoiceClip"
+      responses:
+        "200":
+          description: The recording.
+          content:
+            audio/mpeg:
+              schema:
+                type: string
+                format: binary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such recording.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
   /v1/tests:
     get:
       operationId: listTests
@@ -630,6 +664,19 @@ components:
             $ref: "#/components/schemas/FractionBar"
         talk:
           $ref: "#/components/schemas/TalkStep"
+        voice:
+          $ref: "#/components/schemas/Voice"
+
+    VoiceClip:
+      type: string
+      pattern: "^[0-9a-f]{16}$"
+      examples: ["3f9a01bc5d2e7788"]
+
+    Voice:
+      type: array
+      description: The recordings that read this text aloud, in order. Absent when there are none, and the app then offers nothing to listen to.
+      items:
+        $ref: "#/components/schemas/VoiceClip"
 
     TalkStep:
       type: object
@@ -652,6 +699,8 @@ components:
           items:
             type: string
           examples: [["Agora faz o mesmo em cima.", "Quanto é 1 × 2?"]]
+        voice:
+          $ref: "#/components/schemas/Voice"
 
     StepRequest:
       type: object
@@ -693,6 +742,8 @@ components:
           examples: ["Ainda não. Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?"]
         next:
           $ref: "#/components/schemas/TalkStep"
+        voice:
+          $ref: "#/components/schemas/Voice"
 
     FractionBar:
       type: object

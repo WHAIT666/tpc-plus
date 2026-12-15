@@ -1,5 +1,6 @@
 package io.github.whait666.tpcplus.data.api
 
+import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -38,4 +39,7 @@ interface TpcPlusApi {
 
     @POST("v1/sessions/{session_id}/steps")
     suspend fun answerStep(@Path("session_id") sessionId: String, @Body request: StepRequest): StepResult
+
+    @GET("v1/voice/{clip}")
+    suspend fun voice(@Path("clip") clip: String): ResponseBody
 }

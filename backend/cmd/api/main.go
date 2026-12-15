@@ -32,6 +32,7 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/httpapi"
 	"github.com/WHAIT666/tpc-plus/backend/internal/release"
+	"github.com/WHAIT666/tpc-plus/backend/internal/voice"
 )
 
 func main() {
@@ -85,6 +86,10 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 		return err
 	}
 
+	recordings := voice.NewStore(filepath.Join(dataDir, "voice"))
+	if missing := recordings.Missing(voice.Recorded()); len(missing) > 0 {
+		logger.Warn("recordings missing: some texts cannot be listened to", "missing", len(missing), "first", missing[0])
+	}
 	releases, err := release.Open(filepath.Join(dataDir, "release.json"))
 	if err != nil {
 		return err
@@ -102,7 +107,7 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger), httpapi.WithCalendar(tests, lisbon), httpapi.WithReleases(releases)).Handler(),
+		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger), httpapi.WithCalendar(tests, lisbon), httpapi.WithReleases(releases), httpapi.WithVoice(recordings)).Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

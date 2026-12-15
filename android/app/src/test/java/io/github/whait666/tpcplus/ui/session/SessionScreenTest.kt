@@ -46,6 +46,7 @@ class SessionScreenTest {
         override fun onSkip() { calls += "skip" }
         override fun onTalk() { calls += "talk" }
         override fun onLeaveTalk() { calls += "leave" }
+        override fun onListen() { calls += "listen" }
         override fun onExit() { calls += "exit" }
         override fun onAgain() { calls += "again" }
     }
@@ -177,30 +178,18 @@ class SessionScreenTest {
         compose.onNodeWithTag("bars").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("1/4").assertIsDisplayed()
         compose.onNodeWithTag("next").assertDoesNotExist()
-        compose.onNodeWithTag("speak").assertDoesNotExist() // no voice on this device
+        compose.onNodeWithTag("speak").assertDoesNotExist() // not recorded
         compose.onNodeWithTag("key_3").performScrollTo().performClick()
         compose.onNodeWithTag("skip").performScrollTo().performClick()
         assertEquals(listOf("key:Digit(digit=3)", "skip"), recorder.calls)
     }
 
     @Test
-    fun theExplanationIsReadAloud() {
-        val clue = AnswerResult(
-            Outcome.WRONG,
-            message = "Estás quase!",
-            steps = listOf("No 1/4 multiplica por 2: fica 2/8.", "Tens 5 pedaços. Tiras 2. Quantos ficam?"),
-            tryAgain = true,
-        )
-        val said = mutableListOf<String>()
-        compose.setContent {
-            TpcPlusTheme { SessionScreen(exerciseState(AnswerKind.FRACTION).copy(clue = clue), Recorder(), onSpeak = { said += it }) }
-        }
-        compose.onNodeWithTag("steps").performScrollTo().assertIsDisplayed()
+    fun onlyARecordedExplanationCanBeListenedTo() {
+        val clue = AnswerResult(Outcome.WRONG, message = "Estás quase!", tryAgain = true, voice = listOf("3f9a01bc5d2e7788"))
+        val recorder = show(exerciseState(AnswerKind.FRACTION).copy(clue = clue))
         compose.onNodeWithTag("speak").performScrollTo().performClick()
-        assertEquals(
-            listOf("Estás quase! No 1 quarto multiplica por 2: fica 2 oitavos. Tens 5 pedaços. Tiras 2. Quantos ficam?"),
-            said,
-        )
+        assertEquals(listOf("listen"), recorder.calls)
     }
 
     @Test
