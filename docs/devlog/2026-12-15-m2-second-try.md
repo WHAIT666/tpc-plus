@@ -20,7 +20,7 @@ The attempt log explained the second one. Her additions were right, common denom
 - **"Ouvir a explicação"** reads it aloud with the tablet's own voice.
 - **"Quadro"** opens a board to work things out on.
 
-The first version showed the answer after the second miss. It lasted an hour.
+The first version showed the answer after the second miss. It never left the branch.
 
 ## Compatibility
 
