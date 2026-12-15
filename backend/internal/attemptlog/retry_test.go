@@ -11,22 +11,22 @@ func attempt(pos, try int, outcome string) Event {
 	return Event{Time: t0, Device: "d_1", Session: "s1", Position: pos, Ref: "a", Answer: outcome, Outcome: outcome, Try: try}
 }
 
-// A second try is kept next to the first answer, never instead of it, also
+// A later try is kept next to the first answer, never instead of it, also
 // after a restart and when the request is repeated.
-func TestSecondTryKeepsTheFirstAnswer(t *testing.T) {
+func TestRetriesKeepTheFirstAnswer(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "attempts.jsonl")
 	l := open(t, path)
 	if err := l.StartSession(session("s1")); err != nil {
 		t.Fatal(err)
 	}
-	for _, e := range []Event{attempt(1, 0, "wrong"), attempt(1, SecondTry, "correct")} {
+	for _, e := range []Event{attempt(1, 0, "wrong"), attempt(1, 2, "correct")} {
 		if _, recorded, err := l.RecordAttempt(e); err != nil || !recorded {
 			t.Fatalf("RecordAttempt(try %d) = %v, %v; want recorded", e.Try, recorded, err)
 		}
 	}
-	final, recorded, err := l.RecordAttempt(attempt(1, SecondTry, "wrong"))
+	final, recorded, err := l.RecordAttempt(attempt(1, 2, "wrong"))
 	if err != nil || recorded || final.Outcome != "correct" {
-		t.Errorf("repeated second try = %+v, %v, %v; want the recorded one", final, recorded, err)
+		t.Errorf("repeated try = %+v, %v, %v; want the recorded one", final, recorded, err)
 	}
 
 	check := func(l *Log) {
@@ -34,8 +34,8 @@ func TestSecondTryKeepsTheFirstAnswer(t *testing.T) {
 		if e, ok := l.Graded("s1", 1); !ok || e.Outcome != "wrong" {
 			t.Errorf("Graded = %+v, %v; want the first answer", e, ok)
 		}
-		if e, ok := l.Retried("s1", 1); !ok || e.Outcome != "correct" {
-			t.Errorf("Retried = %+v, %v; want the second answer", e, ok)
+		if e, ok := l.Try("s1", 1, 2); !ok || e.Outcome != "correct" {
+			t.Errorf("Try 2 = %+v, %v; want the second answer", e, ok)
 		}
 	}
 	check(l)
@@ -45,7 +45,7 @@ func TestSecondTryKeepsTheFirstAnswer(t *testing.T) {
 	check(open(t, path))
 }
 
-// A log from before second tries, followed by one: old lines are first
+// A log from before there were more tries, followed by one: old lines are first
 // answers, and progress counts first answers only.
 func TestProgressCountsFirstAnswers(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "attempts.jsonl")
@@ -59,14 +59,14 @@ func TestProgressCountsFirstAnswers(t *testing.T) {
 		t.Fatal(err)
 	}
 	l := open(t, path)
-	for _, e := range []Event{attempt(4, SecondTry, "correct"), attempt(5, 0, "wrong")} {
+	for _, e := range []Event{attempt(4, 2, "wrong"), attempt(4, 3, "correct"), attempt(5, 0, "wrong")} {
 		if _, recorded, err := l.RecordAttempt(e); err != nil || !recorded {
 			t.Fatalf("RecordAttempt: %v, %v", recorded, err)
 		}
 	}
 
 	if got := l.Unlocked("d_1", "x", 3, 5, 4); got != 1 {
-		t.Errorf("Unlocked = %d; 3 right at first and 1 on the second try must not pass 4 of 5", got)
+		t.Errorf("Unlocked = %d; 3 right at first and 1 on a later try must not pass 4 of 5", got)
 	}
 	// She left after missing the last one: every exercise has an answer.
 	if got := l.CompletedOn("d_1", t0, time.UTC, 5); got != 1 {

@@ -49,7 +49,7 @@ func TestSubtractionBars(t *testing.T) {
 				t.Fatalf("%q: clue bars %+v", e.Prompt, e.ClueBars)
 			}
 
-			if len(e.StepBars) != level { // level 2 also draws the rewritten fraction
+			if len(e.StepBars) != 3 || len(e.GuideBars) != 2 {
 				t.Fatalf("%q: step bars %+v", e.Prompt, e.StepBars)
 			}
 			last := e.StepBars[len(e.StepBars)-1]

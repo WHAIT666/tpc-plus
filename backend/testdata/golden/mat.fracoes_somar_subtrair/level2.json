@@ -14,6 +14,11 @@
       "Simplifica, dividindo os dois termos por 3: 15/12 = 5/4."
     ],
     "clue": "O 9/12 fica como está. Muda só o 2/4 para ter 12 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 2/4 multiplica por 3 em baixo e em cima: fica 6/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Juntas mais 9. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "11/16",
@@ -35,6 +40,11 @@
       "Subtrai os numeradores: 4 − 3 = 1. Fica 1/6."
     ],
     "clue": "O 4/6 fica como está. Muda só o 1/2 para ter 6 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 1/2 multiplica por 3 em baixo e em cima: fica 3/6.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Tiras 3. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "3/4",
@@ -53,7 +63,24 @@
         "filled": 1
       }
     ],
+    "guide_bars": [
+      {
+        "label": "4/6",
+        "parts": 6,
+        "filled": 4
+      },
+      {
+        "label": "1/2 = 3/6",
+        "parts": 6,
+        "filled": 3
+      }
+    ],
     "step_bars": [
+      {
+        "label": "4/6",
+        "parts": 6,
+        "filled": 4
+      },
       {
         "label": "1/2 = 3/6",
         "parts": 6,
@@ -82,6 +109,11 @@
       "Simplifica, dividindo os dois termos por 6: 6/12 = 1/2."
     ],
     "clue": "O 10/12 fica como está. Muda só o 1/3 para ter 12 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 1/3 multiplica por 4 em baixo e em cima: fica 4/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 10 pedaços. Tiras 4. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1",
@@ -100,7 +132,24 @@
         "filled": 1
       }
     ],
+    "guide_bars": [
+      {
+        "label": "10/12",
+        "parts": 12,
+        "filled": 10
+      },
+      {
+        "label": "1/3 = 4/12",
+        "parts": 12,
+        "filled": 4
+      }
+    ],
     "step_bars": [
+      {
+        "label": "10/12",
+        "parts": 12,
+        "filled": 10
+      },
       {
         "label": "1/3 = 4/12",
         "parts": 12,
@@ -128,6 +177,11 @@
       "Soma os numeradores: 2 + 1 = 3. Fica 3/4."
     ],
     "clue": "O 1/4 fica como está. Muda só o 1/2 para ter 4 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 1/2 multiplica por 2 em baixo e em cima: fica 2/4.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Juntas mais 1. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 4, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1/3",
@@ -150,6 +204,11 @@
       "Simplifica, dividindo os dois termos por 2: 2/12 = 1/6."
     ],
     "clue": "O 11/12 fica como está. Muda só o 3/4 para ter 12 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 3/4 multiplica por 3 em baixo e em cima: fica 9/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 11 pedaços. Tiras 9. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1",
@@ -168,7 +227,24 @@
         "filled": 3
       }
     ],
+    "guide_bars": [
+      {
+        "label": "11/12",
+        "parts": 12,
+        "filled": 11
+      },
+      {
+        "label": "3/4 = 9/12",
+        "parts": 12,
+        "filled": 9
+      }
+    ],
     "step_bars": [
+      {
+        "label": "11/12",
+        "parts": 12,
+        "filled": 11
+      },
       {
         "label": "3/4 = 9/12",
         "parts": 12,
@@ -197,6 +273,11 @@
       "Simplifica, dividindo os dois termos por 3: 12/9 = 4/3."
     ],
     "clue": "O 6/9 fica como está. Muda só o 2/3 para ter 9 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 2/3 multiplica por 3 em baixo e em cima: fica 6/9.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Juntas mais 6. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "2/3",
@@ -218,6 +299,11 @@
       "Soma os numeradores: 6 + 1 = 7. Fica 7/8."
     ],
     "clue": "O 1/8 fica como está. Muda só o 3/4 para ter 8 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 3/4 multiplica por 2 em baixo e em cima: fica 6/8.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Juntas mais 1. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1/3",
@@ -240,6 +326,11 @@
       "Simplifica, dividindo os dois termos por 2: 8/10 = 4/5."
     ],
     "clue": "O 6/10 fica como está. Muda só o 1/5 para ter 10 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 1/5 multiplica por 2 em baixo e em cima: fica 2/10.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Juntas mais 6. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 10, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "7/15",
@@ -262,6 +353,11 @@
       "Simplifica, dividindo os dois termos por 2: 14/12 = 7/6."
     ],
     "clue": "O 10/12 fica como está. Muda só o 1/3 para ter 12 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 1/3 multiplica por 4 em baixo e em cima: fica 4/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Juntas mais 10. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "11/15",
@@ -283,6 +379,11 @@
       "Soma os numeradores: 3 + 1 = 4. Fica 4/9."
     ],
     "clue": "O 1/9 fica como está. Muda só o 1/3 para ter 9 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 1/3 multiplica por 3 em baixo e em cima: fica 3/9.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Juntas mais 1. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1/6",
@@ -305,6 +406,11 @@
       "Simplifica, dividindo os dois termos por 4: 4/8 = 1/2."
     ],
     "clue": "O 6/8 fica como está. Muda só o 1/4 para ter 8 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 1/4 multiplica por 2 em baixo e em cima: fica 2/8.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Tiras 2. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "5/4",
@@ -323,7 +429,24 @@
         "filled": 1
       }
     ],
+    "guide_bars": [
+      {
+        "label": "6/8",
+        "parts": 8,
+        "filled": 6
+      },
+      {
+        "label": "1/4 = 2/8",
+        "parts": 8,
+        "filled": 2
+      }
+    ],
     "step_bars": [
+      {
+        "label": "6/8",
+        "parts": 8,
+        "filled": 6
+      },
       {
         "label": "1/4 = 2/8",
         "parts": 8,
@@ -352,6 +475,11 @@
       "Simplifica, dividindo os dois termos por 2: 2/8 = 1/4."
     ],
     "clue": "O 2/8 fica como está. Muda só o 1/2 para ter 8 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 1/2 multiplica por 4 em baixo e em cima: fica 4/8.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Tiras 2. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1/6",
@@ -370,11 +498,28 @@
         "filled": 2
       }
     ],
+    "guide_bars": [
+      {
+        "label": "1/2 = 4/8",
+        "parts": 8,
+        "filled": 4
+      },
+      {
+        "label": "2/8",
+        "parts": 8,
+        "filled": 2
+      }
+    ],
     "step_bars": [
       {
         "label": "1/2 = 4/8",
         "parts": 8,
         "filled": 4
+      },
+      {
+        "label": "2/8",
+        "parts": 8,
+        "filled": 2
       },
       {
         "label": "4/8 − 2/8 = 2/8",
@@ -398,6 +543,11 @@
       "Subtrai os numeradores: 9 − 2 = 7. Fica 7/12."
     ],
     "clue": "O 2/12 fica como está. Muda só o 3/4 para ter 12 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 3/4 multiplica por 3 em baixo e em cima: fica 9/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 9 pedaços. Tiras 2. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1/8",
@@ -416,11 +566,28 @@
         "filled": 2
       }
     ],
+    "guide_bars": [
+      {
+        "label": "3/4 = 9/12",
+        "parts": 12,
+        "filled": 9
+      },
+      {
+        "label": "2/12",
+        "parts": 12,
+        "filled": 2
+      }
+    ],
     "step_bars": [
       {
         "label": "3/4 = 9/12",
         "parts": 12,
         "filled": 9
+      },
+      {
+        "label": "2/12",
+        "parts": 12,
+        "filled": 2
       },
       {
         "label": "9/12 − 2/12 = 7/12",
@@ -445,6 +612,11 @@
       "Simplifica, dividindo os dois termos por 4: 4/12 = 1/3."
     ],
     "clue": "O 5/12 fica como está. Muda só o 3/4 para ter 12 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 3/4 multiplica por 3 em baixo e em cima: fica 9/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 9 pedaços. Tiras 5. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1/4",
@@ -463,11 +635,28 @@
         "filled": 5
       }
     ],
+    "guide_bars": [
+      {
+        "label": "3/4 = 9/12",
+        "parts": 12,
+        "filled": 9
+      },
+      {
+        "label": "5/12",
+        "parts": 12,
+        "filled": 5
+      }
+    ],
     "step_bars": [
       {
         "label": "3/4 = 9/12",
         "parts": 12,
         "filled": 9
+      },
+      {
+        "label": "5/12",
+        "parts": 12,
+        "filled": 5
       },
       {
         "label": "9/12 − 5/12 = 4/12",
@@ -492,6 +681,11 @@
       "Simplifica, dividindo os dois termos por 6: 6/12 = 1/2."
     ],
     "clue": "O 2/12 fica como está. Muda só o 2/6 para ter 12 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 2/6 multiplica por 2 em baixo e em cima: fica 4/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Juntas mais 2. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "2/9",
@@ -514,6 +708,11 @@
       "Simplifica, dividindo os dois termos por 2: 2/6 = 1/3."
     ],
     "clue": "O 1/6 fica como está. Muda só o 1/2 para ter 6 em baixo, e depois subtrai só os numeradores.",
+    "guide": [
+      "No 1/2 multiplica por 3 em baixo e em cima: fica 3/6.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Tiras 1. Quantos ficam?",
+      "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "0",
@@ -532,11 +731,28 @@
         "filled": 1
       }
     ],
+    "guide_bars": [
+      {
+        "label": "1/2 = 3/6",
+        "parts": 6,
+        "filled": 3
+      },
+      {
+        "label": "1/6",
+        "parts": 6,
+        "filled": 1
+      }
+    ],
     "step_bars": [
       {
         "label": "1/2 = 3/6",
         "parts": 6,
         "filled": 3
+      },
+      {
+        "label": "1/6",
+        "parts": 6,
+        "filled": 1
       },
       {
         "label": "3/6 − 1/6 = 2/6",
@@ -561,6 +777,11 @@
       "Simplifica, dividindo os dois termos por 3: 6/9 = 2/3."
     ],
     "clue": "O 3/9 fica como está. Muda só o 1/3 para ter 9 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 1/3 multiplica por 3 em baixo e em cima: fica 3/9.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Juntas mais 3. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "1/3",
@@ -582,6 +803,11 @@
       "Soma os numeradores: 3 + 4 = 7. Fica 7/6."
     ],
     "clue": "O 4/6 fica como está. Muda só o 1/2 para ter 6 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 1/2 multiplica por 3 em baixo e em cima: fica 3/6.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Juntas mais 4. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "5/8",
@@ -604,6 +830,11 @@
       "Simplifica, dividindo os dois termos por 5: 15/10 = 3/2."
     ],
     "clue": "O 9/10 fica como está. Muda só o 3/5 para ter 10 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 3/5 multiplica por 2 em baixo e em cima: fica 6/10.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 9 pedaços. Juntas mais 6. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 10, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "4/5",
@@ -626,6 +857,11 @@
       "Simplifica, dividindo os dois termos por 6: 18/12 = 3/2."
     ],
     "clue": "O 10/12 fica como está. Muda só o 2/3 para ter 12 em baixo, e depois soma só os numeradores.",
+    "guide": [
+      "No 2/3 multiplica por 4 em baixo e em cima: fica 8/12.",
+      "Agora os pedaços são todos do mesmo tamanho. Tens 8 pedaços. Juntas mais 10. Com quantos ficas?",
+      "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
     "mistakes": [
       {
         "answer": "4/5",

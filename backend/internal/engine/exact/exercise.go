@@ -42,22 +42,28 @@ type Exercise struct {
 	// so adding or rewording them does not need a version bump.
 	Steps []string `json:"steps,omitempty"`
 
-	// Clue says how to start, shown after a first wrong answer so she can
-	// try again (ADR-026). It must never give the result away, not even an
+	// Clue says how to start, shown after a first wrong answer (ADR-026).
+	// It must never give the result away, not even an
 	// intermediate one: it holds no "=" and no number that is not already
 	// in the prompt. Like Steps, rewording it needs no version bump.
 	Clue string `json:"clue,omitempty"`
+
+	// Guide goes further than Clue, for the second wrong answer: it works
+	// out everything except the last operation, which it leaves as a
+	// question. It never states the answer.
+	Guide []string `json:"guide,omitempty"`
 
 	// Mistakes are the wrong answers that known misconceptions lead to, so
 	// feedback on a typed answer can name the mistake, as it does for the
 	// options of a choice. None of them equals Answer.
 	Mistakes []Mistake `json:"mistakes,omitempty"`
 
-	// ClueBars draw the fractions of the prompt next to the clue, and
-	// StepBars draw the solution next to the steps. Like Steps, they
-	// explain the exercise and never change it.
-	ClueBars []Bar `json:"clue_bars,omitempty"`
-	StepBars []Bar `json:"step_bars,omitempty"`
+	// ClueBars, GuideBars and StepBars draw what Clue, Guide and Steps say.
+	// Only StepBars show the result. Like Steps, they explain the exercise
+	// and never change it.
+	ClueBars  []Bar `json:"clue_bars,omitempty"`
+	GuideBars []Bar `json:"guide_bars,omitempty"`
+	StepBars  []Bar `json:"step_bars,omitempty"`
 }
 
 // Mistake is a wrong typed answer and the misconception it comes from.

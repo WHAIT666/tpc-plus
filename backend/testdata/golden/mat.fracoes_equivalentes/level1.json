@@ -13,6 +13,11 @@
       "Por isso, 9/10 = 18/20 e o número que falta é 18."
     ],
     "clue": "Descobre por que número se multiplica o 10 para dar 20. Depois faz o mesmo ao 9.",
+    "guide": [
+      "Pensa na tabuada do 10: 10 × ? = 20.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 9. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -33,7 +38,12 @@
       "Faz o mesmo ao numerador: 1 × 2 = 2.",
       "Por isso, 1/2 = 2/4 e o número que falta é 2."
     ],
-    "clue": "Descobre por que número se multiplica o 2 para dar 4. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 2 para dar 4. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 2: 2 × ? = 4.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -49,6 +59,11 @@
       "Por isso, 2/3 = 8/12 e o número que falta é 8."
     ],
     "clue": "Descobre por que número se multiplica o 3 para dar 12. Depois faz o mesmo ao 2.",
+    "guide": [
+      "Pensa na tabuada do 3: 3 × ? = 12.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 2. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "4",
@@ -70,6 +85,11 @@
       "Por isso, 7/8 = 35/40 e o número que falta é 35."
     ],
     "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 7.",
+    "guide": [
+      "Pensa na tabuada do 8: 8 × ? = 40.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 7. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "5",
@@ -91,6 +111,11 @@
       "Por isso, 4/9 = 20/45 e o número que falta é 20."
     ],
     "clue": "Descobre por que número se multiplica o 9 para dar 45. Depois faz o mesmo ao 4.",
+    "guide": [
+      "Pensa na tabuada do 9: 9 × ? = 45.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 4. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "5",
@@ -111,7 +136,12 @@
       "Faz o mesmo ao numerador: 1 × 2 = 2.",
       "Por isso, 1/5 = 2/10 e o número que falta é 2."
     ],
-    "clue": "Descobre por que número se multiplica o 5 para dar 10. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 5 para dar 10. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 5: 5 × ? = 10.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -127,6 +157,11 @@
       "Por isso, 5/7 = 25/35 e o número que falta é 25."
     ],
     "clue": "Descobre por que número se multiplica o 7 para dar 35. Depois faz o mesmo ao 5.",
+    "guide": [
+      "Pensa na tabuada do 7: 7 × ? = 35.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 5. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "5",
@@ -147,7 +182,12 @@
       "Faz o mesmo ao numerador: 1 × 2 = 2.",
       "Por isso, 1/4 = 2/8 e o número que falta é 2."
     ],
-    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 4: 4 × ? = 8.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -163,6 +203,11 @@
       "Por isso, 3/4 = 6/8 e o número que falta é 6."
     ],
     "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3.",
+    "guide": [
+      "Pensa na tabuada do 4: 4 × ? = 8.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 3. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -184,6 +229,11 @@
       "Por isso, 3/4 = 6/8 e o número que falta é 6."
     ],
     "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3.",
+    "guide": [
+      "Pensa na tabuada do 4: 4 × ? = 8.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 3. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -205,6 +255,11 @@
       "Por isso, 3/10 = 15/50 e o número que falta é 15."
     ],
     "clue": "Descobre por que número se multiplica o 10 para dar 50. Depois faz o mesmo ao 3.",
+    "guide": [
+      "Pensa na tabuada do 10: 10 × ? = 50.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 3. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "5",
@@ -226,6 +281,11 @@
       "Por isso, 4/5 = 12/15 e o número que falta é 12."
     ],
     "clue": "Descobre por que número se multiplica o 5 para dar 15. Depois faz o mesmo ao 4.",
+    "guide": [
+      "Pensa na tabuada do 5: 5 × ? = 15.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 4. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "3",
@@ -246,7 +306,12 @@
       "Faz o mesmo ao numerador: 1 × 5 = 5.",
       "Por isso, 1/2 = 5/10 e o número que falta é 5."
     ],
-    "clue": "Descobre por que número se multiplica o 2 para dar 10. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 2 para dar 10. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 2: 2 × ? = 10.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -262,6 +327,11 @@
       "Por isso, 5/7 = 10/14 e o número que falta é 10."
     ],
     "clue": "Descobre por que número se multiplica o 7 para dar 14. Depois faz o mesmo ao 5.",
+    "guide": [
+      "Pensa na tabuada do 7: 7 × ? = 14.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 5. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -282,7 +352,12 @@
       "Faz o mesmo ao numerador: 1 × 3 = 3.",
       "Por isso, 1/4 = 3/12 e o número que falta é 3."
     ],
-    "clue": "Descobre por que número se multiplica o 4 para dar 12. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 4 para dar 12. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 4: 4 × ? = 12.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -298,6 +373,11 @@
       "Por isso, 5/8 = 25/40 e o número que falta é 25."
     ],
     "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 5.",
+    "guide": [
+      "Pensa na tabuada do 8: 8 × ? = 40.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 5. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "5",
@@ -318,7 +398,12 @@
       "Faz o mesmo ao numerador: 1 × 4 = 4.",
       "Por isso, 1/2 = 4/8 e o número que falta é 4."
     ],
-    "clue": "Descobre por que número se multiplica o 2 para dar 8. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 2 para dar 8. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 2: 2 × ? = 8.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -334,6 +419,11 @@
       "Por isso, 2/7 = 8/28 e o número que falta é 8."
     ],
     "clue": "Descobre por que número se multiplica o 7 para dar 28. Depois faz o mesmo ao 2.",
+    "guide": [
+      "Pensa na tabuada do 7: 7 × ? = 28.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 2. Quanto dá?"
+    ],
     "mistakes": [
       {
         "answer": "4",
@@ -354,7 +444,12 @@
       "Faz o mesmo ao numerador: 1 × 3 = 3.",
       "Por isso, 1/5 = 3/15 e o número que falta é 3."
     ],
-    "clue": "Descobre por que número se multiplica o 5 para dar 15. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 5 para dar 15. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 5: 5 × ? = 15.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -369,6 +464,11 @@
       "Faz o mesmo ao numerador: 1 × 5 = 5.",
       "Por isso, 1/7 = 5/35 e o número que falta é 5."
     ],
-    "clue": "Descobre por que número se multiplica o 7 para dar 35. Depois faz o mesmo ao 1."
+    "clue": "Descobre por que número se multiplica o 7 para dar 35. Depois faz o mesmo ao 1.",
+    "guide": [
+      "Pensa na tabuada do 7: 7 × ? = 35.",
+      "O número que descobriste multiplica também o número de cima.",
+      "Em cima está o 1. Quanto dá?"
+    ]
   }
 ]

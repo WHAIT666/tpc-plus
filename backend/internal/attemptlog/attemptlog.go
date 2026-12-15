@@ -46,17 +46,15 @@ type Event struct {
 	Answer   string `json:"answer,omitempty"`
 	Outcome  string `json:"outcome,omitempty"`
 
-	// Try is 2 for a second try (ADR-026). The first one leaves it out, so
-	// lines written before second tries existed still read as first answers.
+	// Try counts her answers to the same exercise (ADR-026): 2 for the
+	// second, and so on. The first one leaves it out, so lines written
+	// before there were more tries still read as first answers.
 	Try int `json:"try,omitempty"`
 }
 
-// SecondTry is the Event.Try of a second answer to the same exercise.
-const SecondTry = 2
-
-// IsSecondTry reports whether the attempt came after a first wrong answer.
-// Progress (Unlocked, Report.Correct) counts first answers only.
-func (e Event) IsSecondTry() bool { return e.Try == SecondTry }
+// IsRetry reports whether the attempt came after a wrong answer to the same
+// exercise. Progress (Unlocked, Report.Correct) counts first answers only.
+func (e Event) IsRetry() bool { return e.Try > 1 }
 
 // Session is a started session.
 type Session struct {
@@ -73,13 +71,19 @@ type position struct {
 	n       int
 }
 
+// retry is a later answer to the exercise at a position, from try 2.
+type retry struct {
+	position
+	try int
+}
+
 // Log is the attempt log. It is safe for concurrent use.
 type Log struct {
 	mu       sync.Mutex
 	f        *os.File
 	sessions map[string]Session
 	graded   map[position]Event // the first answer for each position
-	retried  map[position]Event // the second one, where there was one
+	retried  map[retry]Event    // the later ones, where there were any
 	skipped  int
 }
 
@@ -87,7 +91,7 @@ type Log struct {
 // appending. Lines that cannot be read (a write cut short by a crash) are
 // skipped and counted; see Skipped.
 func Open(path string) (*Log, error) {
-	l := &Log{sessions: map[string]Session{}, graded: map[position]Event{}, retried: map[position]Event{}}
+	l := &Log{sessions: map[string]Session{}, graded: map[position]Event{}, retried: map[retry]Event{}}
 
 	if err := l.load(path); err != nil {
 		return nil, fmt.Errorf("open attempt log: %w", err)
@@ -134,21 +138,30 @@ func (l *Log) apply(e Event) {
 			Refs: e.Refs, Started: e.Time,
 		}
 	case TypeAttempt:
-		k, answers := position{e.Session, e.Position}, l.answers(e)
-		if _, done := answers[k]; !done {
-			answers[k] = e
+		if _, done := l.recorded(e); done {
+			return // the first answer for a try is the one that counts
+		}
+		k := position{e.Session, e.Position}
+		if e.IsRetry() {
+			l.retried[retry{k, e.Try}] = e
+		} else {
+			l.graded[k] = e
 		}
 	default:
 		l.skipped++
 	}
 }
 
-// answers is the index e belongs to: first answers or second tries.
-func (l *Log) answers(e Event) map[position]Event {
-	if e.IsSecondTry() {
-		return l.retried
+// recorded returns the answer already kept for e's position and try, if
+// there is one.
+func (l *Log) recorded(e Event) (prev Event, ok bool) {
+	k := position{e.Session, e.Position}
+	if e.IsRetry() {
+		prev, ok = l.retried[retry{k, e.Try}]
+	} else {
+		prev, ok = l.graded[k]
 	}
-	return l.graded
+	return prev, ok
 }
 
 // Unlocked returns the highest level of skill this device may start: one
@@ -249,13 +262,12 @@ func (l *Log) Graded(session string, pos int) (Event, bool) {
 	return e, ok
 }
 
-// Retried returns the second graded answer for a session's position, if
+// Try returns the answer given on a try at a session's position, from 1, if
 // there is one.
-func (l *Log) Retried(session string, pos int) (Event, bool) {
+func (l *Log) Try(session string, pos, try int) (Event, bool) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	e, ok := l.retried[position{session, pos}]
-	return e, ok
+	return l.recorded(Event{Session: session, Position: pos, Try: try})
 }
 
 // RecordAttempt stores a graded answer unless that position already has
@@ -265,7 +277,7 @@ func (l *Log) RecordAttempt(e Event) (final Event, recorded bool, err error) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 
-	if prev, done := l.answers(e)[position{e.Session, e.Position}]; done {
+	if prev, done := l.recorded(e); done {
 		return prev, false, nil
 	}
 	e.Type = TypeAttempt

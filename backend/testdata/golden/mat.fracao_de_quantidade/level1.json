@@ -11,7 +11,11 @@
       "Divide 20 por 10: 20 ÷ 10 = 2. Isso é 1/10 de 20.",
       "Por isso, 1/10 de 20 é 2."
     ],
-    "clue": "Reparte 20 em 10 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 20 em 10 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 20 rebuçados para dividir igualmente por 10 amigos.",
+      "Pensa na tabuada do 10: 10 × ? = 20."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -25,7 +29,11 @@
       "Divide 4 por 2: 4 ÷ 2 = 2. Isso é 1/2 de 4.",
       "Por isso, 1/2 de 4 é 2."
     ],
-    "clue": "Reparte 4 em 2 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 4 em 2 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 4 rebuçados para dividir igualmente por 2 amigos.",
+      "Pensa na tabuada do 2: 2 × ? = 4."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -39,7 +47,11 @@
       "Divide 27 por 3: 27 ÷ 3 = 9. Isso é 1/3 de 27.",
       "Por isso, 1/3 de 27 é 9."
     ],
-    "clue": "Reparte 27 em 3 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 27 em 3 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 27 rebuçados para dividir igualmente por 3 amigos.",
+      "Pensa na tabuada do 3: 3 × ? = 27."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -53,7 +65,11 @@
       "Divide 56 por 8: 56 ÷ 8 = 7. Isso é 1/8 de 56.",
       "Por isso, 1/8 de 56 é 7."
     ],
-    "clue": "Reparte 56 em 8 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 56 em 8 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 56 rebuçados para dividir igualmente por 8 amigos.",
+      "Pensa na tabuada do 8: 8 × ? = 56."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -67,7 +83,11 @@
       "Divide 54 por 9: 54 ÷ 9 = 6. Isso é 1/9 de 54.",
       "Por isso, 1/9 de 54 é 6."
     ],
-    "clue": "Reparte 54 em 9 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 54 em 9 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 54 rebuçados para dividir igualmente por 9 amigos.",
+      "Pensa na tabuada do 9: 9 × ? = 54."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -81,7 +101,11 @@
       "Divide 20 por 5: 20 ÷ 5 = 4. Isso é 1/5 de 20.",
       "Por isso, 1/5 de 20 é 4."
     ],
-    "clue": "Reparte 20 em 5 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 20 em 5 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 20 rebuçados para dividir igualmente por 5 amigos.",
+      "Pensa na tabuada do 5: 5 × ? = 20."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -95,7 +119,11 @@
       "Divide 63 por 7: 63 ÷ 7 = 9. Isso é 1/7 de 63.",
       "Por isso, 1/7 de 63 é 9."
     ],
-    "clue": "Reparte 63 em 7 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 63 em 7 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 63 rebuçados para dividir igualmente por 7 amigos.",
+      "Pensa na tabuada do 7: 7 × ? = 63."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -109,7 +137,11 @@
       "Divide 24 por 4: 24 ÷ 4 = 6. Isso é 1/4 de 24.",
       "Por isso, 1/4 de 24 é 6."
     ],
-    "clue": "Reparte 24 em 4 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 24 em 4 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 24 rebuçados para dividir igualmente por 4 amigos.",
+      "Pensa na tabuada do 4: 4 × ? = 24."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -123,7 +155,11 @@
       "Divide 16 por 4: 16 ÷ 4 = 4. Isso é 1/4 de 16.",
       "Por isso, 1/4 de 16 é 4."
     ],
-    "clue": "Reparte 16 em 4 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 16 em 4 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 16 rebuçados para dividir igualmente por 4 amigos.",
+      "Pensa na tabuada do 4: 4 × ? = 16."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -137,7 +173,11 @@
       "Divide 16 por 4: 16 ÷ 4 = 4. Isso é 1/4 de 16.",
       "Por isso, 1/4 de 16 é 4."
     ],
-    "clue": "Reparte 16 em 4 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 16 em 4 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 16 rebuçados para dividir igualmente por 4 amigos.",
+      "Pensa na tabuada do 4: 4 × ? = 16."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -151,7 +191,11 @@
       "Divide 70 por 10: 70 ÷ 10 = 7. Isso é 1/10 de 70.",
       "Por isso, 1/10 de 70 é 7."
     ],
-    "clue": "Reparte 70 em 10 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 70 em 10 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 70 rebuçados para dividir igualmente por 10 amigos.",
+      "Pensa na tabuada do 10: 10 × ? = 70."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -165,7 +209,11 @@
       "Divide 35 por 5: 35 ÷ 5 = 7. Isso é 1/5 de 35.",
       "Por isso, 1/5 de 35 é 7."
     ],
-    "clue": "Reparte 35 em 5 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 35 em 5 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 35 rebuçados para dividir igualmente por 5 amigos.",
+      "Pensa na tabuada do 5: 5 × ? = 35."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -179,7 +227,11 @@
       "Divide 16 por 2: 16 ÷ 2 = 8. Isso é 1/2 de 16.",
       "Por isso, 1/2 de 16 é 8."
     ],
-    "clue": "Reparte 16 em 2 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 16 em 2 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 16 rebuçados para dividir igualmente por 2 amigos.",
+      "Pensa na tabuada do 2: 2 × ? = 16."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -193,7 +245,11 @@
       "Divide 63 por 7: 63 ÷ 7 = 9. Isso é 1/7 de 63.",
       "Por isso, 1/7 de 63 é 9."
     ],
-    "clue": "Reparte 63 em 7 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 63 em 7 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 63 rebuçados para dividir igualmente por 7 amigos.",
+      "Pensa na tabuada do 7: 7 × ? = 63."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -207,7 +263,11 @@
       "Divide 28 por 4: 28 ÷ 4 = 7. Isso é 1/4 de 28.",
       "Por isso, 1/4 de 28 é 7."
     ],
-    "clue": "Reparte 28 em 4 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 28 em 4 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 28 rebuçados para dividir igualmente por 4 amigos.",
+      "Pensa na tabuada do 4: 4 × ? = 28."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -221,7 +281,11 @@
       "Divide 40 por 8: 40 ÷ 8 = 5. Isso é 1/8 de 40.",
       "Por isso, 1/8 de 40 é 5."
     ],
-    "clue": "Reparte 40 em 8 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 40 em 8 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 40 rebuçados para dividir igualmente por 8 amigos.",
+      "Pensa na tabuada do 8: 8 × ? = 40."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -235,7 +299,11 @@
       "Divide 18 por 2: 18 ÷ 2 = 9. Isso é 1/2 de 18.",
       "Por isso, 1/2 de 18 é 9."
     ],
-    "clue": "Reparte 18 em 2 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 18 em 2 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 18 rebuçados para dividir igualmente por 2 amigos.",
+      "Pensa na tabuada do 2: 2 × ? = 18."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -249,7 +317,11 @@
       "Divide 21 por 7: 21 ÷ 7 = 3. Isso é 1/7 de 21.",
       "Por isso, 1/7 de 21 é 3."
     ],
-    "clue": "Reparte 21 em 7 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 21 em 7 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 21 rebuçados para dividir igualmente por 7 amigos.",
+      "Pensa na tabuada do 7: 7 × ? = 21."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -263,7 +335,11 @@
       "Divide 30 por 5: 30 ÷ 5 = 6. Isso é 1/5 de 30.",
       "Por isso, 1/5 de 30 é 6."
     ],
-    "clue": "Reparte 30 em 5 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 30 em 5 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 30 rebuçados para dividir igualmente por 5 amigos.",
+      "Pensa na tabuada do 5: 5 × ? = 30."
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -277,6 +353,10 @@
       "Divide 14 por 7: 14 ÷ 7 = 2. Isso é 1/7 de 14.",
       "Por isso, 1/7 de 14 é 2."
     ],
-    "clue": "Reparte 14 em 7 partes iguais para saberes quanto vale cada parte."
+    "clue": "Reparte 14 em 7 partes iguais para saberes quanto vale cada parte.",
+    "guide": [
+      "Imagina 14 rebuçados para dividir igualmente por 7 amigos.",
+      "Pensa na tabuada do 7: 7 × ? = 14."
+    ]
   }
 ]

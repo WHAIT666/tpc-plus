@@ -157,7 +157,7 @@ func run(args []string, stdout, stderr io.Writer, getenv func(string) string, no
 
 func printReport(w io.Writer, days []attemptlog.Day, skipped int) error {
 	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	_, _ = fmt.Fprintln(tw, "DEVICE\tDATE\tSTARTED\tCOMPLETED\tCORRECT\tON 2ND TRY")
+	_, _ = fmt.Fprintln(tw, "DEVICE\tDATE\tSTARTED\tCOMPLETED\tCORRECT\tLATER")
 	completedDays := map[string]int{}
 	for _, d := range days {
 		_, _ = fmt.Fprintf(tw, "%s\t%s\t%d\t%d\t%d/%d\t%d\n", d.Device, d.Date, d.Started, d.Completed, d.Correct, d.Answers, d.Recovered)

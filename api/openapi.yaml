@@ -153,11 +153,12 @@ paths:
         - The first graded answer for a `(session_id, position, attempt)` is
           final: repeating it returns the same result, so a retried request is
           never counted twice.
-        - **Second try** ([ADR-026](../docs/adr/026-second-try-with-a-clue.md)):
-          an app that sends `attempt: 1` and gets it wrong or not simplified
-          receives `try_again: true` and a clue in `hint`, never the answer.
-          It then sends `attempt: 2`, which is always the last one. Without
-          `attempt` there is one try and the solution comes at once.
+        - **Trying until she gets it** ([ADR-026](../docs/adr/026-keep-trying-never-the-answer.md)):
+          an app that sends `attempt` is never sent the answer to an exercise
+          she has not solved. Each wrong or not simplified answer gets
+          `try_again: true` and another explanation; the app then sends the
+          next `attempt`. Without `attempt` there is one try and the solution
+          comes at once.
         - Only first answers count towards unlocking a level.
       tags: [practice]
       parameters:
@@ -524,11 +525,12 @@ components:
         attempt:
           type: integer
           minimum: 1
-          maximum: 2
+          maximum: 99
           description: |
-            Which try at this exercise this is. Sending it tells the server the
-            app can offer a second try; apps before 0.10.0 leave it out.
-            `2` needs a graded first try. `invalid_input` uses up no try.
+            Which try at this exercise this is, from 1. Sending it tells the
+            server that the app lets her try again; apps before 0.10.0 leave
+            it out. Each try needs the one before it to be graded.
+            `invalid_input` uses up no try.
 
     AnswerResult:
       type: object
@@ -548,29 +550,29 @@ components:
           examples: ["Quase! Está certo, mas ainda dá para simplificar mais. Fica 3/4."]
         hint:
           type: string
-          description: Explains the misconception behind a wrong answer, when it is a known one. With `try_again` it is always there, as the clue for the second try.
+          description: Explains the misconception behind a wrong answer, when it is a known one. With `try_again`, a clue, or the prompt of the solved example in `steps`.
           examples: ["Trocaste o numerador com o denominador."]
         steps:
           type: array
           description: |
             How to solve this exercise, with its own numbers, one short
             sentence each and ending with the answer. Sent only after a wrong
-            or almost-right answer, so a mistake teaches the method. Absent
-            while `try_again` is true.
+            or almost-right answer, so a mistake teaches the method. With
+            `try_again` they stop before the last operation, or solve a
+            similar exercise with other numbers (its prompt is in `hint`).
           items:
             type: string
           examples:
             - ["Divide 40 por 5: 40 ÷ 5 = 8. Isso é 1/5 de 40.", "Multiplica pelo numerador: 8 × 3 = 24.", "Por isso, 3/5 de 40 é 24."]
         try_again:
           type: boolean
-          description: True when the same exercise can be answered once more, with `attempt` 2. Absent otherwise.
+          description: True when she should answer the same exercise again, with the next `attempt`. Absent otherwise.
         bars:
           type: array
           description: |
             Drawings for a subtraction of fractions, to show from top to
-            bottom. With `try_again` they are the two fractions of the prompt;
-            after the last try they are the solution. Only sent to an app
-            that sends `attempt`.
+            bottom, for the exercise that `hint` and `steps` explain. Only
+            sent with `try_again`.
           items:
             $ref: "#/components/schemas/FractionBar"
 

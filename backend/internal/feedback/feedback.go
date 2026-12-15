@@ -22,7 +22,7 @@ type Feedback struct {
 	Message string
 
 	// Hint explains the misconception behind a wrong answer, when it is a
-	// known one; otherwise it is empty. After FirstMiss it is never empty.
+	// known one; otherwise it is empty. After a Miss it can also be a clue.
 	Hint string
 
 	// Steps solve the exercise, after a wrong or almost-right answer only:
@@ -68,7 +68,7 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	}
 
 	if e.Kind != grading.KindChoice {
-		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Hint: misconceptionHints[typedMistake(e, typed)], Steps: unbreakable(e.Steps), Bars: e.StepBars}
+		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Hint: misconceptionHints[typedMistake(e, typed)], Steps: unbreakable(e.Steps)}
 	}
 	return Feedback{
 		Message: fmt.Sprintf("Ainda não. A resposta certa é a opção %d: %s.", CorrectOption(e), res.Expected),
@@ -77,39 +77,64 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	}
 }
 
-// FirstMiss returns the feedback for a first answer that was wrong or not
-// simplified, when she gets a second try (ADR-026). It says how to go on and
-// never what the answer is.
-func FirstMiss(e exact.Exercise, typed string, res grading.Result) Feedback {
+// Miss returns the feedback for a wrong or not simplified answer from an app
+// that lets her try until she gets there (ADR-026). It never contains the
+// answer. Each miss explains in another way:
+//
+//	1st: the mistake she made, when it is a known one, and how to start
+//	2nd: everything worked out except the last operation
+//	3rd on: a similar exercise, from another, solved from start to end
+//
+// another returns a different exercise of the same kind for each miss.
+func Miss(e exact.Exercise, typed string, res grading.Result, miss int, another func() (exact.Exercise, error)) (Feedback, error) {
 	if res.Outcome == grading.OutcomeNotSimplified {
 		return Feedback{
 			Message: fmt.Sprintf("Quase! %s está certo, mas ainda dá para simplificar mais.", strings.TrimSpace(typed)),
 			Hint:    "Continua: procura outro número que divida os dois termos.",
-		}
+		}, nil
 	}
-	// The mistake behind her answer says more than a general clue.
-	m := typedMistake(e, typed)
-	hint := misconceptionHints[m]
-	if e.Kind == grading.KindChoice {
-		hint = chosenMisconceptionHint(e, typed)
+
+	switch miss {
+	case 1:
+		return Feedback{Message: "Ainda não. Lê a pista e tenta outra vez!", Hint: firstHint(e, typed), Bars: e.ClueBars}, nil
+	case 2:
+		return Feedback{Message: "Estás quase! Vamos juntos, passo a passo.", Steps: unbreakable(e.Guide), Bars: e.GuideBars}, nil
 	}
-	switch {
-	case hint == "":
-		hint = e.Clue
-	case m == exact.MisconceptionAddDenominators || m == exact.MisconceptionSubtractDenominators:
-		// These say what not to do; the clue says what to do instead.
-		hint += " " + e.Clue
+	x, err := another()
+	if err != nil {
+		return Feedback{}, err
 	}
-	return Feedback{Message: "Ainda não. Lê a pista e tenta outra vez!", Hint: hint, Bars: e.ClueBars}
+	return Feedback{
+		Message: "Não desistas! Vê este exemplo e depois faz igual no teu.",
+		Hint:    equationSpaces.Replace(x.Prompt),
+		Steps:   unbreakable(x.Steps),
+		Bars:    x.StepBars,
+	}, nil
 }
 
-// SecondTry returns the feedback for her second and last answer: praise for
-// getting there, or the full solution.
-func SecondTry(e exact.Exercise, typed string, res grading.Result) Feedback {
-	if res.Outcome == grading.OutcomeCorrect {
-		return Feedback{Message: "Certo! Conseguiste à segunda."}
+// firstHint names the mistake behind her answer, when it is a known one, and
+// says how to go on.
+func firstHint(e exact.Exercise, typed string) string {
+	if e.Kind == grading.KindChoice {
+		if h := chosenMisconceptionHint(e, typed); h != "" {
+			return h
+		}
+		return e.Clue
 	}
-	return For(e, typed, res)
+	switch m := typedMistake(e, typed); m {
+	case "":
+		return e.Clue
+	case exact.MisconceptionAddDenominators, exact.MisconceptionSubtractDenominators:
+		// These say what not to do; the clue says what to do instead.
+		return misconceptionHints[m] + " " + e.Clue
+	default:
+		return misconceptionHints[m]
+	}
+}
+
+// Persisted is the praise for getting there after one or more misses.
+func Persisted() Feedback {
+	return Feedback{Message: "Certo! Não desististe e conseguiste."}
 }
 
 // equationSpaces turns the spaces around each operator into no-break spaces,

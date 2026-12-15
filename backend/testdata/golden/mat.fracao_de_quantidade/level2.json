@@ -12,7 +12,11 @@
       "Multiplica pelo numerador: 9 × 2 = 18.",
       "Por isso, 2/3 de 27 é 18."
     ],
-    "clue": "Reparte 27 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes."
+    "clue": "Reparte 27 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 27 rebuçados divididos por 3 sacos iguais. Cada saco leva 9.",
+      "Precisas de 2 sacos. Quanto é 2 × 9?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -27,7 +31,11 @@
       "Multiplica pelo numerador: 7 × 5 = 35.",
       "Por isso, 5/6 de 42 é 35."
     ],
-    "clue": "Reparte 42 em 6 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes."
+    "clue": "Reparte 42 em 6 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes.",
+    "guide": [
+      "Imagina 42 rebuçados divididos por 6 sacos iguais. Cada saco leva 7.",
+      "Precisas de 5 sacos. Quanto é 5 × 7?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -42,7 +50,11 @@
       "Multiplica pelo numerador: 9 × 7 = 63.",
       "Por isso, 7/8 de 72 é 63."
     ],
-    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes."
+    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 72 rebuçados divididos por 8 sacos iguais. Cada saco leva 9.",
+      "Precisas de 7 sacos. Quanto é 7 × 9?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -57,7 +69,11 @@
       "Multiplica pelo numerador: 2 × 7 = 14.",
       "Por isso, 7/10 de 20 é 14."
     ],
-    "clue": "Reparte 20 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes."
+    "clue": "Reparte 20 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 20 rebuçados divididos por 10 sacos iguais. Cada saco leva 2.",
+      "Precisas de 7 sacos. Quanto é 7 × 2?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -72,7 +88,11 @@
       "Multiplica pelo numerador: 10 × 9 = 90.",
       "Por isso, 9/10 de 100 é 90."
     ],
-    "clue": "Reparte 100 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 9 dessas partes."
+    "clue": "Reparte 100 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 9 dessas partes.",
+    "guide": [
+      "Imagina 100 rebuçados divididos por 10 sacos iguais. Cada saco leva 10.",
+      "Precisas de 9 sacos. Quanto é 9 × 10?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -87,7 +107,11 @@
       "Multiplica pelo numerador: 10 × 5 = 50.",
       "Por isso, 5/6 de 60 é 50."
     ],
-    "clue": "Reparte 60 em 6 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes."
+    "clue": "Reparte 60 em 6 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes.",
+    "guide": [
+      "Imagina 60 rebuçados divididos por 6 sacos iguais. Cada saco leva 10.",
+      "Precisas de 5 sacos. Quanto é 5 × 10?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -102,7 +126,11 @@
       "Multiplica pelo numerador: 2 × 6 = 12.",
       "Por isso, 6/7 de 14 é 12."
     ],
-    "clue": "Reparte 14 em 7 partes iguais para saberes quanto vale cada parte. Depois junta 6 dessas partes."
+    "clue": "Reparte 14 em 7 partes iguais para saberes quanto vale cada parte. Depois junta 6 dessas partes.",
+    "guide": [
+      "Imagina 14 rebuçados divididos por 7 sacos iguais. Cada saco leva 2.",
+      "Precisas de 6 sacos. Quanto é 6 × 2?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -117,7 +145,11 @@
       "Multiplica pelo numerador: 7 × 8 = 56.",
       "Por isso, 8/9 de 63 é 56."
     ],
-    "clue": "Reparte 63 em 9 partes iguais para saberes quanto vale cada parte. Depois junta 8 dessas partes."
+    "clue": "Reparte 63 em 9 partes iguais para saberes quanto vale cada parte. Depois junta 8 dessas partes.",
+    "guide": [
+      "Imagina 63 rebuçados divididos por 9 sacos iguais. Cada saco leva 7.",
+      "Precisas de 8 sacos. Quanto é 8 × 7?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -132,7 +164,11 @@
       "Multiplica pelo numerador: 9 × 3 = 27.",
       "Por isso, 3/8 de 72 é 27."
     ],
-    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes."
+    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes.",
+    "guide": [
+      "Imagina 72 rebuçados divididos por 8 sacos iguais. Cada saco leva 9.",
+      "Precisas de 3 sacos. Quanto é 3 × 9?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -147,7 +183,11 @@
       "Multiplica pelo numerador: 3 × 2 = 6.",
       "Por isso, 2/3 de 9 é 6."
     ],
-    "clue": "Reparte 9 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes."
+    "clue": "Reparte 9 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 9 rebuçados divididos por 3 sacos iguais. Cada saco leva 3.",
+      "Precisas de 2 sacos. Quanto é 2 × 3?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -162,7 +202,11 @@
       "Multiplica pelo numerador: 8 × 3 = 24.",
       "Por isso, 3/8 de 64 é 24."
     ],
-    "clue": "Reparte 64 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes."
+    "clue": "Reparte 64 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes.",
+    "guide": [
+      "Imagina 64 rebuçados divididos por 8 sacos iguais. Cada saco leva 8.",
+      "Precisas de 3 sacos. Quanto é 3 × 8?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -177,7 +221,11 @@
       "Multiplica pelo numerador: 4 × 9 = 36.",
       "Por isso, 9/10 de 40 é 36."
     ],
-    "clue": "Reparte 40 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 9 dessas partes."
+    "clue": "Reparte 40 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 9 dessas partes.",
+    "guide": [
+      "Imagina 40 rebuçados divididos por 10 sacos iguais. Cada saco leva 4.",
+      "Precisas de 9 sacos. Quanto é 9 × 4?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -192,7 +240,11 @@
       "Multiplica pelo numerador: 3 × 5 = 15.",
       "Por isso, 5/7 de 21 é 15."
     ],
-    "clue": "Reparte 21 em 7 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes."
+    "clue": "Reparte 21 em 7 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes.",
+    "guide": [
+      "Imagina 21 rebuçados divididos por 7 sacos iguais. Cada saco leva 3.",
+      "Precisas de 5 sacos. Quanto é 5 × 3?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -207,7 +259,11 @@
       "Multiplica pelo numerador: 5 × 4 = 20.",
       "Por isso, 4/5 de 25 é 20."
     ],
-    "clue": "Reparte 25 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 4 dessas partes."
+    "clue": "Reparte 25 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 4 dessas partes.",
+    "guide": [
+      "Imagina 25 rebuçados divididos por 5 sacos iguais. Cada saco leva 5.",
+      "Precisas de 4 sacos. Quanto é 4 × 5?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -222,7 +278,11 @@
       "Multiplica pelo numerador: 3 × 2 = 6.",
       "Por isso, 2/5 de 15 é 6."
     ],
-    "clue": "Reparte 15 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes."
+    "clue": "Reparte 15 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 15 rebuçados divididos por 5 sacos iguais. Cada saco leva 3.",
+      "Precisas de 2 sacos. Quanto é 2 × 3?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -237,7 +297,11 @@
       "Multiplica pelo numerador: 3 × 7 = 21.",
       "Por isso, 7/8 de 24 é 21."
     ],
-    "clue": "Reparte 24 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes."
+    "clue": "Reparte 24 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 24 rebuçados divididos por 8 sacos iguais. Cada saco leva 3.",
+      "Precisas de 7 sacos. Quanto é 7 × 3?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -252,7 +316,11 @@
       "Multiplica pelo numerador: 4 × 4 = 16.",
       "Por isso, 4/5 de 20 é 16."
     ],
-    "clue": "Reparte 20 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 4 dessas partes."
+    "clue": "Reparte 20 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 4 dessas partes.",
+    "guide": [
+      "Imagina 20 rebuçados divididos por 5 sacos iguais. Cada saco leva 4.",
+      "Precisas de 4 sacos. Quanto é 4 × 4?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -267,7 +335,11 @@
       "Multiplica pelo numerador: 8 × 2 = 16.",
       "Por isso, 2/3 de 24 é 16."
     ],
-    "clue": "Reparte 24 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes."
+    "clue": "Reparte 24 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 24 rebuçados divididos por 3 sacos iguais. Cada saco leva 8.",
+      "Precisas de 2 sacos. Quanto é 2 × 8?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -282,7 +354,11 @@
       "Multiplica pelo numerador: 10 × 3 = 30.",
       "Por isso, 3/10 de 100 é 30."
     ],
-    "clue": "Reparte 100 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes."
+    "clue": "Reparte 100 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes.",
+    "guide": [
+      "Imagina 100 rebuçados divididos por 10 sacos iguais. Cada saco leva 10.",
+      "Precisas de 3 sacos. Quanto é 3 × 10?"
+    ]
   },
   {
     "skill_id": "mat.fracao_de_quantidade",
@@ -297,6 +373,10 @@
       "Multiplica pelo numerador: 9 × 7 = 63.",
       "Por isso, 7/8 de 72 é 63."
     ],
-    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes."
+    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 72 rebuçados divididos por 8 sacos iguais. Cada saco leva 9.",
+      "Precisas de 7 sacos. Quanto é 7 × 9?"
+    ]
   }
 ]
