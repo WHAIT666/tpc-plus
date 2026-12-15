@@ -251,6 +251,7 @@ class ScreenshotTest {
         SessionScreen(
             onSpeak = {},
             state = subtraction(talkClue, misses = 2).copy(
+                drawing = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
                 input = "2",
                 talk = Talk(
                     TalkStep(3, 4, listOf("Agora os pedaços são todos do mesmo tamanho.", "Tens 5 pedaços e tiras 2. Com quantos ficas?")),
@@ -269,6 +270,7 @@ class ScreenshotTest {
         SessionScreen(
             onSpeak = {},
             state = subtraction(talkClue, misses = 2).copy(
+                drawing = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
                 talk = Talk(
                     TalkStep(4, 4, listOf("Esse número vai para cima.", "E em baixo, que número fica?")),
                     message = "Conseguiste todos os passos! Agora escreve a resposta.",

@@ -240,8 +240,8 @@ private fun ColumnScope.ExerciseContent(
 
         if (state.clue != null && state.feedback == null) {
             if (state.talk != null) {
-                // The drawing of the first two misses is this exercise; later ones draw an example.
-                TalkPanel(state.talk, state.clue.bars.takeIf { state.misses <= 2 }, actions::onLeaveTalk, onSpeak)
+                // Not the clue's own drawing: "1/4 = 2/8" would answer the questions.
+                TalkPanel(state.talk, state.drawing, actions::onLeaveTalk, onSpeak)
             } else {
                 CluePanel(state.clue, state.rushed, actions::onTalk, onSpeak)
             }

@@ -7,6 +7,7 @@ import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.DeviceApi
 import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.data.api.Session
 import io.github.whait666.tpcplus.data.api.StepRequest
@@ -65,6 +66,8 @@ data class SessionUiState(
     val misses: Int = 0,
     /** Options she already chose on this exercise, from 0: they cannot be chosen again. */
     val tried: Set<Int> = emptySet(),
+    /** The exercise as it is written, drawn. From the first miss; later drawings show results. */
+    val drawing: List<FractionBar>? = null,
     /** The guided conversation, once opened. Her answers go to it until it is finished. */
     val talk: Talk? = null,
     /** Positions she got right after one or more misses, from 0. */
@@ -220,6 +223,7 @@ class SessionViewModel(
                     error = null,
                     clue = null,
                     talk = null,
+                    drawing = null,
                     misses = 0,
                     tried = emptySet(),
                     rushed = false,
@@ -253,7 +257,16 @@ class SessionViewModel(
                             val rushed = verdict.outcome != Outcome.CORRECT && took < RUSH_MILLIS
                             if (verdict.tryAgain) {
                                 val tried = if (exercise.kind == AnswerKind.CHOICE) current.tried + (answer.toInt() - 1) else current.tried
-                                current.copy(busy = false, input = "", clue = verdict, talk = talkAfter(attempt, verdict), misses = attempt, tried = tried, rushed = rushed)
+                                current.copy(
+                                    busy = false,
+                                    input = "",
+                                    clue = verdict,
+                                    talk = talkAfter(attempt, verdict),
+                                    drawing = if (attempt == 1) verdict.bars else current.drawing,
+                                    misses = attempt,
+                                    tried = tried,
+                                    rushed = rushed,
+                                )
                             } else {
                                 val outcomes = current.outcomes.toMutableList().also { it[current.index] = verdict.outcome }
                                 val recovered = attempt > 1 && verdict.outcome == Outcome.CORRECT

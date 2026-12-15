@@ -6,6 +6,7 @@ import io.github.whait666.tpcplus.data.ApiResult
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.data.api.Session
 import io.github.whait666.tpcplus.data.api.StepResult
@@ -319,12 +320,17 @@ class SessionViewModelTest {
 
     @Test
     fun theConversationOpensOnTheSecondMiss() = runTest(dispatcher) {
-        val vm = started(talkingApi())
+        val asWritten = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0))
+        val rewritten = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4 = 2/8", 8, 2, 0))
+        val api = talkingApi()
+        api.grade = { sent -> ApiResult.Success(clue.copy(talk = first, bars = if (sent.attempt == 1) asWritten else rewritten)) }
+        val vm = started(api)
         vm.type("9/9"); vm.submit(); advanceUntilIdle()
         assertNull("after one miss she can still do it alone", vm.state.value.talk)
         vm.type("8/8"); vm.submit(); advanceUntilIdle()
         assertEquals(first, vm.state.value.talk?.step)
         assertTrue(vm.state.value.talking)
+        assertEquals("the drawing must not answer the questions", asWritten, vm.state.value.drawing)
         vm.leaveTalk()
         vm.type("7/7"); vm.submit(); advanceUntilIdle()
         assertNull("from the third on, an example comes first", vm.state.value.talk)
