@@ -35,7 +35,7 @@ const (
 	msgBadRequest      = "Não percebi o pedido. Atualiza a app e tenta outra vez."
 	msgNoSkill         = "Este tema não existe."
 	msgNoLevel         = "Este nível não existe."
-	msgLocked          = "Este nível ainda está fechado. Primeiro acerta 4 em 5 no nível %d."
+	msgLocked          = "Este nível ainda está fechado. Acerta 4 em 5 à primeira no nível %d para o abrir."
 	msgNoSession       = "Esta sessão já não existe. Começa uma nova."
 	msgExerciseChanged = "Este exercício mudou. Começa uma nova sessão."
 	msgNoRelease       = "Ainda não há uma versão nova da app."
@@ -278,12 +278,22 @@ func toExercise(e exact.Exercise) Exercise {
 }
 
 // SubmitAnswer grades one answer. Input that cannot be read is not an
-// attempt; the first graded answer for a position is final.
+// attempt. The first graded answer for a position and try is final. An app
+// that says which try it is sending lets her go on until she gets it right,
+// and is never sent the answer (ADR-026).
 func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject) (SubmitAnswerResponseObject, error) {
 	badRequest := SubmitAnswer400JSONResponse{BadRequestJSONResponse(errorBody(ErrorErrorCodeBadRequest, msgBadRequest))}
 	body := req.Body
 	if body == nil || body.Position < 1 || body.Position > SessionLength || len(body.Answer) > maxAnswerLen {
 		return badRequest, nil
+	}
+
+	try := onlyTry
+	if body.Attempt != nil {
+		try = *body.Attempt
+		if try < firstTry || try > maxTries {
+			return badRequest, nil
+		}
 	}
 
 	device := DeviceFrom(ctx)
@@ -308,9 +318,24 @@ func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject
 		return nil, fmt.Errorf("submit answer: %w", err)
 	}
 
-	// A position already graded keeps its first answer, whatever comes now.
-	if prev, done := s.log.Graded(sess.ID, body.Position); done {
-		return s.regrade(e, prev.Answer)
+	event := attemptlog.Event{
+		Device: device, Session: sess.ID, Position: body.Position, Ref: body.Ref, Answer: body.Answer,
+	}
+	if try > firstTry {
+		// A new try follows a miss. After a right answer there is nothing
+		// left to try, and she sees that answer again.
+		prev, done := s.log.Try(sess.ID, body.Position, try-1)
+		if !done {
+			return badRequest, nil
+		}
+		if prev.Outcome == string(Correct) {
+			return s.regrade(e, prev.Answer, try-1)
+		}
+		event.Try = try
+	}
+	// A try already graded keeps its first answer, whatever comes now.
+	if prev, done := s.log.Try(sess.ID, body.Position, try); done {
+		return s.regrade(e, prev.Answer, try)
 	}
 
 	res, err := grading.Grade(body.Answer, e.Key())
@@ -318,38 +343,60 @@ func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject
 		return nil, fmt.Errorf("submit answer: %w", err)
 	}
 	if res.Outcome == grading.OutcomeInvalidInput {
-		return SubmitAnswer200JSONResponse(toResult(e, body.Answer, res)), nil
+		return s.result(e, body.Answer, res, try)
 	}
 
-	final, recorded, err := s.log.RecordAttempt(attemptlog.Event{
-		Time: s.now(), Device: device, Session: sess.ID,
-		Position: body.Position, Ref: body.Ref, Answer: body.Answer, Outcome: outcome(res.Outcome),
-	})
+	event.Time, event.Outcome = s.now(), outcome(res.Outcome)
+	final, recorded, err := s.log.RecordAttempt(event)
 	if err != nil {
 		return nil, fmt.Errorf("submit answer: %w", err)
 	}
 	if !recorded {
 		// A concurrent retry got there first.
-		return s.regrade(e, final.Answer)
+		return s.regrade(e, final.Answer, try)
 	}
-	return SubmitAnswer200JSONResponse(toResult(e, body.Answer, res)), nil
+	return s.result(e, body.Answer, res, try)
 }
+
+// Which try at an exercise an answer is. Later ones count up from firstTry.
+const (
+	onlyTry  = 0 // the app did not say, so it cannot offer another
+	firstTry = 1
+	maxTries = 99 // far more than she needs; it only keeps the log bounded
+)
 
 // regrade answers with the result of an answer already in the log. Grading
 // is deterministic, so this is exactly what the child saw the first time.
-func (s *Server) regrade(e exact.Exercise, answer string) (SubmitAnswerResponseObject, error) {
+func (s *Server) regrade(e exact.Exercise, answer string, try int) (SubmitAnswerResponseObject, error) {
 	res, err := grading.Grade(answer, e.Key())
 	if err != nil {
 		return nil, fmt.Errorf("regrade: %w", err)
 	}
-	return SubmitAnswer200JSONResponse(toResult(e, answer, res)), nil
+	return s.result(e, answer, res, try)
 }
 
-func toResult(e exact.Exercise, typed string, res grading.Result) AnswerResult {
+// result is the reply to one graded answer.
+func (s *Server) result(e exact.Exercise, typed string, res grading.Result, try int) (SubmitAnswerResponseObject, error) {
 	f := feedback.For(e, typed, res)
+	missed := res.Outcome == grading.OutcomeWrong || res.Outcome == grading.OutcomeNotSimplified
+	tryAgain := missed && try != onlyTry
+	switch {
+	case tryAgain:
+		var err error
+		f, err = feedback.Miss(e, typed, res, try, func() (exact.Exercise, error) { return s.similar(e, try) })
+		if err != nil {
+			return nil, fmt.Errorf("feedback: %w", err)
+		}
+	case try > firstTry && res.Outcome == grading.OutcomeCorrect:
+		f = feedback.Persisted()
+	}
+
 	out := AnswerResult{Outcome: AnswerResultOutcome(outcome(res.Outcome)), Message: f.Message}
-	if res.Outcome != grading.OutcomeInvalidInput {
-		// Never for invalid input: typing nonsense must not reveal the answer.
+	if tryAgain {
+		out.TryAgain = &tryAgain
+	} else if res.Outcome != grading.OutcomeInvalidInput {
+		// Never for invalid input or while she can try again: neither may
+		// reveal the answer.
 		out.Expected = &res.Expected
 	}
 	if f.Hint != "" {
@@ -358,7 +405,35 @@ func toResult(e exact.Exercise, typed string, res grading.Result) AnswerResult {
 	if len(f.Steps) > 0 {
 		out.Steps = &f.Steps
 	}
-	return out
+	if len(f.Bars) > 0 {
+		bars := make([]FractionBar, len(f.Bars))
+		for i, b := range f.Bars {
+			bars[i] = FractionBar{Label: b.Label, Parts: b.Parts, Filled: b.Filled, Crossed: b.Crossed}
+		}
+		out.Bars = &bars
+	}
+	return SubmitAnswer200JSONResponse(out), nil
+}
+
+// similar returns an exercise like e to show solved: same skill, level and
+// shape, with another answer. It follows from e and the try alone, so a
+// repeated request gets the same example and each miss gets a new one.
+func (s *Server) similar(e exact.Exercise, try int) (exact.Exercise, error) {
+	g, err := s.reg.Generator(e.SkillID)
+	if err != nil {
+		return exact.Exercise{}, err
+	}
+	// Far from e's seed: the seeds next to it are the rest of her session.
+	for i := uint64(0); i < 1000; i++ {
+		x, err := g.Generate(e.Seed+1_000_000*uint64(try)+i, e.Level)
+		if err != nil {
+			return exact.Exercise{}, err
+		}
+		if exact.Alike(e, x) {
+			return x, nil
+		}
+	}
+	return exact.Exercise{}, fmt.Errorf("no exercise like %s", e.Ref())
 }
 
 // outcome maps a grading outcome to its name in the contract.

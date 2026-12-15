@@ -150,9 +150,16 @@ paths:
 
         - An answer that cannot be read gets `invalid_input` with a hint; it is
           not an attempt, is not logged, and the child tries again.
-        - The first graded answer for a `(session_id, position)` is final:
-          repeating it returns the same result, so a retried request is never
-          counted twice.
+        - The first graded answer for a `(session_id, position, attempt)` is
+          final: repeating it returns the same result, so a retried request is
+          never counted twice.
+        - **Trying until she gets it** ([ADR-026](../docs/adr/026-keep-trying-never-the-answer.md)):
+          an app that sends `attempt` is never sent the answer to an exercise
+          she has not solved. Each wrong or not simplified answer gets
+          `try_again: true` and another explanation; the app then sends the
+          next `attempt`. Without `attempt` there is one try and the solution
+          comes at once.
+        - Only first answers count towards unlocking a level.
       tags: [practice]
       parameters:
         - name: session_id
@@ -515,6 +522,15 @@ components:
             exercise, the number shown next to the option, from 1 (`"2"`).
             Input rules: [ADR-019](../docs/adr/019-strict-answer-input.md).
           examples: ["6/8"]
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 99
+          description: |
+            Which try at this exercise this is, from 1. Sending it tells the
+            server that the app lets her try again; apps before 0.10.0 leave
+            it out. Each try needs the one before it to be graded.
+            `invalid_input` uses up no try.
 
     AnswerResult:
       type: object
@@ -526,7 +542,7 @@ components:
           enum: [correct, wrong, not_simplified, invalid_input]
         expected:
           type: string
-          description: The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it.
+          description: The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it, and while `try_again` is true.
           examples: ["3/4"]
         message:
           type: string
@@ -534,18 +550,50 @@ components:
           examples: ["Quase! Está certo, mas ainda dá para simplificar mais. Fica 3/4."]
         hint:
           type: string
-          description: Explains the misconception behind a wrong option, when there is one.
+          description: Explains the misconception behind a wrong answer, when it is a known one. With `try_again`, a clue, or the prompt of the solved example in `steps`.
           examples: ["Trocaste o numerador com o denominador."]
         steps:
           type: array
           description: |
             How to solve this exercise, with its own numbers, one short
             sentence each and ending with the answer. Sent only after a wrong
-            or almost-right answer, so a mistake teaches the method.
+            or almost-right answer, so a mistake teaches the method. With
+            `try_again` they stop before the last operation, or solve a
+            similar exercise with other numbers (its prompt is in `hint`).
           items:
             type: string
           examples:
             - ["Divide 40 por 5: 40 ÷ 5 = 8. Isso é 1/5 de 40.", "Multiplica pelo numerador: 8 × 3 = 24.", "Por isso, 3/5 de 40 é 24."]
+        try_again:
+          type: boolean
+          description: True when she should answer the same exercise again, with the next `attempt`. Absent otherwise.
+        bars:
+          type: array
+          description: |
+            Drawings for a subtraction of fractions, to show from top to
+            bottom, for the exercise that `hint` and `steps` explain. Only
+            sent with `try_again`.
+          items:
+            $ref: "#/components/schemas/FractionBar"
+
+    FractionBar:
+      type: object
+      description: A fraction as a bar cut into equal parts. The first `filled` parts are coloured; the last `crossed` of those are taken away.
+      additionalProperties: false
+      required: [label, parts, filled, crossed]
+      properties:
+        label:
+          type: string
+          examples: ["5/8 − 2/8 = 3/8"]
+        parts:
+          type: integer
+          minimum: 1
+        filled:
+          type: integer
+          minimum: 0
+        crossed:
+          type: integer
+          minimum: 0
 
     TestId:
       type: string

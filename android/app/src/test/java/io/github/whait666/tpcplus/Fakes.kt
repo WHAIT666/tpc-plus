@@ -22,7 +22,7 @@ class FakeTokenStore(var token: String? = null) : TokenStore {
 }
 
 /** One answer the session sent: what a test can assert about the wire. */
-data class SentAnswer(val sessionId: String, val position: Int, val ref: String, val answer: String)
+data class SentAnswer(val sessionId: String, val position: Int, val ref: String, val answer: String, val attempt: Int = 1)
 
 class FakeApi(
     var pairResult: ApiResult<String> = ApiResult.Success("token"),
@@ -62,8 +62,8 @@ class FakeApi(
         return sessionResult ?: error("startReview not expected")
     }
 
-    override suspend fun answer(sessionId: String, position: Int, ref: String, answer: String): ApiResult<AnswerResult> {
-        val sent = SentAnswer(sessionId, position, ref, answer)
+    override suspend fun answer(sessionId: String, position: Int, ref: String, answer: String, attempt: Int): ApiResult<AnswerResult> {
+        val sent = SentAnswer(sessionId, position, ref, answer, attempt)
         answers += sent
         return grade(sent)
     }

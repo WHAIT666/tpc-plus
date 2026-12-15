@@ -41,6 +41,44 @@ type Exercise struct {
 	// revealing the result. They explain; they never change the exercise,
 	// so adding or rewording them does not need a version bump.
 	Steps []string `json:"steps,omitempty"`
+
+	// Clue says how to start, shown after a first wrong answer (ADR-026).
+	// It must never give the result away, not even an
+	// intermediate one: it holds no "=" and no number that is not already
+	// in the prompt. Like Steps, rewording it needs no version bump.
+	Clue string `json:"clue,omitempty"`
+
+	// Guide goes further than Clue, for the second wrong answer: it works
+	// out everything except the last operation, which it leaves as a
+	// question. It never states the answer.
+	Guide []string `json:"guide,omitempty"`
+
+	// Mistakes are the wrong answers that known misconceptions lead to, so
+	// feedback on a typed answer can name the mistake, as it does for the
+	// options of a choice. None of them equals Answer.
+	Mistakes []Mistake `json:"mistakes,omitempty"`
+
+	// ClueBars, GuideBars and StepBars draw what Clue, Guide and Steps say.
+	// Only StepBars show the result. Like Steps, they explain the exercise
+	// and never change it.
+	ClueBars  []Bar `json:"clue_bars,omitempty"`
+	GuideBars []Bar `json:"guide_bars,omitempty"`
+	StepBars  []Bar `json:"step_bars,omitempty"`
+}
+
+// Mistake is a wrong typed answer and the misconception it comes from.
+type Mistake struct {
+	Answer        *big.Rat      `json:"answer"`
+	Misconception Misconception `json:"misconception"`
+}
+
+// Bar is a fraction drawn as a bar cut into equal parts. The first Filled
+// parts are coloured, and the last Crossed of those are taken away.
+type Bar struct {
+	Label   string `json:"label"`
+	Parts   int    `json:"parts"`
+	Filled  int    `json:"filled"`
+	Crossed int    `json:"crossed,omitempty"`
 }
 
 // Option is one choice of a KindChoice exercise.
@@ -66,6 +104,16 @@ const (
 
 	// MisconceptionSwap swaps numerator and denominator: 3/5 → 5/3.
 	MisconceptionSwap Misconception = "swap_terms"
+
+	// MisconceptionAddDenominators adds the denominators too: 1/4 + 3/8 → 4/12.
+	MisconceptionAddDenominators Misconception = "add_denominators"
+
+	// MisconceptionSubtractDenominators subtracts them: 5/8 − 1/4 → 4/4.
+	MisconceptionSubtractDenominators Misconception = "subtract_denominators"
+
+	// MisconceptionMultiplierOnly answers with the multiplier instead of
+	// the numerator: 3/4 = ?/20 → 5.
+	MisconceptionMultiplierOnly Misconception = "multiplier_only"
 )
 
 // Key returns the answer key the grader checks the child's answer against.

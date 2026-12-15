@@ -125,6 +125,12 @@ type AnswerRequest struct {
 	// Examples: 6/8
 	Answer string `json:"answer"`
 
+	// Attempt Which try at this exercise this is, from 1. Sending it tells the
+	// server that the app lets her try again; apps before 0.10.0 leave
+	// it out. Each try needs the one before it to be graded.
+	// `invalid_input` uses up no try.
+	Attempt *int `json:"attempt,omitempty"`
+
 	// Position The exercise's place in the session, from 1.
 	Position int `json:"position"`
 
@@ -136,12 +142,17 @@ type AnswerRequest struct {
 
 // AnswerResult defines model for AnswerResult.
 type AnswerResult struct {
-	// Expected The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it.
+	// Bars Drawings for a subtraction of fractions, to show from top to
+	// bottom, for the exercise that `hint` and `steps` explain. Only
+	// sent with `try_again`.
+	Bars *[]FractionBar `json:"bars,omitempty"`
+
+	// Expected The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it, and while `try_again` is true.
 	//
 	// Examples: 3/4
 	Expected *string `json:"expected,omitempty"`
 
-	// Hint Explains the misconception behind a wrong option, when there is one.
+	// Hint Explains the misconception behind a wrong answer, when it is a known one. With `try_again`, a clue, or the prompt of the solved example in `steps`.
 	//
 	// Examples: Trocaste o numerador com o denominador.
 	Hint *string `json:"hint,omitempty"`
@@ -154,11 +165,16 @@ type AnswerResult struct {
 
 	// Steps How to solve this exercise, with its own numbers, one short
 	// sentence each and ending with the answer. Sent only after a wrong
-	// or almost-right answer, so a mistake teaches the method.
+	// or almost-right answer, so a mistake teaches the method. With
+	// `try_again` they stop before the last operation, or solve a
+	// similar exercise with other numbers (its prompt is in `hint`).
 	//
 	//
 	// Examples: ["Divide 40 por 5: 40 ÷ 5 = 8. Isso é 1/5 de 40.","Multiplica pelo numerador: 8 × 3 = 24.","Por isso, 3/5 de 40 é 24."]
 	Steps *[]string `json:"steps,omitempty"`
+
+	// TryAgain True when she should answer the same exercise again, with the next `attempt`. Absent otherwise.
+	TryAgain *bool `json:"try_again,omitempty"`
 }
 
 // AnswerResultOutcome defines model for AnswerResult.Outcome.
@@ -221,6 +237,16 @@ type Exercise struct {
 //
 // Examples: mat.fracoes_equivalentes@1:3:812
 type ExerciseRef = string
+
+// FractionBar A fraction as a bar cut into equal parts. The first `filled` parts are coloured; the last `crossed` of those are taken away.
+type FractionBar struct {
+	Crossed int `json:"crossed"`
+	Filled  int `json:"filled"`
+
+	// Label Examples: 5/8 − 2/8 = 3/8
+	Label string `json:"label"`
+	Parts int    `json:"parts"`
+}
 
 // Health defines model for Health.
 type Health struct {

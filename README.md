@@ -22,8 +22,9 @@ The app runs on her tablet, talks to an API in the EU and updates itself. Every 
 
 - **A friend to study with.** She chooses one of four original characters, drawn in code with five moods, and names it. The friend greets her, asks each question, cheers right answers with confetti and encourages after mistakes ([devlog](docs/devlog/2026-12-09-m2-kid-friendly-look.md)).
 - **Maths practice from the exact engine.** Sessions of 5 exercises are graded on the server, and answers never reach the tablet ([ADR-022](docs/adr/022-stateless-exercise-references.md)).
-- **Mistakes teach the method.** A wrong answer shows "Como se faz", worked steps with the exercise's own numbers. The steps are checked over 9,000 generated exercises ([devlog](docs/devlog/2026-12-11-m2-teaching-feedback.md)).
-- **Levels unlock one by one.** Each topic starts at level 1; 4 of 5 right open the next. A guess in a few seconds gets "Com calma!", and stars come only from right answers ([ADR-025](docs/adr/025-guided-level-progression.md)).
+- **She keeps trying, and never gets the answer.** Every mistake brings another explanation: first a clue that names the mistake, then all but the last step, then a similar exercise solved. It can be read aloud, subtractions are drawn as bars, and there is a board to write on ([ADR-026](docs/adr/026-keep-trying-never-the-answer.md)).
+- **The rules are tested, not hoped for.** 90,000 generated exercises are checked so that no clue or guide contains the answer, and 9,000 so that every worked step ends in the right one.
+- **Levels unlock one by one.** Each topic starts at level 1; 4 of 5 right on the first try open the next. A guess in a few seconds gets "Com calma!", and stars come only from right answers ([ADR-025](docs/adr/025-guided-level-progression.md)).
 - **Her school tests drive practice.** Each test shows a countdown on the home screen, and a review is offered in the last 3 days. A calendar shows the whole term, and her friend reminds her twice a day in the week before a test if she has not practised ([ADR-024](docs/adr/024-test-calendar-drives-practice.md)).
 - **Updates without a cable.** Git tags produce signed releases. The app downloads the new version, checks its SHA-256 and installs it ([ADR-023](docs/adr/023-sideloaded-apk-with-in-app-update.md)).
 - **Driven by field data.** The calendar was her own request on day one. Teaching feedback, guided levels and the "Com calma!" nudge followed what the attempt log showed. Her data stays on the server and is never quoted here.
@@ -80,7 +81,7 @@ The features below are designed and documented, and get built milestone by miles
 | p95 latency per session | *M6 — not measured yet* | Production metrics |
 | Average AI cost per session | *M5 — not measured yet* | `ai_usage` table |
 | Generated exercises whose worked steps end with the right answer | **9,000**, 0 failures (3 skills × 3 levels × 1,000 seeds) | `TestStepsEndWithTheAnswer` |
-| Automated tests | **315** backend (Go, incl. subtests) · **103** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
+| Automated tests | **331** backend (Go, incl. subtests) · **122** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
 | She completes 3 sessions alone on different days | **Met on 3 different days**; the quality of those sessions is still under watch ([devlog](docs/devlog/2026-12-13-m2-guided-levels.md)) | Attempt log, `admin report` |
 
 ## Tech stack
@@ -122,7 +123,7 @@ The backend needs only Go (the version in [`backend/go.mod`](backend/go.mod)), n
 
 ```bash
 cd backend
-go test ./...                                   # 315 tests, incl. 90,000 property-checked exercises
+go test ./...                                   # 331 tests, incl. 90,000 property-checked exercises
 go run ./cmd/practice -level 3 -n 5             # a practice session in the terminal
 go run ./cmd/practice -skill mat.fracoes_somar_subtrair -level 2 -seed 42   # replay a session exactly
 ```

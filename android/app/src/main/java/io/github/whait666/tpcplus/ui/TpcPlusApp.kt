@@ -37,6 +37,7 @@ import io.github.whait666.tpcplus.ui.session.Phase
 import io.github.whait666.tpcplus.ui.session.SessionActions
 import io.github.whait666.tpcplus.ui.session.SessionScreen
 import io.github.whait666.tpcplus.ui.session.SessionViewModel
+import io.github.whait666.tpcplus.ui.session.rememberVoice
 
 /**
  * The app's root: pairing until the device has a token, then home, and a
@@ -147,8 +148,12 @@ fun TpcPlusApp(container: AppContainer) {
             val homeState by home.state.collectAsStateWithLifecycle()
             val topic = (homeState as? HomeUiState.Ready)?.skills?.find { it.id == skill }
             val unlocks = topic?.takeIf { review == null && level == it.unlockedLevel && level < it.levels.size }?.let { level + 1 }
+            val voice = rememberVoice()
+            // A new explanation or exercise cuts off what is being read.
+            LaunchedEffect(state.index, state.clue, state.feedback, state.phase) { voice.stop() }
             SessionScreen(
                 friend = current.species,
+                onSpeak = if (voice.available) voice::speak else null,
                 unlocks = unlocks,
                 state = state,
                 actions = object : SessionActions {
@@ -157,6 +162,7 @@ fun TpcPlusApp(container: AppContainer) {
                     override fun onChoose(option: Int) = vm.choose(option)
                     override fun onRetry() = vm.retry()
                     override fun onNext() = vm.next()
+                    override fun onSkip() = vm.skip()
                     override fun onExit() {
                         sessionSkill = null
                         sessionReview = null

@@ -45,7 +45,16 @@ type Event struct {
 	Ref      string `json:"ref,omitempty"`
 	Answer   string `json:"answer,omitempty"`
 	Outcome  string `json:"outcome,omitempty"`
+
+	// Try counts her answers to the same exercise (ADR-026): 2 for the
+	// second, and so on. The first one leaves it out, so lines written
+	// before there were more tries still read as first answers.
+	Try int `json:"try,omitempty"`
 }
+
+// IsRetry reports whether the attempt came after a wrong answer to the same
+// exercise. Progress (Unlocked, Report.Correct) counts first answers only.
+func (e Event) IsRetry() bool { return e.Try > 1 }
 
 // Session is a started session.
 type Session struct {
@@ -62,12 +71,19 @@ type position struct {
 	n       int
 }
 
+// retry is a later answer to the exercise at a position, from try 2.
+type retry struct {
+	position
+	try int
+}
+
 // Log is the attempt log. It is safe for concurrent use.
 type Log struct {
 	mu       sync.Mutex
 	f        *os.File
 	sessions map[string]Session
-	graded   map[position]Event
+	graded   map[position]Event // the first answer for each position
+	retried  map[retry]Event    // the later ones, where there were any
 	skipped  int
 }
 
@@ -75,7 +91,7 @@ type Log struct {
 // appending. Lines that cannot be read (a write cut short by a crash) are
 // skipped and counted; see Skipped.
 func Open(path string) (*Log, error) {
-	l := &Log{sessions: map[string]Session{}, graded: map[position]Event{}}
+	l := &Log{sessions: map[string]Session{}, graded: map[position]Event{}, retried: map[retry]Event{}}
 
 	if err := l.load(path); err != nil {
 		return nil, fmt.Errorf("open attempt log: %w", err)
@@ -122,8 +138,13 @@ func (l *Log) apply(e Event) {
 			Refs: e.Refs, Started: e.Time,
 		}
 	case TypeAttempt:
+		if _, done := l.recorded(e); done {
+			return // the first answer for a try is the one that counts
+		}
 		k := position{e.Session, e.Position}
-		if _, done := l.graded[k]; !done {
+		if e.IsRetry() {
+			l.retried[retry{k, e.Try}] = e
+		} else {
 			l.graded[k] = e
 		}
 	default:
@@ -131,10 +152,22 @@ func (l *Log) apply(e Event) {
 	}
 }
 
+// recorded returns the answer already kept for e's position and try, if
+// there is one.
+func (l *Log) recorded(e Event) (prev Event, ok bool) {
+	k := position{e.Session, e.Position}
+	if e.IsRetry() {
+		prev, ok = l.retried[retry{k, e.Try}]
+	} else {
+		prev, ok = l.graded[k]
+	}
+	return prev, ok
+}
+
 // Unlocked returns the highest level of skill this device may start: one
 // above the highest level it passed, at least 1 and at most levels. A level
 // is passed by a finished session (sessionLength graded answers) with at
-// least need right. Test reviews are logged under their own label, so they
+// least need right on the first try. Test reviews are logged under their own label, so they
 // never unlock anything.
 func (l *Log) Unlocked(device, skill string, levels, sessionLength, need int) int {
 	l.mu.Lock()
@@ -220,8 +253,8 @@ func (l *Log) Session(id string) (Session, bool) {
 	return s, ok
 }
 
-// Graded returns the graded answer for a session's position, if there is
-// one.
+// Graded returns the first graded answer for a session's position, if there
+// is one.
 func (l *Log) Graded(session string, pos int) (Event, bool) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -229,14 +262,22 @@ func (l *Log) Graded(session string, pos int) (Event, bool) {
 	return e, ok
 }
 
+// Try returns the answer given on a try at a session's position, from 1, if
+// there is one.
+func (l *Log) Try(session string, pos, try int) (Event, bool) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.recorded(Event{Session: session, Position: pos, Try: try})
+}
+
 // RecordAttempt stores a graded answer unless that position already has
-// one. It returns the event that is now final for the position, and whether
+// one for the same try. It returns the event that is now final for the position, and whether
 // it is the one just given.
 func (l *Log) RecordAttempt(e Event) (final Event, recorded bool, err error) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 
-	if prev, done := l.graded[position{e.Session, e.Position}]; done {
+	if prev, done := l.recorded(e); done {
 		return prev, false, nil
 	}
 	e.Type = TypeAttempt

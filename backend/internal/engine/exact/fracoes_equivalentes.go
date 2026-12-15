@@ -52,6 +52,15 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Prompt = fmt.Sprintf("Completa: %d/%d = ?/%d", num, den, den*m)
 		e.Kind = grading.KindInteger
 		e.Answer = big.NewRat(int64(num*m), 1)
+		e.Clue = fmt.Sprintf("Descobre por que número se multiplica o %d para dar %d. Depois faz o mesmo ao %d.", den, den*m, num)
+		e.Guide = []string{
+			fmt.Sprintf("Pensa na tabuada do %d: %d × ? = %d.", den, den, den*m),
+			"O número que descobriste multiplica também o número de cima.",
+			fmt.Sprintf("Em cima está o %d. Quanto dá?", num),
+		}
+		if num > 1 { // with 1 on top, the multiplier is the answer
+			e.Mistakes = []Mistake{{Answer: big.NewRat(int64(m), 1), Misconception: MisconceptionMultiplierOnly}}
+		}
 		e.Steps = []string{
 			fmt.Sprintf("O denominador passou de %d para %d: %d × %d = %d.", den, den*m, den, m, den*m),
 			fmt.Sprintf("Faz o mesmo ao numerador: %d × %d = %d.", num, m, num*m),
@@ -68,6 +77,13 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Kind = grading.KindFraction
 		e.Answer = big.NewRat(int64(num), int64(den))
 		e.RequireIrreducible = true
+		e.Clue = fmt.Sprintf("Procura um número que divida o %d e o %d ao mesmo tempo. Divide os dois e repete até não dar mais.", num*m, den*m)
+		p := smallestFactor(m)
+		e.Guide = []string{
+			fmt.Sprintf("O %d e o %d podem dividir-se os dois por %d.", num*m, den*m, p),
+			fmt.Sprintf("Quanto é %d ÷ %d? E %d ÷ %d?", num*m, p, den*m, p),
+			"Olha para os dois números novos: ainda há algum que divida os dois?",
+		}
 		e.Steps = []string{
 			fmt.Sprintf("%d e %d podem dividir-se os dois por %d.", num*m, den*m, m),
 			fmt.Sprintf("%d ÷ %d = %d e %d ÷ %d = %d.", num*m, m, num, den*m, m, den),
@@ -83,6 +99,12 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Prompt = fmt.Sprintf("Qual destas frações é equivalente a %d/%d?", num, den)
 		e.Kind = grading.KindChoice
 		e.Options = equivalentOptions(r, num, den, m)
+		e.Clue = fmt.Sprintf("Multiplica o %d e o %d pelo mesmo número e procura o resultado nas opções.", num, den)
+		e.Guide = []string{
+			fmt.Sprintf("Escolhe uma opção e olha para cima: por que número se multiplicou o %d?", num),
+			fmt.Sprintf("Agora olha para baixo: o %d foi multiplicado pelo mesmo número?", den),
+			"Se não foi, não é essa. Faz o mesmo com a seguinte.",
+		}
 		e.Steps = []string{
 			"Uma fração equivalente tem os dois termos multiplicados pelo mesmo número.",
 			fmt.Sprintf("%d × %d = %d e %d × %d = %d.", num, m, num*m, den, m, den*m),
@@ -94,6 +116,16 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 	}
 
 	return e, nil
+}
+
+// smallestFactor returns the smallest divisor of n above 1, for n ≥ 2.
+func smallestFactor(n int) int {
+	for p := 2; p < n; p++ {
+		if n%p == 0 {
+			return p
+		}
+	}
+	return n
 }
 
 // equivalentOptions returns num·m/den·m and one distractor per

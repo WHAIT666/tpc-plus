@@ -11,6 +11,11 @@
       "Divide 27 por 3: 27 ÷ 3 = 9. Isso é 1/3 de 27.",
       "Multiplica pelo numerador: 9 × 2 = 18.",
       "Por isso, 2/3 de 27 é 18."
+    ],
+    "clue": "Reparte 27 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 27 rebuçados divididos por 3 sacos iguais. Cada saco leva 9.",
+      "Precisas de 2 sacos. Quanto é 2 × 9?"
     ]
   },
   {
@@ -25,6 +30,11 @@
       "Divide 42 por 6: 42 ÷ 6 = 7. Isso é 1/6 de 42.",
       "Multiplica pelo numerador: 7 × 5 = 35.",
       "Por isso, 5/6 de 42 é 35."
+    ],
+    "clue": "Reparte 42 em 6 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes.",
+    "guide": [
+      "Imagina 42 rebuçados divididos por 6 sacos iguais. Cada saco leva 7.",
+      "Precisas de 5 sacos. Quanto é 5 × 7?"
     ]
   },
   {
@@ -39,6 +49,11 @@
       "Divide 72 por 8: 72 ÷ 8 = 9. Isso é 1/8 de 72.",
       "Multiplica pelo numerador: 9 × 7 = 63.",
       "Por isso, 7/8 de 72 é 63."
+    ],
+    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 72 rebuçados divididos por 8 sacos iguais. Cada saco leva 9.",
+      "Precisas de 7 sacos. Quanto é 7 × 9?"
     ]
   },
   {
@@ -53,6 +68,11 @@
       "Divide 20 por 10: 20 ÷ 10 = 2. Isso é 1/10 de 20.",
       "Multiplica pelo numerador: 2 × 7 = 14.",
       "Por isso, 7/10 de 20 é 14."
+    ],
+    "clue": "Reparte 20 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 20 rebuçados divididos por 10 sacos iguais. Cada saco leva 2.",
+      "Precisas de 7 sacos. Quanto é 7 × 2?"
     ]
   },
   {
@@ -67,6 +87,11 @@
       "Divide 100 por 10: 100 ÷ 10 = 10. Isso é 1/10 de 100.",
       "Multiplica pelo numerador: 10 × 9 = 90.",
       "Por isso, 9/10 de 100 é 90."
+    ],
+    "clue": "Reparte 100 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 9 dessas partes.",
+    "guide": [
+      "Imagina 100 rebuçados divididos por 10 sacos iguais. Cada saco leva 10.",
+      "Precisas de 9 sacos. Quanto é 9 × 10?"
     ]
   },
   {
@@ -81,6 +106,11 @@
       "Divide 60 por 6: 60 ÷ 6 = 10. Isso é 1/6 de 60.",
       "Multiplica pelo numerador: 10 × 5 = 50.",
       "Por isso, 5/6 de 60 é 50."
+    ],
+    "clue": "Reparte 60 em 6 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes.",
+    "guide": [
+      "Imagina 60 rebuçados divididos por 6 sacos iguais. Cada saco leva 10.",
+      "Precisas de 5 sacos. Quanto é 5 × 10?"
     ]
   },
   {
@@ -95,6 +125,11 @@
       "Divide 14 por 7: 14 ÷ 7 = 2. Isso é 1/7 de 14.",
       "Multiplica pelo numerador: 2 × 6 = 12.",
       "Por isso, 6/7 de 14 é 12."
+    ],
+    "clue": "Reparte 14 em 7 partes iguais para saberes quanto vale cada parte. Depois junta 6 dessas partes.",
+    "guide": [
+      "Imagina 14 rebuçados divididos por 7 sacos iguais. Cada saco leva 2.",
+      "Precisas de 6 sacos. Quanto é 6 × 2?"
     ]
   },
   {
@@ -109,6 +144,11 @@
       "Divide 63 por 9: 63 ÷ 9 = 7. Isso é 1/9 de 63.",
       "Multiplica pelo numerador: 7 × 8 = 56.",
       "Por isso, 8/9 de 63 é 56."
+    ],
+    "clue": "Reparte 63 em 9 partes iguais para saberes quanto vale cada parte. Depois junta 8 dessas partes.",
+    "guide": [
+      "Imagina 63 rebuçados divididos por 9 sacos iguais. Cada saco leva 7.",
+      "Precisas de 8 sacos. Quanto é 8 × 7?"
     ]
   },
   {
@@ -123,6 +163,11 @@
       "Divide 72 por 8: 72 ÷ 8 = 9. Isso é 1/8 de 72.",
       "Multiplica pelo numerador: 9 × 3 = 27.",
       "Por isso, 3/8 de 72 é 27."
+    ],
+    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes.",
+    "guide": [
+      "Imagina 72 rebuçados divididos por 8 sacos iguais. Cada saco leva 9.",
+      "Precisas de 3 sacos. Quanto é 3 × 9?"
     ]
   },
   {
@@ -137,6 +182,11 @@
       "Divide 9 por 3: 9 ÷ 3 = 3. Isso é 1/3 de 9.",
       "Multiplica pelo numerador: 3 × 2 = 6.",
       "Por isso, 2/3 de 9 é 6."
+    ],
+    "clue": "Reparte 9 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 9 rebuçados divididos por 3 sacos iguais. Cada saco leva 3.",
+      "Precisas de 2 sacos. Quanto é 2 × 3?"
     ]
   },
   {
@@ -151,6 +201,11 @@
       "Divide 64 por 8: 64 ÷ 8 = 8. Isso é 1/8 de 64.",
       "Multiplica pelo numerador: 8 × 3 = 24.",
       "Por isso, 3/8 de 64 é 24."
+    ],
+    "clue": "Reparte 64 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes.",
+    "guide": [
+      "Imagina 64 rebuçados divididos por 8 sacos iguais. Cada saco leva 8.",
+      "Precisas de 3 sacos. Quanto é 3 × 8?"
     ]
   },
   {
@@ -165,6 +220,11 @@
       "Divide 40 por 10: 40 ÷ 10 = 4. Isso é 1/10 de 40.",
       "Multiplica pelo numerador: 4 × 9 = 36.",
       "Por isso, 9/10 de 40 é 36."
+    ],
+    "clue": "Reparte 40 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 9 dessas partes.",
+    "guide": [
+      "Imagina 40 rebuçados divididos por 10 sacos iguais. Cada saco leva 4.",
+      "Precisas de 9 sacos. Quanto é 9 × 4?"
     ]
   },
   {
@@ -179,6 +239,11 @@
       "Divide 21 por 7: 21 ÷ 7 = 3. Isso é 1/7 de 21.",
       "Multiplica pelo numerador: 3 × 5 = 15.",
       "Por isso, 5/7 de 21 é 15."
+    ],
+    "clue": "Reparte 21 em 7 partes iguais para saberes quanto vale cada parte. Depois junta 5 dessas partes.",
+    "guide": [
+      "Imagina 21 rebuçados divididos por 7 sacos iguais. Cada saco leva 3.",
+      "Precisas de 5 sacos. Quanto é 5 × 3?"
     ]
   },
   {
@@ -193,6 +258,11 @@
       "Divide 25 por 5: 25 ÷ 5 = 5. Isso é 1/5 de 25.",
       "Multiplica pelo numerador: 5 × 4 = 20.",
       "Por isso, 4/5 de 25 é 20."
+    ],
+    "clue": "Reparte 25 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 4 dessas partes.",
+    "guide": [
+      "Imagina 25 rebuçados divididos por 5 sacos iguais. Cada saco leva 5.",
+      "Precisas de 4 sacos. Quanto é 4 × 5?"
     ]
   },
   {
@@ -207,6 +277,11 @@
       "Divide 15 por 5: 15 ÷ 5 = 3. Isso é 1/5 de 15.",
       "Multiplica pelo numerador: 3 × 2 = 6.",
       "Por isso, 2/5 de 15 é 6."
+    ],
+    "clue": "Reparte 15 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 15 rebuçados divididos por 5 sacos iguais. Cada saco leva 3.",
+      "Precisas de 2 sacos. Quanto é 2 × 3?"
     ]
   },
   {
@@ -221,6 +296,11 @@
       "Divide 24 por 8: 24 ÷ 8 = 3. Isso é 1/8 de 24.",
       "Multiplica pelo numerador: 3 × 7 = 21.",
       "Por isso, 7/8 de 24 é 21."
+    ],
+    "clue": "Reparte 24 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 24 rebuçados divididos por 8 sacos iguais. Cada saco leva 3.",
+      "Precisas de 7 sacos. Quanto é 7 × 3?"
     ]
   },
   {
@@ -235,6 +315,11 @@
       "Divide 20 por 5: 20 ÷ 5 = 4. Isso é 1/5 de 20.",
       "Multiplica pelo numerador: 4 × 4 = 16.",
       "Por isso, 4/5 de 20 é 16."
+    ],
+    "clue": "Reparte 20 em 5 partes iguais para saberes quanto vale cada parte. Depois junta 4 dessas partes.",
+    "guide": [
+      "Imagina 20 rebuçados divididos por 5 sacos iguais. Cada saco leva 4.",
+      "Precisas de 4 sacos. Quanto é 4 × 4?"
     ]
   },
   {
@@ -249,6 +334,11 @@
       "Divide 24 por 3: 24 ÷ 3 = 8. Isso é 1/3 de 24.",
       "Multiplica pelo numerador: 8 × 2 = 16.",
       "Por isso, 2/3 de 24 é 16."
+    ],
+    "clue": "Reparte 24 em 3 partes iguais para saberes quanto vale cada parte. Depois junta 2 dessas partes.",
+    "guide": [
+      "Imagina 24 rebuçados divididos por 3 sacos iguais. Cada saco leva 8.",
+      "Precisas de 2 sacos. Quanto é 2 × 8?"
     ]
   },
   {
@@ -263,6 +353,11 @@
       "Divide 100 por 10: 100 ÷ 10 = 10. Isso é 1/10 de 100.",
       "Multiplica pelo numerador: 10 × 3 = 30.",
       "Por isso, 3/10 de 100 é 30."
+    ],
+    "clue": "Reparte 100 em 10 partes iguais para saberes quanto vale cada parte. Depois junta 3 dessas partes.",
+    "guide": [
+      "Imagina 100 rebuçados divididos por 10 sacos iguais. Cada saco leva 10.",
+      "Precisas de 3 sacos. Quanto é 3 × 10?"
     ]
   },
   {
@@ -277,6 +372,11 @@
       "Divide 72 por 8: 72 ÷ 8 = 9. Isso é 1/8 de 72.",
       "Multiplica pelo numerador: 9 × 7 = 63.",
       "Por isso, 7/8 de 72 é 63."
+    ],
+    "clue": "Reparte 72 em 8 partes iguais para saberes quanto vale cada parte. Depois junta 7 dessas partes.",
+    "guide": [
+      "Imagina 72 rebuçados divididos por 8 sacos iguais. Cada saco leva 9.",
+      "Precisas de 7 sacos. Quanto é 7 × 9?"
     ]
   }
 ]

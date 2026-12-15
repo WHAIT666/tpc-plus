@@ -33,8 +33,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,6 +87,8 @@ interface SessionActions {
 
     fun onNext()
 
+    fun onSkip()
+
     fun onExit()
 
     fun onAgain()
@@ -94,11 +99,17 @@ private val DigitKey = Color(0xFFEDE4FF)
 private val SymbolKey = Color(0xFFDDEEFF)
 private val DeleteKey = Color(0xFFFFE3DF)
 
+private val ClueCard = Color(0xFFFFF0C7)
+
 /** The friend's mood for what is on screen. */
 private fun moodFor(state: SessionUiState): Mood = when (state.feedback?.outcome) {
     Outcome.CORRECT -> Mood.CHEERING
     Outcome.WRONG, Outcome.NOT_SIMPLIFIED -> Mood.ENCOURAGING
-    else -> if (state.error != null) Mood.SLEEPY else Mood.THINKING
+    else -> when {
+        state.error != null -> Mood.SLEEPY
+        state.clue != null -> Mood.ENCOURAGING
+        else -> Mood.THINKING
+    }
 }
 
 @Composable
@@ -108,6 +119,8 @@ fun SessionScreen(
     friend: Species = Species.FOX,
     /** The level this session would open with enough right answers, or null when none. */
     unlocks: Int? = null,
+    /** Reads a text aloud, or null when the tablet has no Portuguese voice. */
+    onSpeak: ((String) -> Unit)? = null,
 ) {
     BackHandler(onBack = actions::onExit)
     GradientScreen {
@@ -131,7 +144,7 @@ fun SessionScreen(
                     Spacer(Modifier.height(20.dp))
                     PillButton(stringResource(R.string.session_back), Grape, onClick = actions::onExit)
                 }
-                Phase.EXERCISE -> ExerciseContent(state, actions, friend)
+                Phase.EXERCISE -> ExerciseContent(state, actions, friend, onSpeak)
                 Phase.SUMMARY -> SummaryContent(state, actions, friend, unlocks)
             }
         }
@@ -156,8 +169,15 @@ private fun Centered(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionActions, friend: Species) {
+private fun ColumnScope.ExerciseContent(
+    state: SessionUiState,
+    actions: SessionActions,
+    friend: Species,
+    onSpeak: ((String) -> Unit)?,
+) {
     val exercise = state.exercise ?: return
+    // Stays open from one exercise to the next; the drawing starts clean.
+    var boardOpen by rememberSaveable { mutableStateOf(false) }
 
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         ChunkyButton(
@@ -170,14 +190,27 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
         ) { Text(stringResource(R.string.session_exit), style = MaterialTheme.typography.titleSmall) }
         Spacer(Modifier.weight(1f))
         ProgressDots(state)
+        Spacer(Modifier.weight(1f))
+        ChunkyButton(
+            onClick = { boardOpen = !boardOpen },
+            color = if (boardOpen) Sunshine else Color.White,
+            contentColor = Ink,
+            depth = 3.dp,
+            gloss = false,
+            contentPadding = 14.dp,
+            modifier = Modifier.testTag("board_toggle"),
+        ) { Text(stringResource(R.string.session_board), style = MaterialTheme.typography.titleSmall) }
     }
     Spacer(Modifier.height(10.dp))
 
+    val scroll = rememberScrollState()
+    // She pressed OK at the bottom of the keypad; the clue appears above it.
+    LaunchedEffect(state.clue) { if (state.clue != null) scroll.animateScrollTo(0) }
     Column(
         modifier = Modifier
             .weight(1f)
             .widthIn(max = 640.dp)
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(scroll),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -199,10 +232,12 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
             }
         }
 
+        if (state.clue != null && state.feedback == null) CluePanel(state.clue, state.rushed, onSpeak)
+        if (boardOpen && state.feedback == null) key(state.index) { DrawingBoard() }
         when {
             state.feedback != null -> FeedbackPanel(state.feedback, state.isLast, state.rushed, actions::onNext)
             state.error != null -> ErrorPanel(state.error, actions::onRetry)
-            exercise.kind == AnswerKind.CHOICE -> Options(exercise, state.busy, actions::onChoose)
+            exercise.kind == AnswerKind.CHOICE -> Options(exercise, state.busy, state.tried, actions::onChoose)
             else -> {
                 AnswerBox(state.input)
                 state.hint?.let { Hint(it) }
@@ -211,6 +246,17 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
         }
         if (exercise.kind == AnswerKind.CHOICE && state.hint != null && state.feedback == null) {
             Hint(state.hint)
+        }
+        if (state.clue != null && state.feedback == null && state.error == null) {
+            ChunkyButton(
+                onClick = actions::onSkip,
+                enabled = !state.busy,
+                color = Color.White,
+                contentColor = Ink,
+                gloss = false,
+                depth = 3.dp,
+                modifier = Modifier.testTag("skip"),
+            ) { Text(stringResource(R.string.session_skip), style = MaterialTheme.typography.titleSmall) }
         }
     }
 }
@@ -330,12 +376,12 @@ private fun KeyButton(label: String, tag: String, color: Color, modifier: Modifi
 private val OptionColors = listOf(Color(0xFFFFE3DF), Color(0xFFDDEEFF), Color(0xFFD6F6EA), Color(0xFFFFF0C7))
 
 @Composable
-private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) {
+private fun Options(exercise: Exercise, busy: Boolean, tried: Set<Int>, onChoose: (Int) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.widthIn(max = 440.dp)) {
         exercise.options.orEmpty().forEachIndexed { i, text ->
             ChunkyButton(
                 onClick = { onChoose(i) },
-                enabled = !busy,
+                enabled = !busy && i !in tried,
                 color = OptionColors[i % OptionColors.size],
                 contentColor = Ink,
                 shape = RoundedCornerShape(24.dp),
@@ -346,6 +392,38 @@ private fun Options(exercise: Exercise, busy: Boolean, onChoose: (Int) -> Unit) 
             ) {
                 Text(text, style = MaterialTheme.typography.headlineMedium)
             }
+        }
+    }
+}
+
+/** After a miss: another explanation, above the keypad she answers with again. It never has the answer. */
+@Composable
+private fun CluePanel(clue: AnswerResult, rushed: Boolean, onSpeak: ((String) -> Unit)?) {
+    if (rushed) Hint(stringResource(R.string.session_calm), Modifier.testTag("calm"))
+    val shape = RoundedCornerShape(28.dp)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(ClueCard)
+            .border(3.dp, Ink, shape)
+            .padding(18.dp)
+            .testTag("clue"),
+    ) {
+        Text(clue.message, style = MaterialTheme.typography.titleLarge, color = Ink)
+        clue.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = Ink) }
+        clue.bars?.let { FractionBars(it) }
+        clue.steps?.takeIf { it.isNotEmpty() }?.let { Steps(it, title = null) }
+        if (onSpeak != null) {
+            ChunkyButton(
+                onClick = { onSpeak(clue.spoken()) },
+                color = Sky,
+                depth = 4.dp,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .testTag("speak"),
+            ) { Text(stringResource(R.string.session_listen), style = MaterialTheme.typography.titleMedium) }
         }
     }
 }
@@ -380,7 +458,7 @@ private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, rushed: Boole
     ) {
         Text(feedback.message, style = MaterialTheme.typography.headlineSmall, color = colors.content)
         feedback.hint?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = colors.content) }
-        feedback.steps?.takeIf { it.isNotEmpty() }?.let { Steps(it) }
+        feedback.steps?.takeIf { it.isNotEmpty() }?.let { Steps(it, stringResource(R.string.session_how_to)) }
     }
     PillButton(
         label = stringResource(if (isLast) R.string.session_see_result else R.string.session_next),
@@ -390,9 +468,9 @@ private fun FeedbackPanel(feedback: AnswerResult, isLast: Boolean, rushed: Boole
     )
 }
 
-/** "Como se faz": the method, one numbered step per line, on white so it reads like a worked example. */
+/** The method, one numbered step per line, on white so it reads like a worked example. */
 @Composable
-private fun Steps(steps: List<String>) {
+private fun Steps(steps: List<String>, title: String?) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -405,7 +483,7 @@ private fun Steps(steps: List<String>) {
             .padding(16.dp)
             .testTag("steps"),
     ) {
-        Text(stringResource(R.string.session_how_to), style = MaterialTheme.typography.titleMedium, color = Grape)
+        title?.let { Text(it, style = MaterialTheme.typography.titleMedium, color = Grape) }
         steps.forEachIndexed { i, step ->
             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
@@ -451,10 +529,11 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions, frien
         else -> R.string.summary_keep_going
     }
     // Stars come from right answers only, so racing to the end earns nothing.
+    // Two and three need them right at first; getting there later earns one.
     val stars = when {
         state.correct == total -> 3
         good -> 2
-        state.correct > 0 -> 1
+        state.correct + state.recovered > 0 -> 1
         else -> 0
     }
     val unlocked = unlocks?.takeIf { state.correct >= SessionViewModel.PASS_MARK }
@@ -469,11 +548,15 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions, frien
         Spacer(Modifier.height(8.dp))
         Text(stringResource(praise), style = MaterialTheme.typography.headlineLarge, color = Grape, textAlign = TextAlign.Center)
         Text(
-            text = stringResource(R.string.summary_score, shown, total),
+            text = stringResource(if (state.recovered > 0) R.string.summary_score_first else R.string.summary_score, shown, total),
             style = MaterialTheme.typography.displaySmall,
             color = Ink,
             modifier = Modifier.testTag("score"),
         )
+        if (state.recovered > 0) {
+            Spacer(Modifier.height(8.dp))
+            Hint(stringResource(R.string.summary_recovered, state.recovered), Modifier.testTag("recovered"))
+        }
         if (state.almost > 0) {
             Spacer(Modifier.height(8.dp))
             Hint(stringResource(R.string.summary_almost, state.almost))
@@ -550,6 +633,7 @@ private object PreviewActions : SessionActions {
     override fun onChoose(option: Int) = Unit
     override fun onRetry() = Unit
     override fun onNext() = Unit
+    override fun onSkip() = Unit
     override fun onExit() = Unit
     override fun onAgain() = Unit
 }

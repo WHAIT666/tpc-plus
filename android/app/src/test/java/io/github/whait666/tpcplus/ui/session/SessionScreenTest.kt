@@ -9,9 +9,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
+import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import org.junit.Assert.assertEquals
@@ -39,6 +42,7 @@ class SessionScreenTest {
         override fun onChoose(option: Int) { calls += "choose:$option" }
         override fun onRetry() { calls += "retry" }
         override fun onNext() { calls += "next" }
+        override fun onSkip() { calls += "skip" }
         override fun onExit() { calls += "exit" }
         override fun onAgain() { calls += "again" }
     }
@@ -153,6 +157,77 @@ class SessionScreenTest {
         compose.onNodeWithTag("steps").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Como se faz").assertIsDisplayed()
         compose.onNodeWithText("Multiplica pelo numerador: 8 × 3 = 24.").assertIsDisplayed()
+    }
+
+    @Test
+    fun theClueSitsAboveAWorkingKeypad() {
+        val clue = AnswerResult(
+            outcome = Outcome.WRONG,
+            message = "Ainda não. Lê a pista e tenta outra vez!",
+            hint = "Subtraíste também os denominadores.",
+            tryAgain = true,
+            bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
+        )
+        val recorder = show(exerciseState(AnswerKind.FRACTION).copy(clue = clue))
+        compose.onNodeWithText(clue.message).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(clue.hint!!).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("bars").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("1/4").assertIsDisplayed()
+        compose.onNodeWithTag("next").assertDoesNotExist()
+        compose.onNodeWithTag("speak").assertDoesNotExist() // no voice on this device
+        compose.onNodeWithTag("key_3").performScrollTo().performClick()
+        compose.onNodeWithTag("skip").performScrollTo().performClick()
+        assertEquals(listOf("key:Digit(digit=3)", "skip"), recorder.calls)
+    }
+
+    @Test
+    fun theExplanationIsReadAloud() {
+        val clue = AnswerResult(
+            Outcome.WRONG,
+            message = "Estás quase!",
+            steps = listOf("No 1/4 multiplica por 2: fica 2/8.", "Tens 5 pedaços. Tiras 2. Quantos ficam?"),
+            tryAgain = true,
+        )
+        val said = mutableListOf<String>()
+        compose.setContent {
+            TpcPlusTheme { SessionScreen(exerciseState(AnswerKind.FRACTION).copy(clue = clue), Recorder(), onSpeak = { said += it }) }
+        }
+        compose.onNodeWithTag("steps").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("speak").performScrollTo().performClick()
+        assertEquals(
+            listOf("Estás quase! No 1 quarto multiplica por 2: fica 2 oitavos. Tens 5 pedaços. Tiras 2. Quantos ficam?"),
+            said,
+        )
+    }
+
+    @Test
+    fun theBoardOpensDrawsAndClears() {
+        show(exerciseState(AnswerKind.FRACTION))
+        compose.onNodeWithTag("skip").assertDoesNotExist() // nothing to give up on yet
+        compose.onNodeWithTag("board").assertDoesNotExist()
+        compose.onNodeWithTag("board_toggle").performClick()
+        compose.onNodeWithTag("board").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("board_clear").assertIsNotEnabled()
+        compose.onNodeWithTag("board").performTouchInput { swipe(centerLeft, centerRight) }
+        compose.onNodeWithText("Escreve aqui as tuas contas").assertDoesNotExist()
+        compose.onNodeWithTag("board_clear").performScrollTo().assertIsEnabled().performClick()
+        compose.onNodeWithText("Escreve aqui as tuas contas").assertExists()
+    }
+
+    @Test
+    fun theTriedOptionIsSwitchedOff() {
+        val clue = AnswerResult(Outcome.WRONG, message = "Ainda não.", hint = "Trocaste.", tryAgain = true)
+        show(exerciseState(AnswerKind.CHOICE).copy(clue = clue, tried = setOf(3)))
+        compose.onNodeWithTag("option_3").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("option_0").performScrollTo().assertIsEnabled()
+    }
+
+    @Test
+    fun laterTriesAreCelebratedButOpenNothing() {
+        show(summary(*Array(5) { Outcome.CORRECT }).copy(recoveredAt = setOf(1, 4)), unlocks = 2)
+        compose.onNodeWithTag("score").assertTextEquals("3 de 5 à primeira")
+        compose.onNodeWithText("Mais 2 sem desistir!").assertIsDisplayed()
+        compose.onNodeWithTag("unlocked").assertDoesNotExist()
     }
 
     @Test

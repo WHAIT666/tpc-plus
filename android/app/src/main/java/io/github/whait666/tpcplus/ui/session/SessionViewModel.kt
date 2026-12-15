@@ -42,13 +42,26 @@ data class SessionUiState(
     val error: String? = null,
     /** Outcome per position, null until graded. */
     val outcomes: List<Outcome?> = emptyList(),
+    /** The explanation of her last miss on this exercise. She keeps trying while it is set. */
+    val clue: AnswerResult? = null,
+    /** Graded misses on this exercise. */
+    val misses: Int = 0,
+    /** Options she already chose on this exercise, from 0: they cannot be chosen again. */
+    val tried: Set<Int> = emptySet(),
+    /** Positions she got right after one or more misses, from 0. */
+    val recoveredAt: Set<Int> = emptySet(),
     /** The last wrong answer came too fast to have been worked out: the friend says "Com calma!". */
     val rushed: Boolean = false,
 ) {
     val exercise: Exercise? get() = exercises.getOrNull(index)
     val isLast: Boolean get() = index == exercises.lastIndex
     val canSubmit: Boolean get() = input.isNotEmpty() && !busy && feedback == null && error == null
-    val correct: Int get() = outcomes.count { it == Outcome.CORRECT }
+
+    /** Right on the first try: what stars and the next level count, as on the server. */
+    val correct: Int get() = outcomes.count { it == Outcome.CORRECT } - recovered
+
+    /** Right after one or more misses. */
+    val recovered: Int get() = recoveredAt.size
     val almost: Int get() = outcomes.count { it == Outcome.NOT_SIMPLIFIED }
 
     /** The extra key the exercise's kind accepts besides digits. */
@@ -126,7 +139,7 @@ class SessionViewModel(
     /** Chooses an option of a choice exercise; [option] counts from 0. */
     fun choose(option: Int) {
         val s = _state.value
-        if (s.busy || s.feedback != null || s.error != null || s.exercise?.kind != AnswerKind.CHOICE) return
+        if (s.busy || s.feedback != null || s.error != null || s.exercise?.kind != AnswerKind.CHOICE || option in s.tried) return
         // The contract: a choice is answered with the number shown, from 1.
         send((option + 1).toString())
     }
@@ -142,10 +155,36 @@ class SessionViewModel(
     fun next() {
         val s = _state.value
         if (s.feedback == null) return
+        advance()
+    }
+
+    /** Leaves an exercise she could not solve yet. It counts as wrong, and the answer stays hidden. */
+    fun skip() {
+        val s = _state.value
+        if (s.busy || s.clue == null || s.feedback != null) return
+        _state.update { it.copy(outcomes = it.outcomes.toMutableList().also { o -> o[it.index] = Outcome.WRONG }) }
+        advance()
+    }
+
+    private fun advance() {
         shownAt = clock()
+        pendingAnswer = null
         _state.update {
-            if (it.isLast) it.copy(phase = Phase.SUMMARY, rushed = false)
-            else it.copy(index = it.index + 1, input = "", hint = null, feedback = null, rushed = false)
+            if (it.isLast) {
+                it.copy(phase = Phase.SUMMARY, rushed = false)
+            } else {
+                it.copy(
+                    index = it.index + 1,
+                    input = "",
+                    hint = null,
+                    feedback = null,
+                    error = null,
+                    clue = null,
+                    misses = 0,
+                    tried = emptySet(),
+                    rushed = false,
+                )
+            }
         }
     }
 
@@ -156,10 +195,13 @@ class SessionViewModel(
         val position = s.index + 1
         pendingAnswer = answer
         val took = clock() - shownAt
+        // Only a graded miss counts, so a network retry repeats the same try.
+        val attempt = s.misses + 1
 
         _state.update { it.copy(busy = true, hint = null, error = null) }
         viewModelScope.launch {
-            val result = api.answer(id, position, exercise.ref, answer)
+            val result = api.answer(id, position, exercise.ref, answer, attempt)
+            if (result is ApiResult.Success && result.value.tryAgain) shownAt = clock()
             _state.update { current ->
                 when (result) {
                     is ApiResult.Success -> {
@@ -168,9 +210,21 @@ class SessionViewModel(
                         if (verdict.outcome == Outcome.INVALID_INPUT) {
                             current.copy(busy = false, hint = verdict.message)
                         } else {
-                            val outcomes = current.outcomes.toMutableList().also { it[current.index] = verdict.outcome }
                             val rushed = verdict.outcome != Outcome.CORRECT && took < RUSH_MILLIS
-                            current.copy(busy = false, feedback = verdict, outcomes = outcomes, rushed = rushed)
+                            if (verdict.tryAgain) {
+                                val tried = if (exercise.kind == AnswerKind.CHOICE) current.tried + (answer.toInt() - 1) else current.tried
+                                current.copy(busy = false, input = "", clue = verdict, misses = attempt, tried = tried, rushed = rushed)
+                            } else {
+                                val outcomes = current.outcomes.toMutableList().also { it[current.index] = verdict.outcome }
+                                val recovered = attempt > 1 && verdict.outcome == Outcome.CORRECT
+                                current.copy(
+                                    busy = false,
+                                    feedback = verdict,
+                                    outcomes = outcomes,
+                                    recoveredAt = if (recovered) current.recoveredAt + current.index else current.recoveredAt,
+                                    rushed = rushed,
+                                )
+                            }
                         }
                     }
                     is ApiResult.Failure -> when (result.kind) {

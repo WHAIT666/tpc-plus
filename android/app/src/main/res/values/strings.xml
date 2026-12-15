@@ -13,7 +13,7 @@
 
     <string name="home_subtitle">Vamos praticar um bocadinho?</string>
     <string name="home_choose_topic">Temas para praticar</string>
-    <string name="home_locked">Acerta 4 em 5 no nível %1$d para abrir</string>
+    <string name="home_locked">Acerta 4 em 5 à primeira no nível %1$d para abrir</string>
     <string name="home_change_friend">Trocar de amigo</string>
     <string name="home_offline">Estou sem rede… Vê se o Wi-Fi está ligado.</string>
 
@@ -63,6 +63,12 @@
 
     <string name="session_exit">✕ Sair</string>
     <string name="session_how_to">Como se faz</string>
+    <string name="session_listen">Ouvir a explicação</string>
+    <string name="session_skip">Saltar este por agora</string>
+    <string name="session_board">✎ Quadro</string>
+    <string name="board_undo">Desfazer</string>
+    <string name="board_clear">Limpar</string>
+    <string name="board_empty">Escreve aqui as tuas contas</string>
     <string name="session_calm">Com calma! Lê o exercício com atenção, tu consegues.</string>
     <string name="summary_unlocked">Desbloqueaste o nível %1$d!</string>
     <string name="session_back">Voltar aos temas</string>
@@ -76,6 +82,8 @@
     <string name="summary_good">Muito bem!</string>
     <string name="summary_keep_going">Boa! Cada exercício ajuda.</string>
     <string name="summary_score">%1$d de %2$d certas</string>
+    <string name="summary_recovered">Mais %1$d sem desistir!</string>
+    <string name="summary_score_first">%1$d de %2$d à primeira</string>
     <string name="summary_almost">Mais %1$d quase: só faltava simplificar.</string>
     <string name="summary_again">Mais uma</string>
     <string name="summary_back_to_topics">Voltar aos temas</string>

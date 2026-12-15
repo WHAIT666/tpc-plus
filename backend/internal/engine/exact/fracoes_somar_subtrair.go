@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/big"
 	"math/rand/v2"
+	"slices"
 	"strings"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
@@ -117,6 +118,13 @@ func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error)
 	}
 
 	e.Steps = addSubtractSteps(x, y, op, e.Answer)
+	e.Clue = addSubtractClue(x, y, op)
+	e.Guide = addSubtractGuide(x, y, op)
+	e.Mistakes = addSubtractMistakes(x, y, op, e.Answer)
+	if op == minus {
+		e.ClueBars = []Bar{fractionBar(x), fractionBar(y)}
+		e.GuideBars, e.StepBars = subtractionBars(x, y)
+	}
 	e.Prompt = fmt.Sprintf("Calcula: %d/%d %s %d/%d", x[0], x[1], op, y[0], y[1])
 	return e, nil
 }
@@ -155,6 +163,8 @@ func (addSubtractFractions) threeTerms(r *rand.Rand, e Exercise) Exercise {
 
 	e.Answer = sum
 	e.Steps = threeTermSteps(terms, ops, c[2], sum)
+	e.Guide = threeTermGuide(terms, ops, c[2])
+	e.Clue = fmt.Sprintf("Escreve tudo com denominador %d. Depois faz a conta só com os numeradores, da esquerda para a direita.", c[2])
 	e.Prompt = "Calcula: " + termText(terms[0])
 	for i, op := range ops {
 		e.Prompt += " " + op + " " + termText(terms[i+1])
@@ -168,6 +178,27 @@ func termText(t [2]int) string {
 		return fmt.Sprint(t[0])
 	}
 	return fmt.Sprintf("%d/%d", t[0], t[1])
+}
+
+// threeTermGuide rewrites every term over d and leaves the sum to her.
+func threeTermGuide(terms [][2]int, ops []string, d int) []string {
+	var conv []string
+	expr := ""
+	for i, t := range terms {
+		n := t[0] * (d / t[1])
+		if t[1] != d {
+			conv = append(conv, fmt.Sprintf("%s = %d/%d", termText(t), n, d))
+		}
+		if i > 0 {
+			expr += " " + ops[i-1] + " "
+		}
+		expr += fmt.Sprint(n)
+	}
+	return []string{
+		"Com pedaços do mesmo tamanho fica: " + strings.Join(conv, ", ") + ".",
+		fmt.Sprintf("Agora a conta de cima é %s. Quanto dá?", expr),
+		fmt.Sprintf("Em baixo fica o %d, porque o tamanho dos pedaços não muda.", d),
+	}
 }
 
 // threeTermSteps solves a level 3 exercise over the common denominator d,
@@ -200,6 +231,97 @@ func threeTermSteps(terms [][2]int, ops []string, d int, answer *big.Rat) []stri
 		steps = append(steps, fmt.Sprintf("Simplifica, dividindo os dois termos por %d: %d/%d = %s.", g, n, d, answer.RatString()))
 	}
 	return steps
+}
+
+// addSubtractClue says how to start x op y at levels 1 and 2, where the
+// larger denominator is always a common one.
+func addSubtractClue(x, y [2]int, op string) string {
+	verb := "soma"
+	if op == minus {
+		verb = "subtrai"
+	}
+	if x[1] == y[1] {
+		return fmt.Sprintf("Os denominadores são iguais, por isso o denominador não muda: %s só os numeradores.", verb)
+	}
+	change, keep := x, y
+	if x[1] > y[1] {
+		change, keep = y, x
+	}
+	// Say what happens to both fractions: "and what do I do with the other
+	// one?" is the question this clue gets when it only names one.
+	return fmt.Sprintf("O %s fica como está. Muda só o %s para ter %d em baixo, e depois %s só os numeradores.",
+		termText(keep), termText(change), keep[1], verb)
+}
+
+// addSubtractGuide brings x and y to pieces of the same size and leaves the
+// sum or difference to her.
+func addSubtractGuide(x, y [2]int, op string) []string {
+	d := lcm(x[1], y[1])
+	a, b := x[0]*(d/x[1]), y[0]*(d/y[1])
+	var guide []string
+	for _, f := range [][2]int{x, y} {
+		if k := d / f[1]; k > 1 {
+			guide = append(guide, fmt.Sprintf("No %s multiplica por %d em baixo e em cima: fica %d/%d.", termText(f), k, f[0]*k, d))
+		}
+	}
+	same := "Os pedaços são todos do mesmo tamanho."
+	if len(guide) > 0 {
+		same = "Agora os pedaços são" + strings.TrimPrefix(same, "Os pedaços são")
+	}
+	have := fmt.Sprintf("%d pedaços", a)
+	if a == 1 {
+		have = "1 pedaço"
+	}
+	question := "Juntas mais %d. Com quantos ficas?"
+	if op == minus {
+		question = "Tiras %d. Quantos ficam?"
+	}
+	return append(guide,
+		fmt.Sprintf("%s Tens %s. "+question, same, have, b),
+		fmt.Sprintf("Esse número vai para cima. Em baixo fica o %d, porque o tamanho dos pedaços não muda.", d),
+	)
+}
+
+// addSubtractMistakes is what x op y gives to a child who does the same to
+// the denominators as to the numerators. Taking 2/7 from 5/7 that way would
+// give 3/0, so she writes just 3.
+func addSubtractMistakes(x, y [2]int, op string, answer *big.Rat) []Mistake {
+	m := MisconceptionAddDenominators
+	num, den := x[0]+y[0], x[1]+y[1]
+	if op == minus {
+		// She takes the smaller from the larger, whichever comes first.
+		m = MisconceptionSubtractDenominators
+		num, den = max(x[0]-y[0], y[0]-x[0]), max(x[1]-y[1], y[1]-x[1], 1)
+	}
+	wrong := big.NewRat(int64(num), int64(den))
+	if wrong.Cmp(answer) == 0 {
+		return nil
+	}
+	return []Mistake{{Answer: wrong, Misconception: m}}
+}
+
+// fractionBar draws a fraction as it is written.
+func fractionBar(f [2]int) Bar {
+	return Bar{Label: termText(f), Parts: f[1], Filled: f[0]}
+}
+
+// subtractionBars draw x − y over its common denominator: guide has the two
+// fractions cut into parts of the same size, and solved adds y's parts
+// crossed out of x.
+func subtractionBars(x, y [2]int) (guide, solved []Bar) {
+	d := lcm(x[1], y[1])
+	for _, f := range [][2]int{x, y} {
+		b := fractionBar(f)
+		if k := d / f[1]; k > 1 {
+			b = Bar{Label: fmt.Sprintf("%s = %d/%d", termText(f), f[0]*k, d), Parts: d, Filled: f[0] * k}
+		}
+		guide = append(guide, b)
+	}
+	a, b := guide[0].Filled, guide[1].Filled
+	solved = append(slices.Clone(guide), Bar{
+		Label: fmt.Sprintf("%d/%d − %d/%d = %d/%d", a, d, b, d, a-b, d), Parts: d, Filled: a, Crossed: b,
+	})
+	return guide, solved
 }
 
 // addSubtractSteps solves x op y: bring both to a common denominator (the
