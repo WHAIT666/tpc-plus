@@ -219,12 +219,14 @@ func addSubtractClue(x, y [2]int, op string) string {
 	if x[1] == y[1] {
 		return fmt.Sprintf("Os denominadores são iguais, por isso o denominador não muda: %s só os numeradores.", verb)
 	}
-	small, large := x, y[1]
+	change, keep := x, y
 	if x[1] > y[1] {
-		small, large = y, x[1]
+		change, keep = y, x
 	}
-	return fmt.Sprintf("O %d é múltiplo do %d. Passa %d/%d para denominador %d e depois %s só os numeradores.",
-		large, small[1], small[0], small[1], large, verb)
+	// Say what happens to both fractions: "and what do I do with the other
+	// one?" is the question this clue gets when it only names one.
+	return fmt.Sprintf("O %s fica como está. Muda só o %s para ter %d em baixo, e depois %s só os numeradores.",
+		termText(keep), termText(change), keep[1], verb)
 }
 
 // addSubtractMistakes is what x op y gives to a child who does the same to

@@ -29,7 +29,7 @@ func TestSubtractingTheDenominatorsIsExplained(t *testing.T) {
 	e, a, b, c, d := subtraction(t, 2)
 	typed := fmt.Sprintf("%d/%d", max(a-c, c-a), b-d)
 	first := FirstMiss(e, typed, grade(t, e, typed))
-	if first.Hint != want || len(first.Bars) != 2 {
+	if first.Hint != want+" "+e.Clue || len(first.Bars) != 2 {
 		t.Errorf("%s → %s: FirstMiss = %+v", e.Prompt, typed, first)
 	}
 	if last := For(e, typed, grade(t, e, typed)); last.Hint != want || len(last.Bars) != 2 {

@@ -136,8 +136,8 @@ class ScreenshotTest {
                 clue = AnswerResult(
                     Outcome.WRONG,
                     message = "Ainda não. Lê a pista e tenta outra vez!",
-                    hint = "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços. " +
-                        "Faz como na soma: com os dois iguais, subtrai só os numeradores.",
+                    hint = "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços: esse não se subtrai. " +
+                        "O 5/8 fica como está. Muda só o 1/4 para ter 8 em baixo, e depois subtrai só os numeradores.",
                     tryAgain = true,
                     bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4", 4, 1, 0)),
                 ),

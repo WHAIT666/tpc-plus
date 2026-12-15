@@ -12,7 +12,8 @@ The attempt log explained the second one. Her additions were right, common denom
 ## The change ([ADR-026](../adr/026-second-try-with-a-clue.md))
 
 - **A first miss gives a clue and the keypad back.** No answer, no steps. The second miss shows both.
-- **The clue names the mistake when it is a known one:** "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços. Faz como na soma: com os dois iguais, subtrai só os numeradores."
+- **The clue names the mistake when it is a known one:** "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços: esse não se subtrai."
+- **The clue says what happens to both fractions:** "O 5/8 fica como está. Muda só o 1/4 para ter 8 em baixo, e depois subtrai só os numeradores." The first version only named the one to change, and "what do I do with the other one?" turned out to be the question she asks.
 - **Subtractions are drawn.** First the two fractions as bars of the same length, then, with the solution, the parts taken away.
 - **A multiple choice switches off the option already tried.**
 - **Progress counts first tries.** The summary also shows the second ones: "Mais 2 à segunda tentativa. Não desististe!"

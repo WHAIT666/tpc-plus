@@ -12,7 +12,7 @@ The attempt log also showed a pattern in typed answers: in subtractions of fract
 
 - **One second try per exercise.** A first answer that is wrong or not simplified gets a clue, and she answers the same exercise again. After a second miss come the answer and the worked steps, as before.
 - **The clue never gives the result away**, not even an intermediate one. Every generator writes its own (`Exercise.Clue`). A property test checks over 10,000 seeds per level that a clue has no "=" and no number that is missing from the prompt.
-- **A known mistake is named.** Generators list the wrong answers that known misconceptions lead to (`Exercise.Mistakes`): adding or subtracting the denominators too, and answering with the multiplier in 3/4 = ?/20. The explanation replaces the general clue.
+- **A known mistake is named.** Generators list the wrong answers that known misconceptions lead to (`Exercise.Mistakes`): adding or subtracting the denominators too, and answering with the multiplier in 3/4 = ?/20. The explanation comes before the general clue, or replaces it when it already says what to do next.
 - **Subtraction is drawn.** The clue shows both fractions as bars of the same length, so parts of different sizes are visible. The solution shows the parts crossed out.
 - **Only first answers count** towards the next level, and towards two or three stars. A multiple choice with two tries is right half the time by guessing. A second-try success is praised, shown in the summary, and earns at least one star.
 - **The app opts in.** It sends `attempt` (1 or 2). Without it the server answers as before, so a tablet that has not updated keeps working.

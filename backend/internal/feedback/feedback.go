@@ -41,9 +41,9 @@ var misconceptionHints = map[exact.Misconception]string{
 	exact.MisconceptionOneTerm: "Tens de multiplicar os dois termos pelo mesmo número, não só um.",
 	exact.MisconceptionSwap:    "Trocaste o numerador com o denominador.",
 	exact.MisconceptionAddDenominators: "Somaste também os denominadores. O denominador só diz o tamanho dos pedaços: " +
-		"com os dois iguais, soma só os numeradores.",
-	exact.MisconceptionSubtractDenominators: "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços. " +
-		"Faz como na soma: com os dois iguais, subtrai só os numeradores.",
+		"esse não se soma.",
+	exact.MisconceptionSubtractDenominators: "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços: " +
+		"esse não se subtrai.",
 	exact.MisconceptionMultiplierOnly: "Descobriste por que número se multiplica. Falta multiplicar o numerador por ele.",
 }
 
@@ -68,7 +68,7 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	}
 
 	if e.Kind != grading.KindChoice {
-		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Hint: typedMistakeHint(e, typed), Steps: unbreakable(e.Steps), Bars: e.StepBars}
+		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Hint: misconceptionHints[typedMistake(e, typed)], Steps: unbreakable(e.Steps), Bars: e.StepBars}
 	}
 	return Feedback{
 		Message: fmt.Sprintf("Ainda não. A resposta certa é a opção %d: %s.", CorrectOption(e), res.Expected),
@@ -88,12 +88,17 @@ func FirstMiss(e exact.Exercise, typed string, res grading.Result) Feedback {
 		}
 	}
 	// The mistake behind her answer says more than a general clue.
-	hint := typedMistakeHint(e, typed)
+	m := typedMistake(e, typed)
+	hint := misconceptionHints[m]
 	if e.Kind == grading.KindChoice {
 		hint = chosenMisconceptionHint(e, typed)
 	}
-	if hint == "" {
+	switch {
+	case hint == "":
 		hint = e.Clue
+	case m == exact.MisconceptionAddDenominators || m == exact.MisconceptionSubtractDenominators:
+		// These say what not to do; the clue says what to do instead.
+		hint += " " + e.Clue
 	}
 	return Feedback{Message: "Ainda não. Lê a pista e tenta outra vez!", Hint: hint, Bars: e.ClueBars}
 }
@@ -154,9 +159,9 @@ func chosenMisconceptionHint(e exact.Exercise, typed string) string {
 	return misconceptionHints[e.Options[n-1].Misconception]
 }
 
-// typedMistakeHint explains the mistake behind a typed answer, or returns
-// "" when it is not one the exercise knows.
-func typedMistakeHint(e exact.Exercise, typed string) string {
+// typedMistake names the mistake behind a typed answer, or returns "" when
+// it is not one the exercise knows.
+func typedMistake(e exact.Exercise, typed string) exact.Misconception {
 	if len(e.Mistakes) == 0 {
 		return ""
 	}
@@ -166,7 +171,7 @@ func typedMistakeHint(e exact.Exercise, typed string) string {
 	}
 	for _, m := range e.Mistakes {
 		if a.Value.Cmp(m.Answer) == 0 {
-			return misconceptionHints[m.Misconception]
+			return m.Misconception
 		}
 	}
 	return ""
