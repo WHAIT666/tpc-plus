@@ -20,6 +20,7 @@ import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.data.api.Skill
 import io.github.whait666.tpcplus.data.api.SkillLevel
+import io.github.whait666.tpcplus.data.api.TalkStep
 import io.github.whait666.tpcplus.data.api.UpcomingTest
 import io.github.whait666.tpcplus.data.Friend
 import io.github.whait666.tpcplus.ui.friend.ChooseFriendScreen
@@ -33,6 +34,7 @@ import io.github.whait666.tpcplus.ui.session.Phase
 import io.github.whait666.tpcplus.ui.session.SessionActions
 import io.github.whait666.tpcplus.ui.session.SessionScreen
 import io.github.whait666.tpcplus.ui.session.SessionUiState
+import io.github.whait666.tpcplus.ui.session.Talk
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import io.github.whait666.tpcplus.ui.update.UpdateState
 import java.io.File
@@ -235,6 +237,54 @@ class ScreenshotTest {
         )
     }
 
+    private val talkClue = AnswerResult(
+        Outcome.WRONG,
+        message = "Estás quase! Vamos juntos, passo a passo.",
+        tryAgain = true,
+        bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4 = 2/8", 8, 2, 0)),
+        talk = TalkStep(1, 4, listOf("Vamos mudar só o 1/4, para ter 8 em baixo.", "Por que número multiplicas o 4 para dar 8?")),
+    )
+
+    @Test
+    @Config(qualifiers = "w411dp-h1200dp-xxhdpi")
+    fun talk() = shoot("talk") {
+        SessionScreen(
+            onSpeak = {},
+            state = subtraction(talkClue, misses = 2).copy(
+                input = "2",
+                talk = Talk(
+                    TalkStep(3, 4, listOf("Agora os pedaços são todos do mesmo tamanho.", "Tens 5 pedaços e tiras 2. Com quantos ficas?")),
+                    misses = 1,
+                    message = "Ainda não. Desenha 5 pedaços no quadro e risca 2. Conta os que sobraram.",
+                    solved = listOf("Por que número multiplicas o 4 para dar 8?" to "2", "Quanto é 1 × 2?" to "2"),
+                ),
+            ),
+            actions = NoActions,
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-xhdpi")
+    fun talkFinished() = shoot("talk-finished-tablet") {
+        SessionScreen(
+            onSpeak = {},
+            state = subtraction(talkClue, misses = 2).copy(
+                talk = Talk(
+                    TalkStep(4, 4, listOf("Esse número vai para cima.", "E em baixo, que número fica?")),
+                    message = "Conseguiste todos os passos! Agora escreve a resposta.",
+                    solved = listOf(
+                        "Por que número multiplicas o 4 para dar 8?" to "2",
+                        "Quanto é 1 × 2?" to "2",
+                        "Tens 5 pedaços e tiras 2. Com quantos ficas?" to "3",
+                        "E em baixo, que número fica?" to "8",
+                    ),
+                    finished = true,
+                ),
+            ),
+            actions = NoActions,
+        )
+    }
+
     /** The whole screen at the size of her tablet, with the board open and something written on it. */
     @Test
     @Config(qualifiers = "w800dp-h1280dp-xhdpi")
@@ -325,6 +375,8 @@ class ScreenshotTest {
         override fun onRetry() = Unit
         override fun onNext() = Unit
         override fun onSkip() = Unit
+        override fun onTalk() = Unit
+        override fun onLeaveTalk() = Unit
         override fun onExit() = Unit
         override fun onAgain() = Unit
     }

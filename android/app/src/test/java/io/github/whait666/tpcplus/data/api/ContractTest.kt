@@ -54,6 +54,9 @@ class ContractTest {
         assertMatches("AnswerRequest", AnswerRequest.serializer())
         assertMatches("AnswerResult", AnswerResult.serializer())
         assertMatches("FractionBar", FractionBar.serializer())
+        assertMatches("TalkStep", TalkStep.serializer())
+        assertMatches("StepRequest", StepRequest.serializer())
+        assertMatches("StepResult", StepResult.serializer())
         assertMatches("UpcomingTest", UpcomingTest.serializer())
     }
 

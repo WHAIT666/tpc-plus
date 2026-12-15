@@ -36,6 +36,9 @@ interface DeviceApi {
     /** Grades one answer; [position] counts from 1. Repeating it returns the first result. */
     suspend fun answer(sessionId: String, position: Int, ref: String, answer: String, attempt: Int): ApiResult<AnswerResult>
 
+    /** Answers one question of the guided conversation. */
+    suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult>
+
     /** The newest app release, or null while none has been published. */
     suspend fun latestApp(): ApiResult<AppRelease?>
 }
@@ -79,6 +82,9 @@ class ApiClient(
 
     override suspend fun answer(sessionId: String, position: Int, ref: String, answer: String, attempt: Int): ApiResult<AnswerResult> =
         call { submitAnswer(sessionId, AnswerRequest(position, ref, answer, attempt)) }
+
+    override suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult> =
+        call { answerStep(sessionId, request) }
 
     override suspend fun latestApp(): ApiResult<AppRelease?> = call {
         val response = latestApp()

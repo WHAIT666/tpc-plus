@@ -9,6 +9,8 @@ import io.github.whait666.tpcplus.data.api.DeviceApi
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.Outcome
 import io.github.whait666.tpcplus.data.api.Session
+import io.github.whait666.tpcplus.data.api.StepRequest
+import io.github.whait666.tpcplus.data.api.TalkStep
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,6 +29,21 @@ sealed interface Key {
 }
 
 enum class Phase { LOADING, EXERCISE, SUMMARY, FAILED, UNPAIRED }
+
+/** The guided conversation about the current exercise (ADR-027). */
+data class Talk(
+    /** The question on screen; the last one once [finished]. */
+    val step: TalkStep,
+    /** Wrong answers to this question. */
+    val misses: Int = 0,
+    /** Praise for the last answer, or another way to look at this question. */
+    val message: String? = null,
+    /** The questions she solved, with her answers: all she needs for the exercise. */
+    val solved: List<Pair<String, String>> = emptyList(),
+    val finished: Boolean = false,
+) {
+    val question: String get() = step.say.joinToString(" ")
+}
 
 data class SessionUiState(
     val phase: Phase = Phase.LOADING,
@@ -48,6 +65,8 @@ data class SessionUiState(
     val misses: Int = 0,
     /** Options she already chose on this exercise, from 0: they cannot be chosen again. */
     val tried: Set<Int> = emptySet(),
+    /** The guided conversation, once opened. Her answers go to it until it is finished. */
+    val talk: Talk? = null,
     /** Positions she got right after one or more misses, from 0. */
     val recoveredAt: Set<Int> = emptySet(),
     /** The last wrong answer came too fast to have been worked out: the friend says "Com calma!". */
@@ -64,11 +83,15 @@ data class SessionUiState(
     val recovered: Int get() = recoveredAt.size
     val almost: Int get() = outcomes.count { it == Outcome.NOT_SIMPLIFIED }
 
-    /** The extra key the exercise's kind accepts besides digits. */
+    /** The keypad answers the conversation's question, not the exercise. */
+    val talking: Boolean get() = talk != null && !talk.finished
+
+    /** The extra key the exercise's kind accepts besides digits; the conversation takes digits only. */
     val extraKey: Key?
-        get() = when (exercise?.kind) {
-            AnswerKind.FRACTION -> Key.Slash
-            AnswerKind.DECIMAL -> Key.Comma
+        get() = when {
+            talking -> null
+            exercise?.kind == AnswerKind.FRACTION -> Key.Slash
+            exercise?.kind == AnswerKind.DECIMAL -> Key.Comma
             else -> null
         }
 }
@@ -132,8 +155,24 @@ class SessionViewModel(
     }
 
     fun submit() {
-        if (!_state.value.canSubmit) return
-        send(_state.value.input)
+        val s = _state.value
+        if (!s.canSubmit) return
+        if (s.talking) sendStep(s.input) else send(s.input)
+    }
+
+    /** Solves the exercise with her, one small question at a time. */
+    fun startTalk() {
+        val s = _state.value
+        val first = s.clue?.talk ?: return
+        if (s.busy || s.feedback != null || s.error != null || s.talking) return
+        _state.update { it.copy(talk = Talk(first), input = "", hint = null) }
+    }
+
+    /** Back to the exercise: she already knows how to go on. */
+    fun leaveTalk() {
+        val s = _state.value
+        if (s.busy || s.error != null || s.talk == null) return
+        _state.update { it.copy(talk = null, input = "", hint = null) }
     }
 
     /** Chooses an option of a choice exercise; [option] counts from 0. */
@@ -149,7 +188,7 @@ class SessionViewModel(
         val answer = pendingAnswer ?: return
         if (_state.value.busy) return
         _state.update { it.copy(error = null) }
-        send(answer)
+        if (_state.value.talking) sendStep(answer) else send(answer)
     }
 
     fun next() {
@@ -180,6 +219,7 @@ class SessionViewModel(
                     feedback = null,
                     error = null,
                     clue = null,
+                    talk = null,
                     misses = 0,
                     tried = emptySet(),
                     rushed = false,
@@ -213,19 +253,62 @@ class SessionViewModel(
                             val rushed = verdict.outcome != Outcome.CORRECT && took < RUSH_MILLIS
                             if (verdict.tryAgain) {
                                 val tried = if (exercise.kind == AnswerKind.CHOICE) current.tried + (answer.toInt() - 1) else current.tried
-                                current.copy(busy = false, input = "", clue = verdict, misses = attempt, tried = tried, rushed = rushed)
+                                current.copy(busy = false, input = "", clue = verdict, talk = talkAfter(attempt, verdict), misses = attempt, tried = tried, rushed = rushed)
                             } else {
                                 val outcomes = current.outcomes.toMutableList().also { it[current.index] = verdict.outcome }
                                 val recovered = attempt > 1 && verdict.outcome == Outcome.CORRECT
                                 current.copy(
                                     busy = false,
                                     feedback = verdict,
+                                    talk = null,
                                     outcomes = outcomes,
                                     recoveredAt = if (recovered) current.recoveredAt + current.index else current.recoveredAt,
                                     rushed = rushed,
                                 )
                             }
                         }
+                    }
+                    is ApiResult.Failure -> when (result.kind) {
+                        ApiResult.Kind.Unauthorized, ApiResult.Kind.Gone -> failed(result)
+                        else -> current.copy(busy = false, error = result.message)
+                    }
+                }
+            }
+        }
+    }
+
+    /** The conversation opens by itself on the second miss; on the others she can ask for it. */
+    private fun talkAfter(attempt: Int, verdict: AnswerResult): Talk? =
+        verdict.talk?.takeIf { attempt == TALK_AT_MISS }?.let { Talk(it) }
+
+    private fun sendStep(answer: String) {
+        val id = sessionId ?: return
+        val s = _state.value
+        val exercise = s.exercise ?: return
+        val talk = s.talk ?: return
+        pendingAnswer = answer
+
+        _state.update { it.copy(busy = true, error = null) }
+        viewModelScope.launch {
+            val request = StepRequest(s.index + 1, exercise.ref, talk.step.step, talk.misses + 1, answer)
+            val result = api.answerStep(id, request)
+            _state.update { current ->
+                when (result) {
+                    is ApiResult.Success -> {
+                        pendingAnswer = null
+                        shownAt = clock()
+                        val reply = result.value
+                        val next = if (reply.right) {
+                            Talk(
+                                step = reply.next ?: talk.step,
+                                message = reply.message,
+                                solved = talk.solved + (talk.step.say.last() to answer),
+                                finished = reply.next == null,
+                            )
+                        } else {
+                            talk.copy(misses = talk.misses + 1, message = reply.message)
+                        }
+                        current.copy(busy = false, input = "", talk = next)
                     }
                     is ApiResult.Failure -> when (result.kind) {
                         ApiResult.Kind.Unauthorized, ApiResult.Kind.Gone -> failed(result)
@@ -251,6 +334,9 @@ class SessionViewModel(
 
         /** A wrong answer faster than this was a guess: nobody reads and works out a problem in 4 s. */
         const val RUSH_MILLIS = 4_000L
+
+        /** The miss that opens the guided conversation. */
+        const val TALK_AT_MISS = 2
 
         /** Right answers out of 5 that open the next level; the server decides, this only celebrates. */
         const val PASS_MARK = 4

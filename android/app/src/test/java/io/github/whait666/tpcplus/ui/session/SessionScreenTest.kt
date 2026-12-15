@@ -16,6 +16,7 @@ import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
+import io.github.whait666.tpcplus.data.api.TalkStep
 import io.github.whait666.tpcplus.ui.theme.TpcPlusTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -43,6 +44,8 @@ class SessionScreenTest {
         override fun onRetry() { calls += "retry" }
         override fun onNext() { calls += "next" }
         override fun onSkip() { calls += "skip" }
+        override fun onTalk() { calls += "talk" }
+        override fun onLeaveTalk() { calls += "leave" }
         override fun onExit() { calls += "exit" }
         override fun onAgain() { calls += "again" }
     }
@@ -212,6 +215,30 @@ class SessionScreenTest {
         compose.onNodeWithText("Escreve aqui as tuas contas").assertDoesNotExist()
         compose.onNodeWithTag("board_clear").performScrollTo().assertIsEnabled().performClick()
         compose.onNodeWithText("Escreve aqui as tuas contas").assertExists()
+    }
+
+    private val question = TalkStep(2, 4, listOf("Agora faz o mesmo em cima.", "Quanto é 1 × 2?"))
+
+    @Test
+    fun aClueOffersTheConversation() {
+        val clue = AnswerResult(Outcome.WRONG, message = "Ainda não.", hint = "Pista.", tryAgain = true, talk = question)
+        val recorder = show(exerciseState(AnswerKind.FRACTION).copy(clue = clue, misses = 1))
+        compose.onNodeWithTag("talk_start").performScrollTo().performClick()
+        assertEquals(listOf("talk"), recorder.calls)
+    }
+
+    @Test
+    fun theConversationShowsHerStepsAndTheNextQuestion() {
+        val clue = AnswerResult(Outcome.WRONG, message = "Ainda não.", steps = listOf("a", "b"), tryAgain = true, talk = question)
+        val talk = Talk(question, message = "Boa!", solved = listOf("Por que número multiplicas o 4 para dar 8?" to "2"))
+        val recorder = show(exerciseState(AnswerKind.FRACTION).copy(clue = clue, misses = 2, talk = talk))
+        compose.onNodeWithText("Passo 2 de 4").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Agora faz o mesmo em cima. Quanto é 1 × 2?").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Por que número multiplicas o 4 para dar 8?").assertExists()
+        compose.onNodeWithTag("steps").assertDoesNotExist() // the written guide would answer the questions
+        compose.onNodeWithTag("key_slash").assertDoesNotExist()
+        compose.onNodeWithTag("talk_leave").performScrollTo().performClick()
+        assertEquals(listOf("leave"), recorder.calls)
     }
 
     @Test
