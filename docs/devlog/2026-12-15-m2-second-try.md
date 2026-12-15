@@ -20,6 +20,10 @@ The attempt log explained the second one. Her additions were right, common denom
 - **"Ouvir a explicação"** reads it aloud with the tablet's own voice.
 - **"Quadro"** opens a board to work things out on.
 
+| 1st miss | 2nd miss | 3rd miss on |
+|---|---|---|
+| ![The clue names the mistake and draws both fractions](../media/m2-keep-trying/clue-subtraction.png) | ![The guide leaves only the last operation](../media/m2-keep-trying/clue-guide.png) | ![A similar exercise, solved](../media/m2-keep-trying/clue-example.png) |
+
 The first version showed the answer after the second miss. It never left the branch.
 
 ## Compatibility

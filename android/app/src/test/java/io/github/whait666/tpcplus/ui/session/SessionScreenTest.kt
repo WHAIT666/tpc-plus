@@ -225,7 +225,7 @@ class SessionScreenTest {
     @Test
     fun laterTriesAreCelebratedButOpenNothing() {
         show(summary(*Array(5) { Outcome.CORRECT }).copy(recoveredAt = setOf(1, 4)), unlocks = 2)
-        compose.onNodeWithTag("score").assertTextEquals("3 de 5 certas")
+        compose.onNodeWithTag("score").assertTextEquals("3 de 5 à primeira")
         compose.onNodeWithText("Mais 2 sem desistir!").assertIsDisplayed()
         compose.onNodeWithTag("unlocked").assertDoesNotExist()
     }

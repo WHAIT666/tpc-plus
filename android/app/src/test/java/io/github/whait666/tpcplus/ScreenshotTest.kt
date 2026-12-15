@@ -2,6 +2,7 @@ package io.github.whait666.tpcplus
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
@@ -167,7 +168,7 @@ class ScreenshotTest {
                     hint = "Trocaste o numerador com o denominador.",
                     tryAgain = true,
                 ),
-                tried = setOf(0, 3),
+                tried = setOf(3),
             ),
             actions = NoActions,
         )
@@ -247,6 +248,8 @@ class ScreenshotTest {
                 swipe(Offset(width * 0.45f, height * 0.5f), Offset(width * 0.52f, height * 0.5f))
                 swipe(Offset(width * 0.6f, height * 0.5f), Offset(width * 0.75f, height * 0.5f))
             }
+            // The clock is frozen, so nothing else tells Compose about the new strokes.
+            Snapshot.sendApplyNotifications()
         },
     ) {
         SessionScreen(state = subtraction(clue = null, misses = 0), actions = NoActions, onSpeak = {})

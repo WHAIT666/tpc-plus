@@ -548,7 +548,7 @@ private fun SummaryContent(state: SessionUiState, actions: SessionActions, frien
         Spacer(Modifier.height(8.dp))
         Text(stringResource(praise), style = MaterialTheme.typography.headlineLarge, color = Grape, textAlign = TextAlign.Center)
         Text(
-            text = stringResource(R.string.summary_score, shown, total),
+            text = stringResource(if (state.recovered > 0) R.string.summary_score_first else R.string.summary_score, shown, total),
             style = MaterialTheme.typography.displaySmall,
             color = Ink,
             modifier = Modifier.testTag("score"),

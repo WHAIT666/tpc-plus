@@ -83,6 +83,7 @@
     <string name="summary_keep_going">Boa! Cada exercício ajuda.</string>
     <string name="summary_score">%1$d de %2$d certas</string>
     <string name="summary_recovered">Mais %1$d sem desistir!</string>
+    <string name="summary_score_first">%1$d de %2$d à primeira</string>
     <string name="summary_almost">Mais %1$d quase: só faltava simplificar.</string>
     <string name="summary_again">Mais uma</string>
     <string name="summary_back_to_topics">Voltar aos temas</string>
