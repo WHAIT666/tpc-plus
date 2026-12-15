@@ -93,7 +93,7 @@ data class AnswerRequest(
     val position: Int,
     val ref: String,
     val answer: String,
-    /** 1, or 2 for the second try. Sending it tells the server this app can offer one. */
+    /** Which try at this exercise, from 1. Sending it tells the server never to give the answer. */
     val attempt: Int,
 )
 
@@ -105,7 +105,7 @@ data class AnswerResult(
     val hint: String? = null,
     /** How to solve it, sent after a wrong or almost-right answer. */
     val steps: List<String>? = null,
-    /** True after a first miss: she answers the same exercise once more, with [hint] as the clue. */
+    /** True after a miss: she answers the same exercise again, with [hint], [steps] and [bars] as the explanation. */
     @SerialName("try_again") val tryAgain: Boolean = false,
     /** Drawings for a subtraction of fractions, from top to bottom. */
     val bars: List<FractionBar>? = null,

@@ -2,10 +2,15 @@ package io.github.whait666.tpcplus
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import io.github.whait666.tpcplus.data.api.AnswerKind
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.AppRelease
@@ -128,6 +133,7 @@ class ScreenshotTest {
     @Test
     fun clue() = shoot("clue-subtraction") {
         SessionScreen(
+            onSpeak = {},
             state = SessionUiState(
                 phase = Phase.EXERCISE,
                 exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
@@ -161,34 +167,89 @@ class ScreenshotTest {
                     hint = "Trocaste o numerador com o denominador.",
                     tryAgain = true,
                 ),
-                tried = 3,
+                tried = setOf(0, 3),
+            ),
+            actions = NoActions,
+        )
+    }
+
+    private fun subtraction(clue: AnswerResult?, misses: Int) = SessionUiState(
+        phase = Phase.EXERCISE,
+        exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
+        index = 1,
+        outcomes = listOf(Outcome.CORRECT, null, null, null, null),
+        clue = clue,
+        misses = misses,
+    )
+
+    @Test
+    @Config(qualifiers = "w411dp-h1400dp-xxhdpi")
+    fun guide() = shoot("clue-guide") {
+        SessionScreen(
+            onSpeak = {},
+            state = subtraction(
+                AnswerResult(
+                    Outcome.WRONG,
+                    message = "Estás quase! Vamos juntos, passo a passo.",
+                    tryAgain = true,
+                    steps = listOf(
+                        "No 1/4 multiplica por 2 em baixo e em cima: fica 2/8.",
+                        "Agora os pedaços são todos do mesmo tamanho. Tens 5 pedaços. Tiras 2. Quantos ficam?",
+                        "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda.",
+                    ),
+                    bars = listOf(FractionBar("5/8", 8, 5, 0), FractionBar("1/4 = 2/8", 8, 2, 0)),
+                ),
+                misses = 2,
             ),
             actions = NoActions,
         )
     }
 
     @Test
-    fun wrong() = shoot("feedback-wrong") {
+    @Config(qualifiers = "w411dp-h1400dp-xxhdpi")
+    fun example() = shoot("clue-example") {
         SessionScreen(
-            state = SessionUiState(
-                phase = Phase.EXERCISE,
-                exercises = List(5) { Exercise("r$it", "Calcula: 5/8 − 1/4", AnswerKind.FRACTION) },
-                index = 1,
-                outcomes = listOf(Outcome.CORRECT, Outcome.WRONG, null, null, null),
-                feedback = AnswerResult(
+            onSpeak = {},
+            state = subtraction(
+                AnswerResult(
                     Outcome.WRONG,
-                    "3/8",
-                    "Ainda não. A resposta certa é 3/8.",
+                    message = "Não desistas! Vê este exemplo e depois faz igual no teu.",
+                    hint = "Calcula: 5/6 − 1/3",
+                    tryAgain = true,
                     steps = listOf(
-                        "Os denominadores são diferentes. Um denominador comum é 8.",
-                        "1/4 = 2/8 (multiplica os dois termos por 2).",
-                        "Subtrai os numeradores: 5 − 2 = 3. Fica 3/8.",
+                        "Os denominadores são diferentes. Um denominador comum é 6.",
+                        "1/3 = 2/6 (multiplica os dois termos por 2).",
+                        "Subtrai os numeradores: 5 − 2 = 3. Fica 3/6.",
+                        "Simplifica, dividindo os dois termos por 3: 3/6 = 1/2.",
                     ),
-                    bars = listOf(FractionBar("1/4 = 2/8", 8, 2, 0), FractionBar("5/8 − 2/8 = 3/8", 8, 5, 2)),
+                    bars = listOf(
+                        FractionBar("5/6", 6, 5, 0),
+                        FractionBar("1/3 = 2/6", 6, 2, 0),
+                        FractionBar("5/6 − 2/6 = 3/6", 6, 5, 2),
+                    ),
                 ),
+                misses = 3,
             ),
             actions = NoActions,
         )
+    }
+
+    /** The whole screen at the size of her tablet, with the board open and something written on it. */
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-xhdpi")
+    fun board() = shoot(
+        "board-tablet",
+        act = {
+            compose.onNodeWithTag("board_toggle").performClick()
+            compose.mainClock.advanceTimeBy(500)
+            compose.onNodeWithTag("board").performTouchInput {
+                swipe(Offset(width * 0.2f, height * 0.5f), Offset(width * 0.35f, height * 0.5f))
+                swipe(Offset(width * 0.45f, height * 0.5f), Offset(width * 0.52f, height * 0.5f))
+                swipe(Offset(width * 0.6f, height * 0.5f), Offset(width * 0.75f, height * 0.5f))
+            }
+        },
+    ) {
+        SessionScreen(state = subtraction(clue = null, misses = 0), actions = NoActions, onSpeak = {})
     }
 
     @Test
@@ -260,6 +321,7 @@ class ScreenshotTest {
         override fun onChoose(option: Int) = Unit
         override fun onRetry() = Unit
         override fun onNext() = Unit
+        override fun onSkip() = Unit
         override fun onExit() = Unit
         override fun onAgain() = Unit
     }
