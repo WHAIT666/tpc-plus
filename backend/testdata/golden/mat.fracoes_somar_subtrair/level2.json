@@ -19,6 +19,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Juntas mais 9. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 2/4, para ter 12 em baixo.",
+          "Por que número multiplicas o 4 para dar 12?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 4 em 4 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 2 × 3?"
+        ],
+        "answer": 6,
+        "help": [
+          "Faz 2 grupos de 3 e conta tudo.",
+          "Desenha no quadro 2 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 6 pedaços e juntas 9. Com quantos ficas?"
+        ],
+        "answer": 15,
+        "help": [
+          "Desenha 6 pedaços no quadro e junta 9. Conta tudo.",
+          "Começa no 6 e conta 9 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "11/16",
@@ -44,6 +90,52 @@
       "No 1/2 multiplica por 3 em baixo e em cima: fica 3/6.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Tiras 3. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/2, para ter 6 em baixo.",
+          "Por que número multiplicas o 2 para dar 6?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 2 em 2 até chegares a 6. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 6. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Faz 1 grupos de 3 e conta tudo.",
+          "Desenha no quadro 1 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 4 pedaços e tiras 3. Com quantos ficas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Desenha 4 pedaços no quadro e risca 3. Conta os que sobraram.",
+          "Começa no 4 e conta 3 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 6,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -114,6 +206,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 10 pedaços. Tiras 4. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/3, para ter 12 em baixo.",
+          "Por que número multiplicas o 3 para dar 12?"
+        ],
+        "answer": 4,
+        "help": [
+          "Conta de 3 em 3 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 3, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 4?"
+        ],
+        "answer": 4,
+        "help": [
+          "Faz 1 grupos de 4 e conta tudo.",
+          "Desenha no quadro 1 filas com 4 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 10 pedaços e tiras 4. Com quantos ficas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Desenha 10 pedaços no quadro e risca 4. Conta os que sobraram.",
+          "Começa no 10 e conta 4 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1",
@@ -182,6 +320,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Juntas mais 1. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 4, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/2, para ter 4 em baixo.",
+          "Por que número multiplicas o 2 para dar 4?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 2 em 2 até chegares a 4. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 4. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Faz 1 grupos de 2 e conta tudo.",
+          "Desenha no quadro 1 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 2 pedaços e juntas 1. Com quantos ficas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Desenha 2 pedaços no quadro e junta 1. Conta tudo.",
+          "Começa no 2 e conta 1 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 4,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/3",
@@ -208,6 +392,52 @@
       "No 3/4 multiplica por 3 em baixo e em cima: fica 9/12.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 11 pedaços. Tiras 9. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 3/4, para ter 12 em baixo.",
+          "Por que número multiplicas o 4 para dar 12?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 4 em 4 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Faz 3 grupos de 3 e conta tudo.",
+          "Desenha no quadro 3 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 11 pedaços e tiras 9. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 11 pedaços no quadro e risca 9. Conta os que sobraram.",
+          "Começa no 11 e conta 9 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -278,6 +508,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Juntas mais 6. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 2/3, para ter 9 em baixo.",
+          "Por que número multiplicas o 3 para dar 9?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 3 em 3 até chegares a 9. Quantas vezes contaste?",
+          "Desenha no quadro filas de 3, até teres 9. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 2 × 3?"
+        ],
+        "answer": 6,
+        "help": [
+          "Faz 2 grupos de 3 e conta tudo.",
+          "Desenha no quadro 2 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 6 pedaços e juntas 6. Com quantos ficas?"
+        ],
+        "answer": 12,
+        "help": [
+          "Desenha 6 pedaços no quadro e junta 6. Conta tudo.",
+          "Começa no 6 e conta 6 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 9,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "2/3",
@@ -303,6 +579,52 @@
       "No 3/4 multiplica por 2 em baixo e em cima: fica 6/8.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Juntas mais 1. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 3/4, para ter 8 em baixo.",
+          "Por que número multiplicas o 4 para dar 8?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 8. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 2?"
+        ],
+        "answer": 6,
+        "help": [
+          "Faz 3 grupos de 2 e conta tudo.",
+          "Desenha no quadro 3 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 6 pedaços e juntas 1. Com quantos ficas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Desenha 6 pedaços no quadro e junta 1. Conta tudo.",
+          "Começa no 6 e conta 1 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 8,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -331,6 +653,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Juntas mais 6. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 10, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/5, para ter 10 em baixo.",
+          "Por que número multiplicas o 5 para dar 10?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 5 em 5 até chegares a 10. Quantas vezes contaste?",
+          "Desenha no quadro filas de 5, até teres 10. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Faz 1 grupos de 2 e conta tudo.",
+          "Desenha no quadro 1 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 2 pedaços e juntas 6. Com quantos ficas?"
+        ],
+        "answer": 8,
+        "help": [
+          "Desenha 2 pedaços no quadro e junta 6. Conta tudo.",
+          "Começa no 2 e conta 6 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 10,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "7/15",
@@ -358,6 +726,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Juntas mais 10. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/3, para ter 12 em baixo.",
+          "Por que número multiplicas o 3 para dar 12?"
+        ],
+        "answer": 4,
+        "help": [
+          "Conta de 3 em 3 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 3, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 4?"
+        ],
+        "answer": 4,
+        "help": [
+          "Faz 1 grupos de 4 e conta tudo.",
+          "Desenha no quadro 1 filas com 4 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 4 pedaços e juntas 10. Com quantos ficas?"
+        ],
+        "answer": 14,
+        "help": [
+          "Desenha 4 pedaços no quadro e junta 10. Conta tudo.",
+          "Começa no 4 e conta 10 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "11/15",
@@ -383,6 +797,52 @@
       "No 1/3 multiplica por 3 em baixo e em cima: fica 3/9.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Juntas mais 1. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/3, para ter 9 em baixo.",
+          "Por que número multiplicas o 3 para dar 9?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 3 em 3 até chegares a 9. Quantas vezes contaste?",
+          "Desenha no quadro filas de 3, até teres 9. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Faz 1 grupos de 3 e conta tudo.",
+          "Desenha no quadro 1 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 3 pedaços e juntas 1. Com quantos ficas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Desenha 3 pedaços no quadro e junta 1. Conta tudo.",
+          "Começa no 3 e conta 1 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 9,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -410,6 +870,52 @@
       "No 1/4 multiplica por 2 em baixo e em cima: fica 2/8.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Tiras 2. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/4, para ter 8 em baixo.",
+          "Por que número multiplicas o 4 para dar 8?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 8. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Faz 1 grupos de 2 e conta tudo.",
+          "Desenha no quadro 1 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 6 pedaços e tiras 2. Com quantos ficas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Desenha 6 pedaços no quadro e risca 2. Conta os que sobraram.",
+          "Começa no 6 e conta 2 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 8,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -480,6 +986,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Tiras 2. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/2, para ter 8 em baixo.",
+          "Por que número multiplicas o 2 para dar 8?"
+        ],
+        "answer": 4,
+        "help": [
+          "Conta de 2 em 2 até chegares a 8. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 8. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 4?"
+        ],
+        "answer": 4,
+        "help": [
+          "Faz 1 grupos de 4 e conta tudo.",
+          "Desenha no quadro 1 filas com 4 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 4 pedaços e tiras 2. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 4 pedaços no quadro e risca 2. Conta os que sobraram.",
+          "Começa no 4 e conta 2 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 8,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/6",
@@ -547,6 +1099,52 @@
       "No 3/4 multiplica por 3 em baixo e em cima: fica 9/12.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 9 pedaços. Tiras 2. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 3/4, para ter 12 em baixo.",
+          "Por que número multiplicas o 4 para dar 12?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 4 em 4 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Faz 3 grupos de 3 e conta tudo.",
+          "Desenha no quadro 3 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 9 pedaços e tiras 2. Com quantos ficas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Desenha 9 pedaços no quadro e risca 2. Conta os que sobraram.",
+          "Começa no 9 e conta 2 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -617,6 +1215,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 9 pedaços. Tiras 5. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 3/4, para ter 12 em baixo.",
+          "Por que número multiplicas o 4 para dar 12?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 4 em 4 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 3?"
+        ],
+        "answer": 9,
+        "help": [
+          "Faz 3 grupos de 3 e conta tudo.",
+          "Desenha no quadro 3 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 9 pedaços e tiras 5. Com quantos ficas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Desenha 9 pedaços no quadro e risca 5. Conta os que sobraram.",
+          "Começa no 9 e conta 5 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/4",
@@ -686,6 +1330,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Juntas mais 2. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 2/6, para ter 12 em baixo.",
+          "Por que número multiplicas o 6 para dar 12?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 6 em 6 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 6, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 2 × 2?"
+        ],
+        "answer": 4,
+        "help": [
+          "Faz 2 grupos de 2 e conta tudo.",
+          "Desenha no quadro 2 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 4 pedaços e juntas 2. Com quantos ficas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Desenha 4 pedaços no quadro e junta 2. Conta tudo.",
+          "Começa no 4 e conta 2 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "2/9",
@@ -712,6 +1402,52 @@
       "No 1/2 multiplica por 3 em baixo e em cima: fica 3/6.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Tiras 1. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/2, para ter 6 em baixo.",
+          "Por que número multiplicas o 2 para dar 6?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 2 em 2 até chegares a 6. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 6. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Faz 1 grupos de 3 e conta tudo.",
+          "Desenha no quadro 1 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 3 pedaços e tiras 1. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 3 pedaços no quadro e risca 1. Conta os que sobraram.",
+          "Começa no 3 e conta 1 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 6,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -782,6 +1518,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Juntas mais 3. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/3, para ter 9 em baixo.",
+          "Por que número multiplicas o 3 para dar 9?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 3 em 3 até chegares a 9. Quantas vezes contaste?",
+          "Desenha no quadro filas de 3, até teres 9. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Faz 1 grupos de 3 e conta tudo.",
+          "Desenha no quadro 1 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 3 pedaços e juntas 3. Com quantos ficas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Desenha 3 pedaços no quadro e junta 3. Conta tudo.",
+          "Começa no 3 e conta 3 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 9,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/3",
@@ -807,6 +1589,52 @@
       "No 1/2 multiplica por 3 em baixo e em cima: fica 3/6.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Juntas mais 4. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 1/2, para ter 6 em baixo.",
+          "Por que número multiplicas o 2 para dar 6?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 2 em 2 até chegares a 6. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 6. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Faz 1 grupos de 3 e conta tudo.",
+          "Desenha no quadro 1 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 3 pedaços e juntas 4. Com quantos ficas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Desenha 3 pedaços no quadro e junta 4. Conta tudo.",
+          "Começa no 3 e conta 4 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 6,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -835,6 +1663,52 @@
       "Agora os pedaços são todos do mesmo tamanho. Tens 9 pedaços. Juntas mais 6. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 10, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 3/5, para ter 10 em baixo.",
+          "Por que número multiplicas o 5 para dar 10?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 5 em 5 até chegares a 10. Quantas vezes contaste?",
+          "Desenha no quadro filas de 5, até teres 10. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 2?"
+        ],
+        "answer": 6,
+        "help": [
+          "Faz 3 grupos de 2 e conta tudo.",
+          "Desenha no quadro 3 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 9 pedaços e juntas 6. Com quantos ficas?"
+        ],
+        "answer": 15,
+        "help": [
+          "Desenha 9 pedaços no quadro e junta 6. Conta tudo.",
+          "Começa no 9 e conta 6 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 10,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "4/5",
@@ -861,6 +1735,52 @@
       "No 2/3 multiplica por 4 em baixo e em cima: fica 8/12.",
       "Agora os pedaços são todos do mesmo tamanho. Tens 8 pedaços. Juntas mais 10. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Vamos mudar só o 2/3, para ter 12 em baixo.",
+          "Por que número multiplicas o 3 para dar 12?"
+        ],
+        "answer": 4,
+        "help": [
+          "Conta de 3 em 3 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 3, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 2 × 4?"
+        ],
+        "answer": 8,
+        "help": [
+          "Faz 2 grupos de 4 e conta tudo.",
+          "Desenha no quadro 2 filas com 4 pontos em cada uma. Quantos pontos são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora os pedaços são todos do mesmo tamanho.",
+          "Tens 8 pedaços e juntas 10. Com quantos ficas?"
+        ],
+        "answer": 18,
+        "help": [
+          "Desenha 8 pedaços no quadro e junta 10. Conta tudo.",
+          "Começa no 8 e conta 10 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {

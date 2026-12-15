@@ -58,6 +58,7 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 			"O número que descobriste multiplica também o número de cima.",
 			fmt.Sprintf("Em cima está o %d. Quanto dá?", num),
 		}
+		e.Talk = talkEquivalent(num, den, m)
 		if num > 1 { // with 1 on top, the multiplier is the answer
 			e.Mistakes = []Mistake{{Answer: big.NewRat(int64(m), 1), Misconception: MisconceptionMultiplierOnly}}
 		}
@@ -78,6 +79,7 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Answer = big.NewRat(int64(num), int64(den))
 		e.RequireIrreducible = true
 		e.Clue = fmt.Sprintf("Procura um número que divida o %d e o %d ao mesmo tempo. Divide os dois e repete até não dar mais.", num*m, den*m)
+		e.Talk = talkSimplify(num, den, m)
 		p := smallestFactor(m)
 		e.Guide = []string{
 			fmt.Sprintf("O %d e o %d podem dividir-se os dois por %d.", num*m, den*m, p),

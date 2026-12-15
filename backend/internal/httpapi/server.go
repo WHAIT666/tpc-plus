@@ -297,24 +297,15 @@ func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject
 	}
 
 	device := DeviceFrom(ctx)
-	sess, ok := s.log.Session(req.SessionId)
-	if !ok || sess.Device != device {
+	sess, e, err := s.shown(device, req.SessionId, body.Position, body.Ref)
+	switch {
+	case errors.Is(err, errNoSession):
 		return SubmitAnswer404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoSession)), nil
-	}
-	// The exercise must be the one this session showed at this position.
-	if body.Position > len(sess.Refs) || body.Ref != sess.Refs[body.Position-1] {
+	case errors.Is(err, errNotShown):
 		return badRequest, nil
-	}
-
-	ref, err := exact.ParseRef(body.Ref)
-	if err != nil {
-		return badRequest, nil
-	}
-	e, err := s.reg.Regenerate(ref)
-	if errors.Is(err, exact.ErrVersionGone) {
+	case errors.Is(err, exact.ErrVersionGone):
 		return SubmitAnswer410JSONResponse(errorBody(ErrorErrorCodeGone, msgExerciseChanged)), nil
-	}
-	if err != nil {
+	case err != nil:
 		return nil, fmt.Errorf("submit answer: %w", err)
 	}
 
@@ -365,6 +356,96 @@ const (
 	maxTries = 99 // far more than she needs; it only keeps the log bounded
 )
 
+// Why a session and reference do not name an exercise she was shown.
+var (
+	errNoSession = errors.New("no such session for this device")
+	errNotShown  = errors.New("not the exercise at this position")
+)
+
+// shown returns the session and the exercise it showed at position, which
+// must be ref.
+func (s *Server) shown(device, sessionID string, position int, ref string) (attemptlog.Session, exact.Exercise, error) {
+	sess, ok := s.log.Session(sessionID)
+	if !ok || sess.Device != device {
+		return attemptlog.Session{}, exact.Exercise{}, errNoSession
+	}
+	if position < 1 || position > len(sess.Refs) || ref != sess.Refs[position-1] {
+		return attemptlog.Session{}, exact.Exercise{}, errNotShown
+	}
+	parsed, err := exact.ParseRef(ref)
+	if err != nil {
+		return attemptlog.Session{}, exact.Exercise{}, errNotShown
+	}
+	e, err := s.reg.Regenerate(parsed)
+	return sess, e, err
+}
+
+// AnswerStep checks her answer to one question of the guided conversation
+// (ADR-027) and returns the next one, or another way to look at this one.
+// The conversation is there to help with a miss, so it needs one.
+func (s *Server) AnswerStep(ctx context.Context, req AnswerStepRequestObject) (AnswerStepResponseObject, error) {
+	badRequest := AnswerStep400JSONResponse{BadRequestJSONResponse(errorBody(ErrorErrorCodeBadRequest, msgBadRequest))}
+	body := req.Body
+	if body == nil || len(body.Answer) > maxAnswerLen || body.Try < 1 || body.Try > maxTries {
+		return badRequest, nil
+	}
+	device := DeviceFrom(ctx)
+	sess, e, err := s.shown(device, req.SessionId, body.Position, body.Ref)
+	switch {
+	case errors.Is(err, errNoSession):
+		return AnswerStep404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoSession)), nil
+	case errors.Is(err, errNotShown):
+		return badRequest, nil
+	case errors.Is(err, exact.ErrVersionGone):
+		return AnswerStep410JSONResponse(errorBody(ErrorErrorCodeGone, msgExerciseChanged)), nil
+	case err != nil:
+		return nil, fmt.Errorf("answer step: %w", err)
+	}
+	if first, done := s.log.Graded(sess.ID, body.Position); !done || first.Outcome == string(Correct) {
+		return badRequest, nil
+	}
+	if body.Step < 1 || body.Step > len(e.Talk) {
+		return badRequest, nil
+	}
+
+	q := e.Talk[body.Step-1]
+	typed, err := grading.Parse(body.Answer, grading.KindInteger)
+	if err != nil {
+		// Not an answer, so it is not logged and uses up no explanation.
+		return AnswerStep200JSONResponse{Right: false, Message: feedback.StepUnreadable}, nil
+	}
+	right := typed.Value.IsInt() && typed.Value.Num().IsInt64() && typed.Value.Num().Int64() == int64(q.Answer)
+
+	result := Wrong
+	if right {
+		result = Correct
+	}
+	err = s.log.RecordStep(attemptlog.Event{
+		Time: s.now(), Device: device, Session: sess.ID, Position: body.Position, Ref: body.Ref,
+		Step: body.Step, Try: body.Try, Answer: body.Answer, Outcome: string(result),
+	})
+	if err != nil {
+		return nil, fmt.Errorf("answer step: %w", err)
+	}
+
+	if !right {
+		return AnswerStep200JSONResponse{Right: false, Message: feedback.StepHelp(q, body.Try)}, nil
+	}
+	out := AnswerStep200JSONResponse{Right: true, Message: feedback.StepRight(body.Step, len(e.Talk))}
+	if body.Step < len(e.Talk) {
+		out.Next = talkStep(e, body.Step+1)
+	}
+	return out, nil
+}
+
+// talkStep is question n of e's conversation, from 1, or nil without one.
+func talkStep(e exact.Exercise, n int) *TalkStep {
+	if n > len(e.Talk) {
+		return nil
+	}
+	return &TalkStep{Step: n, Steps: len(e.Talk), Say: e.Talk[n-1].Say}
+}
+
 // regrade answers with the result of an answer already in the log. Grading
 // is deterministic, so this is exactly what the child saw the first time.
 func (s *Server) regrade(e exact.Exercise, answer string, try int) (SubmitAnswerResponseObject, error) {
@@ -394,6 +475,7 @@ func (s *Server) result(e exact.Exercise, typed string, res grading.Result, try 
 	out := AnswerResult{Outcome: AnswerResultOutcome(outcome(res.Outcome)), Message: f.Message}
 	if tryAgain {
 		out.TryAgain = &tryAgain
+		out.Talk = talkStep(e, 1)
 	} else if res.Outcome != grading.OutcomeInvalidInput {
 		// Never for invalid input or while she can try again: neither may
 		// reveal the answer.

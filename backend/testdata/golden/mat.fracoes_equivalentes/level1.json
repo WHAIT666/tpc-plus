@@ -18,6 +18,29 @@
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 9. Quanto dá?"
     ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 10 para dar 20?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 10 em 10 até chegares a 20. Quantas vezes contaste?",
+          "Desenha no quadro filas de 10, até teres 20. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 9 × 2?"
+        ],
+        "answer": 18,
+        "help": [
+          "Faz 9 grupos de 2 e conta tudo.",
+          "Desenha no quadro 9 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -43,6 +66,29 @@
       "Pensa na tabuada do 2: 2 × ? = 4.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 2 para dar 4?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 2 em 2 até chegares a 4. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 4. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Faz 1 grupos de 2 e conta tudo.",
+          "Desenha no quadro 1 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -63,6 +109,29 @@
       "Pensa na tabuada do 3: 3 × ? = 12.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 2. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 3 para dar 12?"
+        ],
+        "answer": 4,
+        "help": [
+          "Conta de 3 em 3 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 3, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 2 × 4?"
+        ],
+        "answer": 8,
+        "help": [
+          "Faz 2 grupos de 4 e conta tudo.",
+          "Desenha no quadro 2 filas com 4 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -90,6 +159,29 @@
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 7. Quanto dá?"
     ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 8 para dar 40?"
+        ],
+        "answer": 5,
+        "help": [
+          "Conta de 8 em 8 até chegares a 40. Quantas vezes contaste?",
+          "Desenha no quadro filas de 8, até teres 40. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 7 × 5?"
+        ],
+        "answer": 35,
+        "help": [
+          "Faz 7 grupos de 5 e conta tudo.",
+          "Desenha no quadro 7 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "5",
@@ -116,6 +208,29 @@
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 4. Quanto dá?"
     ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 9 para dar 45?"
+        ],
+        "answer": 5,
+        "help": [
+          "Conta de 9 em 9 até chegares a 45. Quantas vezes contaste?",
+          "Desenha no quadro filas de 9, até teres 45. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 4 × 5?"
+        ],
+        "answer": 20,
+        "help": [
+          "Faz 4 grupos de 5 e conta tudo.",
+          "Desenha no quadro 4 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "5",
@@ -141,6 +256,29 @@
       "Pensa na tabuada do 5: 5 × ? = 10.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 5 para dar 10?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 5 em 5 até chegares a 10. Quantas vezes contaste?",
+          "Desenha no quadro filas de 5, até teres 10. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Faz 1 grupos de 2 e conta tudo.",
+          "Desenha no quadro 1 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -161,6 +299,29 @@
       "Pensa na tabuada do 7: 7 × ? = 35.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 5. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 7 para dar 35?"
+        ],
+        "answer": 5,
+        "help": [
+          "Conta de 7 em 7 até chegares a 35. Quantas vezes contaste?",
+          "Desenha no quadro filas de 7, até teres 35. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 5 × 5?"
+        ],
+        "answer": 25,
+        "help": [
+          "Faz 5 grupos de 5 e conta tudo.",
+          "Desenha no quadro 5 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -187,6 +348,29 @@
       "Pensa na tabuada do 4: 4 × ? = 8.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 4 para dar 8?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 8. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 2?"
+        ],
+        "answer": 2,
+        "help": [
+          "Faz 1 grupos de 2 e conta tudo.",
+          "Desenha no quadro 1 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -207,6 +391,29 @@
       "Pensa na tabuada do 4: 4 × ? = 8.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 3. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 4 para dar 8?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 8. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 2?"
+        ],
+        "answer": 6,
+        "help": [
+          "Faz 3 grupos de 2 e conta tudo.",
+          "Desenha no quadro 3 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -234,6 +441,29 @@
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 3. Quanto dá?"
     ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 4 para dar 8?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 4 em 4 até chegares a 8. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 8. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 2?"
+        ],
+        "answer": 6,
+        "help": [
+          "Faz 3 grupos de 2 e conta tudo.",
+          "Desenha no quadro 3 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -259,6 +489,29 @@
       "Pensa na tabuada do 10: 10 × ? = 50.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 3. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 10 para dar 50?"
+        ],
+        "answer": 5,
+        "help": [
+          "Conta de 10 em 10 até chegares a 50. Quantas vezes contaste?",
+          "Desenha no quadro filas de 10, até teres 50. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 3 × 5?"
+        ],
+        "answer": 15,
+        "help": [
+          "Faz 3 grupos de 5 e conta tudo.",
+          "Desenha no quadro 3 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -286,6 +539,29 @@
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 4. Quanto dá?"
     ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 5 para dar 15?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 5 em 5 até chegares a 15. Quantas vezes contaste?",
+          "Desenha no quadro filas de 5, até teres 15. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 4 × 3?"
+        ],
+        "answer": 12,
+        "help": [
+          "Faz 4 grupos de 3 e conta tudo.",
+          "Desenha no quadro 4 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "3",
@@ -311,6 +587,29 @@
       "Pensa na tabuada do 2: 2 × ? = 10.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 2 para dar 10?"
+        ],
+        "answer": 5,
+        "help": [
+          "Conta de 2 em 2 até chegares a 10. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 10. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 5?"
+        ],
+        "answer": 5,
+        "help": [
+          "Faz 1 grupos de 5 e conta tudo.",
+          "Desenha no quadro 1 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -331,6 +630,29 @@
       "Pensa na tabuada do 7: 7 × ? = 14.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 5. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 7 para dar 14?"
+        ],
+        "answer": 2,
+        "help": [
+          "Conta de 7 em 7 até chegares a 14. Quantas vezes contaste?",
+          "Desenha no quadro filas de 7, até teres 14. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 5 × 2?"
+        ],
+        "answer": 10,
+        "help": [
+          "Faz 5 grupos de 2 e conta tudo.",
+          "Desenha no quadro 5 filas com 2 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -357,6 +679,29 @@
       "Pensa na tabuada do 4: 4 × ? = 12.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 4 para dar 12?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 4 em 4 até chegares a 12. Quantas vezes contaste?",
+          "Desenha no quadro filas de 4, até teres 12. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Faz 1 grupos de 3 e conta tudo.",
+          "Desenha no quadro 1 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -377,6 +722,29 @@
       "Pensa na tabuada do 8: 8 × ? = 40.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 5. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 8 para dar 40?"
+        ],
+        "answer": 5,
+        "help": [
+          "Conta de 8 em 8 até chegares a 40. Quantas vezes contaste?",
+          "Desenha no quadro filas de 8, até teres 40. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 5 × 5?"
+        ],
+        "answer": 25,
+        "help": [
+          "Faz 5 grupos de 5 e conta tudo.",
+          "Desenha no quadro 5 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -403,6 +771,29 @@
       "Pensa na tabuada do 2: 2 × ? = 8.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 2 para dar 8?"
+        ],
+        "answer": 4,
+        "help": [
+          "Conta de 2 em 2 até chegares a 8. Quantas vezes contaste?",
+          "Desenha no quadro filas de 2, até teres 8. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 4?"
+        ],
+        "answer": 4,
+        "help": [
+          "Faz 1 grupos de 4 e conta tudo.",
+          "Desenha no quadro 1 filas com 4 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -423,6 +814,29 @@
       "Pensa na tabuada do 7: 7 × ? = 28.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 2. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 7 para dar 28?"
+        ],
+        "answer": 4,
+        "help": [
+          "Conta de 7 em 7 até chegares a 28. Quantas vezes contaste?",
+          "Desenha no quadro filas de 7, até teres 28. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 2 × 4?"
+        ],
+        "answer": 8,
+        "help": [
+          "Faz 2 grupos de 4 e conta tudo.",
+          "Desenha no quadro 2 filas com 4 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -449,6 +863,29 @@
       "Pensa na tabuada do 5: 5 × ? = 15.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 5 para dar 15?"
+        ],
+        "answer": 3,
+        "help": [
+          "Conta de 5 em 5 até chegares a 15. Quantas vezes contaste?",
+          "Desenha no quadro filas de 5, até teres 15. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 3?"
+        ],
+        "answer": 3,
+        "help": [
+          "Faz 1 grupos de 3 e conta tudo.",
+          "Desenha no quadro 1 filas com 3 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   },
   {
@@ -469,6 +906,29 @@
       "Pensa na tabuada do 7: 7 × ? = 35.",
       "O número que descobriste multiplica também o número de cima.",
       "Em cima está o 1. Quanto dá?"
+    ],
+    "talk": [
+      {
+        "say": [
+          "Por que número multiplicas o 7 para dar 35?"
+        ],
+        "answer": 5,
+        "help": [
+          "Conta de 7 em 7 até chegares a 35. Quantas vezes contaste?",
+          "Desenha no quadro filas de 7, até teres 35. Quantas filas são?"
+        ]
+      },
+      {
+        "say": [
+          "Agora faz o mesmo em cima.",
+          "Quanto é 1 × 5?"
+        ],
+        "answer": 5,
+        "help": [
+          "Faz 1 grupos de 5 e conta tudo.",
+          "Desenha no quadro 1 filas com 5 pontos em cada uma. Quantos pontos são?"
+        ]
+      }
     ]
   }
 ]

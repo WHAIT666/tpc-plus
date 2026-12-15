@@ -120,6 +120,7 @@ func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error)
 	e.Steps = addSubtractSteps(x, y, op, e.Answer)
 	e.Clue = addSubtractClue(x, y, op)
 	e.Guide = addSubtractGuide(x, y, op)
+	e.Talk = talkAddSubtract(x, y, op)
 	e.Mistakes = addSubtractMistakes(x, y, op, e.Answer)
 	if op == minus {
 		e.ClueBars = []Bar{fractionBar(x), fractionBar(y)}
@@ -164,6 +165,7 @@ func (addSubtractFractions) threeTerms(r *rand.Rand, e Exercise) Exercise {
 	e.Answer = sum
 	e.Steps = threeTermSteps(terms, ops, c[2], sum)
 	e.Guide = threeTermGuide(terms, ops, c[2])
+	e.Talk = talkThreeTerms(terms, ops, c[2])
 	e.Clue = fmt.Sprintf("Escreve tudo com denominador %d. Depois faz a conta só com os numeradores, da esquerda para a direita.", c[2])
 	e.Prompt = "Calcula: " + termText(terms[0])
 	for i, op := range ops {

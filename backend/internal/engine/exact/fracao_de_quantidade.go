@@ -131,6 +131,7 @@ func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 		e.Steps = quantitySteps(q, 1, den)
 		e.Clue = quantityClue(q, 1, den)
 		e.Guide = quantityGuide(q, 1, den)
+		e.Talk = talkQuantity(q, 1, den, false)
 
 	case 2:
 		// Non-unit irreducible fractions, denominator 3–10 (2 has none).
@@ -143,6 +144,7 @@ func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 		e.Steps = quantitySteps(q, num, den)
 		e.Clue = quantityClue(q, num, den)
 		e.Guide = quantityGuide(q, num, den)
+		e.Talk = talkQuantity(q, num, den, false)
 
 	case 3:
 		wp := pick(r, wordProblems)
@@ -157,6 +159,7 @@ func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 		e.Steps = quantitySteps(q, num, den)
 		e.Clue = quantityClue(q, num, den)
 		e.Guide = quantityGuide(q, num, den)
+		e.Talk = talkQuantity(q, num, den, wp.remaining)
 		if wp.remaining {
 			e.Answer = big.NewRat(int64(q-part), 1)
 			e.Steps = append(e.Steps, fmt.Sprintf("A pergunta é o que sobra: %d − %d = %d.", q, part, q-part))

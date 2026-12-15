@@ -115,6 +115,24 @@ func Miss(e exact.Exercise, typed string, res grading.Result, miss int, another 
 	}, nil
 }
 
+// StepUnreadable answers something that is not a whole number, in the
+// guided conversation.
+const StepUnreadable = "Aqui a resposta é só um número inteiro. Tenta outra vez."
+
+// StepHelp explains a question of the guided conversation after her nth
+// wrong answer to it, in another way each time.
+func StepHelp(q exact.Question, n int) string {
+	return "Ainda não. " + q.Help[(n-1)%len(q.Help)]
+}
+
+// StepRight is the praise for question step of steps.
+func StepRight(step, steps int) string {
+	if step == steps {
+		return "Conseguiste todos os passos! Agora escreve a resposta."
+	}
+	return [...]string{"Boa!", "Isso mesmo!", "Muito bem!"}[(step-1)%3]
+}
+
 // firstHint names the mistake behind her answer, when it is a known one, and
 // says how to go on.
 func firstHint(e exact.Exercise, typed string) string {

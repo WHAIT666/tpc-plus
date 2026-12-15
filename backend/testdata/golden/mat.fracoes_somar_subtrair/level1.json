@@ -17,6 +17,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 10 pedaços. Tiras 2. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 10 pedaços e tiras 2. Com quantos ficas?"
+        ],
+        "answer": 8,
+        "help": [
+          "Desenha 10 pedaços no quadro e risca 2. Conta os que sobraram.",
+          "Começa no 10 e conta 2 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "8",
@@ -82,6 +106,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Tiras 1. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 3, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 2 pedaços e tiras 1. Com quantos ficas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Desenha 2 pedaços no quadro e risca 1. Conta os que sobraram.",
+          "Começa no 2 e conta 1 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 3,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -150,6 +198,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Tiras 1. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 4, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 3 pedaços e tiras 1. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 3 pedaços no quadro e risca 1. Conta os que sobraram.",
+          "Começa no 3 e conta 1 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 4,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -216,6 +288,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 7 pedaços. Juntas mais 6. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 10, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 7 pedaços e juntas 6. Com quantos ficas?"
+        ],
+        "answer": 13,
+        "help": [
+          "Desenha 7 pedaços no quadro e junta 6. Conta tudo.",
+          "Começa no 7 e conta 6 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 10,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "13/20",
@@ -240,6 +336,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 7 pedaços. Tiras 5. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 10, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 7 pedaços e tiras 5. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 7 pedaços no quadro e risca 5. Conta os que sobraram.",
+          "Começa no 7 e conta 5 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 10,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -308,6 +428,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Juntas mais 2. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 4 pedaços e juntas 2. Com quantos ficas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Desenha 4 pedaços no quadro e junta 2. Conta tudo.",
+          "Começa no 4 e conta 2 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 6,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/2",
@@ -331,6 +475,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 8 pedaços. Tiras 7. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 8 pedaços e tiras 7. Com quantos ficas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Desenha 8 pedaços no quadro e risca 7. Conta os que sobraram.",
+          "Começa no 8 e conta 7 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 9,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -398,6 +566,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 1 pedaço. Juntas mais 1. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 5, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 1 pedaço e juntas 1. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 1 pedaço no quadro e junta 1. Conta tudo.",
+          "Começa no 1 e conta 1 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 5,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/5",
@@ -421,6 +613,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 3 pedaços. Tiras 2. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 3 pedaços e tiras 2. Com quantos ficas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Desenha 3 pedaços no quadro e risca 2. Conta os que sobraram.",
+          "Começa no 3 e conta 2 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 6,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -487,6 +703,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 4 pedaços. Tiras 1. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 5, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 4 pedaços e tiras 1. Com quantos ficas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Desenha 4 pedaços no quadro e risca 1. Conta os que sobraram.",
+          "Começa no 4 e conta 1 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 5,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -555,6 +795,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 11 pedaços. Tiras 7. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 12, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 11 pedaços e tiras 7. Com quantos ficas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Desenha 11 pedaços no quadro e risca 7. Conta os que sobraram.",
+          "Começa no 11 e conta 7 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 12,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "4",
@@ -620,6 +884,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 5 pedaços. Tiras 4. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 7, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 5 pedaços e tiras 4. Com quantos ficas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Desenha 5 pedaços no quadro e risca 4. Conta os que sobraram.",
+          "Começa no 5 e conta 4 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 7,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -688,6 +976,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Juntas mais 1. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 3, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 2 pedaços e juntas 1. Com quantos ficas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Desenha 2 pedaços no quadro e junta 1. Conta tudo.",
+          "Começa no 2 e conta 1 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 3,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/2",
@@ -713,6 +1025,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Juntas mais 6. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 6 pedaços e juntas 6. Com quantos ficas?"
+        ],
+        "answer": 12,
+        "help": [
+          "Desenha 6 pedaços no quadro e junta 6. Conta tudo.",
+          "Começa no 6 e conta 6 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 8,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "3/4",
@@ -736,6 +1072,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Tiras 1. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 5, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 2 pedaços e tiras 1. Com quantos ficas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Desenha 2 pedaços no quadro e risca 1. Conta os que sobraram.",
+          "Começa no 2 e conta 1 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 5,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -804,6 +1164,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 6 pedaços. Tiras 4. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 10, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 6 pedaços e tiras 4. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 6 pedaços no quadro e risca 4. Conta os que sobraram.",
+          "Começa no 6 e conta 4 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 10,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "2",
@@ -871,6 +1255,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 1 pedaço. Juntas mais 2. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 3, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 1 pedaço e juntas 2. Com quantos ficas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Desenha 1 pedaço no quadro e junta 2. Conta tudo.",
+          "Começa no 1 e conta 2 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 3,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/2",
@@ -896,6 +1304,30 @@
       "Os pedaços são todos do mesmo tamanho. Tens 2 pedaços. Juntas mais 2. Com quantos ficas?",
       "Esse número vai para cima. Em baixo fica o 8, porque o tamanho dos pedaços não muda."
     ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 2 pedaços e juntas 2. Com quantos ficas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Desenha 2 pedaços no quadro e junta 2. Conta tudo.",
+          "Começa no 2 e conta 2 para a frente."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 8,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
+    ],
     "mistakes": [
       {
         "answer": "1/4",
@@ -920,6 +1352,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 5 pedaços. Tiras 3. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 6, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 5 pedaços e tiras 3. Com quantos ficas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Desenha 5 pedaços no quadro e risca 3. Conta os que sobraram.",
+          "Começa no 5 e conta 3 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 6,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
@@ -986,6 +1442,30 @@
     "guide": [
       "Os pedaços são todos do mesmo tamanho. Tens 8 pedaços. Tiras 3. Quantos ficam?",
       "Esse número vai para cima. Em baixo fica o 9, porque o tamanho dos pedaços não muda."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Os pedaços já são todos do mesmo tamanho.",
+          "Tens 8 pedaços e tiras 3. Com quantos ficas?"
+        ],
+        "answer": 5,
+        "help": [
+          "Desenha 8 pedaços no quadro e risca 3. Conta os que sobraram.",
+          "Começa no 8 e conta 3 para trás."
+        ]
+      },
+      {
+        "say": [
+          "Esse número vai para cima.",
+          "E em baixo, que número fica?"
+        ],
+        "answer": 9,
+        "help": [
+          "O número de baixo diz o tamanho dos pedaços. Juntar ou tirar pedaços não muda o tamanho deles.",
+          "Olha para as duas frações quando já têm o mesmo número em baixo. É esse que fica."
+        ]
+      }
     ],
     "mistakes": [
       {
