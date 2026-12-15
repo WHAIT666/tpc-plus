@@ -9,6 +9,7 @@ package feedback
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
@@ -20,14 +21,17 @@ type Feedback struct {
 	// Message is always set.
 	Message string
 
-	// Hint explains the misconception behind a wrong option, when there is
-	// one; otherwise it is empty.
+	// Hint explains the misconception behind a wrong answer, when it is a
+	// known one; otherwise it is empty. After FirstMiss it is never empty.
 	Hint string
 
 	// Steps solve the exercise, after a wrong or almost-right answer only:
 	// the moment she would otherwise give up is the moment to show the
 	// method. Never after invalid input, which must not reveal the answer.
 	Steps []string
+
+	// Bars draw what Hint or Steps say, for the exercises that have them.
+	Bars []exact.Bar
 }
 
 // misconceptionHints explain the mistake behind each distractor.
@@ -36,6 +40,11 @@ var misconceptionHints = map[exact.Misconception]string{
 		"Multiplica ou divide os dois termos pelo mesmo número.",
 	exact.MisconceptionOneTerm: "Tens de multiplicar os dois termos pelo mesmo número, não só um.",
 	exact.MisconceptionSwap:    "Trocaste o numerador com o denominador.",
+	exact.MisconceptionAddDenominators: "Somaste também os denominadores. O denominador só diz o tamanho dos pedaços: " +
+		"com os dois iguais, soma só os numeradores.",
+	exact.MisconceptionSubtractDenominators: "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços. " +
+		"Faz como na soma: com os dois iguais, subtrai só os numeradores.",
+	exact.MisconceptionMultiplierOnly: "Descobriste por que número se multiplica. Falta multiplicar o numerador por ele.",
 }
 
 // MisconceptionHint returns the explanation of a misconception, or "" for
@@ -59,7 +68,7 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	}
 
 	if e.Kind != grading.KindChoice {
-		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Steps: unbreakable(e.Steps)}
+		return Feedback{Message: fmt.Sprintf("Ainda não. A resposta certa é %s.", res.Expected), Hint: typedMistakeHint(e, typed), Steps: unbreakable(e.Steps), Bars: e.StepBars}
 	}
 	return Feedback{
 		Message: fmt.Sprintf("Ainda não. A resposta certa é a opção %d: %s.", CorrectOption(e), res.Expected),
@@ -78,14 +87,15 @@ func FirstMiss(e exact.Exercise, typed string, res grading.Result) Feedback {
 			Hint:    "Continua: procura outro número que divida os dois termos.",
 		}
 	}
-	hint := e.Clue
+	// The mistake behind her answer says more than a general clue.
+	hint := typedMistakeHint(e, typed)
 	if e.Kind == grading.KindChoice {
-		// The mistake behind the option she chose says more than a general clue.
-		if h := chosenMisconceptionHint(e, typed); h != "" {
-			hint = h
-		}
+		hint = chosenMisconceptionHint(e, typed)
 	}
-	return Feedback{Message: "Ainda não. Lê a pista e tenta outra vez!", Hint: hint}
+	if hint == "" {
+		hint = e.Clue
+	}
+	return Feedback{Message: "Ainda não. Lê a pista e tenta outra vez!", Hint: hint, Bars: e.ClueBars}
 }
 
 // SecondTry returns the feedback for her second and last answer: praise for
@@ -144,6 +154,24 @@ func chosenMisconceptionHint(e exact.Exercise, typed string) string {
 	return misconceptionHints[e.Options[n-1].Misconception]
 }
 
+// typedMistakeHint explains the mistake behind a typed answer, or returns
+// "" when it is not one the exercise knows.
+func typedMistakeHint(e exact.Exercise, typed string) string {
+	if len(e.Mistakes) == 0 {
+		return ""
+	}
+	a, err := grading.Parse(typed, e.Kind)
+	if err != nil {
+		return ""
+	}
+	for _, m := range e.Mistakes {
+		if a.Value.Cmp(m.Answer) == 0 {
+			return misconceptionHints[m.Misconception]
+		}
+	}
+	return ""
+}
+
 // invalidHint tells the child how to type the answer after the parser
 // rejected it.
 func invalidHint(e exact.Exercise, err error) string {
@@ -154,6 +182,9 @@ func invalidHint(e exact.Exercise, err error) string {
 		return fmt.Sprintf("Escolhe o número de uma das opções, de 1 a %d.", len(e.Options))
 	case errors.Is(err, grading.ErrNegative):
 		return "Aqui não há números negativos."
+	case errors.Is(err, grading.ErrZeroDenominator) && subtracts(e):
+		// 5/7 − 2/7 → 3/0: the denominators were subtracted too.
+		return "O denominador não pode ser 0: os denominadores não se subtraem."
 	case errors.Is(err, grading.ErrZeroDenominator):
 		return "O denominador não pode ser 0."
 	case errors.Is(err, grading.ErrMixedNumber):
@@ -165,6 +196,14 @@ func invalidHint(e exact.Exercise, err error) string {
 	default:
 		return "Não percebi. " + formHint(e.Kind)
 	}
+}
+
+// subtracts reports whether e is a subtraction whose denominators a child
+// may subtract too.
+func subtracts(e exact.Exercise) bool {
+	return slices.ContainsFunc(e.Mistakes, func(m exact.Mistake) bool {
+		return m.Misconception == exact.MisconceptionSubtractDenominators
+	})
 }
 
 // formHint shows the shape of answer the exercise expects.

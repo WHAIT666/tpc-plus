@@ -142,7 +142,10 @@ func TestChoiceExplainsTheMisconception(t *testing.T) {
 }
 
 func TestEveryMisconceptionHasAHint(t *testing.T) {
-	for _, m := range []exact.Misconception{exact.MisconceptionAddSame, exact.MisconceptionOneTerm, exact.MisconceptionSwap} {
+	for _, m := range []exact.Misconception{
+		exact.MisconceptionAddSame, exact.MisconceptionOneTerm, exact.MisconceptionSwap,
+		exact.MisconceptionAddDenominators, exact.MisconceptionSubtractDenominators, exact.MisconceptionMultiplierOnly,
+	} {
 		if MisconceptionHint(m) == "" {
 			t.Errorf("no hint for %s", m)
 		}

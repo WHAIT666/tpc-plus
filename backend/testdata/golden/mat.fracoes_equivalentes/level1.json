@@ -12,7 +12,13 @@
       "Faz o mesmo ao numerador: 9 × 2 = 18.",
       "Por isso, 9/10 = 18/20 e o número que falta é 18."
     ],
-    "clue": "Descobre por que número se multiplica o 10 para dar 20. Depois faz o mesmo ao 9."
+    "clue": "Descobre por que número se multiplica o 10 para dar 20. Depois faz o mesmo ao 9.",
+    "mistakes": [
+      {
+        "answer": "2",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -42,7 +48,13 @@
       "Faz o mesmo ao numerador: 2 × 4 = 8.",
       "Por isso, 2/3 = 8/12 e o número que falta é 8."
     ],
-    "clue": "Descobre por que número se multiplica o 3 para dar 12. Depois faz o mesmo ao 2."
+    "clue": "Descobre por que número se multiplica o 3 para dar 12. Depois faz o mesmo ao 2.",
+    "mistakes": [
+      {
+        "answer": "4",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -57,7 +69,13 @@
       "Faz o mesmo ao numerador: 7 × 5 = 35.",
       "Por isso, 7/8 = 35/40 e o número que falta é 35."
     ],
-    "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 7."
+    "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 7.",
+    "mistakes": [
+      {
+        "answer": "5",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -72,7 +90,13 @@
       "Faz o mesmo ao numerador: 4 × 5 = 20.",
       "Por isso, 4/9 = 20/45 e o número que falta é 20."
     ],
-    "clue": "Descobre por que número se multiplica o 9 para dar 45. Depois faz o mesmo ao 4."
+    "clue": "Descobre por que número se multiplica o 9 para dar 45. Depois faz o mesmo ao 4.",
+    "mistakes": [
+      {
+        "answer": "5",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -102,7 +126,13 @@
       "Faz o mesmo ao numerador: 5 × 5 = 25.",
       "Por isso, 5/7 = 25/35 e o número que falta é 25."
     ],
-    "clue": "Descobre por que número se multiplica o 7 para dar 35. Depois faz o mesmo ao 5."
+    "clue": "Descobre por que número se multiplica o 7 para dar 35. Depois faz o mesmo ao 5.",
+    "mistakes": [
+      {
+        "answer": "5",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -132,7 +162,13 @@
       "Faz o mesmo ao numerador: 3 × 2 = 6.",
       "Por isso, 3/4 = 6/8 e o número que falta é 6."
     ],
-    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3."
+    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3.",
+    "mistakes": [
+      {
+        "answer": "2",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -147,7 +183,13 @@
       "Faz o mesmo ao numerador: 3 × 2 = 6.",
       "Por isso, 3/4 = 6/8 e o número que falta é 6."
     ],
-    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3."
+    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3.",
+    "mistakes": [
+      {
+        "answer": "2",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -162,7 +204,13 @@
       "Faz o mesmo ao numerador: 3 × 5 = 15.",
       "Por isso, 3/10 = 15/50 e o número que falta é 15."
     ],
-    "clue": "Descobre por que número se multiplica o 10 para dar 50. Depois faz o mesmo ao 3."
+    "clue": "Descobre por que número se multiplica o 10 para dar 50. Depois faz o mesmo ao 3.",
+    "mistakes": [
+      {
+        "answer": "5",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -177,7 +225,13 @@
       "Faz o mesmo ao numerador: 4 × 3 = 12.",
       "Por isso, 4/5 = 12/15 e o número que falta é 12."
     ],
-    "clue": "Descobre por que número se multiplica o 5 para dar 15. Depois faz o mesmo ao 4."
+    "clue": "Descobre por que número se multiplica o 5 para dar 15. Depois faz o mesmo ao 4.",
+    "mistakes": [
+      {
+        "answer": "3",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -207,7 +261,13 @@
       "Faz o mesmo ao numerador: 5 × 2 = 10.",
       "Por isso, 5/7 = 10/14 e o número que falta é 10."
     ],
-    "clue": "Descobre por que número se multiplica o 7 para dar 14. Depois faz o mesmo ao 5."
+    "clue": "Descobre por que número se multiplica o 7 para dar 14. Depois faz o mesmo ao 5.",
+    "mistakes": [
+      {
+        "answer": "2",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -237,7 +297,13 @@
       "Faz o mesmo ao numerador: 5 × 5 = 25.",
       "Por isso, 5/8 = 25/40 e o número que falta é 25."
     ],
-    "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 5."
+    "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 5.",
+    "mistakes": [
+      {
+        "answer": "5",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -267,7 +333,13 @@
       "Faz o mesmo ao numerador: 2 × 4 = 8.",
       "Por isso, 2/7 = 8/28 e o número que falta é 8."
     ],
-    "clue": "Descobre por que número se multiplica o 7 para dar 28. Depois faz o mesmo ao 2."
+    "clue": "Descobre por que número se multiplica o 7 para dar 28. Depois faz o mesmo ao 2.",
+    "mistakes": [
+      {
+        "answer": "4",
+        "misconception": "multiplier_only"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_equivalentes",

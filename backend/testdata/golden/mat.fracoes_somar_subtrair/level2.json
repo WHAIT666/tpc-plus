@@ -13,7 +13,13 @@
       "Soma os numeradores: 6 + 9 = 15. Fica 15/12.",
       "Simplifica, dividindo os dois termos por 3: 15/12 = 5/4."
     ],
-    "clue": "O 12 é múltiplo do 4. Passa 2/4 para denominador 12 e depois soma os numeradores."
+    "clue": "O 12 é múltiplo do 4. Passa 2/4 para denominador 12 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "11/16",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -28,7 +34,38 @@
       "1/2 = 3/6 (multiplica os dois termos por 3).",
       "Subtrai os numeradores: 4 − 3 = 1. Fica 1/6."
     ],
-    "clue": "O 6 é múltiplo do 2. Passa 1/2 para denominador 6 e depois subtrai os numeradores."
+    "clue": "O 6 é múltiplo do 2. Passa 1/2 para denominador 6 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "3/4",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "4/6",
+        "parts": 6,
+        "filled": 4
+      },
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "1/2 = 3/6",
+        "parts": 6,
+        "filled": 3
+      },
+      {
+        "label": "4/6 − 3/6 = 1/6",
+        "parts": 6,
+        "filled": 4,
+        "crossed": 3
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -44,7 +81,38 @@
       "Subtrai os numeradores: 10 − 4 = 6. Fica 6/12.",
       "Simplifica, dividindo os dois termos por 6: 6/12 = 1/2."
     ],
-    "clue": "O 12 é múltiplo do 3. Passa 1/3 para denominador 12 e depois subtrai os numeradores."
+    "clue": "O 12 é múltiplo do 3. Passa 1/3 para denominador 12 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "10/12",
+        "parts": 12,
+        "filled": 10
+      },
+      {
+        "label": "1/3",
+        "parts": 3,
+        "filled": 1
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "1/3 = 4/12",
+        "parts": 12,
+        "filled": 4
+      },
+      {
+        "label": "10/12 − 4/12 = 6/12",
+        "parts": 12,
+        "filled": 10,
+        "crossed": 4
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -59,7 +127,13 @@
       "1/2 = 2/4 (multiplica os dois termos por 2).",
       "Soma os numeradores: 2 + 1 = 3. Fica 3/4."
     ],
-    "clue": "O 4 é múltiplo do 2. Passa 1/2 para denominador 4 e depois soma os numeradores."
+    "clue": "O 4 é múltiplo do 2. Passa 1/2 para denominador 4 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1/3",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -75,7 +149,38 @@
       "Subtrai os numeradores: 11 − 9 = 2. Fica 2/12.",
       "Simplifica, dividindo os dois termos por 2: 2/12 = 1/6."
     ],
-    "clue": "O 12 é múltiplo do 4. Passa 3/4 para denominador 12 e depois subtrai os numeradores."
+    "clue": "O 12 é múltiplo do 4. Passa 3/4 para denominador 12 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "11/12",
+        "parts": 12,
+        "filled": 11
+      },
+      {
+        "label": "3/4",
+        "parts": 4,
+        "filled": 3
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "3/4 = 9/12",
+        "parts": 12,
+        "filled": 9
+      },
+      {
+        "label": "11/12 − 9/12 = 2/12",
+        "parts": 12,
+        "filled": 11,
+        "crossed": 9
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -91,7 +196,13 @@
       "Soma os numeradores: 6 + 6 = 12. Fica 12/9.",
       "Simplifica, dividindo os dois termos por 3: 12/9 = 4/3."
     ],
-    "clue": "O 9 é múltiplo do 3. Passa 2/3 para denominador 9 e depois soma os numeradores."
+    "clue": "O 9 é múltiplo do 3. Passa 2/3 para denominador 9 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "2/3",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -106,7 +217,13 @@
       "3/4 = 6/8 (multiplica os dois termos por 2).",
       "Soma os numeradores: 6 + 1 = 7. Fica 7/8."
     ],
-    "clue": "O 8 é múltiplo do 4. Passa 3/4 para denominador 8 e depois soma os numeradores."
+    "clue": "O 8 é múltiplo do 4. Passa 3/4 para denominador 8 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1/3",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -122,7 +239,13 @@
       "Soma os numeradores: 2 + 6 = 8. Fica 8/10.",
       "Simplifica, dividindo os dois termos por 2: 8/10 = 4/5."
     ],
-    "clue": "O 10 é múltiplo do 5. Passa 1/5 para denominador 10 e depois soma os numeradores."
+    "clue": "O 10 é múltiplo do 5. Passa 1/5 para denominador 10 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "7/15",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -138,7 +261,13 @@
       "Soma os numeradores: 4 + 10 = 14. Fica 14/12.",
       "Simplifica, dividindo os dois termos por 2: 14/12 = 7/6."
     ],
-    "clue": "O 12 é múltiplo do 3. Passa 1/3 para denominador 12 e depois soma os numeradores."
+    "clue": "O 12 é múltiplo do 3. Passa 1/3 para denominador 12 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "11/15",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -153,7 +282,13 @@
       "1/3 = 3/9 (multiplica os dois termos por 3).",
       "Soma os numeradores: 3 + 1 = 4. Fica 4/9."
     ],
-    "clue": "O 9 é múltiplo do 3. Passa 1/3 para denominador 9 e depois soma os numeradores."
+    "clue": "O 9 é múltiplo do 3. Passa 1/3 para denominador 9 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1/6",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -169,7 +304,38 @@
       "Subtrai os numeradores: 6 − 2 = 4. Fica 4/8.",
       "Simplifica, dividindo os dois termos por 4: 4/8 = 1/2."
     ],
-    "clue": "O 8 é múltiplo do 4. Passa 1/4 para denominador 8 e depois subtrai os numeradores."
+    "clue": "O 8 é múltiplo do 4. Passa 1/4 para denominador 8 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "5/4",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "6/8",
+        "parts": 8,
+        "filled": 6
+      },
+      {
+        "label": "1/4",
+        "parts": 4,
+        "filled": 1
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "1/4 = 2/8",
+        "parts": 8,
+        "filled": 2
+      },
+      {
+        "label": "6/8 − 2/8 = 4/8",
+        "parts": 8,
+        "filled": 6,
+        "crossed": 2
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -185,7 +351,38 @@
       "Subtrai os numeradores: 4 − 2 = 2. Fica 2/8.",
       "Simplifica, dividindo os dois termos por 2: 2/8 = 1/4."
     ],
-    "clue": "O 8 é múltiplo do 2. Passa 1/2 para denominador 8 e depois subtrai os numeradores."
+    "clue": "O 8 é múltiplo do 2. Passa 1/2 para denominador 8 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1/6",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      },
+      {
+        "label": "2/8",
+        "parts": 8,
+        "filled": 2
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "1/2 = 4/8",
+        "parts": 8,
+        "filled": 4
+      },
+      {
+        "label": "4/8 − 2/8 = 2/8",
+        "parts": 8,
+        "filled": 4,
+        "crossed": 2
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -200,7 +397,38 @@
       "3/4 = 9/12 (multiplica os dois termos por 3).",
       "Subtrai os numeradores: 9 − 2 = 7. Fica 7/12."
     ],
-    "clue": "O 12 é múltiplo do 4. Passa 3/4 para denominador 12 e depois subtrai os numeradores."
+    "clue": "O 12 é múltiplo do 4. Passa 3/4 para denominador 12 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1/8",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "3/4",
+        "parts": 4,
+        "filled": 3
+      },
+      {
+        "label": "2/12",
+        "parts": 12,
+        "filled": 2
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "3/4 = 9/12",
+        "parts": 12,
+        "filled": 9
+      },
+      {
+        "label": "9/12 − 2/12 = 7/12",
+        "parts": 12,
+        "filled": 9,
+        "crossed": 2
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -216,7 +444,38 @@
       "Subtrai os numeradores: 9 − 5 = 4. Fica 4/12.",
       "Simplifica, dividindo os dois termos por 4: 4/12 = 1/3."
     ],
-    "clue": "O 12 é múltiplo do 4. Passa 3/4 para denominador 12 e depois subtrai os numeradores."
+    "clue": "O 12 é múltiplo do 4. Passa 3/4 para denominador 12 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1/4",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "3/4",
+        "parts": 4,
+        "filled": 3
+      },
+      {
+        "label": "5/12",
+        "parts": 12,
+        "filled": 5
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "3/4 = 9/12",
+        "parts": 12,
+        "filled": 9
+      },
+      {
+        "label": "9/12 − 5/12 = 4/12",
+        "parts": 12,
+        "filled": 9,
+        "crossed": 5
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -232,7 +491,13 @@
       "Soma os numeradores: 4 + 2 = 6. Fica 6/12.",
       "Simplifica, dividindo os dois termos por 6: 6/12 = 1/2."
     ],
-    "clue": "O 12 é múltiplo do 6. Passa 2/6 para denominador 12 e depois soma os numeradores."
+    "clue": "O 12 é múltiplo do 6. Passa 2/6 para denominador 12 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "2/9",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -248,7 +513,38 @@
       "Subtrai os numeradores: 3 − 1 = 2. Fica 2/6.",
       "Simplifica, dividindo os dois termos por 2: 2/6 = 1/3."
     ],
-    "clue": "O 6 é múltiplo do 2. Passa 1/2 para denominador 6 e depois subtrai os numeradores."
+    "clue": "O 6 é múltiplo do 2. Passa 1/2 para denominador 6 e depois subtrai só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "0",
+        "misconception": "subtract_denominators"
+      }
+    ],
+    "clue_bars": [
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      },
+      {
+        "label": "1/6",
+        "parts": 6,
+        "filled": 1
+      }
+    ],
+    "step_bars": [
+      {
+        "label": "1/2 = 3/6",
+        "parts": 6,
+        "filled": 3
+      },
+      {
+        "label": "3/6 − 1/6 = 2/6",
+        "parts": 6,
+        "filled": 3,
+        "crossed": 1
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -264,7 +560,13 @@
       "Soma os numeradores: 3 + 3 = 6. Fica 6/9.",
       "Simplifica, dividindo os dois termos por 3: 6/9 = 2/3."
     ],
-    "clue": "O 9 é múltiplo do 3. Passa 1/3 para denominador 9 e depois soma os numeradores."
+    "clue": "O 9 é múltiplo do 3. Passa 1/3 para denominador 9 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "1/3",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -279,7 +581,13 @@
       "1/2 = 3/6 (multiplica os dois termos por 3).",
       "Soma os numeradores: 3 + 4 = 7. Fica 7/6."
     ],
-    "clue": "O 6 é múltiplo do 2. Passa 1/2 para denominador 6 e depois soma os numeradores."
+    "clue": "O 6 é múltiplo do 2. Passa 1/2 para denominador 6 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "5/8",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -295,7 +603,13 @@
       "Soma os numeradores: 9 + 6 = 15. Fica 15/10.",
       "Simplifica, dividindo os dois termos por 5: 15/10 = 3/2."
     ],
-    "clue": "O 10 é múltiplo do 5. Passa 3/5 para denominador 10 e depois soma os numeradores."
+    "clue": "O 10 é múltiplo do 5. Passa 3/5 para denominador 10 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "4/5",
+        "misconception": "add_denominators"
+      }
+    ]
   },
   {
     "skill_id": "mat.fracoes_somar_subtrair",
@@ -311,6 +625,12 @@
       "Soma os numeradores: 8 + 10 = 18. Fica 18/12.",
       "Simplifica, dividindo os dois termos por 6: 18/12 = 3/2."
     ],
-    "clue": "O 12 é múltiplo do 3. Passa 2/3 para denominador 12 e depois soma os numeradores."
+    "clue": "O 12 é múltiplo do 3. Passa 2/3 para denominador 12 e depois soma só os numeradores.",
+    "mistakes": [
+      {
+        "answer": "4/5",
+        "misconception": "add_denominators"
+      }
+    ]
   }
 ]

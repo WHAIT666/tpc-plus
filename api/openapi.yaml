@@ -548,7 +548,7 @@ components:
           examples: ["Quase! Está certo, mas ainda dá para simplificar mais. Fica 3/4."]
         hint:
           type: string
-          description: Explains the misconception behind a wrong option, when there is one. With `try_again`, the clue for the second try.
+          description: Explains the misconception behind a wrong answer, when it is a known one. With `try_again` it is always there, as the clue for the second try.
           examples: ["Trocaste o numerador com o denominador."]
         steps:
           type: array
@@ -564,6 +564,34 @@ components:
         try_again:
           type: boolean
           description: True when the same exercise can be answered once more, with `attempt` 2. Absent otherwise.
+        bars:
+          type: array
+          description: |
+            Drawings for a subtraction of fractions, to show from top to
+            bottom. With `try_again` they are the two fractions of the prompt;
+            after the last try they are the solution. Only sent to an app
+            that sends `attempt`.
+          items:
+            $ref: "#/components/schemas/FractionBar"
+
+    FractionBar:
+      type: object
+      description: A fraction as a bar cut into equal parts. The first `filled` parts are coloured; the last `crossed` of those are taken away.
+      additionalProperties: false
+      required: [label, parts, filled, crossed]
+      properties:
+        label:
+          type: string
+          examples: ["5/8 − 2/8 = 3/8"]
+        parts:
+          type: integer
+          minimum: 1
+        filled:
+          type: integer
+          minimum: 0
+        crossed:
+          type: integer
+          minimum: 0
 
     TestId:
       type: string

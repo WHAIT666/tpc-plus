@@ -141,12 +141,18 @@ type AnswerRequest struct {
 
 // AnswerResult defines model for AnswerResult.
 type AnswerResult struct {
+	// Bars Drawings for a subtraction of fractions, to show from top to
+	// bottom. With `try_again` they are the two fractions of the prompt;
+	// after the last try they are the solution. Only sent to an app
+	// that sends `attempt`.
+	Bars *[]FractionBar `json:"bars,omitempty"`
+
 	// Expected The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it, and while `try_again` is true.
 	//
 	// Examples: 3/4
 	Expected *string `json:"expected,omitempty"`
 
-	// Hint Explains the misconception behind a wrong option, when there is one. With `try_again`, the clue for the second try.
+	// Hint Explains the misconception behind a wrong answer, when it is a known one. With `try_again` it is always there, as the clue for the second try.
 	//
 	// Examples: Trocaste o numerador com o denominador.
 	Hint *string `json:"hint,omitempty"`
@@ -230,6 +236,16 @@ type Exercise struct {
 //
 // Examples: mat.fracoes_equivalentes@1:3:812
 type ExerciseRef = string
+
+// FractionBar A fraction as a bar cut into equal parts. The first `filled` parts are coloured; the last `crossed` of those are taken away.
+type FractionBar struct {
+	Crossed int `json:"crossed"`
+	Filled  int `json:"filled"`
+
+	// Label Examples: 5/8 − 2/8 = 3/8
+	Label string `json:"label"`
+	Parts int    `json:"parts"`
+}
 
 // Health defines model for Health.
 type Health struct {

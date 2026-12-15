@@ -53,6 +53,9 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Kind = grading.KindInteger
 		e.Answer = big.NewRat(int64(num*m), 1)
 		e.Clue = fmt.Sprintf("Descobre por que número se multiplica o %d para dar %d. Depois faz o mesmo ao %d.", den, den*m, num)
+		if num > 1 { // with 1 on top, the multiplier is the answer
+			e.Mistakes = []Mistake{{Answer: big.NewRat(int64(m), 1), Misconception: MisconceptionMultiplierOnly}}
+		}
 		e.Steps = []string{
 			fmt.Sprintf("O denominador passou de %d para %d: %d × %d = %d.", den, den*m, den, m, den*m),
 			fmt.Sprintf("Faz o mesmo ao numerador: %d × %d = %d.", num, m, num*m),

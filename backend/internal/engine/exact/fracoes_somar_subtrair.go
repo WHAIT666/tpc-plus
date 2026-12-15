@@ -118,6 +118,11 @@ func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error)
 
 	e.Steps = addSubtractSteps(x, y, op, e.Answer)
 	e.Clue = addSubtractClue(x, y, op)
+	e.Mistakes = addSubtractMistakes(x, y, op, e.Answer)
+	if op == minus {
+		e.ClueBars = []Bar{fractionBar(x), fractionBar(y)}
+		e.StepBars = subtractionBars(x, y)
+	}
 	e.Prompt = fmt.Sprintf("Calcula: %d/%d %s %d/%d", x[0], x[1], op, y[0], y[1])
 	return e, nil
 }
@@ -218,8 +223,48 @@ func addSubtractClue(x, y [2]int, op string) string {
 	if x[1] > y[1] {
 		small, large = y, x[1]
 	}
-	return fmt.Sprintf("O %d é múltiplo do %d. Passa %d/%d para denominador %d e depois %s os numeradores.",
+	return fmt.Sprintf("O %d é múltiplo do %d. Passa %d/%d para denominador %d e depois %s só os numeradores.",
 		large, small[1], small[0], small[1], large, verb)
+}
+
+// addSubtractMistakes is what x op y gives to a child who does the same to
+// the denominators as to the numerators. Taking 2/7 from 5/7 that way would
+// give 3/0, so she writes just 3.
+func addSubtractMistakes(x, y [2]int, op string, answer *big.Rat) []Mistake {
+	m := MisconceptionAddDenominators
+	num, den := x[0]+y[0], x[1]+y[1]
+	if op == minus {
+		// She takes the smaller from the larger, whichever comes first.
+		m = MisconceptionSubtractDenominators
+		num, den = max(x[0]-y[0], y[0]-x[0]), max(x[1]-y[1], y[1]-x[1], 1)
+	}
+	wrong := big.NewRat(int64(num), int64(den))
+	if wrong.Cmp(answer) == 0 {
+		return nil
+	}
+	return []Mistake{{Answer: wrong, Misconception: m}}
+}
+
+// fractionBar draws a fraction as it is written.
+func fractionBar(f [2]int) Bar {
+	return Bar{Label: termText(f), Parts: f[1], Filled: f[0]}
+}
+
+// subtractionBars draw x − y: first the fraction that has to be rewritten,
+// if any, then y's parts crossed out of x.
+func subtractionBars(x, y [2]int) []Bar {
+	d := lcm(x[1], y[1])
+	a, b := x[0]*(d/x[1]), y[0]*(d/y[1])
+	var bars []Bar
+	if x[1] != d {
+		bars = append(bars, Bar{Label: fmt.Sprintf("%s = %d/%d", termText(x), a, d), Parts: d, Filled: a})
+	}
+	if y[1] != d {
+		bars = append(bars, Bar{Label: fmt.Sprintf("%s = %d/%d", termText(y), b, d), Parts: d, Filled: b})
+	}
+	return append(bars, Bar{
+		Label: fmt.Sprintf("%d/%d − %d/%d = %d/%d", a, d, b, d, a-b, d), Parts: d, Filled: a, Crossed: b,
+	})
 }
 
 // addSubtractSteps solves x op y: bring both to a common denominator (the

@@ -399,6 +399,13 @@ func toResult(e exact.Exercise, typed string, res grading.Result, try int) Answe
 	if len(f.Steps) > 0 {
 		out.Steps = &f.Steps
 	}
+	if len(f.Bars) > 0 && try != onlyTry {
+		bars := make([]FractionBar, len(f.Bars))
+		for i, b := range f.Bars {
+			bars[i] = FractionBar{Label: b.Label, Parts: b.Parts, Filled: b.Filled, Crossed: b.Crossed}
+		}
+		out.Bars = &bars
+	}
 	return out
 }
 
