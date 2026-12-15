@@ -1,6 +1,6 @@
 # ADR-020: Distractors come from named misconceptions
 
-**Status:** Accepted · 2026-11-20 · Extended to typed answers by [ADR-026](026-second-try-with-a-clue.md)
+**Status:** Accepted · 2026-11-20 · Extended to typed answers by [ADR-026](026-keep-trying-never-the-answer.md)
 
 ## Context
 

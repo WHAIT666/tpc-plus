@@ -37,7 +37,7 @@
 | v0.9.0 | Levels unlock one by one; "Com calma!"; stars only for right answers | She went straight to level 3 and finished sessions by guessing | [ADR-025](adr/025-guided-level-progression.md) |
 | v0.9.1 | Twice-a-day reminders from her friend in the week before a test | The author's request | [devlog](devlog/2026-12-13-m2-study-reminders.md) |
 | server, 2026-12-13 | Fraction levels kept inside the 5th-grade curriculum | Checked against the official documents and her textbook | [devlog](devlog/2026-12-13-m2-curriculum-check.md) |
-| v0.10.0 | A clue and a second try; known mistakes explained; subtraction drawn as bars | She subtracted the denominators too, and had no way to try again | [ADR-026](adr/026-second-try-with-a-clue.md) |
+| v0.10.0 | She keeps trying and never gets the answer; mistakes explained, drawn and read aloud; a board to write on | She subtracted the denominators too, and had no way to try again | [ADR-026](adr/026-keep-trying-never-the-answer.md) |
 
 ## Decisions for M2
 
