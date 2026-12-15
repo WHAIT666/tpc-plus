@@ -68,6 +68,35 @@ func For(e exact.Exercise, typed string, res grading.Result) Feedback {
 	}
 }
 
+// FirstMiss returns the feedback for a first answer that was wrong or not
+// simplified, when she gets a second try (ADR-026). It says how to go on and
+// never what the answer is.
+func FirstMiss(e exact.Exercise, typed string, res grading.Result) Feedback {
+	if res.Outcome == grading.OutcomeNotSimplified {
+		return Feedback{
+			Message: fmt.Sprintf("Quase! %s está certo, mas ainda dá para simplificar mais.", strings.TrimSpace(typed)),
+			Hint:    "Continua: procura outro número que divida os dois termos.",
+		}
+	}
+	hint := e.Clue
+	if e.Kind == grading.KindChoice {
+		// The mistake behind the option she chose says more than a general clue.
+		if h := chosenMisconceptionHint(e, typed); h != "" {
+			hint = h
+		}
+	}
+	return Feedback{Message: "Ainda não. Lê a pista e tenta outra vez!", Hint: hint}
+}
+
+// SecondTry returns the feedback for her second and last answer: praise for
+// getting there, or the full solution.
+func SecondTry(e exact.Exercise, typed string, res grading.Result) Feedback {
+	if res.Outcome == grading.OutcomeCorrect {
+		return Feedback{Message: "Certo! Conseguiste à segunda."}
+	}
+	return For(e, typed, res)
+}
+
 // equationSpaces turns the spaces around each operator into no-break spaces,
 // so a narrow screen wraps between words but never inside "7 × 4 = 28".
 var equationSpaces = strings.NewReplacer(

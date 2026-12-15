@@ -35,7 +35,7 @@ const (
 	msgBadRequest      = "Não percebi o pedido. Atualiza a app e tenta outra vez."
 	msgNoSkill         = "Este tema não existe."
 	msgNoLevel         = "Este nível não existe."
-	msgLocked          = "Este nível ainda está fechado. Primeiro acerta 4 em 5 no nível %d."
+	msgLocked          = "Este nível ainda está fechado. Acerta 4 em 5 à primeira no nível %d para o abrir."
 	msgNoSession       = "Esta sessão já não existe. Começa uma nova."
 	msgExerciseChanged = "Este exercício mudou. Começa uma nova sessão."
 	msgNoRelease       = "Ainda não há uma versão nova da app."
@@ -278,12 +278,21 @@ func toExercise(e exact.Exercise) Exercise {
 }
 
 // SubmitAnswer grades one answer. Input that cannot be read is not an
-// attempt; the first graded answer for a position is final.
+// attempt. The first graded answer for a position and try is final, and only
+// an app that says which try it is sending is offered a second one (ADR-026).
 func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject) (SubmitAnswerResponseObject, error) {
 	badRequest := SubmitAnswer400JSONResponse{BadRequestJSONResponse(errorBody(ErrorErrorCodeBadRequest, msgBadRequest))}
 	body := req.Body
 	if body == nil || body.Position < 1 || body.Position > SessionLength || len(body.Answer) > maxAnswerLen {
 		return badRequest, nil
+	}
+
+	try := onlyTry
+	if body.Attempt != nil {
+		try = *body.Attempt
+		if try != firstTry && try != attemptlog.SecondTry {
+			return badRequest, nil
+		}
 	}
 
 	device := DeviceFrom(ctx)
@@ -309,8 +318,23 @@ func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject
 	}
 
 	// A position already graded keeps its first answer, whatever comes now.
-	if prev, done := s.log.Graded(sess.ID, body.Position); done {
-		return s.regrade(e, prev.Answer)
+	prev, done := s.log.Graded(sess.ID, body.Position)
+	event := attemptlog.Event{
+		Device: device, Session: sess.ID, Position: body.Position, Ref: body.Ref, Answer: body.Answer,
+	}
+	if try == attemptlog.SecondTry {
+		if !done {
+			return badRequest, nil
+		}
+		if prev.Outcome == string(Correct) {
+			// Nothing to try again: the first answer was right.
+			return s.regrade(e, prev.Answer, firstTry)
+		}
+		prev, done = s.log.Retried(sess.ID, body.Position)
+		event.Try = attemptlog.SecondTry
+	}
+	if done {
+		return s.regrade(e, prev.Answer, try)
 	}
 
 	res, err := grading.Grade(body.Answer, e.Key())
@@ -318,38 +342,55 @@ func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject
 		return nil, fmt.Errorf("submit answer: %w", err)
 	}
 	if res.Outcome == grading.OutcomeInvalidInput {
-		return SubmitAnswer200JSONResponse(toResult(e, body.Answer, res)), nil
+		return SubmitAnswer200JSONResponse(toResult(e, body.Answer, res, try)), nil
 	}
 
-	final, recorded, err := s.log.RecordAttempt(attemptlog.Event{
-		Time: s.now(), Device: device, Session: sess.ID,
-		Position: body.Position, Ref: body.Ref, Answer: body.Answer, Outcome: outcome(res.Outcome),
-	})
+	event.Time, event.Outcome = s.now(), outcome(res.Outcome)
+	final, recorded, err := s.log.RecordAttempt(event)
 	if err != nil {
 		return nil, fmt.Errorf("submit answer: %w", err)
 	}
 	if !recorded {
 		// A concurrent retry got there first.
-		return s.regrade(e, final.Answer)
+		return s.regrade(e, final.Answer, try)
 	}
-	return SubmitAnswer200JSONResponse(toResult(e, body.Answer, res)), nil
+	return SubmitAnswer200JSONResponse(toResult(e, body.Answer, res, try)), nil
 }
+
+// Which try an answer is, besides attemptlog.SecondTry.
+const (
+	onlyTry  = 0 // the app did not say, so it cannot offer a second one
+	firstTry = 1
+)
 
 // regrade answers with the result of an answer already in the log. Grading
 // is deterministic, so this is exactly what the child saw the first time.
-func (s *Server) regrade(e exact.Exercise, answer string) (SubmitAnswerResponseObject, error) {
+func (s *Server) regrade(e exact.Exercise, answer string, try int) (SubmitAnswerResponseObject, error) {
 	res, err := grading.Grade(answer, e.Key())
 	if err != nil {
 		return nil, fmt.Errorf("regrade: %w", err)
 	}
-	return SubmitAnswer200JSONResponse(toResult(e, answer, res)), nil
+	return SubmitAnswer200JSONResponse(toResult(e, answer, res, try)), nil
 }
 
-func toResult(e exact.Exercise, typed string, res grading.Result) AnswerResult {
+func toResult(e exact.Exercise, typed string, res grading.Result, try int) AnswerResult {
+	missed := res.Outcome == grading.OutcomeWrong || res.Outcome == grading.OutcomeNotSimplified
+	tryAgain := try == firstTry && missed
+
 	f := feedback.For(e, typed, res)
+	switch {
+	case tryAgain:
+		f = feedback.FirstMiss(e, typed, res)
+	case try == attemptlog.SecondTry:
+		f = feedback.SecondTry(e, typed, res)
+	}
+
 	out := AnswerResult{Outcome: AnswerResultOutcome(outcome(res.Outcome)), Message: f.Message}
-	if res.Outcome != grading.OutcomeInvalidInput {
-		// Never for invalid input: typing nonsense must not reveal the answer.
+	if tryAgain {
+		out.TryAgain = &tryAgain
+	} else if res.Outcome != grading.OutcomeInvalidInput {
+		// Never for invalid input or before the second try: neither may
+		// reveal the answer.
 		out.Expected = &res.Expected
 	}
 	if f.Hint != "" {

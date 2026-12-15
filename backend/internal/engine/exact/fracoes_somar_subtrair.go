@@ -117,6 +117,7 @@ func (g addSubtractFractions) Generate(seed uint64, level int) (Exercise, error)
 	}
 
 	e.Steps = addSubtractSteps(x, y, op, e.Answer)
+	e.Clue = addSubtractClue(x, y, op)
 	e.Prompt = fmt.Sprintf("Calcula: %d/%d %s %d/%d", x[0], x[1], op, y[0], y[1])
 	return e, nil
 }
@@ -155,6 +156,7 @@ func (addSubtractFractions) threeTerms(r *rand.Rand, e Exercise) Exercise {
 
 	e.Answer = sum
 	e.Steps = threeTermSteps(terms, ops, c[2], sum)
+	e.Clue = fmt.Sprintf("Escreve tudo com denominador %d. Depois faz a conta só com os numeradores, da esquerda para a direita.", c[2])
 	e.Prompt = "Calcula: " + termText(terms[0])
 	for i, op := range ops {
 		e.Prompt += " " + op + " " + termText(terms[i+1])
@@ -200,6 +202,24 @@ func threeTermSteps(terms [][2]int, ops []string, d int, answer *big.Rat) []stri
 		steps = append(steps, fmt.Sprintf("Simplifica, dividindo os dois termos por %d: %d/%d = %s.", g, n, d, answer.RatString()))
 	}
 	return steps
+}
+
+// addSubtractClue says how to start x op y at levels 1 and 2, where the
+// larger denominator is always a common one.
+func addSubtractClue(x, y [2]int, op string) string {
+	verb := "soma"
+	if op == minus {
+		verb = "subtrai"
+	}
+	if x[1] == y[1] {
+		return fmt.Sprintf("Os denominadores são iguais, por isso o denominador não muda: %s só os numeradores.", verb)
+	}
+	small, large := x, y[1]
+	if x[1] > y[1] {
+		small, large = y, x[1]
+	}
+	return fmt.Sprintf("O %d é múltiplo do %d. Passa %d/%d para denominador %d e depois %s os numeradores.",
+		large, small[1], small[0], small[1], large, verb)
 }
 
 // addSubtractSteps solves x op y: bring both to a common denominator (the

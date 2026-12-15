@@ -92,6 +92,15 @@ func quantitySteps(q, num, den int) []string {
 	return append(steps, fmt.Sprintf("Por isso, %d/%d de %d é %d.", num, den, q, unit*num))
 }
 
+// quantityClue says how to start num/den of q, without any result.
+func quantityClue(q, num, den int) string {
+	clue := fmt.Sprintf("Reparte %d em %d partes iguais para saberes quanto vale cada parte.", q, den)
+	if num > 1 {
+		clue += fmt.Sprintf(" Depois junta %d dessas partes.", num)
+	}
+	return clue
+}
+
 func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 	r := newRand(seed, level)
 	e := Exercise{SkillID: g.SkillID(), Version: g.Version(), Seed: seed, Level: level, Kind: grading.KindInteger}
@@ -105,6 +114,7 @@ func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 		e.Prompt = fmt.Sprintf("Calcula: 1/%d de %d", den, q)
 		e.Answer = big.NewRat(int64(q/den), 1)
 		e.Steps = quantitySteps(q, 1, den)
+		e.Clue = quantityClue(q, 1, den)
 
 	case 2:
 		// Non-unit irreducible fractions, denominator 3–10 (2 has none).
@@ -115,6 +125,7 @@ func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 		e.Prompt = fmt.Sprintf("Calcula: %d/%d de %d", num, den, q)
 		e.Answer = big.NewRat(int64(q/den*num), 1)
 		e.Steps = quantitySteps(q, num, den)
+		e.Clue = quantityClue(q, num, den)
 
 	case 3:
 		wp := pick(r, wordProblems)
@@ -127,9 +138,11 @@ func (g fractionOfQuantity) Generate(seed uint64, level int) (Exercise, error) {
 		part := q / den * num
 		e.Prompt = wp.format(name, q, num, den)
 		e.Steps = quantitySteps(q, num, den)
+		e.Clue = quantityClue(q, num, den)
 		if wp.remaining {
 			e.Answer = big.NewRat(int64(q-part), 1)
 			e.Steps = append(e.Steps, fmt.Sprintf("A pergunta é o que sobra: %d − %d = %d.", q, part, q-part))
+			e.Clue += " No fim, vê quanto sobra."
 		} else {
 			e.Answer = big.NewRat(int64(part), 1)
 		}

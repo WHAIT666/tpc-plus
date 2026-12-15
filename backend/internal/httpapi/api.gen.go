@@ -125,6 +125,11 @@ type AnswerRequest struct {
 	// Examples: 6/8
 	Answer string `json:"answer"`
 
+	// Attempt Which try at this exercise this is. Sending it tells the server the
+	// app can offer a second try; apps before 0.10.0 leave it out.
+	// `2` needs a graded first try. `invalid_input` uses up no try.
+	Attempt *int `json:"attempt,omitempty"`
+
 	// Position The exercise's place in the session, from 1.
 	Position int `json:"position"`
 
@@ -136,12 +141,12 @@ type AnswerRequest struct {
 
 // AnswerResult defines model for AnswerResult.
 type AnswerResult struct {
-	// Expected The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it.
+	// Expected The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it, and while `try_again` is true.
 	//
 	// Examples: 3/4
 	Expected *string `json:"expected,omitempty"`
 
-	// Hint Explains the misconception behind a wrong option, when there is one.
+	// Hint Explains the misconception behind a wrong option, when there is one. With `try_again`, the clue for the second try.
 	//
 	// Examples: Trocaste o numerador com o denominador.
 	Hint *string `json:"hint,omitempty"`
@@ -154,11 +159,15 @@ type AnswerResult struct {
 
 	// Steps How to solve this exercise, with its own numbers, one short
 	// sentence each and ending with the answer. Sent only after a wrong
-	// or almost-right answer, so a mistake teaches the method.
+	// or almost-right answer, so a mistake teaches the method. Absent
+	// while `try_again` is true.
 	//
 	//
 	// Examples: ["Divide 40 por 5: 40 ÷ 5 = 8. Isso é 1/5 de 40.","Multiplica pelo numerador: 8 × 3 = 24.","Por isso, 3/5 de 40 é 24."]
 	Steps *[]string `json:"steps,omitempty"`
+
+	// TryAgain True when the same exercise can be answered once more, with `attempt` 2. Absent otherwise.
+	TryAgain *bool `json:"try_again,omitempty"`
 }
 
 // AnswerResultOutcome defines model for AnswerResult.Outcome.

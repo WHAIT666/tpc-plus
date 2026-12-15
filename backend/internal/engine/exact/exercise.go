@@ -41,6 +41,12 @@ type Exercise struct {
 	// revealing the result. They explain; they never change the exercise,
 	// so adding or rewording them does not need a version bump.
 	Steps []string `json:"steps,omitempty"`
+
+	// Clue says how to start, shown after a first wrong answer so she can
+	// try again (ADR-026). It must never give the result away, not even an
+	// intermediate one: it holds no "=" and no number that is not already
+	// in the prompt. Like Steps, rewording it needs no version bump.
+	Clue string `json:"clue,omitempty"`
 }
 
 // Option is one choice of a KindChoice exercise.

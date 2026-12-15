@@ -52,6 +52,7 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Prompt = fmt.Sprintf("Completa: %d/%d = ?/%d", num, den, den*m)
 		e.Kind = grading.KindInteger
 		e.Answer = big.NewRat(int64(num*m), 1)
+		e.Clue = fmt.Sprintf("Descobre por que número se multiplica o %d para dar %d. Depois faz o mesmo ao %d.", den, den*m, num)
 		e.Steps = []string{
 			fmt.Sprintf("O denominador passou de %d para %d: %d × %d = %d.", den, den*m, den, m, den*m),
 			fmt.Sprintf("Faz o mesmo ao numerador: %d × %d = %d.", num, m, num*m),
@@ -68,6 +69,7 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Kind = grading.KindFraction
 		e.Answer = big.NewRat(int64(num), int64(den))
 		e.RequireIrreducible = true
+		e.Clue = fmt.Sprintf("Procura um número que divida o %d e o %d ao mesmo tempo. Divide os dois e repete até não dar mais.", num*m, den*m)
 		e.Steps = []string{
 			fmt.Sprintf("%d e %d podem dividir-se os dois por %d.", num*m, den*m, m),
 			fmt.Sprintf("%d ÷ %d = %d e %d ÷ %d = %d.", num*m, m, num, den*m, m, den),
@@ -83,6 +85,7 @@ func (g equivalentFractions) Generate(seed uint64, level int) (Exercise, error) 
 		e.Prompt = fmt.Sprintf("Qual destas frações é equivalente a %d/%d?", num, den)
 		e.Kind = grading.KindChoice
 		e.Options = equivalentOptions(r, num, den, m)
+		e.Clue = fmt.Sprintf("Multiplica o %d e o %d pelo mesmo número e procura o resultado nas opções.", num, den)
 		e.Steps = []string{
 			"Uma fração equivalente tem os dois termos multiplicados pelo mesmo número.",
 			fmt.Sprintf("%d × %d = %d e %d × %d = %d.", num, m, num*m, den, m, den*m),

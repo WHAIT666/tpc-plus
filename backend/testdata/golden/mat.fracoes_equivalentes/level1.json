@@ -11,7 +11,8 @@
       "O denominador passou de 10 para 20: 10 × 2 = 20.",
       "Faz o mesmo ao numerador: 9 × 2 = 18.",
       "Por isso, 9/10 = 18/20 e o número que falta é 18."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 10 para dar 20. Depois faz o mesmo ao 9."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -25,7 +26,8 @@
       "O denominador passou de 2 para 4: 2 × 2 = 4.",
       "Faz o mesmo ao numerador: 1 × 2 = 2.",
       "Por isso, 1/2 = 2/4 e o número que falta é 2."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 2 para dar 4. Depois faz o mesmo ao 1."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -39,7 +41,8 @@
       "O denominador passou de 3 para 12: 3 × 4 = 12.",
       "Faz o mesmo ao numerador: 2 × 4 = 8.",
       "Por isso, 2/3 = 8/12 e o número que falta é 8."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 3 para dar 12. Depois faz o mesmo ao 2."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -53,7 +56,8 @@
       "O denominador passou de 8 para 40: 8 × 5 = 40.",
       "Faz o mesmo ao numerador: 7 × 5 = 35.",
       "Por isso, 7/8 = 35/40 e o número que falta é 35."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 7."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -67,7 +71,8 @@
       "O denominador passou de 9 para 45: 9 × 5 = 45.",
       "Faz o mesmo ao numerador: 4 × 5 = 20.",
       "Por isso, 4/9 = 20/45 e o número que falta é 20."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 9 para dar 45. Depois faz o mesmo ao 4."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -81,7 +86,8 @@
       "O denominador passou de 5 para 10: 5 × 2 = 10.",
       "Faz o mesmo ao numerador: 1 × 2 = 2.",
       "Por isso, 1/5 = 2/10 e o número que falta é 2."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 5 para dar 10. Depois faz o mesmo ao 1."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -95,7 +101,8 @@
       "O denominador passou de 7 para 35: 7 × 5 = 35.",
       "Faz o mesmo ao numerador: 5 × 5 = 25.",
       "Por isso, 5/7 = 25/35 e o número que falta é 25."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 7 para dar 35. Depois faz o mesmo ao 5."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -109,7 +116,8 @@
       "O denominador passou de 4 para 8: 4 × 2 = 8.",
       "Faz o mesmo ao numerador: 1 × 2 = 2.",
       "Por isso, 1/4 = 2/8 e o número que falta é 2."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 1."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -123,7 +131,8 @@
       "O denominador passou de 4 para 8: 4 × 2 = 8.",
       "Faz o mesmo ao numerador: 3 × 2 = 6.",
       "Por isso, 3/4 = 6/8 e o número que falta é 6."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -137,7 +146,8 @@
       "O denominador passou de 4 para 8: 4 × 2 = 8.",
       "Faz o mesmo ao numerador: 3 × 2 = 6.",
       "Por isso, 3/4 = 6/8 e o número que falta é 6."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 4 para dar 8. Depois faz o mesmo ao 3."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -151,7 +161,8 @@
       "O denominador passou de 10 para 50: 10 × 5 = 50.",
       "Faz o mesmo ao numerador: 3 × 5 = 15.",
       "Por isso, 3/10 = 15/50 e o número que falta é 15."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 10 para dar 50. Depois faz o mesmo ao 3."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -165,7 +176,8 @@
       "O denominador passou de 5 para 15: 5 × 3 = 15.",
       "Faz o mesmo ao numerador: 4 × 3 = 12.",
       "Por isso, 4/5 = 12/15 e o número que falta é 12."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 5 para dar 15. Depois faz o mesmo ao 4."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -179,7 +191,8 @@
       "O denominador passou de 2 para 10: 2 × 5 = 10.",
       "Faz o mesmo ao numerador: 1 × 5 = 5.",
       "Por isso, 1/2 = 5/10 e o número que falta é 5."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 2 para dar 10. Depois faz o mesmo ao 1."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -193,7 +206,8 @@
       "O denominador passou de 7 para 14: 7 × 2 = 14.",
       "Faz o mesmo ao numerador: 5 × 2 = 10.",
       "Por isso, 5/7 = 10/14 e o número que falta é 10."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 7 para dar 14. Depois faz o mesmo ao 5."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -207,7 +221,8 @@
       "O denominador passou de 4 para 12: 4 × 3 = 12.",
       "Faz o mesmo ao numerador: 1 × 3 = 3.",
       "Por isso, 1/4 = 3/12 e o número que falta é 3."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 4 para dar 12. Depois faz o mesmo ao 1."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -221,7 +236,8 @@
       "O denominador passou de 8 para 40: 8 × 5 = 40.",
       "Faz o mesmo ao numerador: 5 × 5 = 25.",
       "Por isso, 5/8 = 25/40 e o número que falta é 25."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 8 para dar 40. Depois faz o mesmo ao 5."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -235,7 +251,8 @@
       "O denominador passou de 2 para 8: 2 × 4 = 8.",
       "Faz o mesmo ao numerador: 1 × 4 = 4.",
       "Por isso, 1/2 = 4/8 e o número que falta é 4."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 2 para dar 8. Depois faz o mesmo ao 1."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -249,7 +266,8 @@
       "O denominador passou de 7 para 28: 7 × 4 = 28.",
       "Faz o mesmo ao numerador: 2 × 4 = 8.",
       "Por isso, 2/7 = 8/28 e o número que falta é 8."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 7 para dar 28. Depois faz o mesmo ao 2."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -263,7 +281,8 @@
       "O denominador passou de 5 para 15: 5 × 3 = 15.",
       "Faz o mesmo ao numerador: 1 × 3 = 3.",
       "Por isso, 1/5 = 3/15 e o número que falta é 3."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 5 para dar 15. Depois faz o mesmo ao 1."
   },
   {
     "skill_id": "mat.fracoes_equivalentes",
@@ -277,6 +296,7 @@
       "O denominador passou de 7 para 35: 7 × 5 = 35.",
       "Faz o mesmo ao numerador: 1 × 5 = 5.",
       "Por isso, 1/7 = 5/35 e o número que falta é 5."
-    ]
+    ],
+    "clue": "Descobre por que número se multiplica o 7 para dar 35. Depois faz o mesmo ao 1."
   }
 ]

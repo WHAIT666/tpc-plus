@@ -150,9 +150,15 @@ paths:
 
         - An answer that cannot be read gets `invalid_input` with a hint; it is
           not an attempt, is not logged, and the child tries again.
-        - The first graded answer for a `(session_id, position)` is final:
-          repeating it returns the same result, so a retried request is never
-          counted twice.
+        - The first graded answer for a `(session_id, position, attempt)` is
+          final: repeating it returns the same result, so a retried request is
+          never counted twice.
+        - **Second try** ([ADR-026](../docs/adr/026-second-try-with-a-clue.md)):
+          an app that sends `attempt: 1` and gets it wrong or not simplified
+          receives `try_again: true` and a clue in `hint`, never the answer.
+          It then sends `attempt: 2`, which is always the last one. Without
+          `attempt` there is one try and the solution comes at once.
+        - Only first answers count towards unlocking a level.
       tags: [practice]
       parameters:
         - name: session_id
@@ -515,6 +521,14 @@ components:
             exercise, the number shown next to the option, from 1 (`"2"`).
             Input rules: [ADR-019](../docs/adr/019-strict-answer-input.md).
           examples: ["6/8"]
+        attempt:
+          type: integer
+          minimum: 1
+          maximum: 2
+          description: |
+            Which try at this exercise this is. Sending it tells the server the
+            app can offer a second try; apps before 0.10.0 leave it out.
+            `2` needs a graded first try. `invalid_input` uses up no try.
 
     AnswerResult:
       type: object
@@ -526,7 +540,7 @@ components:
           enum: [correct, wrong, not_simplified, invalid_input]
         expected:
           type: string
-          description: The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it.
+          description: The right answer for display (`3/4`, `0,75`, or the option's text). Absent for `invalid_input`, so typing nonsense never reveals it, and while `try_again` is true.
           examples: ["3/4"]
         message:
           type: string
@@ -534,18 +548,22 @@ components:
           examples: ["Quase! Está certo, mas ainda dá para simplificar mais. Fica 3/4."]
         hint:
           type: string
-          description: Explains the misconception behind a wrong option, when there is one.
+          description: Explains the misconception behind a wrong option, when there is one. With `try_again`, the clue for the second try.
           examples: ["Trocaste o numerador com o denominador."]
         steps:
           type: array
           description: |
             How to solve this exercise, with its own numbers, one short
             sentence each and ending with the answer. Sent only after a wrong
-            or almost-right answer, so a mistake teaches the method.
+            or almost-right answer, so a mistake teaches the method. Absent
+            while `try_again` is true.
           items:
             type: string
           examples:
             - ["Divide 40 por 5: 40 ÷ 5 = 8. Isso é 1/5 de 40.", "Multiplica pelo numerador: 8 × 3 = 24.", "Por isso, 3/5 de 40 é 24."]
+        try_again:
+          type: boolean
+          description: True when the same exercise can be answered once more, with `attempt` 2. Absent otherwise.
 
     TestId:
       type: string

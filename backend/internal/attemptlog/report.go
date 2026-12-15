@@ -44,7 +44,8 @@ type Day struct {
 	Started   int    // sessions started that day
 	Completed int    // of those, sessions with every exercise graded
 	Answers   int    // graded answers in those sessions
-	Correct   int    // of those, correct
+	Correct   int    // of those, correct on the first try
+	Recovered int    // wrong at first, then correct on the second try
 }
 
 // Report groups sessions by device and by the day they started, in loc (the
@@ -54,18 +55,23 @@ func Report(events []Event, loc *time.Location, sessionLength int) []Day {
 	type sessionInfo struct {
 		device, date string
 		graded       map[int]string // position → outcome, first one only
+		retried      map[int]string // the same for second tries
 	}
 	sessions := map[string]*sessionInfo{}
 	for _, e := range events {
 		switch e.Type {
 		case TypeSession:
 			sessions[e.Session] = &sessionInfo{
-				device: e.Device, date: e.Time.In(loc).Format(time.DateOnly), graded: map[int]string{},
+				device: e.Device, date: e.Time.In(loc).Format(time.DateOnly), graded: map[int]string{}, retried: map[int]string{},
 			}
 		case TypeAttempt:
 			if s, ok := sessions[e.Session]; ok {
-				if _, done := s.graded[e.Position]; !done {
-					s.graded[e.Position] = e.Outcome
+				outcomes := s.graded
+				if e.IsSecondTry() {
+					outcomes = s.retried
+				}
+				if _, done := outcomes[e.Position]; !done {
+					outcomes[e.Position] = e.Outcome
 				}
 			}
 		}
@@ -87,6 +93,11 @@ func Report(events []Event, loc *time.Location, sessionLength int) []Day {
 			d.Answers++
 			if outcome == "correct" {
 				d.Correct++
+			}
+		}
+		for _, outcome := range s.retried {
+			if outcome == "correct" {
+				d.Recovered++
 			}
 		}
 	}
