@@ -64,7 +64,7 @@ class Voice(context: Context, api: DeviceApi, private val scope: CoroutineScope)
     private suspend fun playToEnd(file: File) {
         val player = MediaPlayer()
         try {
-            suspendCancellableCoroutine { done ->
+            suspendCancellableCoroutine<Unit> { done ->
                 player.setOnCompletionListener { if (done.isActive) done.resume(Unit) }
                 player.setOnErrorListener { _, _, _ ->
                     if (done.isActive) done.resume(Unit)
