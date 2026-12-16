@@ -162,7 +162,7 @@ cd android
 | M6 · Production | EU deploy, CI/CD, backups, observability, demo mode | ⚪ |
 | M7 · Adaptive and expansion | BKT vs simple rule, more subjects | ⚪ |
 
-Details and done-criteria: [docs/milestones.md](docs/milestones.md).
+What is built, what is missing and when each milestone counts as done: [docs/milestones.md](docs/milestones.md).
 
 ## Privacy
 
