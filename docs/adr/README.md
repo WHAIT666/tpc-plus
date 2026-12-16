@@ -33,3 +33,4 @@ One file per decision: context, decision, alternatives, consequences. New decisi
 | [ADR-027](027-guided-conversation.md) | Explanations as a conversation, without a language model | Accepted |
 | [ADR-028](028-recorded-voice.md) | A recorded voice, not a synthesiser on the tablet | Accepted |
 | [ADR-029](029-her-own-questions.md) | Her own questions go to a language model | Accepted |
+| [ADR-030](030-spoken-replies.md) | Replies to her questions can be listened to | Accepted |

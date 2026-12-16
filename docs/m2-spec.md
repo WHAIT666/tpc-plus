@@ -41,6 +41,7 @@
 | v0.11.0 | The second miss opens a conversation: one small question at a time | Small questions teach more than written steps | [ADR-027](adr/027-guided-conversation.md) |
 | v0.12.0 | Recorded explanations instead of the tablet's voice | The tablet's voice sounded like a machine | [ADR-028](adr/028-recorded-voice.md) |
 | v0.13.0 | "Tenho uma dúvida": her own questions, answered by a language model with a filter and a monthly limit | Rules cannot answer the question she has | [ADR-029](adr/029-her-own-questions.md) |
+| v0.14.0 (next) | "Ouvir" on the replies, off until there is a key | The help that had worked for her was spoken | [ADR-030](adr/030-spoken-replies.md) |
 
 ## Decisions for M2
 

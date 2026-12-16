@@ -23,7 +23,7 @@ The app runs on her tablet, talks to an API in the EU and updates itself. Every 
 - **A friend to study with.** She chooses one of four original characters, drawn in code with five moods, and names it. The friend greets her, asks each question, cheers right answers with confetti and encourages after mistakes ([devlog](docs/devlog/2026-12-09-m2-kid-friendly-look.md)).
 - **Maths practice from the exact engine.** Sessions of 5 exercises are graded on the server, and answers never reach the tablet ([ADR-022](docs/adr/022-stateless-exercise-references.md)).
 - **She keeps trying, and never gets the answer.** Every mistake brings another explanation: first a clue that names the mistake, then a conversation that solves it with her one small question at a time, then a similar exercise solved. These come from rules, with no language model ([ADR-027](docs/adr/027-guided-conversation.md)). Explanations have a recorded voice ([ADR-028](docs/adr/028-recorded-voice.md)), subtractions are drawn as bars, and there is a board to write on ([ADR-026](docs/adr/026-keep-trying-never-the-answer.md)).
-- **She can ask her own questions.** An optional extra that an adult turns on: the Claude API answers, and the server removes personal data, holds back any reply with the answer, and keeps the month under a fixed limit ([ADR-029](docs/adr/029-her-own-questions.md)).
+- **She can ask her own questions.** An optional extra that an adult turns on: the Claude API answers, and the server removes personal data, holds back any reply with the answer, and keeps the month under a fixed limit ([ADR-029](docs/adr/029-her-own-questions.md)). Replies can be listened to when an adult turns the voice on, with a limit of its own ([ADR-030](docs/adr/030-spoken-replies.md)).
 - **The rules are tested, not hoped for.** 90,000 generated exercises are checked so that no clue or guide contains the answer, and 9,000 so that every worked step ends in the right one.
 - **Levels unlock one by one.** Each topic starts at level 1; 4 of 5 right on the first try open the next. A guess in a few seconds gets "Com calma!", and stars come only from right answers ([ADR-025](docs/adr/025-guided-level-progression.md)).
 - **Her school tests drive practice.** Each test shows a countdown on the home screen, and a review is offered in the last 3 days. A calendar shows the whole term, and her friend reminds her twice a day in the week before a test if she has not practised ([ADR-024](docs/adr/024-test-calendar-drives-practice.md)).
@@ -89,7 +89,7 @@ The features below are designed and documented, and get built milestone by miles
 | Recorded sentences checked by speech recognition | **741** of 741: 729 matched at once, 12 were recorded again | Each clip transcribed and compared with its sentence ([devlog](docs/devlog/2026-12-15-m2-recorded-voice.md)) |
 | Replies to her questions that showed the answer | **0 of 20** (two models, 10 test questions each) | The server's filter, then every reply read through, on the live server ([ADR-029](docs/adr/029-her-own-questions.md#model-and-effort)) |
 | Cost of one question | **$0.009** on average (Claude Opus 5.5, low effort, 10 questions) | `tutor.jsonl`, real token counts |
-| Automated tests | **357** backend (Go, incl. subtests) · **136** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
+| Automated tests | **364** backend (Go, incl. subtests) · **139** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
 | She completes 3 sessions alone on different days | **Met on 3 different days**; the quality of those sessions is still under watch ([devlog](docs/devlog/2026-12-13-m2-guided-levels.md)) | Attempt log, `admin report` |
 
 ## Tech stack
@@ -116,7 +116,7 @@ backend/
   internal/grading/   Answer parser (fuzzed), exact grader, formatting
   internal/feedback/  What she reads after each answer
   internal/httpapi/   Handlers, auth, rate limits, levels and reminders
-  internal/tutor/     Her own questions: prompt, answer filter, monthly limit, Claude client
+  internal/tutor/     Her own questions: prompt, answer filter, monthly limits, Claude client, reading aloud
   internal/voice/     The sentences the app can say, and their recordings
   internal/attemptlog/, calendar/, devices/, release/   Small file-backed stores (M2)
   testdata/golden/    Pinned generator output
@@ -133,7 +133,7 @@ The backend needs only Go (the version in [`backend/go.mod`](backend/go.mod)), n
 
 ```bash
 cd backend
-go test ./...                                   # 357 tests, incl. 90,000 property-checked exercises
+go test ./...                                   # 364 tests, incl. 90,000 property-checked exercises
 go run ./cmd/practice -level 3 -n 5             # a practice session in the terminal
 go run ./cmd/practice -skill mat.fracoes_somar_subtrair -level 2 -seed 42   # replay a session exactly
 ```
@@ -166,7 +166,7 @@ What is built, what is missing and when each milestone counts as done: [docs/mil
 
 ## Privacy
 
-The user is a minor. Her parents gave written consent before any of her data was used. She is identified only by a nickname. Photos are processed on the tablet and not stored. The real homework photos in the evaluation set stay private and are never committed. When she asks a question of her own, the exercise and her words go to the Claude API, processed in the United States, without her name, device or school. They are kept on our server for 30 days so that an adult can read them. All screenshots and videos in this repository use demo mode with made-up data.
+The user is a minor. Her parents gave written consent before any of her data was used. She is identified only by a nickname. Photos are processed on the tablet and not stored. The real homework photos in the evaluation set stay private and are never committed. When she asks a question of her own, the exercise and her words go to the Claude API, processed in the United States, without her name, device or school. They are kept on our server for 30 days so that an adult can read them. If the voice is on, the text of a reply she listens to goes to ElevenLabs. All screenshots and videos in this repository use demo mode with made-up data.
 
 ## Documentation
 
