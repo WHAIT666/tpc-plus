@@ -18,14 +18,14 @@
 
 ---
 
-## Status (2026-12-13) · live version v0.9.1
+## Status (2026-12-16) · live version v0.13.0
 
 | Steps | State |
 |---|---|
 | 1–8 | Merged; the server is live in the EU and deploys on every merge to `main` |
 | 9 · Look and feel | Done: a friend she chooses, in a bright mixed style ([devlog](devlog/2026-12-09-m2-kid-friendly-look.md)); she has seen it and chose hers |
 | 10 · Release and update | Done: signed releases from tags; verified on a phone and on her tablet ([devlog](devlog/2026-12-09-m2-auto-update.md)) |
-| 11 · Field test | In progress: consent on file, installed on her tablet since v0.7.1. She finished sessions on 3 different days, which meets the criterion on paper. The data drove four changes, listed below |
+| 11 · Field test | In progress: consent on file, installed on her tablet since v0.7.1. She finished sessions on 3 different days, which meets the criterion on paper. What changed since is listed below. v0.10.0 to v0.13.0 are released but not yet confirmed on a real device |
 | 12 · Docs | In progress: README, devlogs and screenshots current; a screen recording on the tablet is still to come |
 
 **What the field test changed**, in order:

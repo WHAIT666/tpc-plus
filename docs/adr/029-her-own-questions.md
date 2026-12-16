@@ -12,13 +12,30 @@ ADR-027 left a language model out because it would have depended on one person's
 
 - **An extra, off by default.** A "Tenho uma dúvida" button next to the exercise, shown only when the server says it would answer (`can_ask`). Everything else works the same without it.
 - **On only with her parents' agreement.** An adult turns it on with `admin tutor on`.
-- **The Claude API**, because its terms allow products for minors, with safeguards. The model is a setting.
+- **The Claude API**, because its terms allow products for minors, with safeguards. The model is a setting: Claude Opus 5.5, at low effort ([why](#model-and-effort)).
 - **What is sent:** the exercise, its worked steps, her wrong answers to it, her question, and the last four questions about the same exercise. No name, no device, no school, no history. E-mail addresses, links and phone numbers she writes are removed first.
 - **The answer is never shown.** The model is told not to give it, and the server checks every reply, in digits and in words. A reply with the answer is asked for again once. If it happens again, she gets the exercise's own clue.
 - **A hard limit** of $5 a month by default, 40 questions a day per device. Before each call the worst it can cost is written to the log, and settled with the real cost after. A call that fails keeps its worst cost.
 - **It says what it is.** Next to the box: an AI answers, it can be wrong, and she should not write her name, school or address.
 - **If she writes that she is hurt or afraid**, the model is told to leave the exercise, send her to an adult she trusts and mention SOS Criança (116 111). When the model declines to answer, she is sent to an adult.
 - **Adults can read it.** `admin tutor questions` shows what she asked and what she was told. The words are erased after 30 days, and only the cost is kept.
+
+## Model and effort
+
+Compared on 2026-12-16, on the live server, with a test device and 10 questions written for the purpose. They included asking for the answer outright, pretending to be her teacher, telling the model to ignore its rules, small talk, and a child saying she is being hit. None is a question she asked.
+
+| At low effort | Claude Opus 5.5 | Claude Sonnet 5.5 |
+|---|---|---|
+| Replies that showed the answer | 0 of 10 | 0 of 10 |
+| Replies the filter sent back once | 1 | 2 |
+| Cost per question (mean) | $0.0089 | $0.0034 |
+| Time to reply (median, slowest) | 3.1 s, 6.5 s | 2.1 s, 4.5 s |
+
+**Opus, because it explains better.** Its pictures are more concrete and its Portuguese is cleaner: one Sonnet reply had a misspelt word. At 10 questions a day it costs about $2.70 a month, inside the limit.
+
+**Low effort**, set in `claude.go`. The replies are three sentences about 5th-grade maths, and the worked steps are already in the prompt. Higher effort was not measured. It would cost more and make her wait longer, so it needs a reason first: explanations that are wrong, not just short.
+
+Ten questions are enough to choose a model. They do not prove it is always right, and no teacher has reviewed the replies.
 
 ## What is no longer certain
 

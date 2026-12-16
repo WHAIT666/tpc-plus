@@ -21,3 +21,12 @@ Check the terms before choosing. Two services with excellent voices do not allow
 - 10,000 exercises per level: everything they can say is on the list.
 - The API names recordings only when all of them exist, and a clip name can never reach another file.
 - The app downloads each recording once and plays it offline afterwards.
+
+## Recording them (2026-12-16)
+
+- **Ten long recordings, cut into 741 files.** Recording sentence by sentence would have meant 741 requests.
+- **A second program listened to every file.** Speech recognition on the author's computer wrote down what each clip says, and a script compared it with the sentence it should say. 729 matched. One clip said "onze" where the sentence says "1", and 11 were doubtful. All 12 were recorded again, with the numbers written as words.
+- **After that, 2 of the 12 were still heard with a different last vowel**, which is how European Portuguese sounds. They were kept.
+- **All 741 are on the server**, and `admin voice missing` says 0. Released in v0.12.0.
+
+Nobody has listened to all 741, and the voice has not been checked on a real device yet.
