@@ -40,6 +40,7 @@ const (
 	msgNoSkill         = "Este tema não existe."
 	msgNoLevel         = "Este nível não existe."
 	msgNoVoice         = "Não há gravação para isto."
+	msgCannotSpeak     = "Agora não consigo ler isto em voz alta. Podes ler tu no ecrã."
 	msgCannotAsk       = "Agora não consigo responder a dúvidas. Experimenta o passo a passo, ou pergunta a um adulto."
 	msgAskedEnough     = "Hoje já fizeste muitas perguntas! Experimenta o passo a passo, ou pergunta a um adulto."
 	msgLocked          = "Este nível ainda está fechado. Acerta 4 em 5 à primeira no nível %d para o abrir."
@@ -523,7 +524,11 @@ func (s *Server) AskQuestion(ctx context.Context, req AskQuestionRequestObject) 
 		}
 		return AskQuestion503JSONResponse(errorBody(ErrorErrorCodeUnavailable, msgCannotAsk)), nil
 	}
-	return AskQuestion200JSONResponse{Reply: reply}, nil
+	out := AskQuestion200JSONResponse{Reply: reply.Text}
+	if reply.Clip != "" {
+		out.Voice = &[]string{reply.Clip}
+	}
+	return out, nil
 }
 
 // tried are her wrong answers at a position, oldest first.
@@ -541,12 +546,24 @@ func (s *Server) tried(session string, position int) []string {
 	return out
 }
 
-// GetVoice serves one recording. They never change, so the app keeps them.
-func (s *Server) GetVoice(_ context.Context, req GetVoiceRequestObject) (GetVoiceResponseObject, error) {
+// GetVoice serves one recording: a sentence of the explanations (ADR-028),
+// or a reply to this device's own question (ADR-030). They never change, so
+// the app keeps them.
+func (s *Server) GetVoice(ctx context.Context, req GetVoiceRequestObject) (GetVoiceResponseObject, error) {
 	notFound := GetVoice404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoVoice))
 	path, ok := s.voice.File(req.Clip)
 	if !ok {
-		return notFound, nil
+		audio, err := s.tutor.Speak(ctx, DeviceFrom(ctx), req.Clip)
+		switch {
+		case errors.Is(err, tutor.ErrNoClip):
+			return notFound, nil
+		case err != nil:
+			if !errors.Is(err, tutor.ErrUnavailable) {
+				s.errLogger.Error("speak", "error", err) // never the reply
+			}
+			return GetVoice503JSONResponse(errorBody(ErrorErrorCodeUnavailable, msgCannotSpeak)), nil
+		}
+		return recording(audio), nil
 	}
 	audio, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
@@ -555,7 +572,11 @@ func (s *Server) GetVoice(_ context.Context, req GetVoiceRequestObject) (GetVoic
 	if err != nil {
 		return nil, fmt.Errorf("voice: %w", err)
 	}
-	return GetVoice200AudiompegResponse{Body: bytes.NewReader(audio), ContentLength: int64(len(audio))}, nil
+	return recording(audio), nil
+}
+
+func recording(mp3 []byte) GetVoice200AudiompegResponse {
+	return GetVoice200AudiompegResponse{Body: bytes.NewReader(mp3), ContentLength: int64(len(mp3))}
 }
 
 // regrade answers with the result of an answer already in the log. Grading

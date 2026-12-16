@@ -42,7 +42,9 @@ const usage = `usage: admin <command> [flags]
   tutor status                her own questions: on or off, model, spending
   tutor key                   save the Claude API key, read from standard input
   tutor on | off
-  tutor set [-model ID] [-limit USD]
+  tutor set [-model ID] [-limit USD] [-voice-limit USD]
+  tutor voice key             save the ElevenLabs API key, read from standard input
+  tutor voice on | off        replies can be listened to
   tutor questions [-n 20]     what she asked and what she was told
   tutor forget [-days 30]     erase the words of older questions
   voice list                  every sentence the app can say, to be recorded

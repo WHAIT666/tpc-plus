@@ -9,7 +9,8 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/tutor"
 )
 
-// runTutor manages who answers her own questions (ADR-029).
+// runTutor manages who answers her own questions (ADR-029) and whether the
+// replies can be listened to (ADR-030).
 func runTutor(args []string, stdin io.Reader, stdout, stderr io.Writer, dir string, now func() time.Time) error {
 	if len(args) == 0 {
 		return errUsage
@@ -36,12 +37,26 @@ func runTutor(args []string, stdin io.Reader, stdout, stderr io.Writer, dir stri
 		if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 {
 			return errUsage
 		}
-		b, err := io.ReadAll(io.LimitReader(stdin, 4096))
-		if err != nil {
+		if err := saveKey(stdin, store.SaveKey); err != nil {
 			return err
 		}
-		if err := store.SaveKey(string(b)); err != nil {
-			return err
+
+	case "voice":
+		if err := fs.Parse(args[1:]); err != nil || fs.NArg() != 1 {
+			return errUsage
+		}
+		switch fs.Arg(0) {
+		case "key":
+			if err := saveKey(stdin, store.SaveVoiceKey); err != nil {
+				return err
+			}
+		case "on", "off":
+			settings.Speak = fs.Arg(0) == "on"
+			if err := store.Save(settings); err != nil {
+				return err
+			}
+		default:
+			return errUsage
 		}
 
 	case "on", "off":
@@ -56,6 +71,7 @@ func runTutor(args []string, stdin io.Reader, stdout, stderr io.Writer, dir stri
 	case "set":
 		fs.StringVar(&settings.Model, "model", settings.Model, "claude-opus-5-5, claude-sonnet-5-5 or claude-haiku-5-5")
 		fs.Float64Var(&settings.MonthlyUSD, "limit", settings.MonthlyUSD, "the most a month may cost, in US dollars")
+		fs.Float64Var(&settings.VoiceUSD, "voice-limit", settings.VoiceUSD, "the most reading aloud may cost in a month, in US dollars")
 		if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 {
 			return errUsage
 		}
@@ -98,13 +114,34 @@ func runTutor(args []string, stdin io.Reader, stdout, stderr io.Writer, dir stri
 	if err != nil {
 		return err
 	}
-	onOff, key := "off", "missing"
-	if settings.On {
-		onOff = "on"
+	onVoice, err := store.SpentOnVoice(now().In(lisbon))
+	if err != nil {
+		return err
 	}
-	if store.Key() != "" {
-		key = "saved"
-	}
-	_, err = fmt.Fprintf(stdout, "Questions: %s. Key: %s. Model: %s. This month: $%.2f of $%.2f.\n", onOff, key, settings.Model, spent, settings.MonthlyUSD)
+	_, err = fmt.Fprintf(stdout, "Questions: %s. Key: %s. Model: %s. This month: $%.2f of $%.2f.\nVoice: %s. Key: %s. This month: $%.2f of $%.2f.\n",
+		onOff(settings.On), saved(store.Key()), settings.Model, spent, settings.MonthlyUSD,
+		onOff(settings.Speak), saved(store.VoiceKey()), onVoice, settings.VoiceUSD)
 	return err
+}
+
+func saveKey(stdin io.Reader, save func(string) error) error {
+	b, err := io.ReadAll(io.LimitReader(stdin, 4096))
+	if err != nil {
+		return err
+	}
+	return save(string(b))
+}
+
+func onOff(v bool) string {
+	if v {
+		return "on"
+	}
+	return "off"
+}
+
+func saved(key string) string {
+	if key == "" {
+		return "missing"
+	}
+	return "saved"
 }

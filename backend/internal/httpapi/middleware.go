@@ -51,8 +51,8 @@ var DefaultLimits = Limits{
 func (s *Server) guard(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		r.Body = http.MaxBytesReader(w, r.Body, maxBodyBytes)
-		if strings.HasSuffix(r.URL.Path, "/questions") {
-			// A language model takes longer than the server's usual limit. Not
+		if strings.HasSuffix(r.URL.Path, "/questions") || strings.HasPrefix(r.URL.Path, "/v1/voice/") {
+			// A reply, or its reading, takes longer than the usual limit. Not
 			// every ResponseWriter can change it, and then the limit stays.
 			_ = http.NewResponseController(w).SetWriteDeadline(time.Now().Add(askTimeout + 5*time.Second))
 		}

@@ -24,10 +24,18 @@ func (m *scriptedModel) Reply(_ context.Context, _, _ string, _ int64, p tutor.P
 	return tutor.Reply{Text: m.reply, Usage: tutor.Usage{Input: 1000, Output: 100}}, m.err
 }
 
+// echoSpeaker "reads" a text by returning it.
+type echoSpeaker struct{ err error }
+
+func (e *echoSpeaker) Speak(_ context.Context, _, text string) ([]byte, error) {
+	return []byte(text), e.err
+}
+
 func TestAskQuestion(t *testing.T) {
 	store := tutor.NewStore(t.TempDir())
 	model := &scriptedModel{reply: "Reparte tudo em partes iguais. Em quantas partes?"}
-	f := newFixture(t, WithTutor(tutor.New(store, model, time.Now, time.UTC)))
+	speaker := &echoSpeaker{}
+	f := newFixture(t, WithTutor(tutor.New(store, model, speaker, time.Now, time.UTC)))
 	ask := func(s Session, position int, ref, question string) (int, QuestionReply, []byte) {
 		t.Helper()
 		status, raw := f.do(http.MethodPost, "/v1/sessions/"+s.SessionId+"/questions", QuestionRequest{Position: position, Ref: ref, Question: question})
@@ -79,6 +87,32 @@ func TestAskQuestion(t *testing.T) {
 	assertError(t, status, raw, http.StatusBadRequest, ErrorErrorCodeBadRequest)
 	status, _, raw = ask(Session{SessionId: "s_0000000000000999"}, 1, ref, "a?")
 	assertError(t, status, raw, http.StatusNotFound, ErrorErrorCodeNotFound)
+
+	// With the voice on, a reply can be listened to, by this device only.
+	if res.Voice != nil {
+		t.Error("a clip while the voice is off")
+	}
+	if err := store.Save(tutor.Settings{On: true, Model: "claude-opus-5-5", MonthlyUSD: 5, Speak: true, VoiceUSD: 6}); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.SaveVoiceKey("a-voice-key-of-some-length"); err != nil {
+		t.Fatal(err)
+	}
+	model.reply = "Reparte tudo em 5 partes iguais."
+	if _, res, raw = ask(s, 1, ref, "e agora?"); res.Voice == nil || len(*res.Voice) != 1 {
+		t.Fatalf("no clip: %s", raw)
+	}
+	clip := "/v1/voice/" + (*res.Voice)[0]
+	if status, raw = f.do(http.MethodGet, clip, nil); status != http.StatusOK || string(raw) != "Reparte tudo em cinco partes iguais." {
+		t.Errorf("recording: %d %s", status, raw)
+	}
+	if status, _ = f.doAs("", http.MethodGet, clip, nil); status != http.StatusUnauthorized {
+		t.Errorf("without a token: %d", status)
+	}
+	_, res, _ = ask(s, 1, ref, "e depois?")
+	speaker.err = errors.New("no network")
+	status, raw = f.do(http.MethodGet, "/v1/voice/"+(*res.Voice)[0], nil)
+	assertError(t, status, raw, http.StatusServiceUnavailable, ErrorErrorCodeUnavailable)
 
 	model.err = errors.New("no network")
 	status, _, raw = ask(s, 1, ref, "a?")
