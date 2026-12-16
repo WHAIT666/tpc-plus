@@ -25,7 +25,7 @@ The cost is written down before each call, as in ADR-029. A call the service tur
 ## What is no longer certain
 
 - **Nobody checks a reading.** The 741 recordings were compared with their sentences; these are not.
-- **It takes some seconds.** The button shows that it is working, and says when it fails.
+- **It takes 6 to 7 seconds** the first time, in the two readings measured. The button shows that it is working, and says when it fails.
 
 ## Alternatives considered
 
