@@ -74,6 +74,7 @@ const (
 	ErrorErrorCodeNotFound        ErrorErrorCode = "not_found"
 	ErrorErrorCodeTooManyRequests ErrorErrorCode = "too_many_requests"
 	ErrorErrorCodeUnauthorized    ErrorErrorCode = "unauthorized"
+	ErrorErrorCodeUnavailable     ErrorErrorCode = "unavailable"
 )
 
 // Valid indicates whether the value is a known member of the ErrorErrorCode enum.
@@ -92,6 +93,8 @@ func (e ErrorErrorCode) Valid() bool {
 	case ErrorErrorCodeTooManyRequests:
 		return true
 	case ErrorErrorCodeUnauthorized:
+		return true
+	case ErrorErrorCodeUnavailable:
 		return true
 	default:
 		return false
@@ -277,6 +280,28 @@ type PairResponse struct {
 	DeviceToken string `json:"device_token"`
 }
 
+// QuestionReply defines model for QuestionReply.
+type QuestionReply struct {
+	// Reply Plain text in European Portuguese, written by a language model.
+	//
+	// Examples: Os 5/8 ficam como estão, porque os pedaços já têm o tamanho certo. E o 1/4, por que número multiplicas o 4 para dar 8?
+	Reply string `json:"reply"`
+}
+
+// QuestionRequest defines model for QuestionRequest.
+type QuestionRequest struct {
+	// Position The exercise's place in the session, from 1.
+	Position int `json:"position"`
+
+	// Question Examples: o que faço com os 5/8?
+	Question string `json:"question"`
+
+	// Ref `skill@version:level:seed`; the server regenerates the exercise from it.
+	//
+	// Examples: mat.fracoes_equivalentes@1:3:812
+	Ref ExerciseRef `json:"ref"`
+}
+
 // Reminder defines model for Reminder.
 type Reminder struct {
 	Remind bool          `json:"remind"`
@@ -285,6 +310,8 @@ type Reminder struct {
 
 // Session A practice session on one skill and level, or a review for a test (`test_id`), which mixes skills and levels.
 type Session struct {
+	// CanAsk True when she can ask her own questions in this session. Absent otherwise.
+	CanAsk    *bool      `json:"can_ask,omitempty"`
 	Exercises []Exercise `json:"exercises"`
 	Level     *int       `json:"level,omitempty"`
 
@@ -436,6 +463,9 @@ type CreateSessionJSONRequestBody = CreateSessionRequest
 // SubmitAnswerJSONRequestBody defines body for SubmitAnswer for application/json ContentType.
 type SubmitAnswerJSONRequestBody = AnswerRequest
 
+// AskQuestionJSONRequestBody defines body for AskQuestion for application/json ContentType.
+type AskQuestionJSONRequestBody = QuestionRequest
+
 // AnswerStepJSONRequestBody defines body for AnswerStep for application/json ContentType.
 type AnswerStepJSONRequestBody = StepRequest
 
@@ -459,6 +489,9 @@ type ServerInterface interface {
 	// SubmitAnswer Grade one answer
 	// (POST /v1/sessions/{session_id}/answers)
 	SubmitAnswer(w http.ResponseWriter, r *http.Request, sessionId SessionId)
+	// AskQuestion Ask about an exercise in her own words
+	// (POST /v1/sessions/{session_id}/questions)
+	AskQuestion(w http.ResponseWriter, r *http.Request, sessionId SessionId)
 	// AnswerStep Answer one small question of the guided conversation
 	// (POST /v1/sessions/{session_id}/steps)
 	AnswerStep(w http.ResponseWriter, r *http.Request, sessionId SessionId)
@@ -575,6 +608,32 @@ func (siw *ServerInterfaceWrapper) SubmitAnswer(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SubmitAnswer(w, r, sessionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AskQuestion operation middleware
+func (siw *ServerInterfaceWrapper) AskQuestion(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "session_id" -------------
+	var sessionId SessionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "session_id", r.PathValue("session_id"), &sessionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "session_id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AskQuestion(w, r, sessionId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -830,6 +889,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions", wrapper.CreateSession)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/answers", wrapper.SubmitAnswer)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/steps", wrapper.AnswerStep)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/sessions/{session_id}/questions", wrapper.AskQuestion)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/voice/{clip}", wrapper.GetVoice)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/tests", wrapper.ListTests)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/reminder", wrapper.GetReminder)
@@ -1200,6 +1260,113 @@ func (response SubmitAnswer429JSONResponse) VisitSubmitAnswerResponse(w http.Res
 	return err
 }
 
+type AskQuestionRequestObject struct {
+	SessionId SessionId `json:"session_id"`
+	Body      *AskQuestionJSONRequestBody
+}
+
+type AskQuestionResponseObject interface {
+	VisitAskQuestionResponse(w http.ResponseWriter) error
+}
+
+type AskQuestion200JSONResponse QuestionReply
+
+func (response AskQuestion200JSONResponse) VisitAskQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AskQuestion400JSONResponse struct{ BadRequestJSONResponse }
+
+func (response AskQuestion400JSONResponse) VisitAskQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AskQuestion401JSONResponse struct{ UnauthorizedJSONResponse }
+
+func (response AskQuestion401JSONResponse) VisitAskQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AskQuestion404JSONResponse Error
+
+func (response AskQuestion404JSONResponse) VisitAskQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AskQuestion410JSONResponse Error
+
+func (response AskQuestion410JSONResponse) VisitAskQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(410)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AskQuestion429JSONResponse struct{ TooManyRequestsJSONResponse }
+
+func (response AskQuestion429JSONResponse) VisitAskQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AskQuestion503JSONResponse Error
+
+func (response AskQuestion503JSONResponse) VisitAskQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type AnswerStepRequestObject struct {
 	SessionId SessionId `json:"session_id"`
 	Body      *AnswerStepJSONRequestBody
@@ -1552,6 +1719,9 @@ type StrictServerInterface interface {
 	// SubmitAnswer Grade one answer
 	// (POST /v1/sessions/{session_id}/answers)
 	SubmitAnswer(ctx context.Context, request SubmitAnswerRequestObject) (SubmitAnswerResponseObject, error)
+	// AskQuestion Ask about an exercise in her own words
+	// (POST /v1/sessions/{session_id}/questions)
+	AskQuestion(ctx context.Context, request AskQuestionRequestObject) (AskQuestionResponseObject, error)
 	// AnswerStep Answer one small question of the guided conversation
 	// (POST /v1/sessions/{session_id}/steps)
 	AnswerStep(ctx context.Context, request AnswerStepRequestObject) (AnswerStepResponseObject, error)
@@ -1771,6 +1941,39 @@ func (sh *strictHandler) SubmitAnswer(w http.ResponseWriter, r *http.Request, se
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SubmitAnswerResponseObject); ok {
 		if err := validResponse.VisitSubmitAnswerResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AskQuestion operation middleware
+func (sh *strictHandler) AskQuestion(w http.ResponseWriter, r *http.Request, sessionId SessionId) {
+	var request AskQuestionRequestObject
+
+	request.SessionId = sessionId
+
+	var body AskQuestionJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AskQuestion(ctx, request.(AskQuestionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AskQuestion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AskQuestionResponseObject); ok {
+		if err := validResponse.VisitAskQuestionResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

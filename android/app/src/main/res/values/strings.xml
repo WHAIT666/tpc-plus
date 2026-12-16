@@ -68,6 +68,11 @@
     <string name="session_talk_step">Passo %1$d de %2$d</string>
     <string name="session_talk_listen">Ouvir</string>
     <string name="session_talk_leave">Já sei a resposta</string>
+    <string name="ask_open">Tenho uma dúvida</string>
+    <string name="ask_hint">O que não percebes? Escreve, ou dita no microfone do teclado.</string>
+    <string name="ask_send">Perguntar</string>
+    <string name="ask_about">Quem responde é uma inteligência artificial, não uma pessoa, e pode enganar-se. Não escrevas o teu nome, a tua escola nem a tua morada.</string>
+    <string name="ask_close">Fechar</string>
     <string name="session_skip">Saltar este por agora</string>
     <string name="session_board">✎ Quadro</string>
     <string name="board_undo">Desfazer</string>

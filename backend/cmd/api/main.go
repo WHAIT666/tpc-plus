@@ -32,6 +32,7 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/engine/exact"
 	"github.com/WHAIT666/tpc-plus/backend/internal/httpapi"
 	"github.com/WHAIT666/tpc-plus/backend/internal/release"
+	"github.com/WHAIT666/tpc-plus/backend/internal/tutor"
 	"github.com/WHAIT666/tpc-plus/backend/internal/voice"
 )
 
@@ -90,6 +91,10 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 	if missing := recordings.Missing(voice.Recorded()); len(missing) > 0 {
 		logger.Warn("recordings missing: some texts cannot be listened to", "missing", len(missing), "first", missing[0])
 	}
+	asker := tutor.New(tutor.NewStore(dataDir), tutor.Claude{}, time.Now, lisbon)
+	if _, err := asker.Forget(); err != nil {
+		return err
+	}
 	releases, err := release.Open(filepath.Join(dataDir, "release.json"))
 	if err != nil {
 		return err
@@ -107,7 +112,7 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger), httpapi.WithCalendar(tests, lisbon), httpapi.WithReleases(releases), httpapi.WithVoice(recordings)).Handler(),
+		Handler:           httpapi.NewServer(reg, log, devs, httpapi.WithLogger(logger), httpapi.WithCalendar(tests, lisbon), httpapi.WithReleases(releases), httpapi.WithVoice(recordings), httpapi.WithTutor(asker)).Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

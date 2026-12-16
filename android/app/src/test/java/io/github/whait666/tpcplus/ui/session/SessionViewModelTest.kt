@@ -8,6 +8,8 @@ import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
+import io.github.whait666.tpcplus.data.api.QuestionReply
+import io.github.whait666.tpcplus.data.api.QuestionRequest
 import io.github.whait666.tpcplus.data.api.Session
 import io.github.whait666.tpcplus.data.api.StepResult
 import io.github.whait666.tpcplus.data.api.TalkStep
@@ -15,7 +17,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -394,6 +398,47 @@ class SessionViewModelTest {
         assertEquals(listOf("praise", "q2"), vm.state.value.voice)
         vm.type("2"); vm.submit(); advanceUntilIdle()
         assertEquals(listOf("done"), vm.state.value.voice)
+    }
+
+    @Test
+    fun herQuestionsAreAboutTheExerciseOnScreen() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions.copy(canAsk = true)))
+        api.questionReply = { ApiResult.Success(QuestionReply("Em quantas partes repartes?")) }
+        val vm = started(api)
+        assertTrue(vm.state.value.canAsk)
+        vm.toggleAsk()
+        vm.sendQuestion()
+        assertEquals("nothing to send yet", 0, api.questions.size)
+
+        vm.onAskText("  o que faço? ")
+        vm.sendQuestion()
+        vm.sendQuestion() // a double tap
+        advanceUntilIdle()
+        assertEquals(listOf(QuestionRequest(1, "mat.fracoes_equivalentes@1:1:100", "o que faço?")), api.questions)
+        assertEquals(listOf("o que faço?" to "Em quantas partes repartes?"), vm.state.value.ask.turns)
+        assertEquals("", vm.state.value.ask.draft)
+        assertEquals("asking is not answering", 0, api.answers.size)
+
+        api.questionReply = { ApiResult.Failure("Agora não consigo.", ApiResult.Kind.Server) }
+        vm.onAskText("e depois?"); vm.sendQuestion(); advanceUntilIdle()
+        assertEquals("Agora não consigo.", vm.state.value.ask.error)
+        assertEquals("she does not have to write it again", "e depois?", vm.state.value.ask.draft)
+
+        vm.onAskText("a".repeat(400))
+        assertEquals(SessionViewModel.MAX_QUESTION, vm.state.value.ask.draft.length)
+        vm.type("3/4"); vm.submit(); advanceUntilIdle(); vm.next()
+        assertEquals("the next exercise starts without questions", Ask(), vm.state.value.ask)
+    }
+
+    @Test
+    fun aReplyThatComesTooLateIsDropped() = runTest(dispatcher) {
+        val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions.copy(canAsk = true)))
+        api.questionReply = { delay(30_000); ApiResult.Success(QuestionReply("Tarde.")) }
+        val vm = started(api)
+        vm.onAskText("?"); vm.sendQuestion(); runCurrent()
+        vm.type("3/4"); vm.submit(); runCurrent(); vm.next()
+        advanceUntilIdle()
+        assertEquals(Ask(), vm.state.value.ask)
     }
 
     @Test

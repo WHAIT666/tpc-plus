@@ -207,11 +207,22 @@ func (t *Tutor) Answer(ctx context.Context, q Question) (string, error) {
 	if err := t.store.Append(entry); err != nil {
 		return "", err
 	}
+	if _, err := t.Forget(); err != nil {
+		return "", err
+	}
 	if callErr != nil {
 		return "", fmt.Errorf("tutor: %w", callErr)
 	}
 	return said, nil
 }
+
+// keepWords is how long the words of a question stay in the log, for the
+// adults who look after her. After that only its cost is kept.
+const keepWords = 30 * 24 * time.Hour
+
+// Forget erases the words of old questions. It runs when the server starts
+// and after every question.
+func (t *Tutor) Forget() (int, error) { return t.store.Forget(t.now().Add(-keepWords)) }
 
 const (
 	replyClue    = "Vamos por partes. "

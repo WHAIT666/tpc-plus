@@ -22,6 +22,7 @@ import (
 	"github.com/WHAIT666/tpc-plus/backend/internal/feedback"
 	"github.com/WHAIT666/tpc-plus/backend/internal/grading"
 	"github.com/WHAIT666/tpc-plus/backend/internal/release"
+	"github.com/WHAIT666/tpc-plus/backend/internal/tutor"
 	"github.com/WHAIT666/tpc-plus/backend/internal/voice"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
@@ -39,6 +40,8 @@ const (
 	msgNoSkill         = "Este tema não existe."
 	msgNoLevel         = "Este nível não existe."
 	msgNoVoice         = "Não há gravação para isto."
+	msgCannotAsk       = "Agora não consigo responder a dúvidas. Experimenta o passo a passo, ou pergunta a um adulto."
+	msgAskedEnough     = "Hoje já fizeste muitas perguntas! Experimenta o passo a passo, ou pergunta a um adulto."
 	msgLocked          = "Este nível ainda está fechado. Acerta 4 em 5 à primeira no nível %d para o abrir."
 	msgNoSession       = "Esta sessão já não existe. Começa uma nova."
 	msgExerciseChanged = "Este exercício mudou. Começa uma nova sessão."
@@ -64,6 +67,7 @@ type Server struct {
 	errLogger *slog.Logger
 	calendar  *calendar.Store
 	voice     *voice.Store
+	tutor     *tutor.Tutor
 	loc       *time.Location
 
 	deviceLimit *limiter
@@ -102,6 +106,10 @@ func WithRelease(r AppRelease) Option { return func(s *Server) { s.release = &r 
 // WithVoice sets where the recordings are (ADR-028). Without it nothing can
 // be listened to.
 func WithVoice(v *voice.Store) Option { return func(s *Server) { s.voice = v } }
+
+// WithTutor sets who answers her own questions (ADR-029). Without it the app
+// does not offer to ask.
+func WithTutor(t *tutor.Tutor) Option { return func(s *Server) { s.tutor = t } }
 
 // WithLimits sets the request budgets; see DefaultLimits.
 func WithLimits(l Limits) Option { return func(s *Server) { s.limits = l } }
@@ -225,7 +233,7 @@ func (s *Server) CreateSession(ctx context.Context, req CreateSessionRequestObje
 		return nil, fmt.Errorf("create session: %w", err)
 	}
 	skill := g.SkillID()
-	return CreateSession201JSONResponse{SessionId: id, SkillId: &skill, Level: &level, Exercises: exercises}, nil
+	return CreateSession201JSONResponse{SessionId: id, SkillId: &skill, Level: &level, Exercises: exercises, CanAsk: s.canAsk()}, nil
 }
 
 // PassMark is how many right answers out of SessionLength unlock the next
@@ -467,6 +475,72 @@ func (s *Server) clips(text string) *[]string {
 	return nil
 }
 
+// canAsk is true while her questions would be answered, and nil otherwise.
+func (s *Server) canAsk() *bool {
+	if ok := s.tutor.Available(); ok {
+		return &ok
+	}
+	return nil
+}
+
+// askTimeout is the longest she waits for a reply. The app and the
+// connection (see guard) wait a little longer.
+const askTimeout = 40 * time.Second
+
+// AskQuestion answers her own question about an exercise (ADR-029).
+func (s *Server) AskQuestion(ctx context.Context, req AskQuestionRequestObject) (AskQuestionResponseObject, error) {
+	badRequest := AskQuestion400JSONResponse{BadRequestJSONResponse(errorBody(ErrorErrorCodeBadRequest, msgBadRequest))}
+	body := req.Body
+	if body == nil {
+		return badRequest, nil
+	}
+	device := DeviceFrom(ctx)
+	sess, e, err := s.shown(device, req.SessionId, body.Position, body.Ref)
+	switch {
+	case errors.Is(err, errNoSession):
+		return AskQuestion404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoSession)), nil
+	case errors.Is(err, errNotShown):
+		return badRequest, nil
+	case errors.Is(err, exact.ErrVersionGone):
+		return AskQuestion410JSONResponse(errorBody(ErrorErrorCodeGone, msgExerciseChanged)), nil
+	case err != nil:
+		return nil, fmt.Errorf("ask: %w", err)
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, askTimeout)
+	defer cancel()
+	reply, err := s.tutor.Answer(ctx, tutor.Question{
+		Device: device, Session: sess.ID, Position: body.Position, Exercise: e, Tried: s.tried(sess.ID, body.Position), Text: body.Question,
+	})
+	switch {
+	case errors.Is(err, tutor.ErrBadQuestion):
+		return badRequest, nil
+	case errors.Is(err, tutor.ErrTooMany):
+		return AskQuestion429JSONResponse{TooManyRequestsJSONResponse(errorBody(ErrorErrorCodeTooManyRequests, msgAskedEnough))}, nil
+	case err != nil:
+		if !errors.Is(err, tutor.ErrUnavailable) {
+			s.errLogger.Error("ask", "error", err) // never the question
+		}
+		return AskQuestion503JSONResponse(errorBody(ErrorErrorCodeUnavailable, msgCannotAsk)), nil
+	}
+	return AskQuestion200JSONResponse{Reply: reply}, nil
+}
+
+// tried are her wrong answers at a position, oldest first.
+func (s *Server) tried(session string, position int) []string {
+	var out []string
+	for try := firstTry; try <= maxTries; try++ {
+		a, ok := s.log.Try(session, position, try)
+		if !ok {
+			break
+		}
+		if a.Outcome != string(Correct) {
+			out = append(out, a.Answer)
+		}
+	}
+	return out
+}
+
 // GetVoice serves one recording. They never change, so the app keeps them.
 func (s *Server) GetVoice(_ context.Context, req GetVoiceRequestObject) (GetVoiceResponseObject, error) {
 	notFound := GetVoice404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoVoice))
@@ -699,7 +773,7 @@ func (s *Server) StartTestReview(ctx context.Context, req StartTestReviewRequest
 		return nil, fmt.Errorf("test review: %w", err)
 	}
 	testID := test.ID
-	return StartTestReview201JSONResponse{SessionId: id, TestId: &testID, Exercises: exercises}, nil
+	return StartTestReview201JSONResponse{SessionId: id, TestId: &testID, Exercises: exercises, CanAsk: s.canAsk()}, nil
 }
 
 // GetLatestApp returns the newest published release, if any.

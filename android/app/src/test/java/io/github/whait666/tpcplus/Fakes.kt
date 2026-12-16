@@ -5,6 +5,8 @@ import io.github.whait666.tpcplus.data.TokenStore
 import io.github.whait666.tpcplus.data.api.AnswerResult
 import io.github.whait666.tpcplus.data.api.AppRelease
 import io.github.whait666.tpcplus.data.api.DeviceApi
+import io.github.whait666.tpcplus.data.api.QuestionReply
+import io.github.whait666.tpcplus.data.api.QuestionRequest
 import io.github.whait666.tpcplus.data.api.Session
 import io.github.whait666.tpcplus.data.api.StepRequest
 import io.github.whait666.tpcplus.data.api.StepResult
@@ -78,6 +80,14 @@ class FakeApi(
     override suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult> {
         steps += request
         return talkReply(request)
+    }
+
+    val questions = mutableListOf<QuestionRequest>()
+    var questionReply: suspend (QuestionRequest) -> ApiResult<QuestionReply> = { error("ask not expected") }
+
+    override suspend fun ask(sessionId: String, request: QuestionRequest): ApiResult<QuestionReply> {
+        questions += request
+        return questionReply(request)
     }
 
     /** Recordings the server has. */

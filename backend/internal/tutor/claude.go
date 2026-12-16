@@ -16,8 +16,8 @@ type Claude struct {
 	BaseURL string
 }
 
-// callTimeout is as long as a child will wait.
-const callTimeout = 30 * time.Second
+// callTimeout is for one call; the server limits them all together.
+const callTimeout = 20 * time.Second
 
 // Reply implements Model.
 //

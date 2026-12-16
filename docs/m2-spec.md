@@ -40,6 +40,7 @@
 | v0.10.0 | She keeps trying and never gets the answer; mistakes explained, drawn and read aloud; a board to write on | Subtractions went wrong in one recognisable way, and a mistake ended the exercise | [ADR-026](adr/026-keep-trying-never-the-answer.md) |
 | v0.11.0 | The second miss opens a conversation: one small question at a time | Small questions teach more than written steps | [ADR-027](adr/027-guided-conversation.md) |
 | v0.12.0 | Recorded explanations instead of the tablet's voice | The tablet's voice sounded like a machine | [ADR-028](adr/028-recorded-voice.md) |
+| v0.13.0 | "Tenho uma dúvida": her own questions, answered by a language model with a filter and a monthly limit | Rules cannot answer the question she has | [ADR-029](adr/029-her-own-questions.md) |
 
 ## Decisions for M2
 

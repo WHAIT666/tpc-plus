@@ -330,6 +330,24 @@ func TestForgetKeepsTheCost(t *testing.T) {
 	}
 }
 
+// Nobody has to remember to erase them.
+func TestOldWordsGoAwayByThemselves(t *testing.T) {
+	tu, store, now := newTutor(t, &fakeModel{replies: []Reply{{Text: "Pensa na tabuada do 4."}}})
+	q := Question{Device: "d_1", Session: "s_1", Position: 1, Exercise: fiveEighths(t), Text: "primeira"}
+	if _, err := tu.Answer(context.Background(), q); err != nil {
+		t.Fatal(err)
+	}
+	*now = now.AddDate(0, 0, 31)
+	q.Text = "segunda"
+	if _, err := tu.Answer(context.Background(), q); err != nil {
+		t.Fatal(err)
+	}
+	log, err := store.Entries()
+	if err != nil || len(log) != 2 || log[0].Question != "" || log[0].Reply != "" || log[1].Question != "segunda" {
+		t.Errorf("log = %+v, %v", log, err)
+	}
+}
+
 // The request the API gets, and how its replies are read.
 func TestClaude(t *testing.T) {
 	var got struct {

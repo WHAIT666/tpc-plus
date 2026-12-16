@@ -95,6 +95,13 @@ interface SessionActions {
 
     fun onLeaveTalk()
 
+    /** Opens or closes the box for her own questions. */
+    fun onAsk()
+
+    fun onAskText(text: String)
+
+    fun onAskSend()
+
     /** Plays the recording of the explanation on screen. */
     fun onListen()
 
@@ -234,6 +241,7 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
             }
         }
 
+        if (state.canAsk && state.feedback == null) AskPanel(state.ask, actions)
         if (state.clue != null && state.feedback == null) {
             // Without a recording there is nothing to listen to, and no button.
             val onListen = if (state.voice != null) actions::onListen else null
@@ -736,6 +744,9 @@ private object PreviewActions : SessionActions {
     override fun onTalk() = Unit
     override fun onLeaveTalk() = Unit
     override fun onListen() = Unit
+    override fun onAsk() = Unit
+    override fun onAskText(text: String) = Unit
+    override fun onAskSend() = Unit
     override fun onExit() = Unit
     override fun onAgain() = Unit
 }

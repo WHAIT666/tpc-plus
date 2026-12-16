@@ -39,6 +39,12 @@ const usage = `usage: admin <command> [flags]
   tests remove TEST_ID
   release set -code N -name X.Y.Z -url HTTPS_URL -sha256 HEX
   release show                the release offered to devices
+  tutor status                her own questions: on or off, model, spending
+  tutor key                   save the Claude API key, read from standard input
+  tutor on | off
+  tutor set [-model ID] [-limit USD]
+  tutor questions [-n 20]     what she asked and what she was told
+  tutor forget [-days 30]     erase the words of older questions
   voice list                  every sentence the app can say, to be recorded
   voice missing               the recordings this server does not have
 
@@ -133,6 +139,9 @@ func run(args []string, stdout, stderr io.Writer, getenv func(string) string, no
 
 	case "release":
 		return runRelease(rest, stdout, stderr, filepath.Join(dataDir, "release.json"))
+
+	case "tutor":
+		return runTutor(rest, os.Stdin, stdout, stderr, dataDir, now)
 
 	case "voice":
 		return runVoice(rest, stdout, stderr, filepath.Join(dataDir, "voice"))
