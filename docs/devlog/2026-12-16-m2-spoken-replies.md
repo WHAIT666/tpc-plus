@@ -23,4 +23,20 @@ The explanations speak, and the replies to her own questions did not. The help t
 - **Erasing:** the recording goes with the words.
 - **App:** a button only where there is a recording, waiting, and a failure that says so.
 
-Not checked yet: a real reading through the server, and how long it takes on the tablet. That needs the key.
+## The first real readings
+
+Two questions from a test device, on the live server:
+
+| | Measured |
+|---|---|
+| Reply on the screen | 3.0 s and 4.3 s |
+| First reading, from tap to audio | 5.8 s and 6.9 s |
+| The same reading again | 0.4 s |
+| Words that differ from the text, by speech recognition | 0 |
+| Estimated cost of both, at the list price | $0.05 |
+
+"3/5 − 1/5" was read "três quintos menos um quinto".
+
+Six seconds is a wait she will notice. If it bothers her, the next things to try are the faster model and playing the audio while it arrives.
+
+Released in v0.14.0, with the voice on. Not checked yet: the button on a real device, and whether she uses it.

@@ -13,7 +13,7 @@ A running log of CV and portfolio material. **Rule:** a bullet moves to "Ready" 
 - Iterated from field data within days: reading the attempt log showed abandoned sessions, then guessing. I shipped worked-step feedback for every exercise (checked over 9,000 generated exercises), guided level progression enforced by the server, and a nudge against guessing.
 - Built a contract-first API: one OpenAPI 3.1 file generates the Go server types and checks the Kotlin models, so a renamed field fails in CI instead of on the tablet.
 - Reviewed every UI change without an Android SDK, using screenshot tests rendered in CI (Robolectric native graphics) with demo data.
-- 357 backend tests (Go, incl. subtests) and 136 Android tests (JVM and Robolectric UI) run on every push.
+- 364 backend tests (Go, incl. subtests) and 139 Android tests (JVM and Robolectric UI) run on every push.
 - Added an LLM tutor for a child behind deterministic guardrails: personal data removed before the call, every reply checked for the answer in digits and words, and a hard monthly budget reserved before each call. 0 of 20 adversarial and ordinary test questions showed the answer; $0.009 per question.
 - Chose the model by measuring two on the same questions (quality, latency, cost) instead of by default.
 - Replaced a synthetic voice with 741 pre-recorded sentences. A test fails the build if the app can say something that is not on the list, and speech recognition checked every clip (12 recorded again).
