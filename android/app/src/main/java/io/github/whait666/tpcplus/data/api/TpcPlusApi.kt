@@ -40,6 +40,9 @@ interface TpcPlusApi {
     @POST("v1/sessions/{session_id}/steps")
     suspend fun answerStep(@Path("session_id") sessionId: String, @Body request: StepRequest): StepResult
 
+    @POST("v1/sessions/{session_id}/questions")
+    suspend fun askQuestion(@Path("session_id") sessionId: String, @Body request: QuestionRequest): QuestionReply
+
     @GET("v1/voice/{clip}")
     suspend fun voice(@Path("clip") clip: String): ResponseBody
 }

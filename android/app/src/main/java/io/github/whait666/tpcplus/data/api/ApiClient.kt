@@ -41,6 +41,9 @@ interface DeviceApi {
     /** Answers one question of the guided conversation. */
     suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult>
 
+    /** Her own question about an exercise; the reply can take most of a minute. */
+    suspend fun ask(sessionId: String, request: QuestionRequest): ApiResult<QuestionReply>
+
     /** One recorded sentence, as MP3. */
     suspend fun voice(clip: String): ApiResult<ByteArray>
 
@@ -63,9 +66,13 @@ class ApiClient(
         explicitNulls = false
     }
 
-    private val api: TpcPlusApi = Retrofit.Builder()
+    private val client = httpClient.newBuilder().addInterceptor(authInterceptor()).build()
+    private val api: TpcPlusApi = service(baseUrl, client)
+    private val patientApi: TpcPlusApi = service(baseUrl, client.newBuilder().patient().build())
+
+    private fun service(baseUrl: String, client: OkHttpClient): TpcPlusApi = Retrofit.Builder()
         .baseUrl(baseUrl)
-        .client(httpClient.newBuilder().addInterceptor(authInterceptor()).build())
+        .client(client)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
         .create(TpcPlusApi::class.java)
@@ -91,6 +98,9 @@ class ApiClient(
     override suspend fun answerStep(sessionId: String, request: StepRequest): ApiResult<StepResult> =
         call { answerStep(sessionId, request) }
 
+    override suspend fun ask(sessionId: String, request: QuestionRequest): ApiResult<QuestionReply> =
+        call(patientApi) { askQuestion(sessionId, request) }
+
     override suspend fun voice(clip: String): ApiResult<ByteArray> =
         call { withContext(Dispatchers.IO) { voice(clip).bytes() } }
 
@@ -103,9 +113,9 @@ class ApiClient(
         }
     }
 
-    private suspend fun <T> call(block: suspend TpcPlusApi.() -> T): ApiResult<T> =
+    private suspend fun <T> call(service: TpcPlusApi = api, block: suspend TpcPlusApi.() -> T): ApiResult<T> =
         try {
-            ApiResult.Success(api.block())
+            ApiResult.Success(service.block())
         } catch (e: HttpException) {
             val kind = when (e.code()) {
                 401 -> ApiResult.Kind.Unauthorized
@@ -147,6 +157,9 @@ class ApiClient(
             .readTimeout(15, TimeUnit.SECONDS)
             .callTimeout(20, TimeUnit.SECONDS)
             .build()
+
+        /** For her questions: the server waits up to 40 s for the model. */
+        private fun OkHttpClient.Builder.patient() = readTimeout(50, TimeUnit.SECONDS).callTimeout(55, TimeUnit.SECONDS)
 
         /** For the app update: an APK is megabytes, not a few hundred bytes. */
         fun downloadHttpClient(): OkHttpClient = defaultHttpClient().newBuilder()

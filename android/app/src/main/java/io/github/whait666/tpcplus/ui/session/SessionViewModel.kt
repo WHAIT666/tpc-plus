@@ -9,6 +9,7 @@ import io.github.whait666.tpcplus.data.api.DeviceApi
 import io.github.whait666.tpcplus.data.api.Exercise
 import io.github.whait666.tpcplus.data.api.FractionBar
 import io.github.whait666.tpcplus.data.api.Outcome
+import io.github.whait666.tpcplus.data.api.QuestionRequest
 import io.github.whait666.tpcplus.data.api.Session
 import io.github.whait666.tpcplus.data.api.StepRequest
 import io.github.whait666.tpcplus.data.api.TalkStep
@@ -48,6 +49,18 @@ data class Talk(
     val question: String get() = step.say.joinToString(" ")
 }
 
+/** Her own questions about the current exercise (ADR-029). */
+data class Ask(
+    val open: Boolean = false,
+    val draft: String = "",
+    val waiting: Boolean = false,
+    /** What she asked and what she was told, oldest first. */
+    val turns: List<Pair<String, String>> = emptyList(),
+    val error: String? = null,
+) {
+    val canSend: Boolean get() = draft.isNotBlank() && !waiting
+}
+
 data class SessionUiState(
     val phase: Phase = Phase.LOADING,
     val exercises: List<Exercise> = emptyList(),
@@ -68,6 +81,9 @@ data class SessionUiState(
     val misses: Int = 0,
     /** Options she already chose on this exercise, from 0: they cannot be chosen again. */
     val tried: Set<Int> = emptySet(),
+    /** The server offers to answer her questions in this session. */
+    val canAsk: Boolean = false,
+    val ask: Ask = Ask(),
     /** The exercise as it is written, drawn. From the first miss; later drawings show results. */
     val drawing: List<FractionBar>? = null,
     /** The guided conversation, once opened. Her answers go to it until it is finished. */
@@ -148,6 +164,7 @@ class SessionViewModel(
                         phase = Phase.EXERCISE,
                         exercises = exercises,
                         outcomes = List(exercises.size) { null },
+                        canAsk = result.value.canAsk,
                     )
                 }
                 is ApiResult.Failure -> _state.value = failed(result)
@@ -218,6 +235,33 @@ class SessionViewModel(
         advance()
     }
 
+    fun toggleAsk() = _state.update { it.copy(ask = it.ask.copy(open = !it.ask.open, error = null)) }
+
+    fun onAskText(text: String) = _state.update { it.copy(ask = it.ask.copy(draft = text.take(MAX_QUESTION), error = null)) }
+
+    fun sendQuestion() {
+        val id = sessionId ?: return
+        val s = _state.value
+        val exercise = s.exercise ?: return
+        if (!s.canAsk || !s.ask.canSend) return
+        val question = s.ask.draft.trim()
+        _state.update { it.copy(ask = it.ask.copy(waiting = true, error = null)) }
+        viewModelScope.launch {
+            val result = api.ask(id, QuestionRequest(s.index + 1, exercise.ref, question))
+            _state.update { current ->
+                if (current.index != s.index) return@update current // she moved on
+                when (result) {
+                    is ApiResult.Success -> current.copy(
+                        ask = current.ask.copy(draft = "", waiting = false, turns = current.ask.turns + (question to result.value.reply)),
+                    )
+                    is ApiResult.Failure ->
+                        if (result.kind == ApiResult.Kind.Unauthorized) failed(result)
+                        else current.copy(ask = current.ask.copy(waiting = false, error = result.message))
+                }
+            }
+        }
+    }
+
     private fun advance() {
         shownAt = clock()
         pendingAnswer = null
@@ -234,6 +278,7 @@ class SessionViewModel(
                     clue = null,
                     talk = null,
                     drawing = null,
+                    ask = Ask(),
                     misses = 0,
                     tried = emptySet(),
                     rushed = false,
@@ -362,6 +407,9 @@ class SessionViewModel(
 
         /** A wrong answer faster than this was a guess: nobody reads and works out a problem in 4 s. */
         const val RUSH_MILLIS = 4_000L
+
+        /** As in the contract. */
+        const val MAX_QUESTION = 300
 
         /** The miss that opens the guided conversation. */
         const val TALK_AT_MISS = 2

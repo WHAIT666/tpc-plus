@@ -47,6 +47,9 @@ class SessionScreenTest {
         override fun onTalk() { calls += "talk" }
         override fun onLeaveTalk() { calls += "leave" }
         override fun onListen() { calls += "listen" }
+        override fun onAsk() { calls += "ask" }
+        override fun onAskText(text: String) { calls += "text:$text" }
+        override fun onAskSend() { calls += "send" }
         override fun onExit() { calls += "exit" }
         override fun onAgain() { calls += "again" }
     }
@@ -228,6 +231,23 @@ class SessionScreenTest {
         compose.onNodeWithTag("key_slash").assertDoesNotExist()
         compose.onNodeWithTag("talk_leave").performScrollTo().performClick()
         assertEquals(listOf("leave"), recorder.calls)
+    }
+
+    @Test
+    fun questionsAreOfferedOnlyWhenTheServerAnswersThem() {
+        show(exerciseState(AnswerKind.FRACTION))
+        compose.onNodeWithTag("ask_open").assertDoesNotExist()
+    }
+
+    @Test
+    fun sheAsksInHerOwnWordsAndKnowsWhoAnswers() {
+        val ask = Ask(open = true, draft = "e depois?", turns = listOf("o que faço?" to "Em quantas partes repartes?"))
+        val recorder = show(exerciseState(AnswerKind.FRACTION).copy(canAsk = true, ask = ask))
+        compose.onNodeWithText("Em quantas partes repartes?").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("inteligência artificial", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("ask_send").performScrollTo().performClick()
+        compose.onNodeWithTag("ask_close").performScrollTo().performClick()
+        assertEquals(listOf("send", "ask"), recorder.calls)
     }
 
     @Test

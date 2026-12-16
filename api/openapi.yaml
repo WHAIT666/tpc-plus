@@ -252,6 +252,63 @@ paths:
         "429":
           $ref: "#/components/responses/TooManyRequests"
 
+  /v1/sessions/{session_id}/questions:
+    post:
+      operationId: askQuestion
+      summary: Ask about an exercise in her own words
+      description: |
+        A language model answers ([ADR-029](../docs/adr/029-her-own-questions.md)).
+        The app says so next to the reply. It is an extra that can be off or
+        out of budget: the app offers it only when the session has `can_ask`.
+
+        The model gets the exercise, her wrong answers and the question, and
+        nothing that says who is asking. A reply that contains the answer of
+        the exercise is never sent.
+      tags: [practice]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/SessionId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuestionRequest"
+      responses:
+        "200":
+          description: The reply to show. It can take up to 40 seconds.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuestionReply"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: No such session for this device.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "410":
+          description: The exercise's generator version no longer exists. Start a new session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "503":
+          description: Questions are off, out of budget for this month, or the model did not answer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
   /v1/voice/{clip}:
     get:
       operationId: getVoice
@@ -452,7 +509,7 @@ components:
           properties:
             code:
               type: string
-              enum: [bad_request, unauthorized, not_found, locked, gone, too_many_requests, internal]
+              enum: [bad_request, unauthorized, not_found, locked, gone, too_many_requests, unavailable, internal]
             message:
               type: string
               description: Safe to show to the child, in European Portuguese.
@@ -588,6 +645,9 @@ components:
           maxItems: 5
           items:
             $ref: "#/components/schemas/Exercise"
+        can_ask:
+          type: boolean
+          description: True when she can ask her own questions in this session. Absent otherwise.
 
     AnswerRequest:
       type: object
@@ -677,6 +737,34 @@ components:
       description: The recordings that read this text aloud, in order. Absent when there are none, and the app then offers nothing to listen to.
       items:
         $ref: "#/components/schemas/VoiceClip"
+
+    QuestionRequest:
+      type: object
+      additionalProperties: false
+      required: [position, ref, question]
+      properties:
+        position:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: The exercise's place in the session, from 1.
+        ref:
+          $ref: "#/components/schemas/ExerciseRef"
+        question:
+          type: string
+          minLength: 1
+          maxLength: 300
+          examples: ["o que faço com os 5/8?"]
+
+    QuestionReply:
+      type: object
+      additionalProperties: false
+      required: [reply]
+      properties:
+        reply:
+          type: string
+          description: Plain text in European Portuguese, written by a language model.
+          examples: ["Os 5/8 ficam como estão, porque os pedaços já têm o tamanho certo. E o 1/4, por que número multiplicas o 4 para dar 8?"]
 
     TalkStep:
       type: object

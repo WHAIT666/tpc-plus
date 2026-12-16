@@ -41,7 +41,20 @@ data class Session(
     val level: Int? = null,
     @SerialName("test_id") val testId: String? = null,
     val exercises: List<Exercise>,
+    /** She can ask her own questions in this session (ADR-029). */
+    @SerialName("can_ask") val canAsk: Boolean = false,
 )
+
+@Serializable
+data class QuestionRequest(
+    val position: Int,
+    val ref: String,
+    val question: String,
+)
+
+/** Written by a language model; the app says so. */
+@Serializable
+data class QuestionReply(val reply: String)
 
 /** The newest signed app release, for the in-app update (ADR-023). */
 @Serializable

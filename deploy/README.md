@@ -105,3 +105,17 @@ docker compose exec -T api /admin voice missing
 ```
 
 No restart is needed. Until a sentence is there, the explanations that use it have no "Ouvir" button.
+
+## Her own questions
+
+Off until there is a Claude API key and an adult turns it on ([ADR-029](../docs/adr/029-her-own-questions.md)). Use a key from a workspace of its own, with a spending limit there too, and leave auto-reload off.
+
+```sh
+docker compose exec -T api /admin tutor key        # reads the key from standard input
+docker compose exec -T api /admin tutor set -model claude-opus-5-5 -limit 5
+docker compose exec -T api /admin tutor on         # only with the parents' agreement
+docker compose exec -T api /admin tutor status     # on or off, model, spending this month
+docker compose exec -T api /admin tutor questions  # what she asked and was told
+```
+
+No restart is needed. The words of each question are erased after 30 days.

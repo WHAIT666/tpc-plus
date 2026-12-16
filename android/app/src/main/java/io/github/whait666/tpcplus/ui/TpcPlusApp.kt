@@ -172,6 +172,9 @@ fun TpcPlusApp(container: AppContainer) {
                     override fun onSkip() = vm.skip()
                     override fun onTalk() = vm.startTalk()
                     override fun onLeaveTalk() = vm.leaveTalk()
+                    override fun onAsk() = vm.toggleAsk()
+                    override fun onAskText(text: String) = vm.onAskText(text)
+                    override fun onAskSend() = vm.sendQuestion()
                     override fun onListen() {
                         listening = true
                         state.voice?.let(voice::play)
