@@ -23,12 +23,16 @@ The app runs on her tablet, talks to an API in the EU and updates itself. Every 
 - **A friend to study with.** She chooses one of four original characters, drawn in code with five moods, and names it. The friend greets her, asks each question, cheers right answers with confetti and encourages after mistakes ([devlog](docs/devlog/2026-12-09-m2-kid-friendly-look.md)).
 - **Maths practice from the exact engine.** Sessions of 5 exercises are graded on the server, and answers never reach the tablet ([ADR-022](docs/adr/022-stateless-exercise-references.md)).
 - **She keeps trying, and never gets the answer.** Every mistake brings another explanation: first a clue that names the mistake, then a conversation that solves it with her one small question at a time, then a similar exercise solved. These come from rules, with no language model ([ADR-027](docs/adr/027-guided-conversation.md)). Explanations have a recorded voice ([ADR-028](docs/adr/028-recorded-voice.md)), subtractions are drawn as bars, and there is a board to write on ([ADR-026](docs/adr/026-keep-trying-never-the-answer.md)).
-- **She can ask her own questions.** An optional extra, off by default: the Claude API answers, and the server removes personal data, holds back any reply with the answer, and keeps the month under a fixed limit ([ADR-029](docs/adr/029-her-own-questions.md)).
+- **She can ask her own questions.** An optional extra that an adult turns on: the Claude API answers, and the server removes personal data, holds back any reply with the answer, and keeps the month under a fixed limit ([ADR-029](docs/adr/029-her-own-questions.md)).
 - **The rules are tested, not hoped for.** 90,000 generated exercises are checked so that no clue or guide contains the answer, and 9,000 so that every worked step ends in the right one.
 - **Levels unlock one by one.** Each topic starts at level 1; 4 of 5 right on the first try open the next. A guess in a few seconds gets "Com calma!", and stars come only from right answers ([ADR-025](docs/adr/025-guided-level-progression.md)).
 - **Her school tests drive practice.** Each test shows a countdown on the home screen, and a review is offered in the last 3 days. A calendar shows the whole term, and her friend reminds her twice a day in the week before a test if she has not practised ([ADR-024](docs/adr/024-test-calendar-drives-practice.md)).
 - **Updates without a cable.** Git tags produce signed releases. The app downloads the new version, checks its SHA-256 and installs it ([ADR-023](docs/adr/023-sideloaded-apk-with-in-app-update.md)).
 - **Driven by field data.** The calendar was her own request on day one. Teaching feedback, guided levels and the "Com calma!" nudge followed what the attempt log showed. Her data stays on the server and is never quoted here.
+
+| A conversation, one small question at a time | Her own question | A board to write on |
+|---|---|---|
+| ![](docs/media/m2-guided-help/talk.png) | ![](docs/media/m2-guided-help/ask-tablet.png) | ![](docs/media/m2-guided-help/board-tablet.png) |
 
 ## The problem
 
@@ -82,6 +86,9 @@ The features below are designed and documented, and get built milestone by miles
 | p95 latency per session | *M6 — not measured yet* | Production metrics |
 | Average AI cost per session | *M5 — not measured yet* | `ai_usage` table |
 | Generated exercises whose worked steps end with the right answer | **9,000**, 0 failures (3 skills × 3 levels × 1,000 seeds) | `TestStepsEndWithTheAnswer` |
+| Recorded sentences checked by speech recognition | **741** of 741: 729 matched at once, 12 were recorded again | Each clip transcribed and compared with its sentence ([devlog](docs/devlog/2026-12-15-m2-recorded-voice.md)) |
+| Replies to her questions that showed the answer | **0 of 20** (two models, 10 test questions each) | The server's filter, then every reply read through, on the live server ([ADR-029](docs/adr/029-her-own-questions.md#model-and-effort)) |
+| Cost of one question | **$0.009** on average (Claude Opus 5.5, low effort, 10 questions) | `tutor.jsonl`, real token counts |
 | Automated tests | **357** backend (Go, incl. subtests) · **136** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
 | She completes 3 sessions alone on different days | **Met on 3 different days**; the quality of those sessions is still under watch ([devlog](docs/devlog/2026-12-13-m2-guided-levels.md)) | Attempt log, `admin report` |
 
@@ -93,7 +100,7 @@ The features below are designed and documented, and get built milestone by miles
 | Vision | ML Kit Document Scanner + Text Recognition v2 | Runs on the device, so photos never leave the tablet |
 | Backend | Go (`net/http`, `log/slog`), modular monolith | Simple to run and test; standard library first |
 | Data | Now: an append-only JSONL attempt log and JSON stores ([ADR-021](docs/adr/021-early-eu-hosting-and-device-pairing.md)). From M3: PostgreSQL, `pgx`, `sqlc`, `goose` | Start small and replaceable; real SQL with type-checked queries when families arrive |
-| AI | Claude API (structured outputs, prompt caching) | Classification, grounded generation and verification, all constrained by schemas |
+| AI | Now: Claude API (Opus 5.5, low effort) for her own questions, behind a filter and a monthly limit. From M4: structured outputs and prompt caching | Explains where rules cannot; later classification, grounded generation and verification, constrained by schemas |
 | Quality | Property and golden tests, native fuzzing, golangci-lint, an OpenAPI contract checked on both sides, Robolectric screenshot tests | Bugs caught before a child sees them |
 | Delivery | Docker, GitHub Actions, a VPS in Helsinki, Caddy; signed APKs on GitHub Releases with in-app update | Small, cheap and reproducible |
 
@@ -109,6 +116,8 @@ backend/
   internal/grading/   Answer parser (fuzzed), exact grader, formatting
   internal/feedback/  What she reads after each answer
   internal/httpapi/   Handlers, auth, rate limits, levels and reminders
+  internal/tutor/     Her own questions: prompt, answer filter, monthly limit, Claude client
+  internal/voice/     The sentences the app can say, and their recordings
   internal/attemptlog/, calendar/, devices/, release/   Small file-backed stores (M2)
   testdata/golden/    Pinned generator output
 android/app/          Kotlin + Compose app: friends, home, sessions, calendar, update, reminders
@@ -157,7 +166,7 @@ Details and done-criteria: [docs/milestones.md](docs/milestones.md).
 
 ## Privacy
 
-The user is a minor. Her parents gave written consent before any of her data was used. She is identified only by a nickname. Photos are processed on the tablet and not stored. The real homework photos in the evaluation set stay private and are never committed. All screenshots and videos in this repository use demo mode with made-up data.
+The user is a minor. Her parents gave written consent before any of her data was used. She is identified only by a nickname. Photos are processed on the tablet and not stored. The real homework photos in the evaluation set stay private and are never committed. When she asks a question of her own, the exercise and her words go to the Claude API, processed in the United States, without her name, device or school. They are kept on our server for 30 days so that an adult can read them. All screenshots and videos in this repository use demo mode with made-up data.
 
 ## Documentation
 

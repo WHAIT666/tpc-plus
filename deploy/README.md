@@ -119,3 +119,12 @@ docker compose exec -T api /admin tutor questions  # what she asked and was told
 ```
 
 No restart is needed. The words of each question are erased after 30 days.
+
+- **To stop it at once:** `admin tutor off`. The button disappears from new sessions, and everything else keeps working.
+- **The key expires.** When it does, questions fail and nothing else does. Create a new one, save it with `admin tutor key`, and delete the old one.
+- **From Windows**, without showing the key on the screen or leaving it in the history:
+
+  ```powershell
+  $s = Read-Host "Key" -AsSecureString; [Net.NetworkCredential]::new('', $s).Password | ssh deploy@<server> "cd ~/tpcplus && docker compose exec -T api /admin tutor key"
+  ```
+- **Effort** is fixed at low in `backend/internal/tutor/claude.go`. The reasons are in ADR-029.
