@@ -71,7 +71,8 @@
     <string name="ask_open">Tenho uma dúvida</string>
     <string name="ask_hint">O que não percebes? Escreve, ou dita no microfone do teclado.</string>
     <string name="ask_send">Perguntar</string>
-    <string name="ask_about">Quem responde é uma inteligência artificial, não uma pessoa, e pode enganar-se. Não escrevas o teu nome, a tua escola nem a tua morada.</string>
+    <string name="ask_about">Quem responde é uma inteligência artificial, com uma voz artificial. Não é uma pessoa, e pode enganar-se. Não escrevas o teu nome, a tua escola nem a tua morada.</string>
+    <string name="ask_listen_failed">Agora não consigo ler em voz alta. Lê tu a resposta.</string>
     <string name="ask_close">Fechar</string>
     <string name="session_skip">Saltar este por agora</string>
     <string name="session_board">✎ Quadro</string>

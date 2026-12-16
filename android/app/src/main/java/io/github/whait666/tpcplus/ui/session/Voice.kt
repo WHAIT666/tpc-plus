@@ -2,6 +2,9 @@ package io.github.whait666.tpcplus.ui.session
 
 import android.content.Context
 import android.media.MediaPlayer
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import io.github.whait666.tpcplus.data.ApiResult
 import io.github.whait666.tpcplus.data.api.DeviceApi
 import java.io.File
@@ -42,16 +45,30 @@ class ClipCache(private val dir: File, private val api: DeviceApi) {
     }
 }
 
+/** Recordings on their way, or that could not be had. */
+data class Reading(val clips: List<String>, val failed: Boolean = false)
+
 /** Plays recordings one after another. A new text cuts off the one before. */
 class Voice(context: Context, api: DeviceApi, private val scope: CoroutineScope) {
     private val cache = ClipCache(File(context.applicationContext.cacheDir, "voice"), api)
     private var playing: Job? = null
 
+    /** What is being fetched, or failed; null while playing and when silent. */
+    var reading: Reading? by mutableStateOf(null)
+        private set
+
     fun play(clips: List<String>) {
         stop()
+        reading = Reading(clips)
         playing = scope.launch {
             // All of them first: no gaps, and never half an explanation.
-            val files = clips.map { cache.file(it) ?: return@launch }
+            val files = clips.map { clip ->
+                cache.file(clip) ?: run {
+                    reading = Reading(clips, failed = true)
+                    return@launch
+                }
+            }
+            reading = null
             files.forEach { playToEnd(it) }
         }
     }
@@ -59,6 +76,7 @@ class Voice(context: Context, api: DeviceApi, private val scope: CoroutineScope)
     fun stop() {
         playing?.cancel()
         playing = null
+        reading = null
     }
 
     private suspend fun playToEnd(file: File) {

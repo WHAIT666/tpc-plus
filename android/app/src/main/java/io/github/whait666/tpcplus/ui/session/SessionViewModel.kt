@@ -49,13 +49,21 @@ data class Talk(
     val question: String get() = step.say.joinToString(" ")
 }
 
+/** One question of hers and the reply. */
+data class AskTurn(
+    val question: String,
+    val reply: String,
+    /** The recording of [reply], or null when it can only be read. */
+    val voice: List<String>? = null,
+)
+
 /** Her own questions about the current exercise (ADR-029). */
 data class Ask(
     val open: Boolean = false,
     val draft: String = "",
     val waiting: Boolean = false,
     /** What she asked and what she was told, oldest first. */
-    val turns: List<Pair<String, String>> = emptyList(),
+    val turns: List<AskTurn> = emptyList(),
     val error: String? = null,
 ) {
     val canSend: Boolean get() = draft.isNotBlank() && !waiting
@@ -251,9 +259,10 @@ class SessionViewModel(
             _state.update { current ->
                 if (current.index != s.index) return@update current // she moved on
                 when (result) {
-                    is ApiResult.Success -> current.copy(
-                        ask = current.ask.copy(draft = "", waiting = false, turns = current.ask.turns + (question to result.value.reply)),
-                    )
+                    is ApiResult.Success -> {
+                        val turn = AskTurn(question, result.value.reply, result.value.voice?.takeIf { it.isNotEmpty() })
+                        current.copy(ask = current.ask.copy(draft = "", waiting = false, turns = current.ask.turns + turn))
+                    }
                     is ApiResult.Failure ->
                         if (result.kind == ApiResult.Kind.Unauthorized) failed(result)
                         else current.copy(ask = current.ask.copy(waiting = false, error = result.message))

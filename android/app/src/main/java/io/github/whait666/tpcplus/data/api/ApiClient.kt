@@ -44,7 +44,7 @@ interface DeviceApi {
     /** Her own question about an exercise; the reply can take most of a minute. */
     suspend fun ask(sessionId: String, request: QuestionRequest): ApiResult<QuestionReply>
 
-    /** One recorded sentence, as MP3. */
+    /** One recording, as MP3. A reply to her question is read when asked for, which takes some seconds. */
     suspend fun voice(clip: String): ApiResult<ByteArray>
 
     /** The newest app release, or null while none has been published. */
@@ -102,7 +102,7 @@ class ApiClient(
         call(patientApi) { askQuestion(sessionId, request) }
 
     override suspend fun voice(clip: String): ApiResult<ByteArray> =
-        call { withContext(Dispatchers.IO) { voice(clip).bytes() } }
+        call(patientApi) { withContext(Dispatchers.IO) { voice(clip).bytes() } }
 
     override suspend fun latestApp(): ApiResult<AppRelease?> = call {
         val response = latestApp()

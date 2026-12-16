@@ -105,6 +105,9 @@ interface SessionActions {
     /** Plays the recording of the explanation on screen. */
     fun onListen()
 
+    /** Plays a reply to one of her questions. */
+    fun onListenReply(clips: List<String>)
+
     fun onExit()
 
     fun onAgain()
@@ -135,6 +138,8 @@ fun SessionScreen(
     friend: Species = Species.FOX,
     /** The level this session would open with enough right answers, or null when none. */
     unlocks: Int? = null,
+    /** A recording on its way, or that failed. */
+    reading: Reading? = null,
 ) {
     BackHandler(onBack = actions::onExit)
     GradientScreen {
@@ -158,7 +163,7 @@ fun SessionScreen(
                     Spacer(Modifier.height(20.dp))
                     PillButton(stringResource(R.string.session_back), Grape, onClick = actions::onExit)
                 }
-                Phase.EXERCISE -> ExerciseContent(state, actions, friend)
+                Phase.EXERCISE -> ExerciseContent(state, actions, friend, reading)
                 Phase.SUMMARY -> SummaryContent(state, actions, friend, unlocks)
             }
         }
@@ -183,7 +188,7 @@ private fun Centered(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionActions, friend: Species) {
+private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionActions, friend: Species, reading: Reading?) {
     val exercise = state.exercise ?: return
     // Stays open from one exercise to the next; the drawing starts clean.
     var boardOpen by rememberSaveable { mutableStateOf(false) }
@@ -241,7 +246,7 @@ private fun ColumnScope.ExerciseContent(state: SessionUiState, actions: SessionA
             }
         }
 
-        if (state.canAsk && state.feedback == null) AskPanel(state.ask, actions)
+        if (state.canAsk && state.feedback == null) AskPanel(state.ask, actions, reading)
         if (state.clue != null && state.feedback == null) {
             // Without a recording there is nothing to listen to, and no button.
             val onListen = if (state.voice != null) actions::onListen else null
@@ -744,6 +749,7 @@ private object PreviewActions : SessionActions {
     override fun onTalk() = Unit
     override fun onLeaveTalk() = Unit
     override fun onListen() = Unit
+    override fun onListenReply(clips: List<String>) = Unit
     override fun onAsk() = Unit
     override fun onAskText(text: String) = Unit
     override fun onAskSend() = Unit

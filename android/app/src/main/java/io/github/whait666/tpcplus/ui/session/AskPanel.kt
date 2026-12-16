@@ -30,16 +30,18 @@ import io.github.whait666.tpcplus.R
 import io.github.whait666.tpcplus.ui.theme.ChunkyButton
 import io.github.whait666.tpcplus.ui.theme.Grape
 import io.github.whait666.tpcplus.ui.theme.Ink
+import io.github.whait666.tpcplus.ui.theme.Sky
 
 private val AskCard = Color(0xFFEDE4FF)
 
 /**
  * Her own questions about the exercise, answered by a language model
  * (ADR-029). It always says that an AI writes the replies. She types, or
- * dictates with the keyboard's microphone.
+ * dictates with the keyboard's microphone, and can listen to the reply
+ * (ADR-030).
  */
 @Composable
-internal fun AskPanel(ask: Ask, actions: SessionActions) {
+internal fun AskPanel(ask: Ask, actions: SessionActions, reading: Reading?) {
     if (!ask.open) {
         ChunkyButton(
             onClick = actions::onAsk,
@@ -62,9 +64,12 @@ internal fun AskPanel(ask: Ask, actions: SessionActions) {
             .padding(18.dp)
             .testTag("ask"),
     ) {
-        ask.turns.forEach { (question, reply) ->
-            Text(question, style = MaterialTheme.typography.titleSmall, color = Grape)
-            Text(reply, style = MaterialTheme.typography.bodyLarge, color = Ink)
+        ask.turns.forEachIndexed { i, turn ->
+            Text(turn.question, style = MaterialTheme.typography.titleSmall, color = Grape)
+            Text(turn.reply, style = MaterialTheme.typography.bodyLarge, color = Ink)
+            turn.voice?.let { clips ->
+                ListenReply(reading?.takeIf { it.clips == clips }, Modifier.testTag("ask_listen_$i")) { actions.onListenReply(clips) }
+            }
         }
         val field = RoundedCornerShape(18.dp)
         BasicTextField(
@@ -123,5 +128,28 @@ internal fun AskPanel(ask: Ask, actions: SessionActions) {
                 .align(Alignment.CenterHorizontally)
                 .testTag("ask_close"),
         ) { Text(stringResource(R.string.ask_close), style = MaterialTheme.typography.titleSmall) }
+    }
+}
+
+/** Reading a reply takes a few seconds the first time: the button shows it, and says so when it fails. */
+@Composable
+private fun ListenReply(reading: Reading?, modifier: Modifier, onClick: () -> Unit) {
+    val loading = reading != null && !reading.failed
+    ChunkyButton(
+        onClick = onClick,
+        enabled = !loading,
+        color = Sky,
+        depth = 3.dp,
+        contentPadding = 14.dp,
+        modifier = modifier,
+    ) {
+        if (loading) {
+            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 3.dp, color = Grape)
+        } else {
+            Text(stringResource(R.string.session_talk_listen), style = MaterialTheme.typography.titleSmall)
+        }
+    }
+    if (reading?.failed == true) {
+        Text(stringResource(R.string.ask_listen_failed), style = MaterialTheme.typography.bodyMedium, color = Ink)
     }
 }

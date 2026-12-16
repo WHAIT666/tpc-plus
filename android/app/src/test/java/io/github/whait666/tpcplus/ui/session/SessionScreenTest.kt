@@ -47,6 +47,7 @@ class SessionScreenTest {
         override fun onTalk() { calls += "talk" }
         override fun onLeaveTalk() { calls += "leave" }
         override fun onListen() { calls += "listen" }
+        override fun onListenReply(clips: List<String>) { calls += clips }
         override fun onAsk() { calls += "ask" }
         override fun onAskText(text: String) { calls += "text:$text" }
         override fun onAskSend() { calls += "send" }
@@ -61,9 +62,9 @@ class SessionScreenTest {
         options = if (kind == AnswerKind.CHOICE) listOf("6/10", "5/7", "6/5", "5/3") else null,
     )
 
-    private fun show(state: SessionUiState, unlocks: Int? = null): Recorder {
+    private fun show(state: SessionUiState, unlocks: Int? = null, reading: Reading? = null): Recorder {
         val recorder = Recorder()
-        compose.setContent { TpcPlusTheme { SessionScreen(state, recorder, unlocks = unlocks) } }
+        compose.setContent { TpcPlusTheme { SessionScreen(state, recorder, unlocks = unlocks, reading = reading) } }
         return recorder
     }
 
@@ -241,13 +242,39 @@ class SessionScreenTest {
 
     @Test
     fun sheAsksInHerOwnWordsAndKnowsWhoAnswers() {
-        val ask = Ask(open = true, draft = "e depois?", turns = listOf("o que faço?" to "Em quantas partes repartes?"))
+        val ask = Ask(open = true, draft = "e depois?", turns = listOf(AskTurn("o que faço?", "Em quantas partes repartes?")))
         val recorder = show(exerciseState(AnswerKind.FRACTION).copy(canAsk = true, ask = ask))
         compose.onNodeWithText("Em quantas partes repartes?").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("inteligência artificial", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("ask_send").performScrollTo().performClick()
         compose.onNodeWithTag("ask_close").performScrollTo().performClick()
         assertEquals(listOf("send", "ask"), recorder.calls)
+    }
+
+    private val twoReplies = exerciseState(AnswerKind.FRACTION).copy(
+        canAsk = true,
+        ask = Ask(open = true, turns = listOf(AskTurn("a?", "Só para ler."), AskTurn("b?", "Também para ouvir.", listOf("c1")))),
+    )
+
+    @Test
+    fun aReplyWithARecordingCanBeListenedTo() {
+        val recorder = show(twoReplies)
+        compose.onNodeWithTag("ask_listen_0").assertDoesNotExist()
+        compose.onNodeWithTag("ask_listen_1").performScrollTo().performClick()
+        assertEquals(listOf("c1"), recorder.calls)
+    }
+
+    @Test
+    fun theButtonWaitsWhileTheReplyIsBeingRead() {
+        show(twoReplies, reading = Reading(listOf("c1")))
+        compose.onNodeWithTag("ask_listen_1").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun aReadingThatFailsSaysSoAndCanBeTriedAgain() {
+        show(twoReplies, reading = Reading(listOf("c1"), failed = true))
+        compose.onNodeWithText("Agora não consigo ler em voz alta. Lê tu a resposta.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("ask_listen_1").performScrollTo().assertIsEnabled()
     }
 
     @Test
