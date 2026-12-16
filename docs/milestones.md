@@ -13,6 +13,26 @@ Each milestone ends with a checkable outcome. It is **done** only when its docum
 | **M6 · Production** | Hardening the M2 deploy, CI/CD, backups with tested restore, observability, threat model, README with evidence, demo mode, 60-second video | A recruiter can see everything working without her tablet |
 | **M7 · Adaptive and expansion** | BKT evaluated offline against the simple rule; Natural Sciences, Portuguese and English, one at a time | Each new subject meets the criterion before it opens |
 
+## Where we are (2026-12-16, v0.13.0)
+
+| Milestone | State | Built | Still missing |
+|---|---|---|---|
+| **M0** | Mostly done | Interviews, consent, topic choice | Labelled photos of homework (needed by M4), a think-aloud observation, corrected maths tests |
+| **M1** | **Done** | 3 fraction skills, 3 levels each | · |
+| **M2** | Almost done | Everything in the [spec](m2-spec.md), plus guided levels, reminders, help that never gives the answer, a recorded voice, a board and her own questions | v0.10.0 to v0.13.0 checked on a real device; her parents confirming she did 3 sessions alone; a screen recording |
+| **M3** | Not started | Early pieces: paired devices, attempt log, test calendar, level rule | Postgres, families and their isolation tests, rotating tokens, exactly-once answers, placement check, spaced review, a screen for her parents |
+| **M4** | Not started | · | The photo of her homework: scanner, OCR gate, classification and its eval |
+| **M5** | Not started | Early pieces, for her own questions only: a Claude client, a monthly limit, an answer filter | All History & Geography content: generation from the page, verifier, bank of approved questions, human review |
+| **M6** | Started early | EU server, HTTPS, deploy on merge, signed releases | Our own backups with a tested restore (today: the daily ones of the hosting provider), observability, threat model, demo mode, 60-second video |
+| **M7** | Not started | · | Adaptive model against the simple rule; more subjects |
+
+**The main promise is still ahead.** Photographing a homework page and getting practice on it is M4 and M5. Today the app practises three fraction topics, and nothing else. Her History & Geography tests are in the calendar, with no exercises behind them.
+
+**Work outside the milestones:**
+
+- **The rest of 5th-grade maths.** Multiples, divisors, primes and powers come next: they fit the exact engine and are in her book before fractions ([curriculum](curriculum-alignment.md)). New explanations need new recordings.
+- **Seeing her reasoning on the board.** Drawings stay on the tablet today. Storing them needs her parents' consent and an ADR.
+
 Phase 2, after M6: a Go systems project (a Redis-compatible server or an interpreter).
 
 ## Definition of done

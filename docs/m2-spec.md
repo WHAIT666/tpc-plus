@@ -4,13 +4,13 @@
 
 **Done when:**
 
-- [ ] **She completes 3 sessions alone, on different days**, on her tablet. Evidence: the attempt log shows 3 complete sessions from her device on 3 different days, and her parents confirm she did them alone.
-- [ ] The app installs and **updates without a cable** (tested before January 2027, when the author moves abroad).
-- [ ] The API is served over HTTPS from an EU server; the app only works with a paired device.
-- [ ] The session payload never contains answers, keys or misconceptions (tested).
-- [ ] Her real maths tests for the term are entered, and in the 7 days before each one the home screen shows the countdown and its topics first.
-- [ ] CI is green for backend and Android: build, lint, unit tests, contract drift check.
-- [ ] Docs: README Evidence row, devlog, screen recording (demo data only) in `docs/media/`, ADRs, portfolio notes ([Definition of done](milestones.md#definition-of-done)).
+- [ ] **She completes 3 sessions alone, on different days**, on her tablet. Evidence: the attempt log shows 3 complete sessions from her device on 3 different days, and her parents confirm she did them alone. *The log shows complete sessions on 4 days; her parents' confirmation is missing.*
+- [x] The app installs and **updates without a cable** (tested before January 2027, when the author moves abroad).
+- [x] The API is served over HTTPS from an EU server; the app only works with a paired device.
+- [x] The session payload never contains answers, keys or misconceptions (tested).
+- [x] Her real maths tests for the term are entered, and in the 7 days before each one the home screen shows the countdown and its topics first.
+- [x] CI is green for backend and Android: build, lint, unit tests, contract drift check.
+- [ ] Docs: README Evidence row, devlog, screen recording (demo data only) in `docs/media/`, ADRs, portfolio notes. *Only the screen recording is missing.* ([Definition of done](milestones.md#definition-of-done)).
 
 **Gates before she uses the app** (from M0): written parental consent on file, and the tablet checklist done.
 
