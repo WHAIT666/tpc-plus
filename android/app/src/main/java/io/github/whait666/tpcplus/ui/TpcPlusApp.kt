@@ -159,9 +159,14 @@ fun TpcPlusApp(container: AppContainer) {
                 val clips = state.voice
                 if (listening && clips != null) voice.play(clips) else voice.stop()
             }
+            LaunchedEffect(state.ask.turns.size) {
+                val clips = state.ask.turns.lastOrNull()?.voice
+                if (listening && clips != null) voice.play(clips)
+            }
             SessionScreen(
                 friend = current.species,
                 unlocks = unlocks,
+                reading = voice.reading,
                 state = state,
                 actions = object : SessionActions {
                     override fun onKey(key: Key) = vm.onKey(key)
@@ -178,6 +183,10 @@ fun TpcPlusApp(container: AppContainer) {
                     override fun onListen() {
                         listening = true
                         state.voice?.let(voice::play)
+                    }
+                    override fun onListenReply(clips: List<String>) {
+                        listening = true
+                        voice.play(clips)
                     }
                     override fun onExit() {
                         sessionSkill = null

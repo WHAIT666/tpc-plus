@@ -54,7 +54,11 @@ data class QuestionRequest(
 
 /** Written by a language model; the app says so. */
 @Serializable
-data class QuestionReply(val reply: String)
+data class QuestionReply(
+    val reply: String,
+    /** The clip that reads the reply; null when it can only be read on the screen (ADR-030). */
+    val voice: List<String>? = null,
+)
 
 /** The newest signed app release, for the in-app update (ADR-023). */
 @Serializable

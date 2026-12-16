@@ -16,10 +16,14 @@ type Settings struct {
 	On         bool    `json:"on"`
 	Model      string  `json:"model"`
 	MonthlyUSD float64 `json:"monthly_usd"`
+
+	// Speak lets her listen to the replies, within its own limit (ADR-030).
+	Speak    bool    `json:"speak"`
+	VoiceUSD float64 `json:"voice_usd"`
 }
 
 // defaults: off, until her parents agree.
-var defaults = Settings{On: false, Model: "claude-opus-5-5", MonthlyUSD: 5}
+var defaults = Settings{On: false, Model: "claude-opus-5-5", MonthlyUSD: 5, Speak: false, VoiceUSD: 6}
 
 // Entry is one question. The log is about a child: it stays on the server,
 // readable only by the service, for the adults who look after her.
@@ -36,6 +40,7 @@ type Entry struct {
 	Model    string    `json:"model"`
 	Usage    Usage     `json:"usage"`
 	USD      float64   `json:"usd"`
+	VoiceUSD float64   `json:"voice_usd,omitempty"`
 }
 
 // Store keeps the settings, the API key and the log in files in a
@@ -47,6 +52,7 @@ func NewStore(dir string) *Store { return &Store{dir: dir} }
 
 func (s *Store) settingsPath() string { return filepath.Join(s.dir, "tutor.json") }
 func (s *Store) keyPath() string      { return filepath.Join(s.dir, "tutor.key") }
+func (s *Store) voiceKeyPath() string { return filepath.Join(s.dir, "voice.key") }
 func (s *Store) logPath() string      { return filepath.Join(s.dir, "tutor.jsonl") }
 
 // Settings returns the current settings.
@@ -69,8 +75,10 @@ func (c Settings) check() error {
 	if _, ok := prices[c.Model]; !ok {
 		return fmt.Errorf("tutor settings: unknown model %q", c.Model)
 	}
-	if c.MonthlyUSD < 0 || c.MonthlyUSD > 50 {
-		return fmt.Errorf("tutor settings: monthly limit %.2f, want 0 to 50 dollars", c.MonthlyUSD)
+	for _, limit := range []float64{c.MonthlyUSD, c.VoiceUSD} {
+		if limit < 0 || limit > 50 {
+			return fmt.Errorf("tutor settings: monthly limit %.2f, want 0 to 50 dollars", limit)
+		}
 	}
 	return nil
 }
@@ -87,18 +95,36 @@ func (s *Store) Save(c Settings) error {
 	return s.replace(s.settingsPath(), b)
 }
 
-// Key returns the API key, or "" when there is none.
-func (s *Store) Key() string {
-	b, err := os.ReadFile(s.keyPath())
+// Key returns the Claude API key, or "" when there is none.
+func (s *Store) Key() string { return readKey(s.keyPath()) }
+
+// VoiceKey returns the ElevenLabs API key, or "" when there is none.
+func (s *Store) VoiceKey() string { return readKey(s.voiceKeyPath()) }
+
+func readKey(path string) string {
+	b, err := os.ReadFile(path)
 	if err != nil {
 		return ""
 	}
 	return strings.TrimSpace(string(b))
 }
 
-// SaveKey stores the API key.
+// cleanKey drops what comes with a pasted key: spaces, line ends and the
+// byte order mark PowerShell may add.
+func cleanKey(key string) string { return strings.Trim(strings.TrimSpace(key), "\ufeff") }
+
+// SaveVoiceKey stores the ElevenLabs API key.
+func (s *Store) SaveVoiceKey(key string) error {
+	key = cleanKey(key)
+	if len(key) < 20 || strings.ContainsAny(key, " \t\r\n") || strings.HasPrefix(key, "sk-ant-") {
+		return errors.New("that does not look like an ElevenLabs API key")
+	}
+	return s.replace(s.voiceKeyPath(), []byte(key+"\n"))
+}
+
+// SaveKey stores the Claude API key.
 func (s *Store) SaveKey(key string) error {
-	key = strings.Trim(strings.TrimSpace(key), "\ufeff") // PowerShell may add a byte order mark
+	key = cleanKey(key)
 	if !strings.HasPrefix(key, "sk-ant-") || strings.ContainsAny(key, " \t\r\n") {
 		return errors.New("that does not look like an API key (sk-ant-…)")
 	}
@@ -180,6 +206,15 @@ func (s *Store) Entries() ([]Entry, error) {
 
 // Spent is what the questions of now's month cost, in dollars.
 func (s *Store) Spent(now time.Time) (float64, error) {
+	return s.sum(now, func(e Entry) float64 { return e.USD })
+}
+
+// SpentOnVoice is what reading replies aloud cost in now's month.
+func (s *Store) SpentOnVoice(now time.Time) (float64, error) {
+	return s.sum(now, func(e Entry) float64 { return e.VoiceUSD })
+}
+
+func (s *Store) sum(now time.Time, of func(Entry) float64) (float64, error) {
 	log, err := s.Entries()
 	if err != nil {
 		return 0, err
@@ -187,14 +222,14 @@ func (s *Store) Spent(now time.Time) (float64, error) {
 	total := 0.0
 	for _, e := range log {
 		if e.Time.In(now.Location()).Format("2006-01") == now.Format("2006-01") {
-			total += e.USD
+			total += of(e)
 		}
 	}
 	return total, nil
 }
 
-// Forget removes the words of questions older than before and keeps what
-// they cost. The budget needs the numbers; nobody needs the words for long.
+// Forget removes the words and the readings of questions older than before,
+// and keeps what they cost. The budget needs the numbers; nobody needs the words for long.
 func (s *Store) Forget(before time.Time) (int, error) {
 	log, err := s.Entries()
 	if err != nil {
@@ -205,6 +240,9 @@ func (s *Store) Forget(before time.Time) (int, error) {
 	for _, e := range log {
 		if e.Time.Before(before) && (e.Question != "" || e.Reply != "") {
 			e.Question, e.Reply = "", ""
+			if err := os.Remove(s.spokenPath(e.ID)); err != nil && !errors.Is(err, os.ErrNotExist) {
+				return 0, err
+			}
 			n++
 		}
 		line, err := json.Marshal(e)

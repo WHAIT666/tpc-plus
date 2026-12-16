@@ -286,6 +286,9 @@ type QuestionReply struct {
 	//
 	// Examples: Os 5/8 ficam como estão, porque os pedaços já têm o tamanho certo. E o 1/4, por que número multiplicas o 4 para dar 8?
 	Reply string `json:"reply"`
+
+	// Voice The recordings that read this text aloud, in order. Absent when there are none, and the app then offers nothing to listen to.
+	Voice *Voice `json:"voice,omitempty"`
 }
 
 // QuestionRequest defines model for QuestionRequest.
@@ -1695,6 +1698,20 @@ func (response GetVoice429JSONResponse) VisitGetVoiceResponse(w http.ResponseWri
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetVoice503JSONResponse Error
+
+func (response GetVoice503JSONResponse) VisitGetVoiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
 	_, err := buf.WriteTo(w)
 	return err
 }

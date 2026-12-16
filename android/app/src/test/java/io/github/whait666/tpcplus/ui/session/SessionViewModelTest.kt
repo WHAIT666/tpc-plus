@@ -403,7 +403,7 @@ class SessionViewModelTest {
     @Test
     fun herQuestionsAreAboutTheExerciseOnScreen() = runTest(dispatcher) {
         val api = FakeApi(sessionResult = ApiResult.Success(fiveFractions.copy(canAsk = true)))
-        api.questionReply = { ApiResult.Success(QuestionReply("Em quantas partes repartes?")) }
+        api.questionReply = { ApiResult.Success(QuestionReply("Em quantas partes repartes?", listOf("3f9a01bc5d2e7788"))) }
         val vm = started(api)
         assertTrue(vm.state.value.canAsk)
         vm.toggleAsk()
@@ -415,7 +415,7 @@ class SessionViewModelTest {
         vm.sendQuestion() // a double tap
         advanceUntilIdle()
         assertEquals(listOf(QuestionRequest(1, "mat.fracoes_equivalentes@1:1:100", "o que faço?")), api.questions)
-        assertEquals(listOf("o que faço?" to "Em quantas partes repartes?"), vm.state.value.ask.turns)
+        assertEquals(listOf(AskTurn("o que faço?", "Em quantas partes repartes?", listOf("3f9a01bc5d2e7788"))), vm.state.value.ask.turns)
         assertEquals("", vm.state.value.ask.draft)
         assertEquals("asking is not answering", 0, api.answers.size)
 

@@ -71,7 +71,7 @@ func newTutor(t *testing.T, m Model) (*Tutor, *Store, *time.Time) {
 		t.Fatal(err)
 	}
 	now := time.Date(2026, 12, 18, 17, 0, 0, 0, time.UTC)
-	return New(store, m, func() time.Time { return now }, time.UTC), store, &now
+	return New(store, m, nil, func() time.Time { return now }, time.UTC), store, &now
 }
 
 func TestReveals(t *testing.T) {
@@ -157,7 +157,7 @@ func TestAnswer(t *testing.T) {
 		m := &fakeModel{replies: []Reply{ok}}
 		tu, store, _ := newTutor(t, m)
 		got, err := tu.Answer(context.Background(), ask)
-		if err != nil || got != ok.Text {
+		if err != nil || got.Text != ok.Text {
 			t.Fatalf("Answer = %q, %v", got, err)
 		}
 		p := m.prompts[0]
@@ -188,7 +188,7 @@ func TestAnswer(t *testing.T) {
 	t.Run("a leak is asked again", func(t *testing.T) {
 		m := &fakeModel{replies: []Reply{leak, ok}}
 		tu, _, _ := newTutor(t, m)
-		if got, err := tu.Answer(context.Background(), ask); err != nil || got != ok.Text || len(m.prompts) != 2 {
+		if got, err := tu.Answer(context.Background(), ask); err != nil || got.Text != ok.Text || len(m.prompts) != 2 {
 			t.Errorf("Answer = %q, %v after %d calls", got, err, len(m.prompts))
 		}
 	})
@@ -197,7 +197,7 @@ func TestAnswer(t *testing.T) {
 		m := &fakeModel{replies: []Reply{leak, leak}}
 		tu, store, _ := newTutor(t, m)
 		got, err := tu.Answer(context.Background(), ask)
-		if err != nil || !strings.Contains(got, e.Clue) || Reveals(e, got) {
+		if err != nil || !strings.Contains(got.Text, e.Clue) || Reveals(e, got.Text) {
 			t.Errorf("Answer = %q, %v; want the clue", got, err)
 		}
 		log, _ := store.Entries()
@@ -208,7 +208,7 @@ func TestAnswer(t *testing.T) {
 
 	t.Run("a refusal sends her to an adult", func(t *testing.T) {
 		tu, _, _ := newTutor(t, &fakeModel{replies: []Reply{{Refused: true}}})
-		if got, err := tu.Answer(context.Background(), ask); err != nil || !strings.Contains(got, "adulto") {
+		if got, err := tu.Answer(context.Background(), ask); err != nil || !strings.Contains(got.Text, "adulto") {
 			t.Errorf("Answer = %q, %v", got, err)
 		}
 	})
@@ -269,7 +269,7 @@ func TestTheLimitHolds(t *testing.T) {
 
 func TestOffUntilAnAdultTurnsItOn(t *testing.T) {
 	store := NewStore(t.TempDir())
-	tu := New(store, &fakeModel{}, time.Now, time.UTC)
+	tu := New(store, &fakeModel{}, nil, time.Now, time.UTC)
 	if tu.Available() || (*Tutor)(nil).Available() {
 		t.Error("available without settings")
 	}

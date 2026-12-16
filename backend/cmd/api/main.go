@@ -91,7 +91,7 @@ func run(ctx context.Context, getenv func(string) string, logger *slog.Logger) (
 	if missing := recordings.Missing(voice.Recorded()); len(missing) > 0 {
 		logger.Warn("recordings missing: some texts cannot be listened to", "missing", len(missing), "first", missing[0])
 	}
-	asker := tutor.New(tutor.NewStore(dataDir), tutor.Claude{}, time.Now, lisbon)
+	asker := tutor.New(tutor.NewStore(dataDir), tutor.Claude{}, tutor.ElevenLabs{}, time.Now, lisbon)
 	if _, err := asker.Forget(); err != nil {
 		return err
 	}

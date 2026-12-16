@@ -30,6 +30,7 @@ import io.github.whait666.tpcplus.ui.home.HomeViewModel
 import io.github.whait666.tpcplus.ui.pairing.PairingScreen
 import io.github.whait666.tpcplus.ui.pairing.PairingUiState
 import io.github.whait666.tpcplus.ui.session.Ask
+import io.github.whait666.tpcplus.ui.session.AskTurn
 import io.github.whait666.tpcplus.ui.session.Key
 import io.github.whait666.tpcplus.ui.session.Phase
 import io.github.whait666.tpcplus.ui.session.SessionActions
@@ -302,8 +303,11 @@ class ScreenshotTest {
                 ask = Ask(
                     open = true,
                     turns = listOf(
-                        "o que faço com os 5/8?" to
+                        AskTurn(
+                            "o que faço com os 5/8?",
                             "Os 5/8 ficam como estão, porque os pedaços já têm o tamanho certo. E o 1/4, por que número multiplicas o 4 para dar 8?",
+                            voice = listOf("3f9a01bc5d2e7788"),
+                        ),
                     ),
                 ),
             ),
@@ -404,6 +408,7 @@ class ScreenshotTest {
         override fun onTalk() = Unit
         override fun onLeaveTalk() = Unit
         override fun onListen() = Unit
+        override fun onListenReply(clips: List<String>) = Unit
         override fun onAsk() = Unit
         override fun onAskText(text: String) = Unit
         override fun onAskSend() = Unit

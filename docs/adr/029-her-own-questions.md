@@ -57,4 +57,4 @@ That is why it is an extra, why it says so, and why the rule-based help stays fi
 
 - A new dependency, the official Go SDK, and a secret on the server: the API key, in a file only the service can read.
 - The first text she writes freely is now stored, for 30 days, on our server, and processed by a company outside the family. The API workspace is in the United States, so the questions leave the European Union. Her parents are told both.
-- Replies are text only. They are always new, so the recorded voice ([ADR-028](028-recorded-voice.md)) cannot read them.
+- Replies are text only. They are always new, so the recorded voice ([ADR-028](028-recorded-voice.md)) cannot read them. *Changed by [ADR-030](030-spoken-replies.md): they can be read aloud when an adult turns it on.*

@@ -317,6 +317,11 @@ paths:
         The app plays the clips listed in `voice`, in order
         ([ADR-028](../docs/adr/028-recorded-voice.md)). A clip never changes,
         so the app keeps it.
+
+        The clip of a [reply to her question](#/operations/askQuestion) is
+        made the first time it is asked for, which takes some seconds, and
+        only the device that asked the question can have it
+        ([ADR-030](../docs/adr/030-spoken-replies.md)).
       tags: [practice]
       parameters:
         - name: clip
@@ -336,6 +341,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           description: No such recording.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The reply cannot be read aloud now. It can still be read on the screen.
           content:
             application/json:
               schema:
@@ -765,6 +776,8 @@ components:
           type: string
           description: Plain text in European Portuguese, written by a language model.
           examples: ["Os 5/8 ficam como estão, porque os pedaços já têm o tamanho certo. E o 1/4, por que número multiplicas o 4 para dar 8?"]
+        voice:
+          $ref: "#/components/schemas/Voice"
 
     TalkStep:
       type: object

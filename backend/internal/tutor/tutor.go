@@ -81,20 +81,22 @@ type Model interface {
 
 // Tutor answers questions within its settings and budget.
 type Tutor struct {
-	store *Store
-	model Model
-	now   func() time.Time
-	loc   *time.Location
+	store   *Store
+	model   Model
+	speaker Speaker
+	now     func() time.Time
+	loc     *time.Location
 
 	// One question at a time: there is one child, and it keeps the budget
 	// exact without reservations between requests.
 	mu sync.Mutex
 }
 
-// New returns a Tutor that keeps its settings and log in store. loc decides
-// what a day and a month are.
-func New(store *Store, model Model, now func() time.Time, loc *time.Location) *Tutor {
-	return &Tutor{store: store, model: model, now: now, loc: loc}
+// New returns a Tutor that keeps its settings and log in store. speaker may
+// be nil: then replies can only be read. loc decides what a day and a month
+// are.
+func New(store *Store, model Model, speaker Speaker, now func() time.Time, loc *time.Location) *Tutor {
+	return &Tutor{store: store, model: model, speaker: speaker, now: now, loc: loc}
 }
 
 // Available reports whether a question would be answered now.
@@ -121,31 +123,39 @@ type Question struct {
 	Text  string
 }
 
+// Said is a reply.
+type Said struct {
+	Text string
+	// Clip names the reading of Text for [Tutor.Speak]. It is empty when
+	// the reply can only be read.
+	Clip string
+}
+
 // Answer returns the reply to show her. It never contains the answer of the
 // exercise: a reply that does is asked for again once, and after that she
 // gets the exercise's own clue.
-func (t *Tutor) Answer(ctx context.Context, q Question) (string, error) {
+func (t *Tutor) Answer(ctx context.Context, q Question) (Said, error) {
 	text := strings.Join(strings.Fields(q.Text), " ")
 	if text == "" || utf8.RuneCountInString(text) > MaxQuestion {
-		return "", ErrBadQuestion
+		return Said{}, ErrBadQuestion
 	}
 	if t == nil {
-		return "", ErrUnavailable
+		return Said{}, ErrUnavailable
 	}
 
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	if !t.Available() {
-		return "", ErrUnavailable
+		return Said{}, ErrUnavailable
 	}
 	s, err := t.store.Settings()
 	if err != nil {
-		return "", err
+		return Said{}, err
 	}
 	now := t.now().In(t.loc)
 	log, err := t.store.Entries()
 	if err != nil {
-		return "", err
+		return Said{}, err
 	}
 	today, turns := 0, []Turn(nil)
 	for _, e := range log {
@@ -157,7 +167,7 @@ func (t *Tutor) Answer(ctx context.Context, q Question) (string, error) {
 		}
 	}
 	if today >= perDay {
-		return "", ErrTooMany
+		return Said{}, ErrTooMany
 	}
 	if len(turns) > remembered {
 		turns = turns[len(turns)-remembered:]
@@ -170,7 +180,7 @@ func (t *Tutor) Answer(ctx context.Context, q Question) (string, error) {
 		Ref: q.Exercise.Ref().String(), Question: text, Model: s.Model, USD: worst(s.Model), Result: "started",
 	}
 	if err := t.store.Append(entry); err != nil {
-		return "", err
+		return Said{}, err
 	}
 
 	prompt := Prompt{System: system(q.Exercise, q.Tried), Turns: turns, Ask: hidePersonal(text)}
@@ -205,15 +215,19 @@ func (t *Tutor) Answer(ctx context.Context, q Question) (string, error) {
 		entry.Reply = said
 	}
 	if err := t.store.Append(entry); err != nil {
-		return "", err
+		return Said{}, err
 	}
 	if _, err := t.Forget(); err != nil {
-		return "", err
+		return Said{}, err
 	}
 	if callErr != nil {
-		return "", fmt.Errorf("tutor: %w", callErr)
+		return Said{}, fmt.Errorf("tutor: %w", callErr)
 	}
-	return said, nil
+	out := Said{Text: said}
+	if t.canSpeak(said) {
+		out.Clip = entry.ID
+	}
+	return out, nil
 }
 
 // keepWords is how long the words of a question stay in the log, for the
