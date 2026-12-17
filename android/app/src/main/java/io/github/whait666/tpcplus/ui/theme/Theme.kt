@@ -72,6 +72,7 @@ fun topicStyle(skillId: String): TopicStyle = when (skillId) {
     "mat.fracoes_equivalentes" -> TopicStyle(Coral, Color(0xFFFFE6E2))
     "mat.fracoes_somar_subtrair" -> TopicStyle(Sky, Color(0xFFDDEEFF))
     "mat.fracao_de_quantidade" -> TopicStyle(Mint, Color(0xFFD6F6EA))
+    "mat.comparar_fracoes" -> TopicStyle(Bubblegum, Color(0xFFFFE3EF))
     else -> TopicStyle(Grape, Color(0xFFEDE4FF))
 }
 

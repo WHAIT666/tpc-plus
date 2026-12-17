@@ -120,6 +120,42 @@ class ScreenshotTest {
         )
     }
 
+    /** The mini-test before a test: eight exercises, here one that compares. */
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-xhdpi")
+    fun miniTest() = shoot("mini-test-tablet") {
+        SessionScreen(
+            state = SessionUiState(
+                phase = Phase.EXERCISE,
+                exercises = List(8) { Exercise("r$it", "Completa com <, > ou =: 1/2 ? 2/5", AnswerKind.CHOICE, listOf("<", ">", "=")) },
+                index = 2,
+                outcomes = listOf(Outcome.CORRECT, Outcome.CORRECT, null, null, null, null, null, null),
+            ),
+            actions = NoActions,
+        )
+    }
+
+    @Test
+    fun newTopics() = shoot("home-topics") {
+        HomeScreen(
+            state = HomeViewModel.ready(
+                listOf(
+                    Skill(
+                        "mat.comparar_fracoes",
+                        "Comparar frações",
+                        listOf(SkillLevel(1, "Maior ou menor do que 1?"), SkillLevel(2, "Um denominador é múltiplo do outro"), SkillLevel(3, "Denominadores diferentes")),
+                        unlockedLevel = 1,
+                    ),
+                    Skill("mat.arredondar", "Arredondar", listOf(SkillLevel(1, "Às unidades"), SkillLevel(2, "Às décimas"), SkillLevel(3, "Às centésimas")), unlockedLevel = 1),
+                ),
+                emptyList(),
+            ),
+            onRetry = {},
+            onStart = { _, _ -> },
+            hour = 9,
+        )
+    }
+
     @Test
     fun correct() = shoot("feedback-correct", atMillis = 700) {
         SessionScreen(
