@@ -24,9 +24,9 @@ The app runs on her tablet, talks to an API in the EU and updates itself. Every 
 - **Maths practice from the exact engine.** Sessions of 5 exercises are graded on the server, and answers never reach the tablet ([ADR-022](docs/adr/022-stateless-exercise-references.md)).
 - **She keeps trying, and never gets the answer.** Every mistake brings another explanation: first a clue that names the mistake, then a conversation that solves it with her one small question at a time, then a similar exercise solved. These come from rules, with no language model ([ADR-027](docs/adr/027-guided-conversation.md)). Explanations have a recorded voice ([ADR-028](docs/adr/028-recorded-voice.md)), subtractions are drawn as bars, and there is a board to write on ([ADR-026](docs/adr/026-keep-trying-never-the-answer.md)).
 - **She can ask her own questions.** An optional extra that an adult turns on: the Claude API answers, and the server removes personal data, holds back any reply with the answer, and keeps the month under a fixed limit ([ADR-029](docs/adr/029-her-own-questions.md)). Replies can be listened to when an adult turns the voice on, with a limit of its own ([ADR-030](docs/adr/030-spoken-replies.md)).
-- **The rules are tested, not hoped for.** 90,000 generated exercises are checked so that no clue or guide contains the answer, and 9,000 so that every worked step ends in the right one.
+- **The rules are tested, not hoped for.** 150,000 generated exercises are checked so that no clue or guide contains the answer, and 15,000 so that every worked step ends in the right one.
 - **Levels unlock one by one.** Each topic starts at level 1; 4 of 5 right on the first try open the next. A guess in a few seconds gets "Com calma!", and stars come only from right answers ([ADR-025](docs/adr/025-guided-level-progression.md)).
-- **Her school tests drive practice.** Each test shows a countdown on the home screen, and a review is offered in the last 3 days. A calendar shows the whole term, and her friend reminds her twice a day in the week before a test if she has not practised ([ADR-024](docs/adr/024-test-calendar-drives-practice.md)).
+- **Her school tests drive practice.** Each test shows a countdown on the home screen, and a mini-test of 8 exercises is offered in the last 3 days. A calendar shows the whole term, and her friend reminds her twice a day in the week before a test if she has not practised ([ADR-024](docs/adr/024-test-calendar-drives-practice.md)).
 - **Updates without a cable.** Git tags produce signed releases. The app downloads the new version, checks its SHA-256 and installs it ([ADR-023](docs/adr/023-sideloaded-apk-with-in-app-update.md)).
 - **Driven by field data.** The calendar was her own request on day one. Teaching feedback, guided levels and the "Com calma!" nudge followed what the attempt log showed. Her data stays on the server and is never quoted here.
 
@@ -79,17 +79,17 @@ The features below are designed and documented, and get built milestone by miles
 
 | Metric | Value | How it is measured |
 |---|---|---|
-| Maths exercises verified by an independent implementation | **90,000**, 0 failures (3 skills × 3 levels × 10,000 seeds, in 0.4 s) | Property tests: an oracle in a separate test package recomputes every answer from the prompt with `int64` ([M1 devlog](docs/devlog/2026-11-20-m1-exact-engine.md)) |
+| Maths exercises verified by an independent implementation | **150,000**, 0 failures (5 skills × 3 levels × 10,000 seeds) | Property tests: an oracle in a separate test package recomputes every answer from the prompt with `int64` ([M1 devlog](docs/devlog/2026-11-20-m1-exact-engine.md)) |
 | Answer parser robustness | **25.1 million** fuzzed inputs in 60 s, 0 crashes | `go test -fuzz=FuzzParse`; 10 s on every CI run |
 | Topic classification accuracy (top-1 / top-3) | *M4 — not measured yet* | Labelled eval set of real homework photos |
 | Mode B pass rate in human review (95% Wilson lower bound) | *M5 — not measured yet* | Stratified review per topic |
 | p95 latency per session | *M6 — not measured yet* | Production metrics |
 | Average AI cost per session | *M5 — not measured yet* | `ai_usage` table |
-| Generated exercises whose worked steps end with the right answer | **9,000**, 0 failures (3 skills × 3 levels × 1,000 seeds) | `TestStepsEndWithTheAnswer` |
+| Generated exercises whose worked steps end with the right answer | **15,000**, 0 failures (5 skills × 3 levels × 1,000 seeds) | `TestStepsEndWithTheAnswer` |
 | Recorded sentences checked by speech recognition | **741** of 741: 729 matched at once, 12 were recorded again | Each clip transcribed and compared with its sentence ([devlog](docs/devlog/2026-12-15-m2-recorded-voice.md)) |
 | Replies to her questions that showed the answer | **0 of 20** (two models, 10 test questions each) | The server's filter, then every reply read through, on the live server ([ADR-029](docs/adr/029-her-own-questions.md#model-and-effort)) |
 | Cost of one question | **$0.009** on average (Claude Opus 5.5, low effort, 10 questions) | `tutor.jsonl`, real token counts |
-| Automated tests | **364** backend (Go, incl. subtests) · **139** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
+| Automated tests | **372** backend (Go, incl. subtests) · **141** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
 | She completes 3 sessions alone on different days | **Met on 3 different days**; the quality of those sessions is still under watch ([devlog](docs/devlog/2026-12-13-m2-guided-levels.md)) | Attempt log, `admin report` |
 
 ## Tech stack
@@ -133,14 +133,14 @@ The backend needs only Go (the version in [`backend/go.mod`](backend/go.mod)), n
 
 ```bash
 cd backend
-go test ./...                                   # 364 tests, incl. 90,000 property-checked exercises
+go test ./...                                   # 372 tests, incl. 150,000 property-checked exercises
 go run ./cmd/practice -level 3 -n 5             # a practice session in the terminal
 go run ./cmd/practice -skill mat.fracoes_somar_subtrair -level 2 -seed 42   # replay a session exactly
 ```
 
 ![A practice session in the terminal: options, feedback that names the misconception, a hint after invalid input, and the score](docs/media/m1_cli-session_2026-11-20.gif)
 
-Skills: `mat.fracoes_equivalentes`, `mat.fracoes_somar_subtrair`, `mat.fracao_de_quantidade`, each with levels 1–3. A wrong answer prints the worked steps.
+Skills: `mat.fracoes_equivalentes`, `mat.comparar_fracoes`, `mat.fracoes_somar_subtrair`, `mat.fracao_de_quantidade`, `mat.arredondar`, each with levels 1–3. A wrong answer prints the worked steps.
 
 The Android app builds with the Gradle wrapper (JDK 21):
 

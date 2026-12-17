@@ -49,8 +49,7 @@ These are the topics and subtopics in the 5th-grade table of the 2021 AE, by the
   - prime numbers below 100;
   - powers;
   - percentages as fractions with denominator 100;
-  - comparing and ordering fractions and decimals on the number line;
-  - rounding to hundredths;
+  - ordering fractions and decimals on the number line (comparing two fractions is covered since v0.15.0);
   - multiplying and dividing with decimals;
   - mental calculation with fractions and decimals.
 - **Algebra:**
@@ -80,7 +79,7 @@ Her textbook is written for the 2021 AE (its cover carries the AE seal) and come
 |---|---|---|
 | 1. Natural numbers | Multiples and divisors · Prime numbers · Powers | ❌ Not yet |
 | 2. Fractions, decimals and percentages | 1. Fraction as part of a whole and as a quotient | ❌ Not yet |
-| | 2. Equivalent fractions; comparing and ordering | ✅ Equivalent fractions (comparing and ordering not yet) |
+| | 2. Equivalent fractions; comparing and ordering | ✅ Equivalent fractions, comparing two fractions (ordering not yet) |
 | | 3. Adding and subtracting fractions | ✅ L1–L3 (since version 2) |
 | | 4. Multiplying a natural number by a fraction | ✅ Fraction of a quantity |
 | | 5. Multiplying with decimals · 6. Dividing with decimals · 7. Percentages | ❌ Not yet |

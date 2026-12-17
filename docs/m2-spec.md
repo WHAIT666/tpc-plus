@@ -18,14 +18,14 @@
 
 ---
 
-## Status (2026-12-16) · live version v0.14.0
+## Status (2026-12-17) · live version v0.15.0
 
 | Steps | State |
 |---|---|
 | 1–8 | Merged; the server is live in the EU and deploys on every merge to `main` |
 | 9 · Look and feel | Done: a friend she chooses, in a bright mixed style ([devlog](devlog/2026-12-09-m2-kid-friendly-look.md)); she has seen it and chose hers |
 | 10 · Release and update | Done: signed releases from tags; verified on a phone and on her tablet ([devlog](devlog/2026-12-09-m2-auto-update.md)) |
-| 11 · Field test | In progress: consent on file, installed on her tablet since v0.7.1. She finished sessions on 3 different days, which meets the criterion on paper. What changed since is listed below. v0.10.0 to v0.14.0 are released but not yet confirmed on a real device |
+| 11 · Field test | In progress: consent on file, installed on her tablet since v0.7.1. She finished sessions on 3 different days, which meets the criterion on paper. What changed since is listed below. v0.10.0 to v0.15.0 are released but not yet confirmed on a real device |
 | 12 · Docs | In progress: README, devlogs and screenshots current; a screen recording on the tablet is still to come |
 
 **What the field test changed**, in order:
@@ -41,6 +41,7 @@
 | v0.11.0 | The second miss opens a conversation: one small question at a time | Small questions teach more than written steps | [ADR-027](adr/027-guided-conversation.md) |
 | v0.12.0 | Recorded explanations instead of the tablet's voice | The tablet's voice sounded like a machine | [ADR-028](adr/028-recorded-voice.md) |
 | v0.13.0 | "Tenho uma dúvida": her own questions, answered by a language model with a filter and a monthly limit | Rules cannot answer the question she has | [ADR-029](adr/029-her-own-questions.md) |
+| v0.15.0 | Comparing fractions and rounding; the review before a test is a mini-test of 8 | What her class was practising for the test, and the app did not have | [devlog](devlog/2026-12-17-m2-mini-test.md) |
 | v0.14.0 | "Ouvir" on the replies to her questions | The help that had worked for her was spoken | [ADR-030](adr/030-spoken-replies.md) |
 
 ## Decisions for M2
