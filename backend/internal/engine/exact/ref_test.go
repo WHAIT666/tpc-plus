@@ -109,7 +109,7 @@ func TestGeneratorsKeepTeachingOrder(t *testing.T) {
 	for _, g := range reg.Generators() {
 		got = append(got, g.SkillID())
 	}
-	want := []string{SkillEquivalentFractions, SkillAddSubtractFractions, SkillFractionOfQuantity}
+	want := []string{SkillEquivalentFractions, SkillCompareFractions, SkillAddSubtractFractions, SkillFractionOfQuantity, SkillRound}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("Generators() order = %v, want %v", got, want)
 	}

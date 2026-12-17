@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -84,8 +85,7 @@ func digits(text string) string {
 			return 0, false
 		}
 		if whole.MatchString(words[i]) {
-			n := 0
-			_, err := fmt.Sscan(words[i], &n)
+			n, err := strconv.Atoi(words[i]) // not Sscan, which reads 08 as octal
 			return n, err == nil
 		}
 		if v, ok := units[words[i]]; ok {
@@ -154,7 +154,10 @@ func Reveals(e exact.Exercise, text string) bool {
 				return true
 			}
 		}
-		return false
+		return e.SkillID == exact.SkillCompareFractions && compares(e, text)
+	}
+	if e.Kind == grading.KindDecimal {
+		return tellsDecimal(e, said)
 	}
 
 	known := whole.FindAllString(e.Prompt, -1)
@@ -186,6 +189,55 @@ func Reveals(e exact.Exercise, text string) bool {
 		return tells(rest, fmt.Sprint(e.Talk[n-2].Answer), known)
 	}
 	return false
+}
+
+var (
+	sentences  = regexp.MustCompile(`[^.!?]+[.!?]*`)
+	comparison = regexp.MustCompile(`(?i)\b(maior(es)?|menor(es)?|mais pequen[ao]s?|igua(l|is)|equivalentes?|mesmo valor)\b`)
+	same       = regexp.MustCompile(`(?i)\b(igua(l|is)|equivalentes?|mesmo valor)\b`)
+)
+
+// compares reports whether text says how the two sides of e compare. A
+// question may ask it, an example may say it about other numbers, and
+// "1/2 é igual a 5/10" is only a step on the way.
+func compares(e exact.Exercise, text string) bool {
+	given := fraction.FindAllString(e.Prompt, -1)
+	for _, s := range sentences.FindAllString(text, -1) {
+		if strings.HasSuffix(strings.TrimSpace(s), "?") || !comparison.MatchString(s) {
+			continue
+		}
+		said := fraction.FindAllString(strings.ReplaceAll(digits(s), " / ", "/"), -1)
+		named := 0
+		for _, f := range given {
+			if slices.Contains(said, f) {
+				named++
+			}
+		}
+		if named == len(given) || named > 0 && !same.MatchString(s) {
+			return true
+		}
+	}
+	return false
+}
+
+// tellsDecimal reports whether said, from digits, has the rounded number.
+func tellsDecimal(e exact.Exercise, said string) bool {
+	answer, err := grading.Format(e.Answer, e.Kind)
+	if err != nil {
+		return true
+	}
+	said = strings.ReplaceAll(said, "vírgula", ",")
+	head, tail, split := strings.Cut(answer, ",")
+	if !split {
+		// A whole number: "fica 4", or any 4 that is not in the exercise or
+		// in the rule, which has "de cinco para cima, sobe um".
+		if regexp.MustCompile(`(^|\s)(é|fica|ficam|dá|são|para|passa a|igual a)( a| o)? ` + answer + `\b`).MatchString(said) {
+			return true
+		}
+		return tells(said, answer, append(whole.FindAllString(e.Prompt, -1), "1", "5"))
+	}
+	// digits drops the zeros in front: 5,05 is "5 , 5".
+	return regexp.MustCompile(`\b` + head + ` , ` + strings.TrimLeft(tail, "0") + `\b`).MatchString(said)
 }
 
 // tells reports whether text has the number, when it is not a known one.

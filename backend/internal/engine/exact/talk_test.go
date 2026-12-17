@@ -28,7 +28,13 @@ func TestTalksLeadToTheAnswer(t *testing.T) {
 				t.Fatalf("%s: %q ends in %d/%d, which is not simplified", e.Ref(), e.Prompt, top, bottom)
 			}
 		}
-		if last.Cmp(e.Answer) != 0 {
+		if e.Kind == grading.KindDecimal {
+			// Rounding: the conversation ends in the digit that she then
+			// writes as the last one of the number.
+			if want := answerText(e); !strings.HasSuffix(want, last.RatString()) {
+				t.Fatalf("%s: %q ends in %v, want %s", e.Ref(), e.Prompt, last, want)
+			}
+		} else if last.Cmp(e.Answer) != 0 {
 			t.Fatalf("%s: %q ends in %v, want %v", e.Ref(), e.Prompt, last, e.Answer)
 		}
 		for _, q := range e.Talk {

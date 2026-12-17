@@ -652,8 +652,9 @@ components:
           $ref: "#/components/schemas/TestId"
         exercises:
           type: array
+          description: Five in a practice session, eight in a review.
           minItems: 5
-          maxItems: 5
+          maxItems: 8
           items:
             $ref: "#/components/schemas/Exercise"
         can_ask:
@@ -668,7 +669,7 @@ components:
         position:
           type: integer
           minimum: 1
-          maximum: 5
+          maximum: 8
           description: The exercise's place in the session, from 1.
         ref:
           $ref: "#/components/schemas/ExerciseRef"
@@ -757,7 +758,7 @@ components:
         position:
           type: integer
           minimum: 1
-          maximum: 5
+          maximum: 8
           description: The exercise's place in the session, from 1.
         ref:
           $ref: "#/components/schemas/ExerciseRef"
@@ -811,7 +812,7 @@ components:
         position:
           type: integer
           minimum: 1
-          maximum: 5
+          maximum: 8
           description: The exercise's place in the session, from 1.
         ref:
           $ref: "#/components/schemas/ExerciseRef"

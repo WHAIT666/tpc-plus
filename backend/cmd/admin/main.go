@@ -25,7 +25,6 @@ import (
 
 	"github.com/WHAIT666/tpc-plus/backend/internal/attemptlog"
 	"github.com/WHAIT666/tpc-plus/backend/internal/devices"
-	"github.com/WHAIT666/tpc-plus/backend/internal/httpapi"
 )
 
 const usage = `usage: admin <command> [flags]
@@ -164,7 +163,7 @@ func run(args []string, stdout, stderr io.Writer, getenv func(string) string, no
 		if err != nil {
 			return err
 		}
-		return printReport(stdout, attemptlog.Report(events, loc, httpapi.SessionLength), skipped)
+		return printReport(stdout, attemptlog.Report(events, loc), skipped)
 
 	default:
 		return errUsage

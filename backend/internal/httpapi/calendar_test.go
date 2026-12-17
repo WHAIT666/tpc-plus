@@ -122,7 +122,7 @@ func TestReviewMixesTopicsAndLevels(t *testing.T) {
 	}
 	var s Session
 	decode(t, raw, &s)
-	if s.TestId == nil || *s.TestId != test.ID || s.SkillId != nil || len(s.Exercises) != SessionLength {
+	if s.TestId == nil || *s.TestId != test.ID || s.SkillId != nil || len(s.Exercises) != ReviewLength {
 		t.Fatalf("review = %+v", s)
 	}
 
@@ -142,6 +142,11 @@ func TestReviewMixesTopicsAndLevels(t *testing.T) {
 	if res.Outcome != Correct {
 		t.Errorf("first review answer graded %s", res.Outcome)
 	}
+	// A review is longer than a practice session: its last one counts too.
+	_, res, _ = f.answer(s.SessionId, ReviewLength, s.Exercises[ReviewLength-1].Ref, f.right(s.Exercises[ReviewLength-1].Ref))
+	if res.Outcome != Correct {
+		t.Errorf("last review answer graded %s", res.Outcome)
+	}
 }
 
 func TestReviewWithoutTopicsUsesEveryMathsSkill(t *testing.T) {
@@ -159,8 +164,8 @@ func TestReviewWithoutTopicsUsesEveryMathsSkill(t *testing.T) {
 		ref, _ := exact.ParseRef(ex.Ref)
 		seen[ref.SkillID] = true
 	}
-	if len(seen) != 3 {
-		t.Errorf("review covered %v, want all 3 skills", seen)
+	if len(seen) != 5 {
+		t.Errorf("review covered %v, want every skill", seen)
 	}
 }
 

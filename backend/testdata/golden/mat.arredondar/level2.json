@@ -1,0 +1,1362 @@
+[
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 1,
+    "level": 2,
+    "prompt": "Arredonda 15,1621 às décimas.",
+    "kind": "decimal",
+    "answer": "76/5",
+    "steps": [
+      "Na casa das décimas está o 1, e a seguir vem o 6.",
+      "De 5 para cima, sobe um: o 1 passa a 2.",
+      "Corta-se tudo o que vem a seguir: fica 15,2."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 1.",
+      "Logo a seguir vem o 6. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 1,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 6,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 2,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "152621/10000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "151/10",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "2",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 2,
+    "level": 2,
+    "prompt": "Arredonda 12,498 às décimas.",
+    "kind": "decimal",
+    "answer": "25/2",
+    "steps": [
+      "Na casa das décimas está o 4, e a seguir vem o 9.",
+      "De 5 para cima, sobe um: o 4 passa a 5.",
+      "Corta-se tudo o que vem a seguir: fica 12,5."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 4.",
+      "Logo a seguir vem o 9. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 9,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 5,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "6299/500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "62/5",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "5",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 3,
+    "level": 2,
+    "prompt": "Arredonda 17,687 às décimas.",
+    "kind": "decimal",
+    "answer": "177/10",
+    "steps": [
+      "Na casa das décimas está o 6, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 6 passa a 7.",
+      "Corta-se tudo o que vem a seguir: fica 17,7."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 6.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "17787/1000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "88/5",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "7",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 4,
+    "level": 2,
+    "prompt": "Arredonda 1,84 às décimas.",
+    "kind": "decimal",
+    "answer": "9/5",
+    "steps": [
+      "Na casa das décimas está o 8, e a seguir vem o 4.",
+      "O 4 é menor do que 5, por isso o 8 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 1,8."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 8.",
+      "Logo a seguir vem o 4. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 4,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "46/25",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "19/10",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "8",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 5,
+    "level": 2,
+    "prompt": "Arredonda 19,8883 às décimas.",
+    "kind": "decimal",
+    "answer": "199/10",
+    "steps": [
+      "Na casa das décimas está o 8, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 8 passa a 9.",
+      "Corta-se tudo o que vem a seguir: fica 19,9."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 8.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 9,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "199883/10000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "99/5",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "9",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 6,
+    "level": 2,
+    "prompt": "Arredonda 17,448 às décimas.",
+    "kind": "decimal",
+    "answer": "87/5",
+    "steps": [
+      "Na casa das décimas está o 4, e a seguir vem o 4.",
+      "O 4 é menor do que 5, por isso o 4 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 17,4."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 4.",
+      "Logo a seguir vem o 4. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 4,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "2181/125",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "35/2",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "4",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 7,
+    "level": 2,
+    "prompt": "Arredonda 2,59 às décimas.",
+    "kind": "decimal",
+    "answer": "13/5",
+    "steps": [
+      "Na casa das décimas está o 5, e a seguir vem o 9.",
+      "De 5 para cima, sobe um: o 5 passa a 6.",
+      "Corta-se tudo o que vem a seguir: fica 2,6."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 5.",
+      "Logo a seguir vem o 9. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 5,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 9,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "269/100",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "5/2",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "6",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 8,
+    "level": 2,
+    "prompt": "Arredonda 13,78 às décimas.",
+    "kind": "decimal",
+    "answer": "69/5",
+    "steps": [
+      "Na casa das décimas está o 7, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 7 passa a 8.",
+      "Corta-se tudo o que vem a seguir: fica 13,8."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 7.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "347/25",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "137/10",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "8",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 9,
+    "level": 2,
+    "prompt": "Arredonda 17,6219 às décimas.",
+    "kind": "decimal",
+    "answer": "88/5",
+    "steps": [
+      "Na casa das décimas está o 6, e a seguir vem o 2.",
+      "O 2 é menor do que 5, por isso o 6 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 17,6."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 6.",
+      "Logo a seguir vem o 2. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 2,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "176219/10000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "177/10",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "6",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 10,
+    "level": 2,
+    "prompt": "Arredonda 4,111 às décimas.",
+    "kind": "decimal",
+    "answer": "41/10",
+    "steps": [
+      "Na casa das décimas está o 1, e a seguir vem o 1.",
+      "O 1 é menor do que 5, por isso o 1 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 4,1."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 1.",
+      "Logo a seguir vem o 1. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 1,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 1,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "4111/1000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "21/5",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "1",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 11,
+    "level": 2,
+    "prompt": "Arredonda 15,6254 às décimas.",
+    "kind": "decimal",
+    "answer": "78/5",
+    "steps": [
+      "Na casa das décimas está o 6, e a seguir vem o 2.",
+      "O 2 é menor do que 5, por isso o 6 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 15,6."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 6.",
+      "Logo a seguir vem o 2. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 2,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "78127/5000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "157/10",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "6",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 12,
+    "level": 2,
+    "prompt": "Arredonda 6,879 às décimas.",
+    "kind": "decimal",
+    "answer": "69/10",
+    "steps": [
+      "Na casa das décimas está o 8, e a seguir vem o 7.",
+      "De 5 para cima, sobe um: o 8 passa a 9.",
+      "Corta-se tudo o que vem a seguir: fica 6,9."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 8.",
+      "Logo a seguir vem o 7. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 7,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 9,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "6979/1000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "34/5",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "9",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 13,
+    "level": 2,
+    "prompt": "Arredonda 4,582 às décimas.",
+    "kind": "decimal",
+    "answer": "23/5",
+    "steps": [
+      "Na casa das décimas está o 5, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 5 passa a 6.",
+      "Corta-se tudo o que vem a seguir: fica 4,6."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 5.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 5,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "2341/500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "9/2",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "6",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 14,
+    "level": 2,
+    "prompt": "Arredonda 8,374 às décimas.",
+    "kind": "decimal",
+    "answer": "42/5",
+    "steps": [
+      "Na casa das décimas está o 3, e a seguir vem o 7.",
+      "De 5 para cima, sobe um: o 3 passa a 4.",
+      "Corta-se tudo o que vem a seguir: fica 8,4."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 3.",
+      "Logo a seguir vem o 7. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 7,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "4237/500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "83/10",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "4",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 15,
+    "level": 2,
+    "prompt": "Arredonda 3,33 às décimas.",
+    "kind": "decimal",
+    "answer": "33/10",
+    "steps": [
+      "Na casa das décimas está o 3, e a seguir vem o 3.",
+      "O 3 é menor do que 5, por isso o 3 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 3,3."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 3.",
+      "Logo a seguir vem o 3. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 3,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "333/100",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "17/5",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "3",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 16,
+    "level": 2,
+    "prompt": "Arredonda 3,69 às décimas.",
+    "kind": "decimal",
+    "answer": "37/10",
+    "steps": [
+      "Na casa das décimas está o 6, e a seguir vem o 9.",
+      "De 5 para cima, sobe um: o 6 passa a 7.",
+      "Corta-se tudo o que vem a seguir: fica 3,7."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 6.",
+      "Logo a seguir vem o 9. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 9,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "379/100",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "18/5",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "7",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 17,
+    "level": 2,
+    "prompt": "Arredonda 6,39 às décimas.",
+    "kind": "decimal",
+    "answer": "32/5",
+    "steps": [
+      "Na casa das décimas está o 3, e a seguir vem o 9.",
+      "De 5 para cima, sobe um: o 3 passa a 4.",
+      "Corta-se tudo o que vem a seguir: fica 6,4."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 3.",
+      "Logo a seguir vem o 9. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 9,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "649/100",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "63/10",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "4",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 18,
+    "level": 2,
+    "prompt": "Arredonda 15,134 às décimas.",
+    "kind": "decimal",
+    "answer": "151/10",
+    "steps": [
+      "Na casa das décimas está o 1, e a seguir vem o 3.",
+      "O 3 é menor do que 5, por isso o 1 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 15,1."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 1.",
+      "Logo a seguir vem o 3. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 1,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 3,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 1,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "7567/500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "76/5",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "1",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 19,
+    "level": 2,
+    "prompt": "Arredonda 18,83 às décimas.",
+    "kind": "decimal",
+    "answer": "94/5",
+    "steps": [
+      "Na casa das décimas está o 8, e a seguir vem o 3.",
+      "O 3 é menor do que 5, por isso o 8 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 18,8."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 8.",
+      "Logo a seguir vem o 3. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 3,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "1883/100",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "189/10",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "8",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 20,
+    "level": 2,
+    "prompt": "Arredonda 17,67 às décimas.",
+    "kind": "decimal",
+    "answer": "177/10",
+    "steps": [
+      "Na casa das décimas está o 6, e a seguir vem o 7.",
+      "De 5 para cima, sobe um: o 6 passa a 7.",
+      "Corta-se tudo o que vem a seguir: fica 17,7."
+    ],
+    "clue": "Vê o algarismo logo a seguir às décimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das décimas está o 6.",
+      "Logo a seguir vem o 7. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das décimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "As décimas são a primeira casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda uma casa para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 7,
+        "help": [
+          "É o segundo algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as décimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "1777/100",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "88/5",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "7",
+        "misconception": "digit_only"
+      }
+    ]
+  }
+]

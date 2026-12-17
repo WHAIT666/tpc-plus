@@ -1,0 +1,877 @@
+[
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 1,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 2/4 ? 6/12",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 2/4 = 6/12 e 6/12.",
+      "Os de cima são iguais: 6 e 6.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 2/4 = 6/12 e 6/12.",
+      "Agora compara os de cima: 6 e 6. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "2/4",
+        "parts": 4,
+        "filled": 2
+      },
+      {
+        "label": "6/12",
+        "parts": 12,
+        "filled": 6
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 2,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 2/6 ? 1/2",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 6 em baixo: 2/6 e 1/2 = 3/6.",
+      "Compara os de cima: 2 é menor do que 3.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 6 em baixo: 2/6 e 1/2 = 3/6.",
+      "Agora compara os de cima: 2 e 3. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "2/6",
+        "parts": 6,
+        "filled": 2
+      },
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 3,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/3 ? 4/12",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 1/3 = 4/12 e 4/12.",
+      "Os de cima são iguais: 4 e 4.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 1/3 = 4/12 e 4/12.",
+      "Agora compara os de cima: 4 e 4. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "1/3",
+        "parts": 3,
+        "filled": 1
+      },
+      {
+        "label": "4/12",
+        "parts": 12,
+        "filled": 4
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 4,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/2 ? 2/4",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Põe as duas com 4 em baixo: 1/2 = 2/4 e 2/4.",
+      "Os de cima são iguais: 2 e 2.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 4 em baixo: 1/2 = 2/4 e 2/4.",
+      "Agora compara os de cima: 2 e 2. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      },
+      {
+        "label": "2/4",
+        "parts": 4,
+        "filled": 2
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 5,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 8/12 ? 3/4",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 8/12 e 3/4 = 9/12.",
+      "Compara os de cima: 8 é menor do que 9.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 8/12 e 3/4 = 9/12.",
+      "Agora compara os de cima: 8 e 9. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "8/12",
+        "parts": 12,
+        "filled": 8
+      },
+      {
+        "label": "3/4",
+        "parts": 4,
+        "filled": 3
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 6,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 4/9 ? 2/3",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 9 em baixo: 4/9 e 2/3 = 6/9.",
+      "Compara os de cima: 4 é menor do que 6.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 9 em baixo: 4/9 e 2/3 = 6/9.",
+      "Agora compara os de cima: 4 e 6. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "4/9",
+        "parts": 9,
+        "filled": 4
+      },
+      {
+        "label": "2/3",
+        "parts": 3,
+        "filled": 2
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 7,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 3/4 ? 1/8",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 8 em baixo: 3/4 = 6/8 e 1/8.",
+      "Compara os de cima: 6 é maior do que 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 8 em baixo: 3/4 = 6/8 e 1/8.",
+      "Agora compara os de cima: 6 e 1. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "3/4",
+        "parts": 4,
+        "filled": 3
+      },
+      {
+        "label": "1/8",
+        "parts": 8,
+        "filled": 1
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 8,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/5 ? 2/10",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Põe as duas com 10 em baixo: 1/5 = 2/10 e 2/10.",
+      "Os de cima são iguais: 2 e 2.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 10 em baixo: 1/5 = 2/10 e 2/10.",
+      "Agora compara os de cima: 2 e 2. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "1/5",
+        "parts": 5,
+        "filled": 1
+      },
+      {
+        "label": "2/10",
+        "parts": 10,
+        "filled": 2
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 9,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/3 ? 4/12",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 1/3 = 4/12 e 4/12.",
+      "Os de cima são iguais: 4 e 4.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 1/3 = 4/12 e 4/12.",
+      "Agora compara os de cima: 4 e 4. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "1/3",
+        "parts": 3,
+        "filled": 1
+      },
+      {
+        "label": "4/12",
+        "parts": 12,
+        "filled": 4
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 10,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/3 ? 3/9",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Põe as duas com 9 em baixo: 1/3 = 3/9 e 3/9.",
+      "Os de cima são iguais: 3 e 3.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 9 em baixo: 1/3 = 3/9 e 3/9.",
+      "Agora compara os de cima: 3 e 3. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "1/3",
+        "parts": 3,
+        "filled": 1
+      },
+      {
+        "label": "3/9",
+        "parts": 9,
+        "filled": 3
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 11,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 7/8 ? 1/4",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 8 em baixo: 7/8 e 1/4 = 2/8.",
+      "Compara os de cima: 7 é maior do que 2.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 8 em baixo: 7/8 e 1/4 = 2/8.",
+      "Agora compara os de cima: 7 e 2. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "7/8",
+        "parts": 8,
+        "filled": 7
+      },
+      {
+        "label": "1/4",
+        "parts": 4,
+        "filled": 1
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 12,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 4/8 ? 1/2",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Põe as duas com 8 em baixo: 4/8 e 1/2 = 4/8.",
+      "Os de cima são iguais: 4 e 4.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 8 em baixo: 4/8 e 1/2 = 4/8.",
+      "Agora compara os de cima: 4 e 4. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "4/8",
+        "parts": 8,
+        "filled": 4
+      },
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 13,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 6/12 ? 3/4",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 6/12 e 3/4 = 9/12.",
+      "Compara os de cima: 6 é menor do que 9.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 6/12 e 3/4 = 9/12.",
+      "Agora compara os de cima: 6 e 9. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "6/12",
+        "parts": 12,
+        "filled": 6
+      },
+      {
+        "label": "3/4",
+        "parts": 4,
+        "filled": 3
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 14,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 4/12 ? 3/4",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 4/12 e 3/4 = 9/12.",
+      "Compara os de cima: 4 é menor do que 9.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 4/12 e 3/4 = 9/12.",
+      "Agora compara os de cima: 4 e 9. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "4/12",
+        "parts": 12,
+        "filled": 4
+      },
+      {
+        "label": "3/4",
+        "parts": 4,
+        "filled": 3
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 15,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 2/6 ? 2/12",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 2/6 = 4/12 e 2/12.",
+      "Compara os de cima: 4 é maior do que 2.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 2/6 = 4/12 e 2/12.",
+      "Agora compara os de cima: 4 e 2. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "2/6",
+        "parts": 6,
+        "filled": 2
+      },
+      {
+        "label": "2/12",
+        "parts": 12,
+        "filled": 2
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 16,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 4/6 ? 1/2",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 6 em baixo: 4/6 e 1/2 = 3/6.",
+      "Compara os de cima: 4 é maior do que 3.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 6 em baixo: 4/6 e 1/2 = 3/6.",
+      "Agora compara os de cima: 4 e 3. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "4/6",
+        "parts": 6,
+        "filled": 4
+      },
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 17,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 2/9 ? 1/3",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 9 em baixo: 2/9 e 1/3 = 3/9.",
+      "Compara os de cima: 2 é menor do que 3.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 9 em baixo: 2/9 e 1/3 = 3/9.",
+      "Agora compara os de cima: 2 e 3. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "2/9",
+        "parts": 9,
+        "filled": 2
+      },
+      {
+        "label": "1/3",
+        "parts": 3,
+        "filled": 1
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 18,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/2 ? 4/6",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 6 em baixo: 1/2 = 3/6 e 4/6.",
+      "Compara os de cima: 3 é menor do que 4.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 6 em baixo: 1/2 = 3/6 e 4/6.",
+      "Agora compara os de cima: 3 e 4. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "1/2",
+        "parts": 2,
+        "filled": 1
+      },
+      {
+        "label": "4/6",
+        "parts": 6,
+        "filled": 4
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 19,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 3/5 ? 9/10",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 10 em baixo: 3/5 = 6/10 e 9/10.",
+      "Compara os de cima: 6 é menor do que 9.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 10 em baixo: 3/5 = 6/10 e 9/10.",
+      "Agora compara os de cima: 6 e 9. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "3/5",
+        "parts": 5,
+        "filled": 3
+      },
+      {
+        "label": "9/10",
+        "parts": 10,
+        "filled": 9
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 20,
+    "level": 2,
+    "prompt": "Completa com \u003c, \u003e ou =: 2/3 ? 3/12",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "misconception": "bigger_numbers"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Põe as duas com 12 em baixo: 2/3 = 8/12 e 3/12.",
+      "Compara os de cima: 8 é maior do que 3.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "Põe as duas frações com o mesmo número em baixo. Depois compara os de cima. O sinal abre-se para a maior.",
+    "guide": [
+      "Põe as duas com 12 em baixo: 2/3 = 8/12 e 3/12.",
+      "Agora compara os de cima: 8 e 3. Há um maior, ou são iguais?",
+      "O sinal abre-se para o lado maior."
+    ],
+    "step_bars": [
+      {
+        "label": "2/3",
+        "parts": 3,
+        "filled": 2
+      },
+      {
+        "label": "3/12",
+        "parts": 12,
+        "filled": 3
+      }
+    ]
+  }
+]

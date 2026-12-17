@@ -80,11 +80,29 @@ func TestReveals(t *testing.T) {
 	choice := exercise(t, exact.SkillEquivalentFractions, 3, func(e exact.Exercise) bool { return e.Options[1].Correct })
 	right := choice.Options[1].Text
 
+	compare := exercise(t, exact.SkillCompareFractions, 3, func(e exact.Exercise) bool { return e.Prompt == "Completa com <, > ou =: 1/2 ? 2/5" })
+	one := exercise(t, exact.SkillCompareFractions, 1, func(e exact.Exercise) bool { return e.Prompt == "Completa com <, > ou =: 7/11 ? 1" })
+	round := exercise(t, exact.SkillRound, 2, func(e exact.Exercise) bool { return strings.HasPrefix(e.Prompt, "Arredonda 3,35") })
+
 	tests := []struct {
 		e    exact.Exercise
 		text string
 		want bool
 	}{
+		{compare, "O 1/2 é maior do que 2/5.", true},
+		{compare, "Um meio é maior.", true},
+		{compare, "O sinal é >.", true},
+		{compare, "As frações 1/2 e 2/5 são iguais.", true},
+		{compare, "O 1/2 é igual a 5/10. Que número fica em cima nos 2/5?", false},
+		{compare, "Por exemplo, 3/4 é maior do que 1/4, porque tem mais pedaços.", false},
+		{compare, "Números maiores não querem dizer fração maior.", false},
+		{compare, "Qual é maior, 1/2 ou 2/5?", false},
+		{one, "Os 7/11 são menores, e o sinal é menor.", true},
+		{one, "Uma unidade inteira são 11 pedaços. Tens 7: chega?", false},
+		{round, "Fica 3,4.", true},
+		{round, "É três vírgula quatro!", true},
+		{round, "O algarismo das décimas é o 3. O que vem a seguir?", false},
+		{round, "Em 2,71 às décimas fica 2,7. E no teu?", false},
 		{sub, "A resposta é 3/8.", true},
 		{sub, "Fica três oitavos!", true},
 		{sub, "Também podes escrever 6/16.", true},
@@ -130,6 +148,9 @@ func TestRevealsKnowsEveryExercise(t *testing.T) {
 					}
 				} else {
 					answer = e.Answer.RatString()
+				}
+				if e.Kind == grading.KindDecimal {
+					answer, _ = grading.Format(e.Answer, e.Kind)
 				}
 				n++
 				inPrompt := strings.Contains(e.Prompt, answer)

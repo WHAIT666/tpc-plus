@@ -27,22 +27,23 @@ func TestReportCountsDaysInTheChildsTimeZone(t *testing.T) {
 		return out
 	}
 
+	five := []string{"a", "b", "c", "d", "e"}
 	var events []Event
 	// Day 1: one complete session (4 of 5 correct) and one abandoned.
-	events = append(events, Event{Type: TypeSession, Session: "s1", Device: "d_tab", Time: at("2026-12-03T17:00:00Z")})
+	events = append(events, Event{Type: TypeSession, Session: "s1", Device: "d_tab", Refs: five, Time: at("2026-12-03T17:00:00Z")})
 	events = append(events, attempts("s1", "correct", "correct", "wrong", "correct", "correct")...)
-	events = append(events, Event{Type: TypeSession, Session: "s2", Device: "d_tab", Time: at("2026-12-03T17:30:00Z")})
+	events = append(events, Event{Type: TypeSession, Session: "s2", Device: "d_tab", Refs: five, Time: at("2026-12-03T17:30:00Z")})
 	events = append(events, attempts("s2", "wrong", "correct")...)
 	// A retry of s1's first answer must not count twice.
 	events = append(events, Event{Type: TypeAttempt, Session: "s1", Position: 1, Outcome: "wrong"})
 	// Day 2 in Lisbon (summer time would shift this; December is UTC+0, so
 	// 23:30Z is still the 4th).
-	events = append(events, Event{Type: TypeSession, Session: "s3", Device: "d_tab", Time: at("2026-12-04T23:30:00Z")})
+	events = append(events, Event{Type: TypeSession, Session: "s3", Device: "d_tab", Refs: five, Time: at("2026-12-04T23:30:00Z")})
 	events = append(events, attempts("s3", "correct", "correct", "correct", "correct", "correct")...)
 	// Another device.
-	events = append(events, Event{Type: TypeSession, Session: "s4", Device: "d_phone", Time: at("2026-12-04T10:00:00Z")})
+	events = append(events, Event{Type: TypeSession, Session: "s4", Device: "d_phone", Refs: five, Time: at("2026-12-04T10:00:00Z")})
 
-	got := Report(events, lisbon, 5)
+	got := Report(events, lisbon)
 	want := []Day{
 		{Device: "d_phone", Date: "2026-12-04", Started: 1, Completed: 0, Answers: 0, Correct: 0},
 		{Device: "d_tab", Date: "2026-12-03", Started: 2, Completed: 1, Answers: 7, Correct: 5},
@@ -61,7 +62,7 @@ func TestReportUsesLocalDates(t *testing.T) {
 		t.Fatal(err)
 	}
 	events := []Event{{Type: TypeSession, Session: "s", Device: "d", Time: time.Date(2027, 6, 1, 23, 30, 0, 0, time.UTC)}}
-	if got := Report(events, lisbon, 5)[0].Date; got != "2027-06-02" {
+	if got := Report(events, lisbon)[0].Date; got != "2027-06-02" {
 		t.Errorf("date = %s, want 2027-06-02", got)
 	}
 }

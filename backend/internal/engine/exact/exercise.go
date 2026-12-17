@@ -120,6 +120,23 @@ const (
 	// MisconceptionMultiplierOnly answers with the multiplier instead of
 	// the numerator: 3/4 = ?/20 → 5.
 	MisconceptionMultiplierOnly Misconception = "multiplier_only"
+
+	// MisconceptionBiggerNumbers compares the numbers and not the
+	// fractions: 2/5 > 1/2, because 2 and 5 are bigger than 1 and 2.
+	MisconceptionBiggerNumbers Misconception = "bigger_numbers"
+
+	// MisconceptionKeptTheRest rounds the right digit and keeps what
+	// follows: 3,357 to the tenths → 3,457.
+	MisconceptionKeptTheRest Misconception = "kept_the_rest"
+
+	// MisconceptionOnlyCut cuts without rounding up: 3,357 → 3,3.
+	MisconceptionOnlyCut Misconception = "only_cut"
+
+	// MisconceptionRoundedUp rounds up when it should not: 3,327 → 3,4.
+	MisconceptionRoundedUp Misconception = "rounded_up"
+
+	// MisconceptionDigitOnly answers with the digit alone: 3,357 → 4.
+	MisconceptionDigitOnly Misconception = "digit_only"
 )
 
 // Key returns the answer key the grader checks the child's answer against.
