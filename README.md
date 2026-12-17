@@ -86,7 +86,7 @@ The features below are designed and documented, and get built milestone by miles
 | p95 latency per session | *M6 — not measured yet* | Production metrics |
 | Average AI cost per session | *M5 — not measured yet* | `ai_usage` table |
 | Generated exercises whose worked steps end with the right answer | **15,000**, 0 failures (5 skills × 3 levels × 1,000 seeds) | `TestStepsEndWithTheAnswer` |
-| Recorded sentences checked by speech recognition | **741** of 741: 729 matched at once, 12 were recorded again | Each clip transcribed and compared with its sentence ([devlog](docs/devlog/2026-12-15-m2-recorded-voice.md)) |
+| Recorded sentences checked by speech recognition | All **782**; 12 were recorded again | Each clip transcribed and compared with its sentence ([first 741](docs/devlog/2026-12-15-m2-recorded-voice.md), [last 41](docs/devlog/2026-12-17-m2-mini-test.md)) |
 | Replies to her questions that showed the answer | **0 of 20** (two models, 10 test questions each) | The server's filter, then every reply read through, on the live server ([ADR-029](docs/adr/029-her-own-questions.md#model-and-effort)) |
 | Cost of one question | **$0.009** on average (Claude Opus 5.5, low effort, 10 questions) | `tutor.jsonl`, real token counts |
 | Automated tests | **372** backend (Go, incl. subtests) · **141** Android (JVM + Robolectric UI) | `go test ./...` · `./gradlew testDebugUnitTest` |
