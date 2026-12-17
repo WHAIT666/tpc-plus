@@ -66,13 +66,13 @@ func TestPairDevicesRevoke(t *testing.T) {
 
 func TestReport(t *testing.T) {
 	dir := t.TempDir()
-	log := `{"type":"session","t":"2026-12-03T17:00:00Z","device":"d_tab","session":"s1"}
+	log := `{"type":"session","t":"2026-12-03T17:00:00Z","device":"d_tab","session":"s1","refs":["a","b","c","d","e"]}
 {"type":"attempt","session":"s1","position":1,"outcome":"correct"}
 {"type":"attempt","session":"s1","position":2,"outcome":"correct"}
 {"type":"attempt","session":"s1","position":3,"outcome":"wrong"}
 {"type":"attempt","session":"s1","position":4,"outcome":"correct"}
 {"type":"attempt","session":"s1","position":5,"outcome":"correct"}
-{"type":"session","t":"2026-12-05T17:00:00Z","device":"d_tab","session":"s2"}
+{"type":"session","t":"2026-12-05T17:00:00Z","device":"d_tab","session":"s2","refs":["a","b","c","d","e"]}
 {"type":"attempt","session":"s2","position":1,"outcome":"wrong"}
 broken line
 `

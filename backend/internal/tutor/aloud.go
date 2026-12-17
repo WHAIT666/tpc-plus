@@ -33,7 +33,7 @@ func aloud(text string) string {
 var (
 	timesSign = regexp.MustCompile(`(\d) ?[x×*] ?(\d)`)
 	minusSign = regexp.MustCompile(`(\d) ?[-−–] ?(\d)`)
-	signs     = strings.NewReplacer("×", " vezes ", "÷", " a dividir por ", "−", " menos ", "+", " mais ", "=", " é igual a ")
+	signs     = strings.NewReplacer("×", " vezes ", "÷", " a dividir por ", "−", " menos ", "+", " mais ", "=", " é igual a ", "<", " menor do que ", ">", " maior do que ")
 
 	// A fraction (also "?/30"), a decimal, or a whole number.
 	numeral  = regexp.MustCompile(`(\d+|\?) ?/ ?(\d+)|(\d+),(\d+)|\d+`)
@@ -63,11 +63,18 @@ func sayNumeral(text string, m []int) string {
 		return words(n, false) + " " + parts(d, n != 1)
 	case m[6] >= 0: // decimal: the places are read as a number, zeros first
 		n, ok := number(6)
-		places, ok2 := number(8)
-		if !ok || !ok2 {
+		digits := text[m[8]:m[9]]
+		if !ok {
 			return whole
 		}
-		digits := text[m[8]:m[9]]
+		if len(digits) > 2 { // 3,3571: digit by digit, as in class
+			said := words(n, false) + " vírgula"
+			for _, d := range digits {
+				said += " " + small[d-'0']
+			}
+			return said
+		}
+		places, _ := number(8)
 		zeros := len(digits) - len(strings.TrimLeft(digits, "0"))
 		if places == 0 {
 			zeros-- // the last one is said by words

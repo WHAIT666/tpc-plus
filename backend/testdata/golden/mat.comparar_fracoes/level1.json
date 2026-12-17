@@ -1,0 +1,622 @@
+[
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 1,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 10/12 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 12 pedaços.",
+      "Tens 10 pedaços: falta para chegar a 1.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 12 pedaços.",
+      "Aqui tens 10 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 2,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/2 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 2 pedaços.",
+      "Tens 1 pedaço: falta para chegar a 1.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 2 pedaços.",
+      "Aqui tens 1 pedaço. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 3,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 4/3 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 3 pedaços.",
+      "Tens 4 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 3 pedaços.",
+      "Aqui tens 4 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 4,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 17/10 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 10 pedaços.",
+      "Tens 17 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 10 pedaços.",
+      "Aqui tens 17 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 5,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 18/10 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 10 pedaços.",
+      "Tens 18 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 10 pedaços.",
+      "Aqui tens 18 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 6,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 4/6 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 6 pedaços.",
+      "Tens 4 pedaços: falta para chegar a 1.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 6 pedaços.",
+      "Aqui tens 4 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 7,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 8/8 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Tens 8 pedaços: é mesmo 1.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Aqui tens 8 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 8,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 5/4 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 4 pedaços.",
+      "Tens 5 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 4 pedaços.",
+      "Aqui tens 5 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 9,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/5 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 5 pedaços.",
+      "Tens 1 pedaço: falta para chegar a 1.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 5 pedaços.",
+      "Aqui tens 1 pedaço. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 10,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 1/5 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 5 pedaços.",
+      "Tens 1 pedaço: falta para chegar a 1.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 5 pedaços.",
+      "Aqui tens 1 pedaço. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 11,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 24/12 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 12 pedaços.",
+      "Tens 24 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 12 pedaços.",
+      "Aqui tens 24 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 12,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 11/6 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 6 pedaços.",
+      "Tens 11 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 6 pedaços.",
+      "Aqui tens 11 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 13,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 4/2 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 2 pedaços.",
+      "Tens 4 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 2 pedaços.",
+      "Aqui tens 4 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 14,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 8/8 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "=",
+        "correct": true
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Tens 8 pedaços: é mesmo 1.",
+      "Por isso, o sinal é =."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Aqui tens 8 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 15,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 6/4 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 4 pedaços.",
+      "Tens 6 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 4 pedaços.",
+      "Aqui tens 6 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 16,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 17/10 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 10 pedaços.",
+      "Tens 17 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 10 pedaços.",
+      "Aqui tens 17 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 17,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 3/2 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 2 pedaços.",
+      "Tens 3 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 2 pedaços.",
+      "Aqui tens 3 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 18,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 2/8 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Tens 2 pedaços: falta para chegar a 1.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Aqui tens 2 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 19,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 10/5 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c"
+      },
+      {
+        "text": "\u003e",
+        "correct": true
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 5 pedaços.",
+      "Tens 10 pedaços: passa de 1.",
+      "Por isso, o sinal é \u003e."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 5 pedaços.",
+      "Aqui tens 10 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  },
+  {
+    "skill_id": "mat.comparar_fracoes",
+    "version": 1,
+    "seed": 20,
+    "level": 1,
+    "prompt": "Completa com \u003c, \u003e ou =: 7/8 ? 1",
+    "kind": "choice",
+    "options": [
+      {
+        "text": "\u003c",
+        "correct": true
+      },
+      {
+        "text": "\u003e"
+      },
+      {
+        "text": "="
+      }
+    ],
+    "steps": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Tens 7 pedaços: falta para chegar a 1.",
+      "Por isso, o sinal é \u003c."
+    ],
+    "clue": "O número de baixo diz quantos pedaços fazem uma unidade inteira. O de cima diz quantos tens.",
+    "guide": [
+      "Uma unidade inteira são 8 pedaços.",
+      "Aqui tens 7 pedaços. Falta, sobra ou é mesmo isso?",
+      "O sinal abre-se para o lado maior."
+    ]
+  }
+]

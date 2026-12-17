@@ -52,6 +52,8 @@ fun TopicIcon(skillId: String, size: Dp, modifier: Modifier = Modifier) {
         "mat.fracoes_equivalentes" -> Icon100(size, modifier) { pie() }
         "mat.fracoes_somar_subtrair" -> Icon100(size, modifier) { plusMinus() }
         "mat.fracao_de_quantidade" -> Icon100(size, modifier) { chocolate() }
+        "mat.comparar_fracoes" -> Icon100(size, modifier) { compare() }
+        "mat.arredondar" -> Icon100(size, modifier) { round() }
         else -> StarIcon(size, modifier)
     }
 }
@@ -105,6 +107,31 @@ private fun DrawScope.chocolate() {
     drawRoundRect(brown, Offset(66f, 70f), Size(20f, 18f), CornerRadius(4f))
     drawRoundRect(light, Offset(69.5f, 73f), Size(13f, 12f), CornerRadius(3f))
     drawRoundRect(Ink, Offset(66f, 70f), Size(20f, 18f), CornerRadius(4f), style = Stroke(ICON_LINE))
+}
+
+/** A short tower and a tall one: which is bigger? */
+private fun DrawScope.compare() {
+    fun tower(x: Float, blocks: Int, color: Color) {
+        for (i in 0 until blocks) {
+            val at = Offset(x, 70f - i * 19f)
+            drawRoundRect(color, at, Size(32f, 18f), CornerRadius(5f))
+            drawRoundRect(Ink, at, Size(32f, 18f), CornerRadius(5f), style = Stroke(ICON_LINE))
+        }
+    }
+    tower(12f, 2, Sunshine)
+    tower(56f, 4, Bubblegum)
+}
+
+/** A number line with a ball hopping to the nearest mark. */
+private fun DrawScope.round() {
+    drawLine(Ink, Offset(8f, 76f), Offset(92f, 76f), strokeWidth = 5f, cap = StrokeCap.Round)
+    listOf(18f, 50f, 82f).forEach { drawLine(Ink, Offset(it, 66f), Offset(it, 86f), strokeWidth = 5f, cap = StrokeCap.Round) }
+    val hop = Path().apply { moveTo(40f, 52f); quadraticTo(60f, 8f, 80f, 44f) }
+    drawPath(hop, Grape, style = Stroke(5f, cap = StrokeCap.Round))
+    val tip = Path().apply { moveTo(82f, 58f); lineTo(69f, 45f); lineTo(88f, 39f); close() }
+    drawPath(tip, Grape)
+    drawCircle(Sunshine, 11f, Offset(36f, 58f))
+    drawCircle(Ink, 11f, Offset(36f, 58f), style = Stroke(ICON_LINE))
 }
 
 /** A chubby star; a faint one when not earned. */

@@ -201,7 +201,7 @@ func TestBadFlags(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"-skill", "mat.nao_existe"}, "available: mat.fracao_de_quantidade"},
+		{[]string{"-skill", "mat.nao_existe"}, "available: mat.arredondar"},
 		{[]string{"-level", "0"}, "has levels 1–3"},
 		{[]string{"-level", "4"}, "has levels 1–3"},
 		{[]string{"-n", "0"}, "want 1–50"},

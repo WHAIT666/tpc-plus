@@ -201,9 +201,8 @@ func (l *Log) Unlocked(device, skill string, levels, sessionLength, need int) in
 }
 
 // CompletedOn counts the device's sessions started on the same calendar day
-// as now, in loc, that have every one of their sessionLength answers
-// graded. A single exercise is not studying.
-func (l *Log) CompletedOn(device string, now time.Time, loc *time.Location, sessionLength int) int {
+// as now, in loc, that have every one of their exercises graded. A single exercise is not studying.
+func (l *Log) CompletedOn(device string, now time.Time, loc *time.Location) int {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	today := now.In(loc).Format(time.DateOnly)
@@ -213,12 +212,12 @@ func (l *Log) CompletedOn(device string, now time.Time, loc *time.Location, sess
 			continue
 		}
 		graded := 0
-		for n := 1; n <= sessionLength; n++ {
-			if _, ok := l.graded[position{s.ID, n}]; ok {
+		for n := range s.Refs {
+			if _, ok := l.graded[position{s.ID, n + 1}]; ok {
 				graded++
 			}
 		}
-		if graded == sessionLength {
+		if graded > 0 && graded == len(s.Refs) {
 			done++
 		}
 	}

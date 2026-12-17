@@ -69,7 +69,7 @@ func TestProgressCountsFirstAnswers(t *testing.T) {
 		t.Errorf("Unlocked = %d; 3 right at first and 1 on a later try must not pass 4 of 5", got)
 	}
 	// She left after missing the last one: every exercise has an answer.
-	if got := l.CompletedOn("d_1", t0, time.UTC, 5); got != 1 {
+	if got := l.CompletedOn("d_1", t0, time.UTC); got != 1 {
 		t.Errorf("CompletedOn = %d, want 1", got)
 	}
 
@@ -77,7 +77,7 @@ func TestProgressCountsFirstAnswers(t *testing.T) {
 	if err != nil || skipped != 0 {
 		t.Fatalf("ReadAll: %d skipped, %v", skipped, err)
 	}
-	got := Report(events, time.UTC, 5)
+	got := Report(events, time.UTC)
 	want := Day{Device: "d_1", Date: "2026-12-03", Started: 1, Completed: 1, Answers: 5, Correct: 3, Recovered: 1}
 	if len(got) != 1 || got[0] != want {
 		t.Errorf("Report = %+v, want %+v", got, want)

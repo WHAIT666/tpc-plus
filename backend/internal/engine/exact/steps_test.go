@@ -44,7 +44,7 @@ func TestStepsEndWithTheAnswer(t *testing.T) {
 }
 
 // answerText is the answer as the steps write it: the correct option's
-// text, a whole number, or n/d.
+// text, a whole number, n/d, or a decimal with a comma.
 func answerText(e exact.Exercise) string {
 	if e.Kind == grading.KindChoice {
 		for _, o := range e.Options {
@@ -52,6 +52,13 @@ func answerText(e exact.Exercise) string {
 				return o.Text
 			}
 		}
+	}
+	if e.Kind == grading.KindDecimal {
+		s, err := grading.Format(e.Answer, e.Kind)
+		if err != nil {
+			return err.Error()
+		}
+		return s
 	}
 	return e.Answer.RatString()
 }

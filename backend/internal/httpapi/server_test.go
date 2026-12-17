@@ -227,7 +227,7 @@ func TestListSkills(t *testing.T) {
 	var skills []Skill
 	decode(t, raw, &skills)
 
-	want := []string{exact.SkillEquivalentFractions, exact.SkillAddSubtractFractions, exact.SkillFractionOfQuantity}
+	want := []string{exact.SkillEquivalentFractions, exact.SkillCompareFractions, exact.SkillAddSubtractFractions, exact.SkillFractionOfQuantity, exact.SkillRound}
 	if len(skills) != len(want) {
 		t.Fatalf("got %d skills, want %d", len(skills), len(want))
 	}

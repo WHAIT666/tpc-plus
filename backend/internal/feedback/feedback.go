@@ -45,6 +45,12 @@ var misconceptionHints = map[exact.Misconception]string{
 	exact.MisconceptionSubtractDenominators: "Subtraíste também os denominadores. O denominador só diz o tamanho dos pedaços: " +
 		"esse não se subtrai.",
 	exact.MisconceptionMultiplierOnly: "Descobriste por que número se multiplica. Falta multiplicar o numerador por ele.",
+	exact.MisconceptionBiggerNumbers: "Números maiores não fazem uma fração maior. " +
+		"Põe as duas com o mesmo número em baixo, e só depois compara os de cima.",
+	exact.MisconceptionKeptTheRest: "Falta cortar. Depois da casa que te pedem não fica mais nada.",
+	exact.MisconceptionOnlyCut:     "Cortaste, e falta o resto. Se o algarismo a seguir for de cinco para cima, o da casa pedida sobe um.",
+	exact.MisconceptionRoundedUp:   "O algarismo a seguir é menor do que cinco, por isso o da casa pedida não sobe: fica igual.",
+	exact.MisconceptionDigitOnly:   "Esse é o algarismo certo. Agora escreve o número todo, com o que está antes dele.",
 }
 
 // MisconceptionHint returns the explanation of a misconception, or "" for

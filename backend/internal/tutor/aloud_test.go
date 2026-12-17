@@ -20,10 +20,12 @@ func TestAloud(t *testing.T) {
 		"100, 101, 250 e 1 234 ou 1234, 1100 e 2005.": "cem, cento e um, duzentos e cinquenta e um duzentos e trinta e quatro ou mil duzentos e trinta e quatro, mil e cem e dois mil e cinco.",
 		"Tens 200 bolachas.":                          "Tens duzentas bolachas.",
 		"2,5 e 0,05 e 3,0":                            "dois vírgula cinco e zero vírgula zero cinco e três vírgula zero",
+		"Arredonda 3,3571.":                           "Arredonda três vírgula três cinco sete um.",
 		"Estás no 5.º ano.":                           "Estás no 5.º ano.",
 		"Liga para o SOS Criança, 116 111.":           "Liga para o SOS Criança, um, um, seis, um, um, um.",
 		"Corta 1 a 1.":                                "Corta um a um.",
 		"guarda-chuva e 123456":                       "guarda-chuva e 123456",
+		"1/2 > 2/5 e 3,36 < 4":                        "um meio maior do que dois quintos e três vírgula trinta e seis menor do que quatro",
 	} {
 		if got := aloud(text); got != want {
 			t.Errorf("aloud(%q)\n got %q\nwant %q", text, got, want)

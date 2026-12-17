@@ -1,4 +1,6 @@
+Abaixo de cinco, fica igual.
 Agora escreve a resposta.
+Agora escreve o número todo, com o que está antes dele.
 Agora faz o mesmo em cima.
 Agora o de baixo.
 Agora os pedaços são todos do mesmo tamanho.
@@ -6,16 +8,27 @@ Ainda dá para simplificar: os dois dividem-se por 2.
 Ainda dá para simplificar: os dois dividem-se por 3.
 Ainda não.
 Aqui a resposta é só um número inteiro.
+As centésimas são a segunda casa depois da vírgula.
+As décimas são a primeira casa depois da vírgula.
+As unidades estão mesmo antes da vírgula.
 As unidades inteiras também se cortam em pedaços.
 Boa!
+Com que algarismo ficam as centésimas?
+Com que algarismo ficam as décimas?
+Com que algarismo ficam as unidades?
 Começa no número maior e conta para trás.
 Começa no número mais pequeno e conta até ao maior.
 Começa no primeiro número e conta para a frente.
+Compara com o cinco o algarismo que vem a seguir.
 Conseguiste todos os passos!
 Conta aos saltos até lá chegares.
 Conta os que sobraram.
 Conta tudo.
 Continua: procura outro número que divida os dois termos.
+Cortaste, e falta o resto.
+De cinco para cima, sobe um.
+Depois compara os de cima.
+Depois da casa que te pedem não fica mais nada.
 Depois faz a conta só com os numeradores, da esquerda para a direita.
 Depois faz o mesmo em cima.
 Depois junta as partes que a fração pede.
@@ -27,10 +40,14 @@ Desenha os pedaços no quadro e junta os outros.
 Desenha os pedaços no quadro e risca os que tiras.
 Divide os dois e repete até não dar mais.
 E em baixo, que número fica?
+E que algarismo vem logo a seguir?
+Escreve o número no quadro e aponta para o algarismo à direita desse.
 Escreve tudo com o mesmo denominador.
 Esse número vai para cima.
+Esse é o algarismo certo.
 Estás quase!
 Falta a última parte da conta.
+Falta cortar.
 Falta multiplicar o numerador por ele.
 Faz a conta de subtrair no quadro, com o número maior em cima.
 Faz grupos iguais e conta tudo.
@@ -47,10 +64,17 @@ Multiplica o de cima e o de baixo pelo mesmo número e procura o resultado nas o
 Multiplica ou divide os dois termos pelo mesmo número.
 No fim, vê quanto sobra.
 Não desistas!
+Números maiores não fazem uma fração maior.
+O algarismo a seguir é menor do que cinco, por isso o da casa pedida não sobe: fica igual.
+O de cima diz quantos tens.
 O denominador só diz o tamanho dos pedaços: esse não se soma.
 O denominador só diz o tamanho dos pedaços: esse não se subtrai.
 O número de baixo diz o tamanho dos pedaços.
+O número de baixo diz quantos pedaços fazem uma unidade inteira.
+O resto corta-se.
+O sinal abre-se para a maior.
 Olha para as duas frações quando já têm o mesmo número em baixo.
+Olha para o número do exercício.
 Os denominadores são iguais, por isso o denominador não muda: soma só os numeradores.
 Os denominadores são iguais, por isso o denominador não muda: subtrai só os numeradores.
 Os dois números dividem-se por 2.
@@ -116,6 +140,11 @@ Precisas de 7 dessas partes.
 Precisas de 8 dessas partes.
 Precisas de 9 dessas partes.
 Procura um número que divida os dois ao mesmo tempo.
+Põe as duas com o mesmo número em baixo, e só depois compara os de cima.
+Põe as duas frações com o mesmo número em baixo.
+Põe o dedo na vírgula e anda duas casas para a direita.
+Põe o dedo na vírgula e anda uma casa para a direita.
+Põe o dedo na vírgula e anda uma casa para a esquerda.
 Quantas filas são?
 Quantas vezes contaste?
 Quanto andaste?
@@ -526,9 +555,16 @@ Quanto é 99 a dividir por 9?
 Quantos ficam em cada grupo?
 Quantos pontos são?
 Quase! Está certo, mas ainda dá para simplificar mais.
+Que algarismo está na casa das centésimas?
+Que algarismo está na casa das décimas?
+Que algarismo está na casa das unidades?
 Reparte tudo em grupos iguais.
 Reparte tudo em partes iguais, para saberes quanto vale cada parte.
 Reparte tudo em partes iguais.
+Salta a vírgula: é o primeiro algarismo depois dela.
+Se ele for cinco, seis, sete, oito ou nove, sobe um.
+Se não for, fica igual.
+Se o algarismo a seguir for de cinco para cima, o da casa pedida sobe um.
 Somar o mesmo número aos dois termos não dá uma fração equivalente.
 Somaste também os denominadores.
 Subtraíste também os denominadores.
@@ -738,4 +774,9 @@ Uma das frações fica como está.
 Vamos juntos, passo a passo.
 Vamos mudar só uma das frações, para ficarem com o mesmo número em baixo.
 Vê este exemplo e depois faz igual no teu.
+Vê o algarismo logo a seguir às centésimas.
+Vê o algarismo logo a seguir às décimas.
+Vê o algarismo logo a seguir às unidades.
 É esse que fica.
+É o segundo algarismo depois da vírgula.
+É o terceiro algarismo depois da vírgula.

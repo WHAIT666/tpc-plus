@@ -1,0 +1,1362 @@
+[
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 1,
+    "level": 3,
+    "prompt": "Arredonda 19,83751 às centésimas.",
+    "kind": "decimal",
+    "answer": "496/25",
+    "steps": [
+      "Na casa das centésimas está o 3, e a seguir vem o 7.",
+      "De 5 para cima, sobe um: o 3 passa a 4.",
+      "Corta-se tudo o que vem a seguir: fica 19,84."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 3.",
+      "Logo a seguir vem o 7. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 7,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "1984751/100000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "1983/100",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "4",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 2,
+    "level": 3,
+    "prompt": "Arredonda 4,35171 às centésimas.",
+    "kind": "decimal",
+    "answer": "87/20",
+    "steps": [
+      "Na casa das centésimas está o 5, e a seguir vem o 1.",
+      "O 1 é menor do que 5, por isso o 5 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 4,35."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 5.",
+      "Logo a seguir vem o 1. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 5,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 1,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 5,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "435171/100000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "109/25",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "5",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 3,
+    "level": 3,
+    "prompt": "Arredonda 1,2252 às centésimas.",
+    "kind": "decimal",
+    "answer": "123/100",
+    "steps": [
+      "Na casa das centésimas está o 2, e a seguir vem o 5.",
+      "De 5 para cima, sobe um: o 2 passa a 3.",
+      "Corta-se tudo o que vem a seguir: fica 1,23."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 2.",
+      "Logo a seguir vem o 5. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 2,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 5,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "772/625",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "61/50",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "3",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 4,
+    "level": 3,
+    "prompt": "Arredonda 14,78601 às centésimas.",
+    "kind": "decimal",
+    "answer": "1479/100",
+    "steps": [
+      "Na casa das centésimas está o 8, e a seguir vem o 6.",
+      "De 5 para cima, sobe um: o 8 passa a 9.",
+      "Corta-se tudo o que vem a seguir: fica 14,79."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 8.",
+      "Logo a seguir vem o 6. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 6,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 9,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "1479601/100000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "739/50",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "9",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 5,
+    "level": 3,
+    "prompt": "Arredonda 1,172 às centésimas.",
+    "kind": "decimal",
+    "answer": "117/100",
+    "steps": [
+      "Na casa das centésimas está o 7, e a seguir vem o 2.",
+      "O 2 é menor do que 5, por isso o 7 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 1,17."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 7.",
+      "Logo a seguir vem o 2. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 2,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "293/250",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "59/50",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "7",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 6,
+    "level": 3,
+    "prompt": "Arredonda 11,5283 às centésimas.",
+    "kind": "decimal",
+    "answer": "1153/100",
+    "steps": [
+      "Na casa das centésimas está o 2, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 2 passa a 3.",
+      "Corta-se tudo o que vem a seguir: fica 11,53."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 2.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 2,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "115383/10000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "288/25",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "3",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 7,
+    "level": 3,
+    "prompt": "Arredonda 6,32836 às centésimas.",
+    "kind": "decimal",
+    "answer": "633/100",
+    "steps": [
+      "Na casa das centésimas está o 2, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 2 passa a 3.",
+      "Corta-se tudo o que vem a seguir: fica 6,33."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 2.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 2,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "158459/25000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "158/25",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "3",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 8,
+    "level": 3,
+    "prompt": "Arredonda 13,3298 às centésimas.",
+    "kind": "decimal",
+    "answer": "1333/100",
+    "steps": [
+      "Na casa das centésimas está o 2, e a seguir vem o 9.",
+      "De 5 para cima, sobe um: o 2 passa a 3.",
+      "Corta-se tudo o que vem a seguir: fica 13,33."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 2.",
+      "Logo a seguir vem o 9. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 2,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 9,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "66699/5000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "333/25",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "3",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 9,
+    "level": 3,
+    "prompt": "Arredonda 10,188 às centésimas.",
+    "kind": "decimal",
+    "answer": "1019/100",
+    "steps": [
+      "Na casa das centésimas está o 8, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 8 passa a 9.",
+      "Corta-se tudo o que vem a seguir: fica 10,19."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 8.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 9,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "5099/500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "509/50",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "9",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 10,
+    "level": 3,
+    "prompt": "Arredonda 4,64325 às centésimas.",
+    "kind": "decimal",
+    "answer": "116/25",
+    "steps": [
+      "Na casa das centésimas está o 4, e a seguir vem o 3.",
+      "O 3 é menor do que 5, por isso o 4 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 4,64."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 4.",
+      "Logo a seguir vem o 3. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 3,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "18573/4000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "93/20",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "4",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 11,
+    "level": 3,
+    "prompt": "Arredonda 14,128 às centésimas.",
+    "kind": "decimal",
+    "answer": "1413/100",
+    "steps": [
+      "Na casa das centésimas está o 2, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 2 passa a 3.",
+      "Corta-se tudo o que vem a seguir: fica 14,13."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 2.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 2,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "7069/500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "353/25",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "3",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 12,
+    "level": 3,
+    "prompt": "Arredonda 10,9812 às centésimas.",
+    "kind": "decimal",
+    "answer": "549/50",
+    "steps": [
+      "Na casa das centésimas está o 8, e a seguir vem o 1.",
+      "O 1 é menor do que 5, por isso o 8 fica igual.",
+      "Corta-se tudo o que vem a seguir: fica 10,98."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 8.",
+      "Logo a seguir vem o 1. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 1,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "27453/2500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "1099/100",
+        "misconception": "rounded_up"
+      },
+      {
+        "answer": "8",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 13,
+    "level": 3,
+    "prompt": "Arredonda 10,228 às centésimas.",
+    "kind": "decimal",
+    "answer": "1023/100",
+    "steps": [
+      "Na casa das centésimas está o 2, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 2 passa a 3.",
+      "Corta-se tudo o que vem a seguir: fica 10,23."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 2.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 2,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "5119/500",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "511/50",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "3",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 14,
+    "level": 3,
+    "prompt": "Arredonda 14,9673 às centésimas.",
+    "kind": "decimal",
+    "answer": "1497/100",
+    "steps": [
+      "Na casa das centésimas está o 6, e a seguir vem o 7.",
+      "De 5 para cima, sobe um: o 6 passa a 7.",
+      "Corta-se tudo o que vem a seguir: fica 14,97."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 6.",
+      "Logo a seguir vem o 7. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 7,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "149773/10000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "374/25",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "7",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 15,
+    "level": 3,
+    "prompt": "Arredonda 3,4587 às centésimas.",
+    "kind": "decimal",
+    "answer": "173/50",
+    "steps": [
+      "Na casa das centésimas está o 5, e a seguir vem o 8.",
+      "De 5 para cima, sobe um: o 5 passa a 6.",
+      "Corta-se tudo o que vem a seguir: fica 3,46."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 5.",
+      "Logo a seguir vem o 8. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 5,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 8,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "34687/10000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "69/20",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "6",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 16,
+    "level": 3,
+    "prompt": "Arredonda 2,7395 às centésimas.",
+    "kind": "decimal",
+    "answer": "137/50",
+    "steps": [
+      "Na casa das centésimas está o 3, e a seguir vem o 9.",
+      "De 5 para cima, sobe um: o 3 passa a 4.",
+      "Corta-se tudo o que vem a seguir: fica 2,74."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 3.",
+      "Logo a seguir vem o 9. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 9,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "5499/2000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "273/100",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "4",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 17,
+    "level": 3,
+    "prompt": "Arredonda 8,7361 às centésimas.",
+    "kind": "decimal",
+    "answer": "437/50",
+    "steps": [
+      "Na casa das centésimas está o 3, e a seguir vem o 6.",
+      "De 5 para cima, sobe um: o 3 passa a 4.",
+      "Corta-se tudo o que vem a seguir: fica 8,74."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 3.",
+      "Logo a seguir vem o 6. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 3,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 6,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 4,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "87461/10000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "873/100",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "4",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 18,
+    "level": 3,
+    "prompt": "Arredonda 19,06905 às centésimas.",
+    "kind": "decimal",
+    "answer": "1907/100",
+    "steps": [
+      "Na casa das centésimas está o 6, e a seguir vem o 9.",
+      "De 5 para cima, sobe um: o 6 passa a 7.",
+      "Corta-se tudo o que vem a seguir: fica 19,07."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 6.",
+      "Logo a seguir vem o 9. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 6,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 9,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "381581/20000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "953/50",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "7",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 19,
+    "level": 3,
+    "prompt": "Arredonda 19,6878 às centésimas.",
+    "kind": "decimal",
+    "answer": "1969/100",
+    "steps": [
+      "Na casa das centésimas está o 8, e a seguir vem o 7.",
+      "De 5 para cima, sobe um: o 8 passa a 9.",
+      "Corta-se tudo o que vem a seguir: fica 19,69."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 8.",
+      "Logo a seguir vem o 7. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 7,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 9,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "98489/5000",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "492/25",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "9",
+        "misconception": "digit_only"
+      }
+    ]
+  },
+  {
+    "skill_id": "mat.arredondar",
+    "version": 1,
+    "seed": 20,
+    "level": 3,
+    "prompt": "Arredonda 3,575 às centésimas.",
+    "kind": "decimal",
+    "answer": "179/50",
+    "steps": [
+      "Na casa das centésimas está o 7, e a seguir vem o 5.",
+      "De 5 para cima, sobe um: o 7 passa a 8.",
+      "Corta-se tudo o que vem a seguir: fica 3,58."
+    ],
+    "clue": "Vê o algarismo logo a seguir às centésimas. De cinco para cima, sobe um. Abaixo de cinco, fica igual. O resto corta-se.",
+    "guide": [
+      "Na casa das centésimas está o 7.",
+      "Logo a seguir vem o 5. Sobe um ou fica igual?",
+      "Depois corta tudo o que vem a seguir."
+    ],
+    "talk": [
+      {
+        "say": [
+          "Olha para o número do exercício.",
+          "Que algarismo está na casa das centésimas?"
+        ],
+        "answer": 7,
+        "help": [
+          "As centésimas são a segunda casa depois da vírgula.",
+          "Põe o dedo na vírgula e anda duas casas para a direita."
+        ]
+      },
+      {
+        "say": [
+          "E que algarismo vem logo a seguir?"
+        ],
+        "answer": 5,
+        "help": [
+          "É o terceiro algarismo depois da vírgula.",
+          "Escreve o número no quadro e aponta para o algarismo à direita desse."
+        ]
+      },
+      {
+        "say": [
+          "De cinco para cima, sobe um. Abaixo de cinco, fica igual.",
+          "Com que algarismo ficam as centésimas?"
+        ],
+        "answer": 8,
+        "help": [
+          "Compara com o cinco o algarismo que vem a seguir.",
+          "Se ele for cinco, seis, sete, oito ou nove, sobe um. Se não for, fica igual."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "answer": "717/200",
+        "misconception": "kept_the_rest"
+      },
+      {
+        "answer": "357/100",
+        "misconception": "only_cut"
+      },
+      {
+        "answer": "8",
+        "misconception": "digit_only"
+      }
+    ]
+  }
+]

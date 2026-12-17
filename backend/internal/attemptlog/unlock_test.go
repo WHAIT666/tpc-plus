@@ -34,7 +34,7 @@ func TestCompletedOn(t *testing.T) {
 
 	start := func(id string, at time.Time, outcomes ...string) {
 		t.Helper()
-		if err := l.StartSession(Session{ID: id, Device: "d_1", Skill: "mat.a", Level: 1, Started: at}); err != nil {
+		if err := l.StartSession(Session{ID: id, Device: "d_1", Skill: "mat.a", Level: 1, Refs: []string{"a", "b", "c", "d", "e"}, Started: at}); err != nil {
 			t.Fatal(err)
 		}
 		for i, o := range outcomes {
@@ -46,14 +46,14 @@ func TestCompletedOn(t *testing.T) {
 	five := []string{"wrong", "wrong", "correct", "wrong", "wrong"}
 	start("s1", day("2026-12-14 10:00:00"), "correct") // one exercise only
 	start("s2", day("2026-12-13 23:30:00"), five...)   // yesterday, Lisbon time
-	if got := l.CompletedOn("d_1", day("2026-12-14 17:30:00"), lisbon, 5); got != 0 {
+	if got := l.CompletedOn("d_1", day("2026-12-14 17:30:00"), lisbon); got != 0 {
 		t.Fatalf("one exercise and yesterday's session: %d, want 0", got)
 	}
 	start("s3", day("2026-12-14 16:00:00"), five...)
-	if got := l.CompletedOn("d_1", day("2026-12-14 17:30:00"), lisbon, 5); got != 1 {
+	if got := l.CompletedOn("d_1", day("2026-12-14 17:30:00"), lisbon); got != 1 {
 		t.Fatalf("a finished session today: %d, want 1", got)
 	}
-	if got := l.CompletedOn("d_2", day("2026-12-14 17:30:00"), lisbon, 5); got != 0 {
+	if got := l.CompletedOn("d_2", day("2026-12-14 17:30:00"), lisbon); got != 0 {
 		t.Fatalf("another device: %d, want 0", got)
 	}
 }

@@ -50,10 +50,10 @@ type Day struct {
 
 // Report groups sessions by device and by the day they started, in loc (the
 // child's time zone: "different days" are her days, not the server's).
-// sessionLength is how many graded answers complete a session.
-func Report(events []Event, loc *time.Location, sessionLength int) []Day {
+func Report(events []Event, loc *time.Location) []Day {
 	type sessionInfo struct {
 		device, date string
+		exercises    int
 		graded       map[int]string // position → outcome, first one only
 		recovered    map[int]bool   // positions a later try got right
 	}
@@ -62,7 +62,7 @@ func Report(events []Event, loc *time.Location, sessionLength int) []Day {
 		switch e.Type {
 		case TypeSession:
 			sessions[e.Session] = &sessionInfo{
-				device: e.Device, date: e.Time.In(loc).Format(time.DateOnly), graded: map[int]string{}, recovered: map[int]bool{},
+				device: e.Device, date: e.Time.In(loc).Format(time.DateOnly), exercises: len(e.Refs), graded: map[int]string{}, recovered: map[int]bool{},
 			}
 		case TypeAttempt:
 			if s, ok := sessions[e.Session]; ok {
@@ -88,7 +88,7 @@ func Report(events []Event, loc *time.Location, sessionLength int) []Day {
 			byKey[k] = d
 		}
 		d.Started++
-		if len(s.graded) >= sessionLength {
+		if s.exercises > 0 && len(s.graded) >= s.exercises {
 			d.Completed++
 		}
 		for _, outcome := range s.graded {

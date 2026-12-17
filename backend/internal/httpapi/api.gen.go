@@ -314,7 +314,9 @@ type Reminder struct {
 // Session A practice session on one skill and level, or a review for a test (`test_id`), which mixes skills and levels.
 type Session struct {
 	// CanAsk True when she can ask her own questions in this session. Absent otherwise.
-	CanAsk    *bool      `json:"can_ask,omitempty"`
+	CanAsk *bool `json:"can_ask,omitempty"`
+
+	// Exercises Five in a practice session, eight in a review.
 	Exercises []Exercise `json:"exercises"`
 	Level     *int       `json:"level,omitempty"`
 

@@ -27,8 +27,11 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// SessionLength is how many exercises a session has.
+// SessionLength is how many exercises a practice session has.
 const SessionLength = 5
+
+// ReviewLength is how many a review for a test has: a small mock test.
+const ReviewLength = 8
 
 // maxAnswerLen matches AnswerRequest.answer.maxLength in the contract. The
 // grader enforces the real input rules; this only bounds the work.
@@ -302,7 +305,7 @@ func toExercise(e exact.Exercise) Exercise {
 func (s *Server) SubmitAnswer(ctx context.Context, req SubmitAnswerRequestObject) (SubmitAnswerResponseObject, error) {
 	badRequest := SubmitAnswer400JSONResponse{BadRequestJSONResponse(errorBody(ErrorErrorCodeBadRequest, msgBadRequest))}
 	body := req.Body
-	if body == nil || body.Position < 1 || body.Position > SessionLength || len(body.Answer) > maxAnswerLen {
+	if body == nil || len(body.Answer) > maxAnswerLen {
 		return badRequest, nil
 	}
 
@@ -679,7 +682,7 @@ func (s *Server) GetReminder(ctx context.Context, _ GetReminderRequestObject) (G
 	if s.calendar == nil {
 		return GetReminder200JSONResponse{Remind: false}, nil
 	}
-	if s.log.CompletedOn(DeviceFrom(ctx), s.now(), s.loc, SessionLength) > 0 {
+	if s.log.CompletedOn(DeviceFrom(ctx), s.now(), s.loc) > 0 {
 		return GetReminder200JSONResponse{Remind: false}, nil
 	}
 	tests, err := s.tests(calendar.Rule)
@@ -784,7 +787,7 @@ func (s *Server) StartTestReview(ctx context.Context, req StartTestReviewRequest
 		return StartTestReview404JSONResponse(errorBody(ErrorErrorCodeNotFound, msgNoReview)), nil
 	}
 
-	plan := make([]planned, SessionLength)
+	plan := make([]planned, ReviewLength)
 	for i := range plan {
 		g := gens[i%len(gens)]
 		plan[i] = planned{gen: g, level: min(i%3+1, g.Levels())}
