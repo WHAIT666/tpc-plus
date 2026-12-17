@@ -54,3 +54,9 @@ The author asked: when a test is near and she has not studied that day, remind h
   - she has **not finished a session today**, in her time zone. One exercise is not studying.
 - **The tablet asks twice a day**, at 17:30 and at 19:30, through an inexact Android alarm. The alarm is set again after every check, after a restart and after an update. When the answer is yes, it posts a notification in her friend's voice: "Faltam 3 dias para o teste de Matemática! Bambu está à tua espera." Tapping it opens the app.
 - **No Google services** (no push messaging). Nothing about her leaves the server; the tablet only gets the yes or no and the test to mention. Android 13+ asks once for permission to notify.
+
+## Amendment (2026-12-17): the review is a mini-test
+
+- **Eight exercises instead of five**, one topic after another at mixed levels. Levels that are still locked for practice can appear: the test will not wait for them.
+- **Give a test its topics** (`admin tests add -topics …`) when they are known. Without them the review takes every maths topic.
+- A session counts as finished when every one of its own exercises is graded, not after a fixed five.

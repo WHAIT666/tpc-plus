@@ -11,7 +11,7 @@ Nothing here is free text: every explanation comes from rules (ADR-026, [ADR-027
 ## Decision
 
 - **Every sentence is recorded once**, with one natural voice, and the files are kept on our server. Nothing calls a voice service while she practises.
-- **What is said is simpler than what is shown.** `internal/voice` turns each written sentence into a spoken one. Numbers are said where there are few combinations ("Quanto é 3 vezes 7?"). Elsewhere the sentence is general, because the numbers are on the screen. This brings about 1,900 written questions, plus clues and help, down to **741 spoken sentences**.
+- **What is said is simpler than what is shown.** `internal/voice` turns each written sentence into a spoken one. Numbers are said where there are few combinations ("Quanto é 3 vezes 7?"). Elsewhere the sentence is general, because the numbers are on the screen. This brings about 1,900 written questions, plus clues and help, down to **741 spoken sentences** (782 since v0.15.0, with two more topics).
 - **The list is in the repository** (`sentences.txt`), and a test fails when the app can say something that is not on it.
 - **The recordings are not in the repository.** The code is open, the voice is licensed. They live in the server's data directory. `admin voice missing` says what a server lacks, and the API logs it at start.
 - **All or nothing.** A reply names its recordings only when every sentence of it has one. Otherwise there is no button to listen.
